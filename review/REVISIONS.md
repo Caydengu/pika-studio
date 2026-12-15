@@ -515,3 +515,7 @@ The image could arrive during the question even when the answer caption was corr
 ## 118 · Distinguish the photo, the illustration and the cooling test
 
 The [three final independent readings](TEMPO.md#put-the-question-the-answer-and-the-evidence-in-order) preferred the separate project name and the steadier ending. Reuse that performance. On the edit following the archival photo, explicitly label the 3D illustration. Name the cooling test when the roof opens and repeat the material the team omitted. Show the summer result on the exterior and clear “melted” at the underwater cut. Bake the longer overflight, open a relocated copy, verify the archive and rejoin the two uploaded parts against the whole-file digest. Test the documented frame ranges against the actual cuts.
+
+## 119 · Keep the last intended picture when trimming for review
+
+Trimming the lake scene by packet count alone dropped presentation frame 319 and replaced it with frame 320. The stream still reported 320 pictures. Inspect timestamps before copying any H.264 prefix. Compare the decoded result to the same number of source frames. The [excerpt command](../docs/DELIVERY.md#take-a-clean-excerpt) only shortens when the editor gives a frame allowance. On the lake encode 321 consecutive pictures fit before the next line. Use the original mix, ensure neither end cuts speech and listen again.

@@ -386,3 +386,64 @@ def test_story_timing_reaches_review_zip(active_edit):
     finally:
         rule.unlink(missing_ok=True)
         clock.write_bytes(original)
+
+
+def test_short_preview_keeps_decoded_prefix_and_silence(active_edit, releases):
+    from studio import excerpt
+
+    out = active_edit.path("screening", "early.mp4")
+    info = excerpt.export(active_edit, releases[1], out, 35, slack=6, fade_ms=20)
+    assert 29 <= info["frames"] <= 35 and digest(out) == info["movie_sha256"]
+    assert info["audio_range_samples"] == [0, info["frames"] * 2000]
+    assert info["fade_samples"] == 960
+    assert read(out.with_suffix(".excerpt.json")) == info
+    with pytest.raises(ValueError, match="new movie"):
+        excerpt.export(active_edit, releases[1], out, 36)
+
+
+def test_no_export_with_word_under_fade_or_missing_picture(active_edit, releases, monkeypatch):
+    from studio import excerpt
+
+    out = active_edit.path("screening", "interrupted.mp4")
+    with pytest.raises(ValueError, match="crosses"):
+        excerpt.export(active_edit, releases[1], out, 36, fade_ms=510)
+    with pytest.raises(ValueError, match="crosses"):
+        excerpt.export(active_edit, releases[1], out, 17, slack=10)
+    original = excerpt._decoded
+    monkeypatch.setattr(
+        excerpt,
+        "_decoded",
+        lambda path, n: "changed" if path.name == "review.mp4" else original(path, n),
+    )
+    with pytest.raises(ValueError, match="pictures differ"):
+        excerpt.export(active_edit, releases[1], out, 36)
+    assert not out.exists() and not out.with_suffix(".excerpt.json").exists()
+
+
+def test_partial_cut_before_voice_ends_rejected(active_edit):
+    from studio import excerpt
+
+    piece = finish.cut(
+        active_edit, active_edit.shots[:1], 100, None, output=active_edit.path("partial-first.mp4")
+    )
+    with pytest.raises(ValueError, match="crosses"):
+        excerpt.export(active_edit, piece, active_edit.path("partial-out.mp4"), 18)
+    piece = finish.cut(
+        active_edit, active_edit.shots[1:], 100, None, output=active_edit.path("partial-last.mp4")
+    )
+    with pytest.raises(ValueError, match="crosses"):
+        excerpt.export(active_edit, piece, active_edit.path("partial-out.mp4"), 18)
+
+
+def test_excerpt_rejects_wrong_cut_and_wrong_directory(active_edit, releases, tmp_path):
+    from studio import excerpt
+
+    with pytest.raises(ValueError, match="inside this edit"):
+        excerpt.export(active_edit, releases[1], tmp_path / "outside.mp4", 36)
+    with pytest.raises(ValueError, match="current cut"):
+        excerpt.export(active_edit, releases[0], active_edit.path("outside.mp4"), 36)
+    copied = tmp_path / "copy.mp4"
+    copied.write_bytes(releases[1].read_bytes() + b"changed")
+    shutil.copyfile(releases[1].with_suffix(".cut.json"), copied.with_suffix(".cut.json"))
+    with pytest.raises(ValueError, match="receipt changed"):
+        excerpt.export(active_edit, copied, active_edit.path("unsigned.mp4"), 36)

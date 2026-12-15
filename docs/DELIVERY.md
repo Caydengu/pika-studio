@@ -60,6 +60,23 @@ For a download, extract the review ZIP alongside its MP4s in a fresh folder. Run
 
 To show a cut with its source notes, make an [offline film programme](SCREENING.md) from the checked captioned MP4. Either embed the film or send a small HTML companion that recognises the matching download.
 
+## Take a clean excerpt
+
+The four-shot lake review reached the right exterior, but the final eight frames began the next caption. Start with the desired first shot. Keep its `.cut.json` beside the movie. From a built copy of the selected edit, try the following.
+
+```sh
+p=build/habakkuk/edits/feature
+python -m studio --episode habakkuk@feature cut \
+  --shots match,lake,pipes,summer --scale 200 --native --crf 14 \
+  --output "$p/Lake4K.mp4"
+python -m studio.excerpt "$p/Lake4K.mp4" "$p/LakeSynopsis.mp4" \
+  --episode habakkuk@feature --frames 324 --slack 3 --fade-ms 187
+```
+
+The command keeps a prefix of that movie, starting on the first frame. Count frames **from the start of the supplied cut**. Here the first image is film frame 668. The requested length stops before “But keeping a whole ship”. H.264 can store later pictures ahead of earlier ones. The last complete group on the tested encode ended at **321 frames**, so the excerpt runs 13.375 seconds. The precise boundaries can differ with encoder versions. Omit `--slack` to insist on the requested frame count. With an allowance the tool can shorten the excerpt, never lengthen it.
+
+The program checks the source receipt and active mix, trims from the corresponding sample of the original WAV, applies a short end fade, and encodes new AAC. It rejects cuts and fades through aligned words. It copies the picture packets, then verifies the decoded image sequence, timestamps and both stream lengths. The new `.excerpt.json` contains the source identity, chosen frame count, audio range and decoded picture digest. The excerpt is a review file. Watch both boundaries to catch a partial caption, room tone, or an abrupt change of thought. A complete film still needs its own release checks.
+
 ## What a release check establishes
 
 A passing check establishes the media properties and, with `--release`, the connection from those bytes to the specified edit. It cannot tell a narrated story from a level tone or decide whether a reference supports a statement. The JSON always reports `editorial_review` as `separate`. Keep the dated editorial record alongside it.
