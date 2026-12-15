@@ -1,0 +1,34 @@
+# When an identical sea renders differently
+
+An ocean can arrive at every recorded position and still produce a different picture. We noticed it in the spray during the opening. Each selected frame was rendered twice, once from a live simulation and once from its relocated, editable Blender file. We also returned to the first selected frame after seeking through the scene.
+
+## Isolate the exposure
+
+These are diagnostic renders of the eighth opening, in a clean Blender 4.2.9 process, CPU, 216 × 384, three samples. The numbers are mean absolute errors over all RGB channels on a 0–255 scale. They measure the scene before grading, type, captions and compression.
+
+| Change | Approach, local 1 | Deck, local 67 |
+| --- | ---: | ---: |
+| Recorded Geometry Nodes motion compared with callback-only motion | 0.778216 | 0.491910 |
+| Turn off deformation blur on recorded surfaces, leave camera and transform blur in place | 0.000137 | 0.002431 |
+| Ask Cycles to sample the live surface throughout the exposure as well | 0.113277 | 0.164693 |
+| Same as above, substituting the recorded shutter endpoint positions for the live solve | 0.000137 | 0.000129 |
+
+How to read this comparison
+
+1. Both original meshes arrived at the same positions at the middle of the exposure. Switching off all blur for the first approach frame gave a mean error of 0.000338. This isolated the exposure.
+2. In the original live scene changing only the positions at the shutter endpoints had no measurable effect in the approach test. Adding the recording modifier made the deformation matter. Switches were set before the first render, since Cycles can reuse scene data.
+3. To make the live deformation visible we added a displacement modifier. With no texture and a midpoint of one it displaces by zero. Its presence tells Cycles to sample the changing mesh. The remaining difference shown in the third row is consistent with the archived file interpolating between integer samples. The fourth row checks that by holding endpoint positions equal.
+4. Review movement on screen. We compared the 19 consecutive images from local 37 through 55, 324 × 576 at nine samples. The visible difference in the wave is small at this size. The bottom 216 rows had a mean absolute channel change of 0.65, with 99% at or below four codes. The faster parts of the spray can move several pixels at larger sizes.
+
+The [writer](../studio/bake_artist.py) preserves the intended exposure of the source stack. A small fixture checks the two paths, a deliberately disabled object, a downstream displacement, unchanged scene motion blur and a rejected change on reopening. The [render comparison](../docs/MESH_BAKE.md#compare-rendered-pictures-after-a-move) measures the delivered settings without overriding them.
+
+## Check a second shot family
+
+The following are separate, newly built 216 × 384 CPU tests at three samples. They include the same workflow on moving ships and on the flight above the clouds. The last seek is a repeat.
+
+| Source | Local frame order | Exact decoded RGB vs live | Same on return |
+| --- | --- | --- | --- |
+| Convoy | 27, 1, 54, 38, 27 | Yes | Yes |
+| Flight | 53, 1, 106, 76, 53 | Yes | Yes |
+
+Do not extrapolate the low-sample CPU numbers to a different renderer, a complete shot or an encoded film. The CPU and GPU denoisers also differ. On the earlier approach a GPU proof returned two different RGB hashes at frame 42 despite both pictures having nearly the same mean error against the live reference. This prompted a direct measurement from visit to visit, alongside the comparison with live.

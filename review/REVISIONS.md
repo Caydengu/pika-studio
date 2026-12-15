@@ -283,3 +283,7 @@ The earlier wind and score automation ran backward in two different 45-second te
 ## 61 · Test a turn of the dial and a jump in the waves
 
 A cold reopen and an integer mesh check leave two questions. Does a return to the same frame give the same picture? How different is that picture from the live simulation? [The comparison](../docs/MESH_BAKE.md#compare-rendered-pictures-after-a-move) reports both. At just three CPU samples and 216 × 384, revisiting frame 42 matched each first visit on the two opening scenes. Across four distinct frames per shot, the largest frame mean absolute RGB differences from live were 0.78 and 0.49 on the eight-bit scale. Small regions can differ more. In the separate [watch exercise](../episodes/greenwich/README.md#reproduce-the-finished-short), both complete 1080p files passed source checks, all 384 caption frames passed comparison and all four native scenes reopened after extraction.
+
+## 62 · Match the shutter as well as the mesh
+
+A camera exposure spans a fraction of a frame. [A controlled test](SHUTTER.md) found a change in how Cycles sampled a recorded surface after a Geometry Nodes modifier was added. For the callback-only case, matching the effective blur reduced average differences by over 99% on both test images. Preserve the original shutter settings on other objects, check every recorded stack after relocation and measure direct pixel changes on repeat visits. Repeat visits to the new convoy and flight packages matched the selected live CPU proofs exactly.

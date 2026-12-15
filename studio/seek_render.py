@@ -20,7 +20,11 @@ def measure(render, reference):
     areas = np.minimum(32, h - y)[:, None] * np.minimum(32, w - x)[None, :]
     tiles = np.add.reduceat(np.add.reduceat(diff[::-1].sum(axis=2), y, axis=0), x, axis=1) / (3 * areas)
     j, i = np.unravel_index(tiles.argmax(), tiles.shape)
+    peak = diff.max(axis=2)
     return dict(
+        changed_pixels=int(np.count_nonzero(peak)),
+        over_two=int(np.count_nonzero(peak > 2)),
+        over_eight=int(np.count_nonzero(peak > 8)),
         mean_absolute=float(diff.mean()),
         p99=float(np.percentile(diff, 99)),
         maximum=int(diff.max()),
@@ -59,6 +63,7 @@ def main():
     cyc.adaptive_threshold = 0.008 if cyc.samples >= 96 else 0.018
     cyc.adaptive_min_samples = min(cyc.samples, 24 if cyc.samples >= 96 else 12)
     rows = []
+    first_seeks = {}
     with tempfile.TemporaryDirectory(prefix="pika-rgb-") as work:
         for i, frame in enumerate(job["order"]):
             path = Path(job["stage"]) / f"{frame:04d}.png"
@@ -66,7 +71,12 @@ def main():
             scene.frame_set(frame)
             scene.render.filepath = str(snap)
             bpy.ops.render.render(write_still=True)
-            result = measure(_png(snap), _png(path))
+            rgb = _png(snap)
+            result = measure(rgb, _png(path))
+            if frame in first_seeks:
+                result["repeat"] = measure(rgb, _png(first_seeks[frame]))
+            else:
+                first_seeks[frame] = snap
             print(
                 f"PIKA SEEK {frame} · mean {result['mean_absolute']:.5f} · p99 {result['p99']:.2f}",
                 flush=True,

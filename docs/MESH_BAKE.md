@@ -37,9 +37,17 @@ The second step rechecks the package, binds the source inputs to the full-resolu
 
 Read three results separately.
 
-- **Repeatability.** Does frame 42 give the same decoded RGB after a jump back to 1 and a trip to the end? If a frame occurs just once it supplies no repeat test. An order with no repeats has a null repeat result.
+- **Repeatability.** Does frame 42 give the same decoded RGB after a jump back to 1 and a trip to the end? If a frame occurs just once it supplies no repeat test. An order with no repeats has a null repeat result. Each later visit has a `repeat` record measured directly against its own first picture. `changed_pixels`, `over_two` and `over_eight` count image pixels with any channel above the given error, once per pixel. They distinguish a small rounding change from a moving patch.
 - **Difference from live.** Compare mean absolute channel error, the 99th percentile of channel errors, the maximum and the worst 32 × 32 tile. Units run from 0 to 255. Tiles include partial rows and columns. Coordinates are measured in pixels from the top left. A broad tint change and an isolated missing object show up differently.
 - **Acceptance.** Inspect the area of largest disagreement at adjacent frames, particularly near spray. A successful invocation writes the measurements. Add `--exact` to return an error for any RGB difference after writing the report. Use a separately recorded editorial judgment for the film.
+
+### How the shutter is matched
+
+A scene can pass every integer geometry check and still look different at the shutter edges. In these Blender 4.2.9 scenes Cycles treated an ocean updated by a callback alone differently from the same mesh with a Geometry Nodes recording modifier. The modifier made Cycles sample its deformation for motion blur.
+
+The [Pika writer](../studio/bake_artist.py) records the original modifier types and deformation switch on every selected ocean mesh. For the tested callback-only stack it switches off deformation blur before adding Geometry Nodes. For a scene with a deliberate deformation modifier the original switch stays in effect. It verifies the downstream stack and the chosen blur setting after moving the file. Camera, object transform and propeller motion retain their source settings. The standalone mesh library leaves those choices to its caller.
+
+Inspect new kinds of modifiers before applying this convention. Use the comparison on the actual output. Disabling blur during a comparison changes the question. [Examples and controlled tests](../review/SHUTTER.md) explain the distinction.
 
 ## Build contract
 

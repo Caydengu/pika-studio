@@ -134,7 +134,7 @@ Extract the complete archive. Open `{name}/{scene.name}` in Blender 4.2 with aut
 
 Local frames 1 through {shot.count} cover the interval [{shot.start}, {shot.end}) on the film’s zero-based {ep.fps} fps timeline. This file contains the scene before the film’s optical treatment, lettering and sound.
 
-The camera, materials and lighting are editable. The water has been recorded in Geometry Nodes. Scrub freely. Interpolated motion blur can differ from the continuous solver used in the film. To change the waves, regenerate from the source. The recorded geometry and verification results are listed alongside the scene.
+The camera, materials and lighting are editable. The water has been recorded in Geometry Nodes. Scrub freely. The shutter settings for each mesh are in `motion.json`. Camera and transform blur stay active. Deformation blur follows the source scene. Interpolation between frames can differ from the continuous solver on fast spray. To change the waves, regenerate from the source. The recorded geometry and verification results are listed alongside the scene.
 """,
     )
     return files

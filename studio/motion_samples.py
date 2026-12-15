@@ -72,6 +72,63 @@ def source(ep, folder, scale, samples, frames):
     return scene, stage, report
 
 
+_METRICS = {
+    "rgb_sha256",
+    "mean_absolute",
+    "p99",
+    "maximum",
+    "worst_tile_mean",
+    "worst_tile_xy",
+    "changed_pixels",
+    "over_two",
+    "over_eight",
+}
+
+
+def _measurement(row, size):
+    value = row["rgb_sha256"]
+    need(
+        isinstance(value, str) and len(value) == 64 and all(x in "0123456789abcdef" for x in value),
+        "Invalid image digest",
+    )
+    for label in ("mean_absolute", "p99", "maximum", "worst_tile_mean"):
+        v = row[label]
+        need(
+            type(v) in (float, int) and math.isfinite(v) and 0 <= v <= 255,
+            "Invalid picture difference",
+        )
+    xy = row["worst_tile_xy"]
+    need(
+        type(row["maximum"]) is int
+        and row["p99"] <= row["maximum"]
+        and row["mean_absolute"] <= row["worst_tile_mean"] + 1e-9
+        and row["worst_tile_mean"] <= row["maximum"] + 1e-9
+        and (
+            (row["maximum"] == 0 and xy is None)
+            or (
+                row["maximum"] > 0
+                and row["mean_absolute"] > 0
+                and isinstance(xy, list)
+                and len(xy) == 2
+                and all(type(u) is int and 0 <= u < limit and u % 32 == 0 for u, limit in zip(xy, size))
+            )
+        ),
+        "Inconsistent picture difference or tile location",
+    )
+
+    total = size[0] * size[1]
+    need(
+        all(type(row[k]) is int for k in ("changed_pixels", "over_two", "over_eight"))
+        and 0 <= row["over_eight"] <= row["over_two"] <= row["changed_pixels"] <= total
+        and all(
+            (row[k] > 0) == (row["maximum"] > t)
+            for k, t in (("changed_pixels", 0), ("over_two", 2), ("over_eight", 8))
+        ),
+        "Invalid changed pixel count",
+    )
+    return value
+
+
 def summary(job, raw):
     """Report differences independently of whether a person approves the images."""
     need(
@@ -80,21 +137,15 @@ def summary(job, raw):
         and all(isinstance(raw[k], str) and raw[k] for k in ("device", "blender")),
         "Missing renderer identity or invalid seek result",
     )
-    required = {
-        "frame",
-        "rgb_sha256",
-        "reference_sha256",
-        "mean_absolute",
-        "p99",
-        "maximum",
-        "worst_tile_mean",
-        "worst_tile_xy",
-    }
+    required = _METRICS | {"frame", "reference_sha256"}
     frames = raw["frames"]
     need(
         isinstance(frames, list)
         and frames
-        and all(isinstance(r, dict) and set(r) == required and type(r["frame"]) is int for r in frames)
+        and all(
+            isinstance(r, dict) and set(r) - {"repeat"} == required and type(r["frame"]) is int
+            for r in frames
+        )
         and [r["frame"] for r in frames] == job["order"],
         "Incomplete seek comparison",
     )
@@ -103,44 +154,23 @@ def summary(job, raw):
     for row in rows:
         key = row["frame"]
         need(row["reference_sha256"] == job["references"][str(key)]["sha256"], "Frame changed at read")
-        value = row["rgb_sha256"]
-        need(
-            isinstance(value, str) and len(value) == 64 and all(x in "0123456789abcdef" for x in value),
-            "Invalid image digest",
-        )
-        for label in ("mean_absolute", "p99", "maximum", "worst_tile_mean"):
-            v = row[label]
-            need(
-                type(v) in (float, int) and math.isfinite(v) and 0 <= v <= 255,
-                "Invalid picture difference",
-            )
-        xy = row["worst_tile_xy"]
-        need(
-            type(row["maximum"]) is int
-            and row["p99"] <= row["maximum"]
-            and row["mean_absolute"] <= row["worst_tile_mean"] + 1e-9
-            and row["worst_tile_mean"] <= row["maximum"] + 1e-9
-            and (
-                (row["maximum"] == 0 and xy is None)
-                or (
-                    row["maximum"] > 0
-                    and row["mean_absolute"] > 0
-                    and isinstance(xy, list)
-                    and len(xy) == 2
-                    and all(
-                        type(u) is int and 0 <= u < limit and u % 32 == 0
-                        for u, limit in zip(xy, job["size"])
-                    )
-                )
-            ),
-            "Inconsistent picture difference or tile location",
-        )
+        value = _measurement(row, job["size"])
+        need(("repeat" in row) == (key in seen), "Missing or unexpected repeat comparison")
         if key in seen:
-            row["agrees_with_first_seek"] = value == seen[key]
+            delta = row["repeat"]
+            need(
+                isinstance(delta, dict)
+                and set(delta) == _METRICS
+                and _measurement(delta, job["size"]) == value,
+                "Incomplete repeat measurement",
+            )
+            agrees = value == seen[key]
+            need(agrees == (delta["maximum"] == 0), "Repeat digest and pixels disagree")
+            row["agrees_with_first_seek"] = agrees
         seen.setdefault(key, value)
     repeats = [r["agrees_with_first_seek"] for r in rows if "agrees_with_first_seek" in r]
     return dict(
-        schema="pika-motion-samples-v1",
+        schema="pika-motion-samples-v2",
         **job,
         blender=raw["blender"],
         device=raw["device"],
@@ -148,6 +178,9 @@ def summary(job, raw):
         exact_rgb=all(r["maximum"] == 0 for r in rows),
         repeated_seeks=len(repeats),
         repeat_rgb=all(repeats) if repeats else None,
+        repeat_peak_mean=max(
+            (r["repeat"]["mean_absolute"] for r in rows if "repeat" in r), default=None
+        ),
         peak_mean_absolute=max(r["mean_absolute"] for r in rows),
         peak_p99=max(r["p99"] for r in rows),
         peak_tile_mean=max(r["worst_tile_mean"] for r in rows),
@@ -212,6 +245,8 @@ def main(argv=None):
         print(
             f"Max frame mean {data['peak_mean_absolute']:.5f}, p99 {data['peak_p99']:.3f}, max tile mean {data['peak_tile_mean']:.3f}, repeats {data['repeat_rgb']}"
         )
+        if data["repeated_seeks"]:
+            print(f"Worst difference from first visit, mean {data['repeat_peak_mean']:.7f}")
         if args.exact:
             need(data["exact_rgb"] and data["repeat_rgb"] is not False, "RGB differs. See report.")
     except (ValueError, OSError, KeyError, TypeError, RuntimeError) as exc:

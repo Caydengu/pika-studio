@@ -34,6 +34,7 @@ def test_tile_origin_and_partial_area():
     assert result["worst_tile_mean"] == result["maximum"] == 255
     assert result["mean_absolute"] == pytest.approx(255 * 9 / (35 * 67))
     assert result["p99"] == 0
+    assert result["over_two"] == result["over_eight"] == result["changed_pixels"] == 9
     assert measure(b, a)["rgb_sha256"] == sha256(b[::-1].tobytes()).hexdigest()
     assert measure(a, a)["worst_tile_xy"] is None
     with pytest.raises(ValueError):
@@ -46,7 +47,7 @@ def example():
     b[-1, 0] = 8
     job = dict(order=[1, 1], references={"1": {"sha256": "example"}}, size=[34, 33])
     row = dict(frame=1, reference_sha256="example", **measure(b, a))
-    return job, dict(blender="4.2", device="CPU", frames=[row, row.copy()])
+    return job, dict(blender="4.2", device="CPU", frames=[row, dict(row, repeat=measure(b, b))])
 
 
 def test_repeatability_and_parity_are_separate():
@@ -56,7 +57,13 @@ def test_repeatability_and_parity_are_separate():
     assert not r["exact_rgb"] and r["repeat_rgb"] and r["repeated_seeks"] == 1
     assert r["frames"][1]["agrees_with_first_seek"]
     assert raw == before
-    raw["frames"][1]["rgb_sha256"] = "2" * 64
+    assert r["repeat_peak_mean"] == 0
+    c = np.zeros((33, 34, 3), "u1")
+    d = c.copy()
+    c[-1, 0] = 8
+    d[-1, 0] = 9
+    raw["frames"][1]["rgb_sha256"] = measure(d, c)["rgb_sha256"]
+    raw["frames"][1]["repeat"] = measure(d, c)
     assert seek.summary(job, raw)["repeat_rgb"] is False
     raw["frames"].pop()
     job["order"].pop()
@@ -167,7 +174,10 @@ def test_report_is_portable_and_bound_to_both_inputs(relocated, monkeypatch, dam
         assert job["order"] == [1, 1]
         a = np.zeros((16, 12, 3), "u1")
         row = dict(frame=1, reference_sha256=digest(stage / "0001.png"), **measure(a, a))
-        write(job["report"], dict(blender="4.2", device="CPU", frames=[row, row]))
+        write(
+            job["report"],
+            dict(blender="4.2", device="CPU", frames=[row, dict(row, repeat=measure(a, a))]),
+        )
         if damage == "during":
             (folder / "still.blend").write_bytes(b"edited")
 
@@ -183,3 +193,34 @@ def test_report_is_portable_and_bound_to_both_inputs(relocated, monkeypatch, dam
     assert data["motion_manifest_sha256"] == digest(folder / "manifest.json")
     assert data["references"]["1"]["index"] == ("unindexed" if damage else "rendered")
     assert data["exact_rgb"] and data["repeat_rgb"]
+
+
+@pytest.mark.parametrize(
+    "case", ["first", "missing", "identity", "bad_pixels", "levels", "counts", "null"]
+)
+def test_repeat_data_belongs_to_same_render(case):
+    job, raw = example()
+    a, b = raw["frames"]
+    if case == "first":
+        a["repeat"] = b["repeat"]
+    elif case == "missing":
+        b.pop("repeat")
+    elif case == "identity":
+        b["repeat"]["rgb_sha256"] = "0" * 64
+    elif case == "bad_pixels":
+        b["repeat"] = {k: v for k, v in a.items() if k not in {"frame", "reference_sha256"}}
+    elif case == "levels":
+        b["repeat"]["over_two"] = 7
+    elif case == "counts":
+        b["changed_pixels"] = 33 * 34 + 1
+    else:
+        b["repeat"] = None
+    with pytest.raises(ValueError):
+        seek.summary(job, raw)
+
+
+def test_counts_are_per_pixel_and_strictly_above_threshold():
+    a = np.zeros((1, 4, 3), "u1")
+    b = np.array([[[0, 0, 0], [2, 2, 2], [8, 0, 2], [9, 33, 128]]], "u1")
+    result = measure(a, b)
+    assert [result[k] for k in ("changed_pixels", "over_two", "over_eight")] == [3, 2, 1]

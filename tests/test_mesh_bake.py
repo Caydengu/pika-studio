@@ -92,6 +92,15 @@ def _build(folder, mode):
             assert not list(folder.glob("*.blend"))
             return
         raise AssertionError("Invalid input was accepted")
+    from bake_artist import _shutter
+
+    scene.render.engine = "CYCLES"
+    scene.render.use_motion_blur = True
+    mist.cycles.use_deform_motion = False
+    shutter = _shutter(objects)
+    assert shutter["Sea"] == dict(original_stack=[], original_setting=True, deformation=False)
+    assert shutter["Spray"] == dict(original_stack=["DISPLACE"], original_setting=True, deformation=True)
+    assert shutter["Mist"] == dict(original_stack=[], original_setting=False, deformation=False)
     rows = install_and_bake(scene, objects, path)
     assert called == [0, 1, 2, 3, 4, 5, 6, 1], called
     assert not bpy.app.handlers.frame_change_pre
@@ -101,6 +110,7 @@ def _build(folder, mode):
     assert rows[0]["attributes"] == {"foam": "FLOAT", "surge_swash": "FLOAT_VECTOR"}
     assert rows[1]["attributes"] == rows[2]["attributes"] == {}
     (folder / "rows.json").write_text(json.dumps(rows))
+    (folder / "shutter.json").write_text(json.dumps(shutter))
 
 
 def _verify(folder):
@@ -111,6 +121,22 @@ def _verify(folder):
     assert scene.frame_current_final == scene.frame_start == 1 and scene.frame_end == 5
     assert scene.render.fps == 24 and not bpy.app.handlers.frame_change_pre
     rows = json.loads((folder / "rows.json").read_text())
+    from bake_artist import _check_shutter
+
+    assert scene.render.use_motion_blur
+    shutter = json.loads((folder / "shutter.json").read_text())
+    for name, data in shutter.items():
+        obj = scene.objects[name]
+        _check_shutter(obj, data)
+        previous = obj.cycles.use_deform_motion
+        obj.cycles.use_deform_motion = not previous
+        try:
+            _check_shutter(obj, data)
+        except ValueError as exc:
+            assert "shutter" in str(exc)
+        else:
+            raise AssertionError("Changed shutter accepted")
+        obj.cycles.use_deform_motion = previous
     assert [row["name"] for row in rows] == ["Sea", "Spray", "Mist"]
     for k, row in enumerate(rows):
         obj = scene.objects[row["name"]]
@@ -151,10 +177,10 @@ def _verify(folder):
 
 if __name__ == "__main__":
     mode, folder = sys.argv[-2:]
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "studio"))
     if mode == "verify":
         _verify(Path(folder))
     else:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "studio"))
         _build(Path(folder), mode)
 else:
     import pytest

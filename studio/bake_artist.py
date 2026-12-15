@@ -98,6 +98,35 @@ def _prepare(job):
     return sc, code
 
 
+def _shutter(objects):
+    """Preserve which source meshes are sampled for deformation in Cycles 4.2."""
+    data = {}
+    for obj in objects:
+        # A callback alone changes coordinates between frames. The new
+        # recording modifier would also start sampling deformation over
+        # the exposure. Keep the source stack's motion treatment.
+        stack = [m.type for m in obj.modifiers]
+        source = obj.cycles.use_deform_motion
+        render = bool(stack and source)
+        if render != source:
+            obj.cycles.use_deform_motion = render
+            obj.update_tag()
+        data[obj.name] = dict(original_stack=stack, original_setting=source, deformation=render)
+    return data
+
+
+def _check_shutter(obj, row):
+    stack = [m.type for m in list(obj.modifiers)[1:]]
+    require(
+        isinstance(row, dict)
+        and row.get("original_stack") == stack
+        and type(row.get("original_setting")) is bool
+        and row.get("deformation") is bool(stack and row["original_setting"])
+        and obj.cycles.use_deform_motion == row["deformation"],
+        f"Recorded shutter differs from the source on {obj.name}",
+    )
+
+
 def _pack(sc, code, recipe):
     import scene_delivery as delivery
 
@@ -125,8 +154,8 @@ def _pack(sc, code, recipe):
         "The first Geometry Nodes modifier reads baked sea and spray geometry.\n"
         "Camera, transforms, lights and materials remain editable. Use the studio\n"
         "source for wave changes. Subframes interpolate between integer samples.\n"
-        "The film uses the continuous simulation. Small differences in motion blur are expected.\n"
-        + notes[last:]
+        "See motion.json for the deformation blur settings of each recorded mesh.\n"
+        "The film samples a continuous simulation. Fast spray may differ on subframes.\n" + notes[last:]
     )
 
 
@@ -155,8 +184,11 @@ def _prepare_bake(job):
                 print("PIKA TRUTH", f, flush=True)
         sc.frame_set(1)
     print("PIKA RECORD", dest.name, flush=True)
+    shutter = _shutter(objects)
     rows = install_and_bake(sc, objects, dest)
-    return dict(**scan, recorded=rows, reference=reference, blender=bpy.app.version_string)
+    return dict(
+        **scan, recorded=rows, shutter=shutter, reference=reference, blender=bpy.app.version_string
+    )
 
 
 def _review(job):
@@ -175,6 +207,11 @@ def _review(job):
         not report["rebuild_animation"] and not bpy.app.handlers.frame_change_pre, "A handler is active"
     )
     require(report["motion"] == "pika-recorded-surface-v1", "Not a motion delivery")
+    if "shutter" in data:
+        require(
+            set(data["shutter"]) == {r["name"] for r in data["recorded"]},
+            "Missing mesh shutter settings",
+        )
     for i, row in enumerate(data["recorded"]):
         obj = sc.objects[row["name"]]
         require(obj.data.name == row["mesh"] and len(obj.modifiers), "Missing surface")
@@ -190,6 +227,8 @@ def _review(job):
             and row["last"] == sc.frame_end + 1,
             "Wrong simulation link",
         )
+        if "shutter" in data:
+            _check_shutter(obj, data["shutter"][obj.name])
         _check_cache(dest.parent, row)
         # Inspect upstream of any deliberate production modifiers. Never resave.
         for downstream in list(obj.modifiers)[1:]:
@@ -245,6 +284,7 @@ def _review(job):
         half_frames=[f + 0.5 for f in half],
         max_probe_abs_error=max_error,
         integer_field_checks=count,
+        shutter=data.get("shutter"),
         blender=bpy.app.version_string,
     )
 
