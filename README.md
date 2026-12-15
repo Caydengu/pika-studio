@@ -58,6 +58,7 @@ A proof is half resolution. Use the same flags throughout. A repeat render resum
 | Audit the script or change the performance | [Source guide](docs/EVIDENCE.md), [voice](docs/VOICE.md), [local auditions](docs/LOCAL_VOICE.md) and [alignment](docs/align.md) |
 | Set type and draw a length | [House style](assets/styles/documentary.json), [caption timing](docs/CUES.md) and [projected graphics](docs/MEASUREMENT.md) |
 | Review actual encoded frames | [Finishing](docs/FINISH.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md), [phone-size type](docs/TYPEPROOF.md) and [caption parity](docs/CAPTION_CHECK.md) |
+| Prepare a vertical cover | [Editable type and phone crops](docs/COVER.md) and the [camera comparison](review/COVER.md) |
 | Screen the opening with new viewers | [Offline first impressions and comparison](docs/FIRST_LOOK.md) |
 | Show the film with its sources | [Offline programme, transcript and filmstrip](docs/SCREENING.md) |
 | Relate an audience report to the actual edit | [Offline retention and shot map](docs/RETENTION.md) |

@@ -451,3 +451,7 @@ Two listeners preferred an ending that settles in the water. One preferred a swe
 ## 103 · Make the outline and the proposal legible together
 
 A close view of the ice could be read as the side of a lake. A high view hid the ice itself. Tried 29 portrait positions on the same set. Two reviewers preferred nearby whole-hull views. Two fresh reviewers pointed out the ambiguity in “built on ice” and preferred “A carrier made of ice?” under “Britain’s proposal.” [Check the crop test](COVER.md) for the 71-pixel correction. Added separate camera lists to the print command, verified on a relocated Blender set and kept the original file unchanged.
+
+## 104 · Make title placement survive a new photograph
+
+An editorial line can clear the edge on a full portrait and still lose letters in a tight crop. [Cover desk](../docs/COVER.md) keeps live phone views beside the type, checks glare under the letter strokes, preserves the number of pixels and separates a checked print from a local replacement. The desktop and phone trials covered widths from 320 to 1,340 pixels. The saved settings reproduced the pilot layout, the bright-field warning cleared on the dark fixture and a changed embedded picture failed before download.
