@@ -36,8 +36,8 @@ camera_set() {
 camera_set "$packed" --build episodes/habakkuk/art/cameras.json --close-crew \
   --output build/Set.blend
 camera_set build/Set.blend --inspect
-camera_set build/Set.blend --render at_sea --device cpu --scale 25 --samples 16 \
-  --output build/Atlantic-proof.png
+python -m studio.prints build/Set.blend at_sea build/Atlantic-proof.png \
+  --device cpu --scale 25 --samples 16
 ```
 
 The optional `--close-crew` pass refines the two people nearest the runway camera before linking the print views. It is specific to this set. Omit it for the film's lighter background figures or a different episode. The [matched tests](../review/DECK.md#two-figures-at-print-size) show what changes. The inspection checks their recorded mesh counts on reopening.
@@ -46,7 +46,9 @@ For the full 16-bit PNG, omit `--scale` and `--samples`. On a compatible NVIDIA 
 
 ## Prepare the print for sharing
 
-Some versions of Blender include a source path in the PNG text even when the picture has no visible stamp. Make a separate copy for publication.
+The [print command](../studio/prints.py) checks the renderer’s output before handing off a picture. It catches Cycles shader failures even when Blender saves a valid PNG. The log and a JSON receipt sit next to the exported image. The receipt identifies the packed scene, camera, scale, renderer, samples, actual image dimensions and pixel data. Keep the log private. A rejected render can leave a log and a quarantine folder for diagnosis. Choose a new output name after investigating the failure.
+
+The print command also removes source metadata. If you rendered a still directly in Blender, you can apply the same check to an existing PNG. Some versions of Blender include a source path in the PNG text even when the picture has no visible stamp. Make a separate copy for publication.
 
 ```sh
 python -m studio.print_export build/Atlantic-proof.png build/Atlantic-public.png

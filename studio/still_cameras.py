@@ -299,7 +299,7 @@ def main(argv):
     sc = next((s for s in bpy.data.scenes if s.get("print_camera") == a.render), None)
     _check(sc, "Unknown camera")
     _switch(sc)
-    graphics(sc, a.device)
+    backend = graphics(sc, a.device)
     sc.render.resolution_percentage = a.scale
     if a.samples is not None:
         sc.cycles.samples = a.samples
@@ -307,6 +307,15 @@ def main(argv):
     sc.render.filepath = str(dest)
     dest.parent.mkdir(exist_ok=True, parents=True)
     bpy.ops.render.render(write_still=True, scene=sc.name)
+    picture = dict(
+        camera=a.render,
+        size=[k * a.scale // 100 for k in (sc.render.resolution_x, sc.render.resolution_y)],
+        samples=sc.cycles.samples,
+        scale=a.scale,
+        backend=backend,
+        version=bpy.app.version_string,
+    )
+    print("PIKA PRINT " + json.dumps(picture, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":

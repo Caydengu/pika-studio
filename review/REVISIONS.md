@@ -371,3 +371,7 @@ The alternate reading numbered 51 put the wrong stress on “divers.” It sound
 ## 83 · Put the time jump on the wreck
 
 In the 45-second comparison a [muted screening](TEMPO.md#three-cuts-with-the-same-pictures) made a problem clear. Putting “Decades later” above the half-submerged roof implies the model floated for decades. We moved the dive 12 frames earlier and gave that caption a guard on the underwater shot. The wind envelope adapts to the shorter surface shot with the roof creak intact. Separate local adjustments on the two shorter edits reduce repeated breaths and protect the ice fracture line.
+
+## 84 · Check the shader log before releasing a print
+
+One foam test produced a valid file with black water. Cycles ran out of room for the material and exited successfully. Our film renderer already rejected this diagnostic, but the hand-rendered stills followed a different path. [The print command](../studio/prints.py) now uses the same diagnostic check, verifies the scene and camera settings, and publishes a metadata-stripped 16-bit PNG with a receipt. Tests cover a real Blender render as well as altered and failed inputs.

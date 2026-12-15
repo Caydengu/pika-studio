@@ -202,3 +202,14 @@ def test_angular_coverage_survives_a_move(tmp_path):
         != 0
     )
     assert not (tmp_path / "lost.png").exists()
+    from studio.prints import render
+    from studio.project import digest
+
+    out = tmp_path / "export" / "source.png"
+    settings = render(book, "wide", out, "cpu", 53, 3)
+    assert json.loads(out.with_suffix(".json").read_text())["print"]["sha256"] == digest(out)
+    assert settings["view"]["backend"] == "CPU" and settings["view"]["samples"] == 3
+    assert settings["scene_sha256"] == digest(book)
+    assert settings["print"]["bits"] == 16 and list(settings["print"]["size"]) == [50, 33]
+    with pytest.raises(ValueError, match="unused"):
+        render(book, "wide", out, "cpu")
