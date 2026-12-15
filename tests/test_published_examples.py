@@ -72,7 +72,8 @@ def test_short_pilot_keeps_the_time_jump_underwater():
     ep = Episode("habakkuk@short")
     assert ep.total == 1080 and ep.fps == 24 and ep.mix_samples == 2160000
     cards = read(ep.home / "edit/captions.json")
-    assert len(cards) == 28 and len(ep.shots) == 15
+    assert len(cards) == 27 and len(ep.shots) == 15
+    assert [353, 402, "Wood pulp made it\nless brittle."] in cards
     dive = ep.select("wreck")[0].start
     assert next(start for start, _, s in cards if s == "Decades later,") == dive == 978
     assert ep.select("lake_end")[0].end == dive

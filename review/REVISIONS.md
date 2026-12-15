@@ -391,3 +391,11 @@ In one timing trial, the last words about refrigeration remained over the plane.
 ## 88 · Show the whole interval when reviewing a drop
 
 A still from the middle of a YouTube retention interval can conceal a cut. Join every overlapping shot and caption on an integer clock and anchor the still to its original frame. The [retention page](../docs/RETENTION.md) checks the master and release report, starts with viewing data empty, and retains the video ID, period, traffic filter and movie hash when saving a linked report. In an offline Chrome exercise on Greenwich, a mismatched saved report was rejected. Its error initially disappeared when the confirmation box changed. Keep file errors visible until the user selects another report. Recheck at 320 through 1440 pixels, with the keyboard and with invalid, missing and repeated intervals. Synthetic rows were used only for tests. No episode has measured retention here.
+
+## 89 · Keep the subject of a short sentence on screen
+
+In three blind silent edits, “Wood pulp” disappeared in under a second. A reader glancing up at the change in material could miss what made the ice less brittle. The 45-second edit now sets the whole sentence on two lines at frames 353–401, a 49-frame hold. The voice and the cut are unchanged. Check the filmed action and the captions together at phone size. The first comparison against an encode with only graphics passed on all 1,080 frames. Check the same grouping in the longer performance.
+
+## 90 · Give the sky label contrast without widening it
+
+The silent screen found that the small label could get lost over bright sky. [Four matched versions](plates/label-phones.png) put 58 and 62 pixel type over the same ten moments. The 62 pixel line touched a passing wingtip at 20 seconds plus 13 frames in V5, although the bow clearance check passed. With 58 pixel type the closest tracked point of the bow stayed 38.75 design pixels away. The second column keeps that width and deepens the shadow. At 270 pixels wide the difference between the letter cores and their sky surround at 26 seconds plus 14 frames went from 142 to 166 on an eight-bit grey scale. The dark pipe scene changed by two. Test all three labels on white and black at proof, HD and UHD sizes. Both new Greenwich exports and its review page matched the prior checked files byte for byte.

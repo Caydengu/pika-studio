@@ -31,3 +31,13 @@ This is a diagnostic for choosing moments to inspect. It has no pass threshold o
 Each column is 270 pixels wide at full size. The first treatment lost definition against the summer sky. The second adds a soft local shadow. The third, chosen for the edit, increases the label from 55 to 58 at the 1080 design width and narrows the dark halo. The fourth keeps the larger setting with the broadest shadow. A separate 60-pixel trial made “Illustrative cutaway” particularly easy to read, but both reviewers thought it competed with the spoken words. The captions stay at 77 with the last baseline 74.6% down the frame. These matched trials use source plates. Run a fresh decoded report on each delivered file.
 
 The review of the 16-second [Greenwich](../episodes/greenwich/README.md) exercise found the year over the telephone dial at frame 192 and the next line over the pocket watch at frame 246. Both were legible in the actual crops and in samples at half-second intervals. No additional shadow was applied.
+
+## A second check against the moving aircraft
+
+![Three labels on control plates, in four width and contrast combinations](../review/plates/label-phones.png)
+
+The rows use the V5 [screening cut](../review/TEMPO.md#a-second-screen-for-the-cost-of-the-ship). Times at the left give seconds and frames at 24 fps. These are phone-width simulations from graded frames before encoding. Read across each row from 58 pixel type with the earlier shadow to 58 with a deeper shadow, then 62 with the earlier shadow and 62 with a deeper shadow.
+
+Check the third row. Both larger designs touch the tip of the wing. The bow still clears the heading in all four. On the pale sky in row five, deepening the shadow at 58 made the label easier to read without extending the lettering into the aircraft. We chose column two. A further test resizes an all-white background with each label to a scale equivalent to a 270 pixel wide film, checks for separation and confirms that the local shadow fades before the boundary of the compositing tile.
+
+Check a moving object at the closest approach even if a marker attached to the static scene passes. On silent review, watch the two frames on either side of a change of status. On a real phone, play once at normal speed with platform controls present before signing off.

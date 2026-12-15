@@ -43,3 +43,34 @@ a5b52dcdfc49deea3b04526a98d5fc7c87c29e9f44bdacd7bdaae39150cc3c2d  G4
 ```
 
 </details>
+
+## A second screen for the cost of the ship
+
+Three independent model reviewers saw anonymous 540 × 960 cuts. Each started with a different film. These are editorial judgments. The voice performance, sentences, timings and mix changed together, so a ranking cannot be attributed to any one of them.
+
+| Cut | Time | What it explains | Where someone had to infer the link |
+|---|---:|---|---|
+| Q2 | 49.42 s | The hope of beating steel on cost gives the later comparison a payoff. | Why did the economics reverse? The pipes offer a clue, then the planes arrive. |
+| D3 | 49.58 s | A small model survived. Keeping a ship frozen is a different financial prospect. | “The ice melted” follows the news that the carrier was never built. Which ice? |
+| V5 | 50.71 s | The range of shore-based aircraft explains the gap on the chart. Insulation and cooling explain the bill. “The model’s ice” makes the return to the lake clear. | The short transition from wood pulp to the model made one viewer wonder what the model contained. |
+
+| Evidence | Screening order | Preference | Useful observation |
+|---|---|---|---|
+| Full mixes with two repeat listening windows | Q2, D3, V5 | Q2, V5, D3 | Q2 had the calmest delivery. A pause split the model’s ice from the verb. D3’s voice went up on “less brittle” as if asking a question. V5 gave unusually strong stress to several consecutive nouns. |
+| Full audio with 252 × 448 frames every 2.5 s | D3, V5, Q2 | V5, Q2, D3 | V5 at 5–12 seconds set up a problem the planes at 36–42 seconds actually solved. The viewer could recount the change in scale. Interest wavered during the two unfamiliar names. |
+| Muted samples throughout with closer inspection around cuts and captions | V5, Q2, D3 | D3, V5, Q2 | The familiar phrase about keeping a ship frozen worked on mute. Reading “Wood pulp” in isolation required looking down just when the cube changed. |
+
+The reviews converge on four actions. Let the departing planes explain the gap. Frame cheap construction as the original expectation. Give the model its own material before opening the cooling duct. Keep a short subject and verb on one card when the width allows it. The actual comparison of the construction estimates is documented in [McEvoy’s account](https://www.canadashistory.ca/explore/military-war/operation-habbakuk-professor-pyke-s-secret-weapon). The [National Research Council](https://cnrc.canada.ca/en/corporate/history/1916-1945) identifies insulation and refrigeration in the scale-up study.
+
+<details><summary>Screening identity, SHA-256 of each remux</summary>
+
+```text
+0d2320486f334dbb0fcf55cc56e930cb3babd317322fe810968c47bc1dd3b5b5  Q2 with sound
+156345284c490d4e47842c6de134c58944518c22737f328dab5c8451c525f9f2  D3 with sound
+de00723b8d5f33b810252bb841e5c48f1aaaaa9adffcd85f11d2823f8fddd6c0  V5 with sound
+8cff1c31921dd172d15009ebf7236c96cc5ba83bb67d19339d923c90477df181  Q2 muted
+a726706ccf690837ee6a71d65e67c04051ca9e44b7a88d52738bffd6299ac0ef  D3 muted
+4aeff5d93923d6522cf6c0e361068aa1cc2bd8c9a15d95a14cc462b37615ab18  V5 muted
+```
+
+</details>

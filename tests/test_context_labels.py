@@ -81,5 +81,8 @@ def test_local_shadow_fades_away_and_survives_reduction(width, label):
         interpolation=cv2.INTER_AREA,
     )
     assert np.count_nonzero(tiny.mean(axis=2) < 144) > 360
+    # At a 270-pixel phone width, the stronger shadow has some genuinely
+    # dark pixels even on white. With the old halo the count was zero.
+    assert np.count_nonzero(tiny.mean(axis=2) < 56) > 95
     # The same letters must supply bright pixels over black water.
     assert np.count_nonzero(tint.mean(axis=2) > 214) > (width / 1080) ** 2 * 1850

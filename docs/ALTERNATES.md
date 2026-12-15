@@ -4,7 +4,7 @@ Use `--episode habakkuk@short` for an edit with its own clock, script, audio and
 
 ## The 45-second edition
 
-[The short edit](../episodes/habakkuk/edits/short/episode.json) uses all fifteen source shots, a dedicated voice performance and 28 caption cues. It runs for 1,080 frames. A quiet view of the roof separates the decision from the dive. “Decades later” starts on the first underwater frame. For a half-resolution rebuild after the [episode render](../README.md#build-the-entire-proof), run
+[The short edit](../episodes/habakkuk/edits/short/episode.json) uses all fifteen source shots, a dedicated voice performance and 27 caption cues. It runs for 1,080 frames. A quiet view of the roof separates the decision from the dive. “Decades later” starts on the first underwater frame. For a half-resolution rebuild after the [episode render](../README.md#build-the-entire-proof), run
 
 ```sh
 python -m studio --episode habakkuk@short mix
