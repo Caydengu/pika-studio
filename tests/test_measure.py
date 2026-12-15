@@ -18,6 +18,7 @@ def study(tmp_path):
         locators={"aft": [-75, -300, 15.8], "fore": [-75, 300, 15.8]},
     )
     ep.shots = [shot]
+    ep.data.pop("label_clearance", None)
     ep.data["events"] = {"length": 27}
     ep.data["measurements"] = [
         dict(shot=shot.id, a="aft", b="fore", metres=600, start="length", full=32, end=47)
@@ -109,3 +110,41 @@ def test_uhd_and_proof_are_exclusive(tmp_path):
     ep, _ = study(tmp_path)
     with pytest.raises(ValueError, match="master or a proof"):
         verify(ep, tmp_path / "never.mp4", proof_scale=50, uhd=True)
+
+
+def test_protect_landmark_in_the_actual_camera(tmp_path):
+    ep, shot = study(tmp_path)
+    ep.data.pop("context_rules")
+    ep.data["editorial_labels"] = [dict(first=24, stop=48, text="Proposed design")]
+    ep.data["label_clearance"] = {"long": {"fore": 0.019}}
+    files = [tmp_path / f"{n:04d}.png" for n in range(1, 25)]
+    for i, p in enumerate(files, 1):
+        entry(p, shot, i, dict(aft=[0.44, 0.62, 510], fore=[0.18, 0.18, 875]))
+    assert track(ep, [shot], files)
+    # Violates the label three frames before the length starts.
+    entry(files[0], shot, 1, dict(aft=[0.44, 0.62, 510], fore=[0.18, 0.129, 875]))
+    with pytest.raises(ValueError, match=r"fore.*24"):
+        track(ep, [shot], files)
+    entry(files[0], shot, 1, dict(aft=[0.44, 0.62, 510], fore=[0.18, 0.20, -1]))
+    with pytest.raises(ValueError, match="behind"):
+        track(ep, [shot], files)
+    files[0].unlink()
+    with pytest.raises(ValueError, match="projection"):
+        track(ep, [shot], files)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        {"never": {"aft": 0.1}},
+        {"long": {"moon": 0.03}},
+        {"long": {"fore": 0.72}},
+        {"long": {"fore": True}},
+        {"long": {}},
+    ],
+)
+def test_landmark_guard_names_and_units(case):
+    ep = Episode("habakkuk")
+    ep.data["label_clearance"] = case
+    with pytest.raises(ValueError, match="clearance"):
+        ep.validate()

@@ -58,6 +58,7 @@ def spans(ep):
 
 def track(ep, selected, paths):
     """Resolve the actual take used in this cut. No interpolation between renders."""
+    _keep_clear(ep, selected, paths)
     first = selected[0].start
     lookup = {s.id: s for s in selected}
     marks = {}
@@ -201,3 +202,38 @@ def labels(ep, frame_number, image):
             dest[:] = (dest * alpha + tint + 0.5).clip(0, 255).astype(np.uint8)
             break
     return image
+
+
+@lru_cache(maxsize=12)
+def _label_bounds(text, w, h):
+    """The printed rule and letters at the design size, excluding the shadow."""
+    x, y, _, tint = context_label(text, w, h)
+    yy, xx = np.nonzero(np.max(tint, axis=2) > 96)
+    need(len(xx) > 0, "Missing label ink")
+    return x + int(xx.min()), y + int(yy.min()), x + int(xx.max()) + 1, y + int(yy.max()) + 1
+
+
+def _keep_clear(ep, selected, paths):
+    """Test landmarks against the label during the entire hold, including before a measurement."""
+    checks = ep.data.get("label_clearance", {})
+    if not checks:
+        return
+    first = selected[0].start
+    w, h = ep.width, ep.height
+    for shot in selected:
+        if shot.id not in checks:
+            continue
+        for a, b, text in label_schedule(ep):
+            for f in range(max(a, shot.start), min(b, shot.end)):
+                points = projection(paths[f - first], shot, f - shot.start + 1)
+                need(points is not None, f"Missing label projection at {f}")
+                x0, y0, x1, y1 = _label_bounds(text, w, h)
+                for point, pad in checks[shot.id].items():
+                    x, y, z = points[point]
+                    need(z > 0, f"Landmark {point} behind camera at {f}")
+                    dx = max(x0 - w * x, 0, w * x - x1)
+                    dy = max(y0 - h * y, 0, h * y - y1)
+                    need(
+                        math.hypot(dx, dy) >= pad * w,
+                        f"Label too close to {shot.id}.{point} at frame {f}",
+                    )

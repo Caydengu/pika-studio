@@ -69,3 +69,17 @@ python -m studio.archive --check build/delivery/Habakkuk-convoy.zip
 Extract each scene package to a separate directory. Keep each motion cache next to its Blender file. Open with automatic script execution disabled. Check the first, middle and last frames after moving the directory. The source and cache manifests provide a way to diagnose differences after moving between machines. A second copy of a complete folder with the same checksums still needs to be opened to check playback on its destination device.
 
 All audio files start on the first sample. Use the master on its own or sum the stems at unity. Keep the SRT available for the graphics-only version. The captioned version already contains the words.
+
+## Large ocean shots on GitHub
+
+[GitHub’s release limit](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) applies to each asset. The studio can send a large ZIP as consecutive raw byte ranges. Each has a three-digit suffix. The part files on their own do not open as scenes.
+
+Download every part of the same shot into one directory. In a checkout with the studio dependencies installed, run the following with the SHA-256 of the **whole ZIP** from the release. Replace the quoted placeholder.
+
+```sh
+python -m studio.parts join Habakkuk-long.zip.001 "full SHA-256 from the release"
+```
+
+The command checks the sequence, reconstructs a fresh ZIP, compares the entire file against the supplied digest and verifies each stream without extracting anything. Keep the parts until the scene plays. Ordinary binary concatenation in numeric order also works. On macOS or Linux, use a new directory and `cat Habakkuk-long.zip.[0-9][0-9][0-9] > Habakkuk-long.zip`. Compare `shasum -a 256 Habakkuk-long.zip` with the full digest before extraction. Leave enough free space for the parts, the ZIP and the extracted scene.
+
+To make a release, run `python -m studio.parts split build/delivery/Habakkuk-long.zip build/delivery/parts`. Save both the whole ZIP digest and the per-file digests. Publish a verified copy of each part under its exact name. Send smaller ZIPs intact.

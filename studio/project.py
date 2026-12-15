@@ -240,6 +240,24 @@ class Episode:
                     )
         need(used, "Provide a script")
         label_schedule(self)
+        clearance = self.data.get("label_clearance", {})
+        need(isinstance(clearance, dict), "Use a label clearance map")
+        active = {s.id: s for s in self.shots}
+        known = set(active) | {s["id"] for s in self.data["shots"]}
+        for variant in self.data.get("variants", {}).values():
+            known.update(s["id"] for s in variant.values() if "id" in s)
+        for shot_id, points in clearance.items():
+            need(
+                shot_id in known and isinstance(points, dict) and points,
+                "Check the clearance shot and points",
+            )
+            for point, pad in points.items():
+                need(
+                    (shot_id not in active or point in active[shot_id].locators)
+                    and type(pad) in (int, float)
+                    and 0 < pad < 0.5,
+                    f"Check clearance for {shot_id}.{point} as a fraction of image width",
+                )
 
     def select(self, selected="all"):
         if selected == "all":

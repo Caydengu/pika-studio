@@ -35,3 +35,19 @@ The endpoints are fixed in the scene. The outline is a graphic placed on top, so
 Use `cut --shots long` for the measured version, `cut --shots long --no-graphics` for captions alone and `cut --shots long --clean` for a plate with no added type or graphics. Give them separate output names. Resize the encoded result to phone scale. Ask which distance is being measured before discussing color or style. If the line suggests the wrong object, reframe it or leave it out.
 
 Default delivery stays at the project dimensions when the render scale exceeds 100%. For a double-resolution delivery, render at `--scale 200`, use `cut --scale 200 --native` and check it with `verify FILE --uhd`. This is separate from verifying the 100% master.
+
+## Protect the bow before the line appears
+
+A camera can pass both measurement checks and still run the ship into a heading. The pilot therefore records three extra world-space locators along the bow. The episode's optional `label_clearance` sets a minimum distance from each projected point to the rectangle enclosing the lettering and the short rule. Distances use a fraction of the image width. The measurement checks still use their own two endpoints.
+
+```json
+{
+  "label_clearance": {
+    "long": { "bow": 0.021, "bow_left": 0.021, "bow_right": 0.021 }
+  }
+}
+```
+
+Every graphics-bearing assembly checks every frame of the label hold against the camera projections bound to that frame’s PNG, including the interval before the measurement animation starts. The frame-comparison release check repeats this step. The test uses the design resolution. Inspect smaller exports for rounding, blur and contrast.
+
+A few marked points can protect important corners of a static object. The edge of a moving aircraft, propellers and drifting spray still need a visual pass. The camera and the picture must be evaluated together. If either changes, render the affected shot and repeat the comparison.
