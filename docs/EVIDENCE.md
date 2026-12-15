@@ -1,4 +1,19 @@
-# If the source changes
+# Review a story against its sources
+
+## Before recording
+
+Start with an episode plan, a provisional shot list and `source/claims.json`. Review the words and pictures separately while the team can still change both for the cost of a rewrite.
+
+```sh
+python -m studio --episode greenwich evidence --story
+python -m studio --episode habakkuk@short evidence --story --source nrc
+```
+
+Open `build/greenwich/story.md`. The first section gives the script with the basis for each line. The second gives the bounds of each planned shot and explains what the artist has inferred. Every active picture needs its own evidence and an account of the interpretation. A useful first question is whether the telephone, watch and spoken service all belong to the same time period. In the second example the source reaches the cost drawing by its own picture note.
+
+The story review does not read recordings or caption cards. It has no evidence for when a sentence meets a picture. Those links stay empty. Save `story.json` separately to compare with another story report using `--story --against FILE`. After timing the captions, run the usual evidence check. It writes a separate `evidence.json` and validates the cards against the script and the pictures. Compare each report only with an earlier report of its own kind.
+
+## If the source changes
 
 The steel estimate comes from a paragraph in a Canadian history. An editor correcting its page number should be able to find the sentence, read the caption, and check the drafting table on screen without commissioning new pictures.
 

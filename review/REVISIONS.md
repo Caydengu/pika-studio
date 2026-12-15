@@ -455,3 +455,7 @@ A close view of the ice could be read as the side of a lake. A high view hid the
 ## 104 · Make title placement survive a new photograph
 
 An editorial line can clear the edge on a full portrait and still lose letters in a tight crop. [Cover desk](../docs/COVER.md) keeps live phone views beside the type, checks glare under the letter strokes, preserves the number of pixels and separates a checked print from a local replacement. The desktop and phone trials covered widths from 320 to 1,340 pixels. The saved settings reproduced the pilot layout, the bright-field warning cleared on the dark fixture and a changed embedded picture failed before download.
+
+## 105 · Check picture sources while a rewrite is cheap
+
+A trial run as a new producer exposed a circular dependency. The source index needed final caption timing before it could say whether a scene had a basis in the record. The [story review](../docs/EVIDENCE.md#before-recording) checks every planned picture and spoken claim without reading any caption or voice file. It keeps timings explicitly provisional and gives its index a separate name. Both films passed from a script and source file alone. Missing and misassigned picture records failed. The timed index still required the caption sheet.

@@ -16,6 +16,7 @@ from .project import need, read, write
 from .titles import load, timestamp
 
 SCHEMA = "pika-evidence-v1"
+STORY = "pika-story-v1"
 
 
 def _owners(items):
@@ -39,17 +40,21 @@ def link_cards(lines, cues):
     return groups
 
 
-def build(ep):
-    cues = load(ep)
-    groups = link_cards(ep.lines, cues)
-    files = ("episode.json", "source/claims.json", "edit/captions.json")
-    paths = [ep.home / files[0], ep.claims_path, ep.home / files[2]]
+def build(ep, *, story=False):
+    """Audit the sources before recording, or trace the timed edit through its cards."""
+    cues = [] if story else load(ep)
+    groups = {line["id"]: [] for line in ep.lines} if story else link_cards(ep.lines, cues)
+    files = ["episode.json", "source/claims.json"]
+    paths = [ep.home / files[0], ep.claims_path]
+    if not story:
+        files.append("edit/captions.json")
+        paths.append(ep.home / files[2])
     blobs = [path.read_bytes() for path in paths]
     # Keep the receipt about the script we read, even in a busy shared edit.
     need(
         ep.data == json.loads(blobs[0])
         and ep.sources == json.loads(blobs[1])
-        and [[c.start, c.end, c.text] for c in cues] == json.loads(blobs[2]),
+        and (story or [[c.start, c.end, c.text] for c in cues] == json.loads(blobs[2])),
         "Edit changed while indexing. Reload the episode.",
     )
     inputs = {name: hashlib.sha256(blob).hexdigest() for name, blob in zip(files, blobs, strict=True)}
@@ -85,6 +90,9 @@ def build(ep):
         )
         if key in shots:
             shots[key]["picture"] = note
+    if story:
+        absent = [sid for sid in shots if sid not in pictures]
+        need(not absent, "Add picture sources and interpretation for " + ", ".join(absent))
     cards = {
         str(i): dict(
             start=c.start,
@@ -127,7 +135,7 @@ def build(ep):
             shots=[sid for sid in shots if sid in relevant],
         )
     return dict(
-        schema=SCHEMA,
+        schema=STORY if story else SCHEMA,
         episode=ep.name,
         title=ep.data["title"],
         variant=ep.variant,
@@ -146,8 +154,11 @@ def build(ep):
 def changes(old, new):
     """Preserve both sides. Deleted or reassigned claims must remain discoverable."""
     need(
-        isinstance(old, dict) and old.get("schema") == SCHEMA and old.get("episode") == new["episode"],
-        "Expected a prior evidence index for this episode",
+        isinstance(old, dict)
+        and old.get("schema") in (STORY, SCHEMA)
+        and old["schema"] == new.get("schema")
+        and old.get("episode") == new["episode"],
+        "Expected a prior evidence index for this episode and mode",
     )
     groups = ("claims", "lines", "cards", "shots")
     for key in (*groups, "review", "references"):
@@ -190,13 +201,19 @@ def markdown(data, focus=None):
 
     need(not focus or focus in targets, f"Unknown source {focus}")
     keys = [focus] if focus else list(targets)
+    story = data["schema"] == STORY
     chosen = targets[focus]["lines"] if focus else list(lines)
     out = [
         f"# {_safe(data['title'])}",
         "",
         f"**Script and sources** · {_safe(data['variant'] or 'main')} · {fps} fps · {data['frames']} frames",
         "",
-        "Times cover each line’s visible captions. A shared card appears with both lines. "
+        (
+            "**Story review · Caption timing pending.** Review spoken claims and planned pictures independently. "
+            "Shot times are provisional. This index does not match narration to pictures or approve the cut."
+        )
+        if story
+        else "Times cover each line’s visible captions. A shared card appears with both lines. "
         "The end frame is exclusive. Picture descriptions state how each scene was made. "
         "A reference supports a reported claim and may leave details of the image unknown.",
         "",
@@ -212,8 +229,10 @@ def markdown(data, focus=None):
         out += [f"{label} This source has no line in the active script.", ""]
     for k in chosen:
         line = lines[k]
-        a, b = cards[line["cards"][0]]["start"], cards[line["cards"][-1]]["end"]
-        out += [f"## {span(a, b)} · {_safe(k)}", "", f"> {_safe(line['text'])}", ""]
+        label = "Line"
+        if not story:
+            label = span(cards[line["cards"][0]]["start"], cards[line["cards"][-1]]["end"])
+        out += [f"## {label} · {_safe(k)}", "", f"> {_safe(line['text'])}", ""]
         for topic in line["claims"]:
             claim = data["claims"][topic]
             cite = ", ".join(f"[{_safe(s)}](#ref-{s})" for s in claim["sources"])
@@ -222,7 +241,8 @@ def markdown(data, focus=None):
         for shot in line["shots"]:
             info = data["shots"][shot]
             out.append(f"- **{_safe(shot)}** · {_safe(info['kind'])} · {_safe(info['purpose'])}")
-        out += ["", "Cards " + ", ".join(line["cards"]), ""]
+        if not story:
+            out += ["", "Cards " + ", ".join(line["cards"]), ""]
     if pictures:
         out += [
             "## Evidence for the pictures",
@@ -254,7 +274,9 @@ def markdown(data, focus=None):
             "",
             _safe(ref["locator"]),
             "",
-            "Check " + ", ".join(targets[k]["shots"]) if targets[k]["shots"] else "Background only.",
+            "Check " + ", ".join(targets[k]["shots"])
+            if targets[k]["shots"]
+            else ("Spoken source." if targets[k]["lines"] else "Background only."),
             "",
         ]
     out += ["## Input checksums", "", "SHA-256", ""]
@@ -262,9 +284,9 @@ def markdown(data, focus=None):
     return "\n".join(out) + "\n"
 
 
-def export(ep, focus=None, against=None):
-    data = build(ep)
-    label = "evidence" + ("-" + ep.variant if ep.variant else "")
+def export(ep, focus=None, against=None, *, story=False):
+    data = build(ep, story=story)
+    label = ("story" if story else "evidence") + ("-" + ep.variant if ep.variant else "")
     need(re.fullmatch(r"[a-zA-Z0-9_-]+", label), "Unsafe edit name")
     base = ep.path(label)
     output = base.with_suffix(".json")

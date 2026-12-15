@@ -15,6 +15,11 @@ def parser():
     p.add_argument("--build-root", type=Path)
     sub = p.add_subparsers(dest="cmd", required=True)
     evidence = sub.add_parser("evidence", help="Trace the script and visible cards to cited sources")
+    evidence.add_argument(
+        "--story",
+        action="store_true",
+        help="Audit the script and planned pictures before timing captions",
+    )
     evidence.add_argument("--source", help="Focus the reading copy on one reference ID")
     evidence.add_argument("--against", type=Path, help="Find changes since a saved evidence JSON")
     sub.add_parser("plan", help="Validate claims, coverage and clock, then print the edit")
@@ -112,7 +117,7 @@ def run(a):
     if a.cmd == "evidence":
         from .evidence import export
 
-        for output in export(ep, a.source, a.against):
+        for output in export(ep, a.source, a.against, story=a.story):
             print(output)
         return
     if a.cmd in {"plan", "doctor"}:

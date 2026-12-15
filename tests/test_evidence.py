@@ -155,3 +155,68 @@ def test_a_silent_picture_needs_no_adjacent_spoken_claim(tmp_path, base):
     write(file, episode.sources)
     with pytest.raises(ValueError, match="picture cost"):
         build(episode)
+
+
+@pytest.mark.parametrize("slug", ["habakkuk", "greenwich"])
+def test_story_without_recording_or_cards(tmp_path, slug):
+    ep = Episode(slug, build_root=tmp_path / "build")
+    timed = build(ep)
+    src, ep.home = ep.home, tmp_path / "desk"
+    for file in ("episode.json", "source/claims.json"):
+        path = ep.home / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src / file, path)
+    story = build(ep, story=True)
+    assert set(story["inputs"]) == {"episode.json", "source/claims.json"}
+    assert not story["cards"]
+    assert story["shots"] == timed["shots"]
+    assert not any(q["cards"] or q["shots"] for q in story["lines"].values())
+    assert all(not v["cards"] for v in story["review"].values())
+    assert story["schema"] != timed["schema"]
+    assert changes(story, story) == {}
+    for pair in [(timed, story), (story, timed)]:
+        with pytest.raises(ValueError, match="mode"):
+            changes(*pair)
+    out, page = export(ep, story=True)
+    assert out.name == "story.json" and read(out) == story
+    book = page.read_text()
+    assert "Caption timing pending" in book and "Cards " not in book
+    assert "Evidence for the pictures" in book
+    assert "Times cover each line" not in book
+    assert "Caption timing pending" not in markdown(timed)
+    assert not list(ep.home.glob("voice/*")) and not (ep.home / "edit").exists()
+    with pytest.raises(FileNotFoundError):
+        build(ep)
+    assert out.exists()
+
+
+def test_story_flags_a_missing_or_mislinked_picture(tmp_path):
+    ep = Episode("greenwich", build_root=tmp_path / "build")
+    ep.home = tmp_path / "paper"
+    write(ep.home / "episode.json", ep.data)
+    first = ep.shots[0].id
+    picture = ep.sources["pictures"].pop(first)
+    write(ep.claims_path, ep.sources)
+    with pytest.raises(ValueError, match="picture sources.*" + first):
+        build(ep, story=True)
+    ep.sources["pictures"][first] = dict(picture, claims=["unknown"])
+    write(ep.claims_path, ep.sources)
+    with pytest.raises(ValueError, match="picture " + first):
+        build(ep, story=True)
+
+
+def test_story_keeps_picture_sources_independent():
+    ep = Episode("habakkuk@short")
+    story = build(ep, story=True)
+    assert "parent/episode.json" in story["inputs"]
+    for k, row in story["review"].items():
+        assert row["shots"] == [
+            shot.id
+            for shot in ep.shots
+            if set(ep.sources["pictures"][shot.id]["claims"]).intersection(row["claims"])
+        ]
+        page = markdown(story, k)
+        assert "Caption timing pending" in page
+        if row["lines"] and not row["shots"]:
+            assert "Spoken source." in page and "Background only" not in page
+    assert "edit/captions.json" not in story["inputs"]

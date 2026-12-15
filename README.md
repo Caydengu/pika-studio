@@ -18,6 +18,7 @@ Use Python 3.11 or 3.12. The locked setup uses uv. The pilot includes its dry fi
 uv sync --frozen --extra dev
 source .venv/bin/activate
 python -m studio plan
+python -m studio evidence --story
 python -m studio transcript
 python -m studio evidence
 python -m studio captions
@@ -25,7 +26,7 @@ python -m studio mix
 python -m studio.sync_report
 ```
 
-Open `build/habakkuk/evidence.md` for the timed script and citations, then `build/habakkuk/sync.html` to compare speech, effects and planned cuts. A reference can be followed to every card and shot it affects. The [source index](docs/EVIDENCE.md) and the [sync report](docs/SYNC.md) also work with alternate edits.
+Start with `build/habakkuk/story.md` for a review before recording. Open `build/habakkuk/evidence.md` for the timed script and citations, then `build/habakkuk/sync.html` to compare speech, effects and planned cuts. A reference can be followed to every card and shot it affects. The [source index](docs/EVIDENCE.md) and the [sync report](docs/SYNC.md) also work with alternate edits.
 
 ## See five seconds in motion
 
