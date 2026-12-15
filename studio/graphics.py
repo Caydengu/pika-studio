@@ -68,7 +68,7 @@ def track(ep, selected, paths):
         shot = lookup[c.shot]
         last = None
         for frame in range(c.start, c.end):
-            pts = projection(paths[frame - first], shot, frame - shot.start + 1)
+            pts = projection(paths[frame - first], shot, ep.local(shot, frame))
             need(pts is not None, f"Missing camera projection at {frame}")
             pair = np.array([pts[c.a], pts[c.b]], float)
             need((pair[:, 2] > 0).all(), f"Measurement behind camera at {frame}")
@@ -225,7 +225,7 @@ def _keep_clear(ep, selected, paths):
             continue
         for a, b, text in label_schedule(ep):
             for f in range(max(a, shot.start), min(b, shot.end)):
-                points = projection(paths[f - first], shot, f - shot.start + 1)
+                points = projection(paths[f - first], shot, ep.local(shot, f))
                 need(points is not None, f"Missing label projection at {f}")
                 x0, y0, x1, y1 = _label_bounds(text, w, h)
                 for point, pad in checks[shot.id].items():

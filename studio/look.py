@@ -26,6 +26,9 @@ PARAMETERS = {
 
 def for_timeline(ep):
     """Validate shot overrides, including alternate openings."""
+    if getattr(ep, "parent", None):
+        source = for_timeline(ep.parent)
+        return {s.id: source[s.id] for s in ep.shots}
     if "look" not in ep.data:
         return {s.id: None for s in ep.shots}
     cfg = ep.data["look"]

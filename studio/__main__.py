@@ -107,6 +107,8 @@ def parser():
 
 def run(a):
     ep = Episode(a.episode, a.variant, a.build_root)
+    if a.cmd in {"render", "doctor"}:
+        ep.require_source()
     if a.cmd == "evidence":
         from .evidence import export
 

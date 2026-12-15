@@ -245,3 +245,7 @@ The first listener to object to the cabin wanted the explanation earlier. The pi
 ## 52 · Show the flow inside the metal
 
 The first pipe study let vapour spill into the room. A check against Niven’s description placed the flow inside enclosed ducts. We continued the bend and opened a graphic window into the metal. A second accidental opening at the bottom of the bend disappeared once the section was confined to the upper run. Two events on the review clock now cover the roof and the flow, and a regression test carries the label through both scales. Play the air sound in motion and watch for a flash when the line opens or crosses another surface.
+
+## 53 · Reuse photographed frames on a new clock
+
+A shorter reading needs a new edit decision list. Each selected interval has its own output time, with the source camera, animation beats, measured points and grain still indexed to the original frame. A 54-frame fixture that begins two frames into the take reads PNG 0003 first. The edit has its own transcript, sound, context graphics and receipts. Initial integration passed 347 tests including Blender and left the paths for all 15 current UHD shots unchanged. The separate release audit found gaps in alias handling, inherited disclosures and provenance checks. Track those independently before using this path for delivery.

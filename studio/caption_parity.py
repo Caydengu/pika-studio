@@ -268,6 +268,7 @@ def main():
     parser.add_argument("captioned", type=Path)
     parser.add_argument("graphics_only", type=Path)
     parser.add_argument("--episode", required=True)
+    parser.add_argument("--build-root", type=Path)
     parser.add_argument("--variant", help="Edit of this episode used by both movies")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -275,8 +276,16 @@ def main():
         args.out.resolve() not in (args.captioned.resolve(), args.graphics_only.resolve()),
         "Keep report separate from both videos",
     )
+    ep = None
+    if "@" in args.episode:
+        # Check the destination before even a failed retry can write a report.
+        try:
+            ep = Episode(args.episode, args.variant, args.build_root)
+            ep.output(args.out)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     try:
-        report = check(Episode(args.episode, args.variant), args.captioned, args.graphics_only)
+        report = check(ep or Episode(args.episode, args.variant), args.captioned, args.graphics_only)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         # A failed retry should never leave a prior pass at the specified report path.
         write(args.out, dict(status="invalid", error=str(exc)))

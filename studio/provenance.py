@@ -66,6 +66,16 @@ def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
         engine.extend(["titles.py", "graphics.py", "style.py"])
     if captions:
         engine.append("cuecheck.py")
+    source = {}
+    if ep.parent:
+        path = ep.parent.home / "episode.json"
+        need(
+            read(path) == ep.parent.data
+            and read(ep.home / "episode.json") == ep.data
+            and read(ep.claims_path) == ep.sources,
+            "Reload the edit and its source",
+        )
+        source = dict(source_episode=ep.parent.name, source_episode_file_sha256=digest(path))
     timeline = []
     for shot in shots:
         spec = recipe(ep, shot, scale, samples)
@@ -78,12 +88,16 @@ def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
                 recipe_sha256=fingerprint(spec),
             )
         )
+        if ep.parent:
+            _, offset = ep.take(shot)
+            timeline[-1].update(source_in=offset, source_out=offset + shot.count)
     return dict(
+        **source,
         episode=ep.name,
         variant=ep.variant,
         title=ep.data["title"],
         edit_sha256=fingerprint(ep.data),
-        claims_sha256=digest(ep.home / "source/claims.json"),
+        claims_sha256=digest(ep.claims_path),
         style=role_hashes(captions, graphics),
         plate_look=look.for_timeline(ep),
         episode_file_sha256=digest(ep.home / "episode.json"),

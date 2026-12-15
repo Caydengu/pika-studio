@@ -20,22 +20,24 @@ from .titles import burn, font, load
 
 
 def sheet(ep, shots, scale, samples, output=None):
+    path = ep.output(output or ep.path("contact.jpg"))
     w, h = 270, round(ep.height * 270 / ep.width)
     film = Image.new("RGB", ((w + 4) * 3 + 12, (h + 38) * len(shots) + 8), "#111315")
     draw = ImageDraw.Draw(film)
     for i, shot in enumerate(shots):
         stage = folder(ep, shot, scale, samples)
-        for j, n in enumerate(shot.frames("bookends")):
+        for j, local in enumerate(shot.frames("bookends")):
+            frame = shot.start + local - 1
+            n = ep.local(shot, frame)
             x, y = 8 + (w + 4) * j, 8 + i * (h + 38)
             with Image.open(stage / f"{n:04d}.png") as src:
                 film.paste(src.resize((w, h), Image.Resampling.LANCZOS), (x, y))
             draw.text(
                 (x + 2, y + h + 6),
-                f"{shot.id}     {(shot.start + n - 1) / ep.fps:06.2f} s     {n:03d}",
+                f"{shot.id}     {frame / ep.fps:06.2f} s     {n:03d}",
                 fill="#cdd6db",
                 font=font(16, 550),
             )
-    path = output or ep.path("contact.jpg")
     path.parent.mkdir(exist_ok=True, parents=True)
     film.save(path, quality=94)
     return path
@@ -56,6 +58,8 @@ def cut(
     external_mix=None,
     graphics_only=False,
 ):
+    if output:
+        output = ep.output(output)
     need(shots, "Select at least one shot")
     need(
         all(a.end == b.start for a, b in pairwise(shots)), "Render a contiguous range in timeline order"
@@ -75,7 +79,12 @@ def cut(
         return cut_inputs(ep, shots, mode, scale, samples, native, crf, audio)
 
     settings = look.for_timeline(ep)
-    choices = {n: settings[s.id] for s in shots for n in range(s.start, s.end)}
+    choices = {}
+    for shot in shots:
+        take, offset = ep.take(shot)
+        for n in range(shot.start, shot.end):
+            # Preserve grain on the original frame, including when shots move.
+            choices[n] = (take.start + offset + n - shot.start, settings[shot.id])
     inputs = inputs_now()
     paths = sequence(ep, scale, samples, shots)
     start, end = shots[0].start, shots[-1].end
@@ -178,7 +187,7 @@ def cut(
                         frame = cv2.cvtColor(np.asarray(src.convert("RGB")), cv2.COLOR_RGB2BGR)
                     if frame.shape[1::-1] != size:
                         frame = cv2.resize(frame, size, interpolation=cv2.INTER_AREA)
-                    frame = look.process(frame, n, choices[n])
+                    frame = look.process(frame, *choices[n])
                     if n in marks:
                         stroke(frame, *marks[n], caption=slot.get(n))
                     if inputs["graphics"]:

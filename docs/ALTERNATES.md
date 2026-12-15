@@ -1,0 +1,59 @@
+# Cut a shorter edition from existing takes
+
+Use `--episode habakkuk@short` for an edit with its own clock, script, audio and subtitles. Keep a same-duration replacement opening on the existing `--variant` workflow. A named edit takes its pictures from the base episode only.
+
+## Author the edit
+
+Put this example in `episodes/habakkuk/edits/short/episode.json`. Supply the corresponding narration files before mixing.
+
+```json
+{
+  "title": "Ice cracks",
+  "shots": [{"id": "ice", "in": 2, "out": 56}],
+  "events": {"ice_break": 35},
+  "narration": [{"id": "crack", "text": "Ice cracks.", "claims": ["material"]}],
+  "caption_guards": {"Ice cracks": "ice"},
+  "transcript": {"required": true},
+  "mix": {}
+}
+```
+
+The matching `edit/captions.json` in the same edit directory contains `[[0, 54, "Ice cracks."]]`. Put the reviewed dry performance, metadata, timings and dialogue edits under this edit's `voice/`. Use the normal transcript review process. The example's empty mix map gives dialogue alone.
+
+List each selected source shot once, in playback order. Offsets are zero-based within that shot. The interval includes `in` and excludes `out`. In the example, the 54 retained source files run from `0003.png` through `0056.png`. The edit concatenates ranges directly, one output frame per source frame. It derives duration and inherits frame rate, sample rate, dimensions, shot status, sample budgets, grade and claims. Omit these fields from the edit file. Grain uses the original picture frame number.
+
+### Place sound and graphics
+
+Events, captions, guards, level rides, editorial labels, context rules, label clearances and measurements belong to the new clock. Author them explicitly. Review the parent's picture evidence and carry over the disclosures applicable to the selected images. The evidence index includes only selected shots.
+
+To match a picture cue, subtract the source shot start from its original event frame. When that offset lies inside the retained interval, subtract `in` and add the new shot start. The source ice fracture at offset 37 lands on output frame 35 here. An `out` of 37 excludes it. Its animation beat stays in the original render recipe in both cases. No sound cue is created automatically. An independently authored cue may use the same name at a different time. Check the visual match during playback. The events command and sync report show source-local render numbers alongside output frames and sample positions.
+
+Use the usual `mix` level map. By default each stem runs the edit's own `edit/<stem>.py`. For example, to reuse a parent's score module and keep a local Foley module, set `"mix": {"score": [-22.5, 6.5], "foley": [-25, 5]}` and `"parent_stems": ["score"]`. Reused code runs against the new duration and events. Check its required cue names, ordering and tail lengths. The full Habakkuk score needs many more cues than the example. The master receipt hashes the selected modules, edit voice files and sound banks, including the parent sound bank when opted in. Use the established WAV, FLAC and JSON asset layout.
+
+## Build and check
+
+Use the same build root and scale as the source PNG cache. The default root is `build`. For an alternate root, pass `--build-root PATH` before the main command and to both review modules. Keep explicit outputs under the selected edit's own build directory.
+
+```sh
+episode=habakkuk@short
+folder=build/habakkuk/edits/short
+movie="$folder/$episode.mp4"
+python -m studio --episode "$episode" plan
+python -m studio --episode "$episode" evidence
+python -m studio --episode "$episode" events
+python -m studio --episode "$episode" captions
+python -m studio --episode "$episode" transcript
+python -m studio --episode "$episode" mix
+python -m studio --episode "$episode" cut
+python -m studio --episode "$episode" cut --graphics-only
+python -m studio --episode "$episode" verify "$movie" --release captioned --check-frames
+python -m studio.sync_report --episode "$episode" --movie "$movie"
+python -m studio.caption_parity --episode "$episode" "$movie" \
+  "$folder/$episode-graphics-only.mp4" --out "$folder/parity.json"
+```
+
+Only retained PNGs and their required projection sidecars need to be present. A missing or damaged frame stops assembly. Run rendering, scene diagnostics and artist packaging on the parent. The edit never requests a Blender render.
+
+The cut receipt records the edit, parent episode digest, source bounds, original recipe hashes, ordered image hashes, graphics and edit mix. Verification without `--check-frames` can run after removing cached frames if the source files, mix and receipts remain available. With the flag it reopens selected images and checks projected graphics. Review the finished sound, narration and picture alignment separately.
+
+Engine files participate in mix and cut receipts. Keep the original checkout for reproducing prior delivery checks when upgrading tools. The render cache remains reusable.

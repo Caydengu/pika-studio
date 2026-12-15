@@ -16,7 +16,7 @@ def marks(ep):
         result[key] = dict(
             frame=n,
             shot=shot.id,
-            local=n - shot.start + 1,
+            local=ep.local(shot, n),
             time=round(n / ep.fps, 6),
             sample=n * (ep.sr // ep.fps),
         )

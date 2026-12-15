@@ -1,6 +1,6 @@
 """One checked editorial clock, from a sourced line to a decoded frame."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import math
 import hashlib
 import json
@@ -140,12 +140,31 @@ class Episode:
     """Load the brief without importing any episode-specific code."""
 
     def __init__(self, name, variant=None, build_root=None):
-        need(NAME.fullmatch(name), "Episode name must be a slug")
+        base, separator, edit = name.partition("@")
+        need(NAME.fullmatch(base), "Episode name must be a slug")
         self.name = name
+        self.variant = variant
+        self.parent = None
+        self._takes = {}
+        if separator:
+            need(NAME.fullmatch(edit) and variant is None, "Use episode@edit without --variant")
+            self.parent = Episode(base, build_root=build_root)
+            self.home = self.parent.home / "edits" / edit
+            self.build_root = self.parent.build_root / "edits" / edit
+            need(
+                self.home.resolve() == self.home
+                and (self.home / "voice").resolve().is_relative_to(self.home),
+                "Use a dedicated edit directory and voice folder",
+            )
+            self.output(self.build_root)
+            self.sources = self.parent.sources
+            self.data = read(self.home / "episode.json")
+            self._load_edit()
+            self.validate()
+            return
         self.home = ROOT / "episodes" / name
         self.data = read(self.home / "episode.json")
-        self.sources = read(self.home / "source" / "claims.json")
-        self.variant = variant
+        self.sources = read(self.claims_path)
         self.build_root = Path(build_root or ROOT / "build").resolve() / name
         self.width, self.height = self.data["size"]
         self.fps = self.data["fps"]
@@ -159,6 +178,82 @@ class Episode:
             cuts = [dict(cut, **override.get(cut["id"], {})) for cut in cuts]
         self.shots = [Shot(**entry) for entry in cuts]
         self.validate()
+
+    def _load_edit(self):
+        """Keep authored data intact. Build a new clock without changing any source shot."""
+        parent = self.parent
+        self.width, self.height = parent.width, parent.height
+        self.fps, self.sr = parent.fps, parent.sr
+        required = {"title", "shots", "narration", "mix"}
+        optional = {
+            "events",
+            "parent_stems",
+            "level_rides",
+            "transcript",
+            "caption_guards",
+            "measurements",
+            "editorial_labels",
+            "context_rules",
+            "label_clearance",
+        }
+        need(isinstance(self.data, dict) and required <= self.data.keys(), "Incomplete edit")
+        extra = self.data.keys() - required - optional
+        need(not extra, f"Unsupported edit fields {sorted(extra)}")
+        names = self.data.get("parent_stems", [])
+        need(
+            isinstance(self.data["mix"], dict)
+            and isinstance(names, list)
+            and all(isinstance(k, str) and k in self.data["mix"] for k in names)
+            and len(set(names)) == len(names),
+            "List each reused parent stem once in parent_stems and set its mix levels",
+        )
+        cuts = self.data["shots"]
+        need(isinstance(cuts, list) and cuts, "Provide a nonempty edit list")
+        by_id = {shot.id: shot for shot in parent.shots}
+        self.shots = []
+        self.total = 0
+        for row in cuts:
+            need(isinstance(row, dict) and row.keys() == {"id", "in", "out"}, "Use id, in and out")
+            key, first, stop = row["id"], row["in"], row["out"]
+            need(isinstance(key, str) and key in by_id, f"Unknown source shot {key}")
+            need(key not in self._takes, f"Duplicate source shot {key}")
+            take = by_id[key]
+            need(
+                type(first) is int and type(stop) is int and 0 <= first < stop <= take.count,
+                f"Invalid source range for {key}",
+            )
+            self._takes[key] = (take, first)
+            start = self.total
+            self.total += stop - first
+            self.shots.append(replace(take, start=start, end=self.total, sync=[]))
+
+    @property
+    def claims_path(self):
+        return (self.parent or self).home / "source/claims.json"
+
+    def take(self, shot):
+        """Return the original shot and its zero-based trim offset."""
+        return self._takes[shot.id] if self.parent else (shot, 0)
+
+    def local(self, shot, frame):
+        """Translate an output frame to a one-based render frame."""
+        return frame - shot.start + self.take(shot)[1] + 1
+
+    def require_source(self):
+        need(self.parent is None, "Run artist commands on the source episode")
+
+    def output(self, path):
+        """Protect source builds from explicit output names and directory aliases."""
+        path = Path(path)
+        if self.parent:
+            need(
+                self.build_root.resolve() == self.build_root
+                and Path(os.path.abspath(path)).is_relative_to(self.build_root)
+                and path.resolve().is_relative_to(self.build_root)
+                and not (path.is_file() and path.stat().st_nlink > 1),
+                "Keep alternate outputs inside this edit's build directory",
+            )
+        return path
 
     @property
     def seconds(self):
@@ -188,6 +283,7 @@ class Episode:
                 isinstance(key, str) and NAME.fullmatch(key) and type(n) is int and 0 <= n < self.total,
                 f"Out-of-range event or invalid name {key}",
             )
+        source_home = (self.parent or self).home
         pos, seen = 0, set()
         for shot in self.shots:
             need(NAME.fullmatch(shot.id) and NAME.fullmatch(shot.module), f"Unsafe shot {shot.id}")
@@ -222,7 +318,7 @@ class Episode:
                 )
             for rel in shot.inputs:
                 need(
-                    self.home in (self.home / rel).resolve().parents and not Path(rel).is_absolute(),
+                    source_home in (source_home / rel).resolve().parents and not Path(rel).is_absolute(),
                     f"Unsafe input {rel}",
                 )
             pos = shot.end
@@ -275,7 +371,7 @@ class Episode:
         return [lookup[n] for n in names]
 
     def path(self, *parts):
-        return self.build_root.joinpath(*parts)
+        return self.output(self.build_root.joinpath(*parts))
 
     def size(self, percent):
         w, h = (v * percent // 100 for v in (self.width, self.height))

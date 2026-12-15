@@ -114,6 +114,7 @@ def _notes(ep, body):
 
 
 def motion(ep, name):
+    ep.require_source()
     shot = ep.select(name)[0]
     need(shot.id == name and ocean_backend(shot), "Choose one animated ocean shot")
     root = ep.path("motion", name)
@@ -140,6 +141,7 @@ The camera, materials and lighting are editable. The water has been recorded in 
 
 
 def native(ep):
+    ep.require_source()
     files = _credits(ep)
     entries = []
     for i, shot in enumerate(ep.shots, 1):
@@ -180,6 +182,9 @@ def stems(ep):
         "The mix stems changed. Remix first.",
     )
     files.update(_credits(ep, True))
+    if ep.parent and ep.data.get("parent_stems"):
+        for key, credit in _credits(ep.parent, True).items():
+            files["Source/" + key] = credit
     files["master.json"] = metadata
     files["README.md"] = _notes(
         ep,
@@ -209,6 +214,9 @@ def main():
         return
     need(args.out, "Set --out to a new ZIP path")
     ep = Episode(args.episode, args.variant, args.build_root)
+    if args.motion or args.native:
+        ep.require_source()
+    ep.output(args.out)
     payload = motion(ep, args.motion) if args.motion else native(ep) if args.native else stems(ep)
     path = publish(args.out, payload)
     print(f"{digest(path)}  {path.name}  {path.stat().st_size:,} bytes")

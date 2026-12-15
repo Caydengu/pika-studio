@@ -53,6 +53,8 @@ def frame_ok(stage, shot, n, size):
 
 
 def recipe(ep, shot, percent, samples=None):
+    shot, _ = ep.take(shot)
+    ep = ep.parent or ep
     files = [ep.home / "scenes" / (shot.module + ".py"), DRIVER]
     for path in shot.inputs:
         match = ep.home / path
@@ -95,7 +97,7 @@ def package_ok(scene_file, signature):
 
 def folder(ep, shot, percent, samples=None):
     value = recipe(ep, shot, percent, samples)
-    return ep.path("frames", shot.id, fingerprint(value)[:16])
+    return (ep.parent or ep).path("frames", shot.id, fingerprint(value)[:16])
 
 
 def fatal_render_message(line):
@@ -169,6 +171,7 @@ def run_blender(cmd, env, log, affected):
 
 
 def render(ep, shot, percent=100, samples=None, frames="all", blend=False, device="auto", force=False):
+    ep.require_source()
     inputs = recipe(ep, shot, percent, samples)
     stage = ep.path("frames", shot.id, fingerprint(inputs)[:16])
     stage.mkdir(exist_ok=True, parents=True)
@@ -243,10 +246,11 @@ def sequence(ep, percent=100, samples=None, selected=None):
     result = []
     for shot in selected or ep.shots:
         stage = folder(ep, shot, percent, samples)
-        for n in range(1, shot.count + 1):
+        take, offset = ep.take(shot)
+        for n in range(offset + 1, offset + shot.count + 1):
             path = stage / f"{n:04d}.png"
             need(
-                frame_ok(stage, shot, n, ep.size(percent)),
+                frame_ok(stage, take, n, ep.size(percent)),
                 f"Missing or damaged {shot.id} frame {n} in {stage}",
             )
             result.append(path)

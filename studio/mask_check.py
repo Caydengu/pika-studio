@@ -137,6 +137,8 @@ def main():
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     episode = Episode(args.episode)
+    if episode.parent:
+        parser.error("Run mask checks on the source episode")
     masks = names(episode.home / "scenes")
     bad = run(masks, args.out or episode.path("masks"))
     if bad:

@@ -1,7 +1,7 @@
 """Dialogue-first mix. Preserve quiet moments, short attacks and stereo detail."""
 
 from pathlib import Path
-from importlib.util import spec_from_file_location, module_from_spec
+from runpy import run_path
 
 import numpy as np
 import pyloudnorm as pyln
@@ -12,11 +12,13 @@ from .project import NAME, ROOT, need, read, write, digest
 
 
 def music(path, ep):
-    spec = spec_from_file_location(path.stem, path)
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Read this source even after a same-size change within one bytecode timestamp.
+    render = run_path(str(path), run_name=path.stem)["render"]
     at = {name: frame / ep.fps for name, frame in ep.data.get("events", {}).items()}
-    wav = np.asarray(module.render(sr=ep.sr, n=ep.mix_samples, at=at), dtype=np.float64)
+    try:
+        wav = np.asarray(render(sr=ep.sr, n=ep.mix_samples, at=at), dtype=np.float64)
+    except KeyError as exc:
+        raise ValueError(f"Missing key {exc} in {path.name}. Check this edit's cues") from exc
     need(
         wav.shape == (ep.mix_samples, 2) and np.isfinite(wav).all(),
         f"Invalid {path.name} duration, layout or samples",
@@ -86,15 +88,25 @@ def fader(n, points):
     return np.interp(np.arange(n), *zip(*points))
 
 
+def _stem(ep, name):
+    owner = ep.parent if ep.parent and name in ep.data.get("parent_stems", []) else ep
+    return owner.home / "edit" / (name + ".py")
+
+
 def mix_inputs(ep):
     """Capture the edit clock and only the files that can affect these stems."""
-    files = [ep.home / "edit" / f"{stem}.py" for stem in levels_for(ep)]
-    for folder in ("voice", "assets/sound"):
+    files = [_stem(ep, stem) for stem in levels_for(ep)]
+    folders = [ep.home / "voice", ep.home / "assets/sound"]
+    if ep.parent and ep.data.get("parent_stems"):
+        folders.append(ep.parent.home / "assets/sound")
+    for folder in folders:
         files.extend(
             f
-            for f in (ep.home / folder).rglob("*")
+            for f in folder.rglob("*")
             if f.is_file() and f.suffix.lower() in {".flac", ".wav", ".json"}
         )
+    # Qualify alternate paths from the source episode so parent and local banks stay distinct.
+    root = (ep.parent or ep).home
     return dict(
         fps=ep.fps,
         frames=ep.total,
@@ -104,7 +116,7 @@ def mix_inputs(ep):
         transcript=ep.data.get("transcript", {}),
         mix=levels_for(ep),
         level_rides=rides_for(ep),
-        source={str(p.relative_to(ep.home)): digest(p) for p in sorted(set(files))},
+        source={str(p.relative_to(root)): digest(p) for p in sorted(set(files))},
         engine={
             p: digest(ROOT / "studio" / p)
             for p in ("sound.py", "dialogue.py", "surf.py", "align.py", "scriptcheck.py")
@@ -201,7 +213,7 @@ def mix(ep):
     levels = levels_for(ep)
     stems = {"dialogue": bus}
     for name, (level, reduction) in levels.items():
-        s = music(ep.home / "edit" / (name + ".py"), ep)
+        s = music(_stem(ep, name), ep)
         raw = meter.integrated_loudness(s)
         need(np.isfinite(raw), f"No measurable energy in {name}")
         s *= gain(

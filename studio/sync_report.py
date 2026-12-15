@@ -138,7 +138,7 @@ def measure(ep, words, voice, foley):
                 frame=frame,
                 **labels,
                 shot=shot.id,
-                local=frame - shot.start + 1,
+                local=ep.local(shot, frame),
                 sample=at,
                 purpose=shot.purpose,
                 index=index,
@@ -312,7 +312,7 @@ def _document(ep, rows, words, hashes, clips):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Sync review</title><style>{STYLE}</style></head>
 <body><header id="index"><div class="brand"><span>Pika Studio · Sync review</span>
-<span>{escape(ep.variant or "Base edit")} · {mode}</span></div>
+<span>{escape(ep.variant or (ep.name if ep.parent else "Base edit"))} · {mode}</span></div>
 <h1>{title}</h1>
 <div class="dek">{len(rows)} moments · {count} events · {len(ep.shots) - 1} cuts · {ep.fps} fps · {ep.sr:,} Hz</div>
 <p>Read each plot from 125 ms before the scheduled cue to 175 ms after it.
@@ -333,7 +333,7 @@ The clock shows hours, minutes, seconds and frames. Word starts are estimates fr
 def generate(ep, output=None, movie=None):
     """Produce a standalone HTML snapshot, optionally accompanied by fresh review excerpts."""
     suffix = f"-{quote(ep.variant, safe='')}" if ep.variant else ""
-    output = Path(output or ep.path(f"sync{suffix}.html")).resolve()
+    output = ep.output(output or ep.path(f"sync{suffix}.html")).resolve()
     need(output.suffix.lower() == ".html", "Choose an HTML output")
     need(not output.is_relative_to(ep.path("audio").resolve()), "Keep reviews outside the audio folder")
     movie = Path(movie).resolve() if movie else None

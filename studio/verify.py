@@ -62,6 +62,8 @@ def verify(ep, movie, out=None, *, proof_scale=None, uhd=False, release=None, ch
     receipt = movie.with_suffix(".cut.json")
     standard = movie.with_suffix(".checks.json")
     report_file = Path(out).absolute() if out else standard
+    ep.output(standard)
+    ep.output(report_file)
     need(
         report_file.resolve() not in (movie, receipt),
         "Keep the report separate from the movie and cut receipt",

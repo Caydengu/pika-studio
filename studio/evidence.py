@@ -43,7 +43,8 @@ def build(ep):
     cues = load(ep)
     groups = link_cards(ep.lines, cues)
     files = ("episode.json", "source/claims.json", "edit/captions.json")
-    blobs = [(ep.home / name).read_bytes() for name in files]
+    paths = [ep.home / files[0], ep.claims_path, ep.home / files[2]]
+    blobs = [path.read_bytes() for path in paths]
     # Keep the receipt about the script we read, even in a busy shared edit.
     need(
         ep.data == json.loads(blobs[0])
@@ -52,6 +53,10 @@ def build(ep):
         "Edit changed while indexing. Reload the episode.",
     )
     inputs = {name: hashlib.sha256(blob).hexdigest() for name, blob in zip(files, blobs, strict=True)}
+    if ep.parent:
+        original = (ep.parent.home / "episode.json").read_bytes()
+        need(ep.parent.data == json.loads(original), "Source edit changed. Reload the episode.")
+        inputs["parent/episode.json"] = hashlib.sha256(original).hexdigest()
     refs, claims = (ep.sources[k] for k in ("references", "claims"))
     for key, claim in claims.items():
         need(
@@ -61,8 +66,9 @@ def build(ep):
     shots = {s.id: dict(start=s.start, end=s.end, kind=s.kind, purpose=s.purpose) for s in ep.shots}
     # A silent illustration has no useful link to captions. Allow an explicit
     # visual claim and an account of the evidence gaps on an individual shot.
-    known = {s["id"] for s in ep.data["shots"]}
-    for variant in ep.data.get("variants", {}).values():
+    source = ep.parent or ep
+    known = {s["id"] for s in source.data["shots"]}
+    for variant in source.data.get("variants", {}).values():
         known.update(item["id"] for item in variant.values() if "id" in item)
     pictures = ep.sources.get("pictures", {})
     need(isinstance(pictures, dict) and pictures.keys() <= known, "Unknown shot in picture notes")

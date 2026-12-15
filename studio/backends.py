@@ -21,6 +21,7 @@ def swell_cache(ep):
 
 def preflight_swell(ep, shot):
     """Check a cold Linux build only. A cached extension needs no compiler."""
+    ep.require_source()
     backend = ocean_backend(shot)
     if backend != "swell":
         return backend
