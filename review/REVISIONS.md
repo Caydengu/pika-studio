@@ -523,3 +523,7 @@ Trimming the lake scene by packet count alone dropped presentation frame 319 and
 ## 120 · Keep the photograph credit attached to the right cut
 
 The two narratives share the aircraft and ice reveal. One contains a real convoy photograph and the other goes directly to a reconstructed convoy. Give each a [separate description](../docs/UPLOAD.md) and its own thumbnail time. Both captions land beside the same plane on local frame 51. Keep the word “plan” in the title, disclose the invented scene, and leave the final discovery out of the title and first lines.
+
+## 121 · Deliver the cut before the entire production folder
+
+The director’s folder held more than a hundred working files. A viewer needs one title and a play button. [The collection](../docs/COLLECTION.md) opens on the selected film, then offers the short slot, the deck study and the second episode. A first tablet preview cropped the near corner of the carrier. Widening the plate and placing the 45-second thumbnail higher kept both the aircraft and the ice. Checked eight viewport widths from 322 to 1920, local playback, missing media, separate whole-file and split-piece hashes and the two pieces of the long overflight against the draft release. Run the selection again on the actual masters before publishing.

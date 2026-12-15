@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' file:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>@@TITLE@@ · Pika Studio</title>
+<style>
+@font-face{font-family:Source;src:url("data:font/ttf;base64,@@SANS@@") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:Editorial;src:url("data:font/ttf;base64,@@SERIF@@") format("truetype");font-weight:200 900;font-display:swap}
+:root{--paper:#f5f3ed;--ink:#162831;--night:#12242d;--faint:#516069;--rust:#983b22;--accent:#f3cc81;--rule:#c7ccc6;--text:Source,system-ui,sans-serif;--title:Editorial,Georgia,serif;--pad:clamp(24px,5.3vw,96px);--space:clamp(24px,2.5vw,48px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:18px/1.45 var(--text);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-kerning:normal}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2,h3,.mast{font-family:var(--title);font-optical-sizing:auto;font-weight:520;line-height:1.06}
+a,button{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button,select,input{font:inherit;cursor:pointer;color:inherit}
+button{background:none;border:0;text-align:left;padding:0}
+input{cursor:text}
+a:hover,button:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #c4552d;outline-offset:5px}
+::selection{background:var(--accent);color:var(--ink)}
+img{max-width:100%;display:block;object-fit:cover}
+svg{flex-shrink:0}
+.wrap{max-width:1760px;padding:0 var(--pad);margin:auto}
+header,.mast,nav,.switch,.bar,.links,.section-name,.row,.file,.split,.close,.videohead,.subactions{display:flex;align-items:center}
+header{min-height:90px;gap:clamp(24px,4vw,92px)}
+.mast{text-decoration:none;font-size:30px;font-weight:650;letter-spacing:-.045em;gap:13px}
+.mast svg{color:var(--rust)}
+nav{gap:clamp(14px,2.2vw,44px);font-size:17px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.switch{margin-left:auto;gap:1px;padding:3px;border:1px solid #bbc4c1;border-radius:5px}
+.switch button{font-size:16px;padding:6px 16px;line-height:1.25;font-weight:600;border-radius:3px}
+.switch button[aria-pressed=true]{background:var(--night);color:white}
+.intro{background:var(--night);color:var(--paper)}
+.hero{display:grid;grid-template-columns:minmax(24%,.86fr) minmax(54%,1.9fr);align-items:center;gap:clamp(24px,4vw,82px);padding-top:clamp(40px,3.6vw,78px);padding-bottom:clamp(40px,3.8vw,78px)}
+.eyebrow,.count,.folio{font:650 15px/1.22 var(--text);letter-spacing:.11em;text-transform:uppercase}
+.eyebrow{color:var(--accent);display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:'';width:32px;height:2px;background:currentColor}
+h1{font-weight:465;font-size:clamp(58px,5.72vw,98px);letter-spacing:-.045em;margin:20px 0;line-height:.98;text-wrap:balance}
+#story{max-width:24em;color:#dce3e4;font-size:clamp(18px,1.44vw,24px);line-height:1.4;text-wrap:pretty}
+button.play{display:inline-flex;align-items:center;gap:13px;font-weight:655}
+#open button{margin-top:28px;background:var(--accent);color:#142731;font-size:19px;padding:12px 21px;border-radius:3px}
+#open button:hover{background:#f9e5b5}
+.run{font-weight:500;font-variant-numeric:tabular-nums;padding-left:14px;border-left:1px solid #4b3a1e66}
+.plate{display:block;width:100%;position:relative;cursor:pointer;background:#243a48}
+.plate img{width:100%;aspect-ratio:2/1;object-position:45% 55%}
+.plate:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #fdf9ee27}
+.plate:hover:after{box-shadow:inset 0 0 0 2px #fdf9ee96}
+figure.heroimage{min-width:0}
+.heroimage figcaption{display:flex;justify-content:space-between;gap:20px;font:16px/1.3 var(--text);color:#c0cdd0;margin-top:12px}
+.heroimage a:hover{color:var(--accent)}
+.links{gap:8px 32px;border-bottom:1px solid var(--rule);flex-wrap:wrap;padding:23px 0}
+.links a,.file a,.subactions a,.read a{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none}
+.links a:hover,.file a:hover,.read a:hover{text-decoration:underline}
+.links svg,.read svg{color:var(--rust)}
+section{margin:clamp(42px,4vw,72px) 0;scroll-margin-top:16px}
+.section-name{gap:14px;margin-bottom:23px}
+.count,.folio{color:var(--rust);letter-spacing:.06em;font-size:16px}
+h2{font-size:clamp(34px,3vw,52px);letter-spacing:-.038em;font-weight:540}
+.section-name:after{content:'';height:1px;background:var(--rule);flex:1;margin-left:12px}
+.tiles,.photographs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space)}
+.tiles article,.photographs figure{min-width:0}
+.thumb{width:100%;display:block;position:relative;overflow:hidden;background:var(--night)}
+.thumb .triangle{position:absolute;display:grid;place-items:center;bottom:12px;left:12px;background:#112127d9;border-radius:50%;width:44px;height:44px;color:white;border:1px solid #ffffffe0}
+.thumb:hover .triangle{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.thumb img{aspect-ratio:1.94;width:100%;object-position:50% 47%}
+.thumb+div{margin-top:18px}
+h3{font-size:clamp(24px,1.97vw,34px);font-weight:580;letter-spacing:-.03em}
+h3 button{text-wrap:pretty}
+.tiles p,.read p,.introline{font-size:18px;color:var(--faint);margin-top:9px;text-wrap:pretty;max-width:48em}
+.details{display:flex;gap:10px;align-items:center;margin-top:13px;font-size:16px;line-height:1.2;font-weight:600}
+.details span,.details a{color:var(--rust)}
+.photographs{gap:24px var(--space)}
+.photographs figure button{display:block;width:100%}
+.photographs img{aspect-ratio:2;width:100%;object-position:50% 47%}
+.photographs figcaption{display:flex;gap:8px 12px;align-items:baseline;justify-content:space-between;margin-top:11px;font-size:18px;font-weight:610;line-height:1.2}
+.photographs a{font-size:16px;font-weight:520;color:var(--rust);white-space:nowrap}
+.photographs .portrait img{object-position:50% 53%}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);margin-top:26px}
+.read article{border-left:3px solid #b77550;padding-left:22px}
+.read a{font:570 25px/1.1 var(--title);letter-spacing:-.03em}
+.bar{gap:16px;margin:24px 0;flex-wrap:wrap}
+input,select{border:1px solid #929e9d;border-radius:2px;padding:8px 14px;background:transparent;font-size:17px;max-width:100%}
+input{min-width:12em}
+.bar label{display:flex;align-items:center;gap:10px;color:var(--faint)}
+.bar button{text-decoration:underline;margin-left:auto}
+#summary{color:var(--faint);font-feature-settings:'tnum';font-size:16px}
+.file{border-top:1px solid var(--rule);gap:12px;padding:10px 0}
+.file a,.split span{overflow-wrap:anywhere;min-width:0}
+.file .name{margin-right:auto;min-width:0;word-break:break-word}
+.file .group{color:var(--faint);width:9em;font-size:16px}
+.file .size{width:5em;text-align:right;font-variant-numeric:tabular-nums;font-size:16px;white-space:nowrap}
+.file .hash{font:600 15px/1.6 var(--text);color:var(--rust);min-width:70px;text-align:right}
+.file .hash:hover{text-decoration:underline}
+.split{display:inline-flex;gap:14px;flex-wrap:wrap}
+.split a{color:var(--rust);text-decoration:underline}
+.sums{padding:0 0 14px;font-size:15px;overflow-wrap:anywhere;color:var(--faint)}
+.sums div{margin-bottom:7px}
+.sums code{display:block;color:var(--ink);user-select:all;font-size:14px}
+details.archive{margin-top:1.3em}
+summary{cursor:pointer}
+#more{padding:14px 0;color:var(--rust);font-weight:620}
+footer{border-top:1px solid var(--rule);color:var(--faint);font-size:16px;padding:24px 0 54px}
+footer .row{justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer details{margin-top:20px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:80ch;font-size:15px}
+dialog{padding:0;margin:auto;border:0;color:#f8f5ed;background:#101d24;width:min(1320px,96vw);max-width:96vw;max-height:97dvh;overflow:auto}
+dialog::backdrop{background:#061217ec}
+dialog video,dialog img{display:block;width:auto;max-width:100%;max-height:calc(97dvh - 108px);margin:auto;object-fit:contain;background:#0a1014}
+dialog video{height:calc(97dvh - 108px);width:100%}
+dialog #stage{background:#0a1014}
+.videohead{justify-content:space-between;gap:15px;padding:12px 20px;font-weight:600;font-size:18px}
+.close{padding:2px 0;gap:8px;color:var(--accent)}
+.close:hover,dialog a:hover{color:white;text-decoration:underline}
+#unavailable{padding:clamp(20px,6vw,90px);font-size:20px}
+#unavailable p{margin:12px 0}
+dialog a{color:var(--accent)}
+dialog .subactions{justify-content:space-between;padding:10px 20px;color:#c0d1d8;gap:12px;font-size:16px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:1181px){#stage img{width:auto;max-width:100%}}
+@media(max-width:1150px){
+ .wrap{--pad:4vw}.hero{grid-template-columns:1fr 1.58fr;gap:28px}h1{font-size:clamp(52px,6vw,72px)}
+ .heroimage .plate img{aspect-ratio:1.83;object-position:35% 50%}nav{gap:18px}
+ .heroimage figcaption{font-size:15px;gap:12px}.heroimage a{white-space:nowrap}
+ .links{gap:12px 24px;font-size:17px}.photographs figcaption{flex-wrap:wrap}
+}
+@media(max-width:890px){
+ header{min-height:78px;gap:18px}.mast{font-size:27px}
+ nav{display:none}.hero{grid-template-columns:1fr 1.32fr}.heroimage .plate img{aspect-ratio:1.81;object-position:35% 50%}
+ .heroimage figcaption{display:block}.heroimage figcaption a{display:none}
+ .eyebrow{font-size:14px;letter-spacing:.085em}
+ .photographs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:minmax(0,1fr)}
+ .tiles article{display:grid;grid-template-columns:45% 1fr;gap:22px;align-items:start}
+ .thumb+div{margin:0}.tiles p{font-size:17px}
+ .file .group{display:none}
+ .read a{font-size:23px}.bar button{margin-left:0}
+}
+@media(max-width:700px){
+ .wrap{--pad:5.2vw}.hero{grid-template-columns:1fr;gap:0;padding-top:0;padding-bottom:28px}
+ .heroimage{grid-row:1;margin:0 calc(-1 * var(--pad))}.heroimage .plate img{aspect-ratio:1.9}
+ .heroimage figcaption{margin:0;padding:10px var(--pad) 18px;color:#bfced3;font-size:15px}
+ .heroimage a{display:none}
+ .mast{font-size:24px;gap:9px}.mast svg{width:26px}.switch button{font-size:15px;padding:7px 10px}.switch{padding:2px}
+ header{min-height:69px;gap:6px}
+ #story{max-width:31em;font-size:19px}
+ h1{font-size:clamp(42px,9.4vw,60px);line-height:1.03;margin:12px 0;text-wrap:wrap}
+ #open button{margin-top:20px;padding:11px 19px;font-size:18px}
+ .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;font-size:17px}
+ .links a{gap:5px}.links svg{width:14px}
+ .tiles,.read{grid-template-columns:minmax(0,1fr);gap:30px}.tiles article{display:block}
+ .read article{padding-left:16px}
+ .section-name{gap:10px;margin-bottom:19px}.section-name h2{font-size:33px}
+ .tiles h3{font-size:28px}.tiles p,.read p{margin-top:7px;font-size:18px}.thumb+div{margin-top:14px}
+ .photographs{gap:18px}.photographs img{aspect-ratio:1.35}
+ .photographs figcaption{font-size:17px;gap:5px}.photographs a{font-size:15px}
+ .file{gap:8px;font-size:16px}.file .hash{min-width:60px;font-size:14px}.file .size{width:auto;font-size:15px}
+ .bar{gap:12px}.bar input{width:100%;min-width:0}.bar label{width:100%}.bar label select{min-width:0}
+ .bar button{margin-left:auto;font-size:16px}
+ .subactions span{display:none}
+ dialog{max-width:100vw;width:100vw}.videohead{font-size:16px}.close{font-size:16px}dialog a{font-size:16px}
+}
+@media(max-width:390px){
+ .mast svg{display:none}.mast{font-size:23px}.switch button{font-size:14px;padding:7px 8px}
+ .links{font-size:16px;gap:12px}.links a{align-items:baseline}.links svg{height:12px}
+ .section-name h2{font-size:30px}
+}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+<a href="#top" class="mast" aria-label="Pika Studio top">
+<svg width="32" height="35" viewBox="0 0 32 35" aria-hidden="true" fill="currentColor"><path d="M1 1h13a12 12 0 0 1 0 24H9v9H1zm8 6v12l10-6z" fill-rule="evenodd"/><path d="M24 1h6v6h-1a15 15 0 0 0-5-6Z"/></svg>Pika Studio</a>
+<nav aria-label="Go to section"><a href="#films">Films</a><a href="#stills">Stills</a><a href="#files">Files</a><a href="#research">Research</a></nav>
+<div class="switch" role="group" aria-label="Open media from">
+<button id="local" type="button" aria-pressed="true">This folder</button>
+<button id="remote" type="button" aria-pressed="false">GitHub</button>
+</div>
+</header>
+<main>
+<div class="intro">
+<div class="wrap hero">
+<div>
+<div class="eyebrow" id="kicker"></div>
+<h1 id="title"></h1>
+<p id="story"></p>
+<div id="open"></div>
+</div>
+<figure class="heroimage">
+<button type="button" class="plate" id="hero" aria-label="Enlarge the opening still"></button>
+<figcaption><span id="heroCaption"></span><a id="heroLink">Full resolution</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="wrap">
+<div class="links" id="links"></div>
+<div id="mode" class="sr" role="status"></div>
+<noscript>Open the film files in this folder. Enable JavaScript for the illustrated guide.</noscript>
+<section id="films">
+<div class="section-name"><span class="count">01</span><h2>Other films &amp; cuts</h2></div>
+<div id="program" class="tiles"></div>
+</section>
+<section id="stills">
+<div class="section-name"><span class="count">02</span><h2>Production stills</h2></div>
+<div class="photographs" id="gallery"></div>
+</section>
+<section id="files">
+<div class="section-name"><span class="count">03</span><h2>Production files</h2></div>
+<p class="introline" id="how"></p>
+<div class="bar">
+<label><span class="sr">Search files</span><input type="search" id="find" placeholder="Find a file" autocomplete="off"></label>
+<label><span class="sr">File group</span><select id="choose"><option value="">All groups</option></select></label>
+<span id="summary" role="status"></span>
+<button type="button" id="save">Save checksums</button>
+</div>
+<div id="list"></div>
+<button type="button" id="more" hidden></button>
+</section>
+<section id="research">
+<div class="section-name"><span class="count">04</span><h2>Research &amp; direction</h2></div>
+<p class="introline">These chapters open in the production repository.</p>
+<div class="read" id="reading"></div>
+</section>
+<footer>
+<div class="row"><span>Pika Studio &nbsp;/&nbsp; <a id="repo">Source repository</a> &nbsp;·&nbsp; <a id="release">GitHub release</a></span><a href="#top">Back to top ↑</a></div>
+<details><summary>Type licences</summary><pre>@@OFL@@</pre><pre>@@OFS@@</pre></details>
+</footer>
+</div>
+</main>
+<dialog id="viewer" aria-labelledby="playing">
+<div class="videohead"><span id="playing"></span><button type="button" class="close" id="done" autofocus>Close <svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div id="stage"></div>
+<div id="unavailable" hidden><p id="warning"></p><a id="get">Download from GitHub ↗</a></div>
+<div class="subactions"><span id="name"></span><a id="original">Open original ↗</a></div>
+</dialog>
+<script id="data" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const book=JSON.parse($('data').textContent), records=new Map(book.files.map(x=>[x.name,x]));
+const hub='https://github.com/'+book.repository, remoteRoot=hub+'/releases/download/'+book.tag+'/';
+let online=false,all=false;
+const arrow='<svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+const play='<svg width="18" height="18" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 1 17 9 3 17Z" fill="currentColor"/></svg>';
+const down='<svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1v12M5 8l5 5 5-5M2 13v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+function el(t,cls,txt){
+ const x=document.createElement(t);
+ if(cls)x.className=cls;
+ if(txt!==undefined)x.textContent=txt;
+ return x;
+}
+function bt(cls,txt,fn){const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b}
+function unit(size){
+ const n=Math.min(3,Math.floor(Math.log10(size)/3));
+ return (size/1000**n).toFixed(n===0||size>=100*1000**n?0:1)+' '+['B','KB','MB','GB'][n];
+}
+function img(key,alt){
+ const i=el('img');
+ i.src=book.images[key];
+ i.alt=alt;
+ return i;
+}
+function url(file){return (online?remoteRoot:'./')+file}
+function link(a,file){
+ a.href=url(file);
+ a.title=file+' · '+unit(records.get(file).size);
+ a.target='_blank';a.rel='noopener';
+ return a;
+}
+function action(title,file,decor=true){
+ const a=link(el('a','',title),file);
+ if(decor)a.insertAdjacentHTML('beforeend',online?down:arrow);
+ return a;
+}
+function view(title,file,still=false){
+ const dialog=$('viewer');
+ $('playing').textContent=title;
+ $('name').textContent=file+' · '+unit(records.get(file).size);
+ $('original').textContent=(online?'Download original':'Open original')+' ↗';
+ link($('original'),file);
+ $('unavailable').hidden=true;
+ $('original').hidden=false;
+ $('stage').replaceChildren();
+ dialog.showModal();
+ if(still){$('stage').append(img(file,title));return}
+ const v=el('video');v.controls=true;v.playsInline=true;
+ v.setAttribute('aria-label',title);
+ v.addEventListener('error',()=>{
+  if(!v.isConnected||!dialog.open)return;
+  $('stage').replaceChildren();
+  $('unavailable').hidden=false;
+  $('original').hidden=true;
+  $('warning').textContent='This browser could not play '+file+'. Put the MP4 beside this guide and open it from disk, or download a fresh copy.';
+  $('get').href=remoteRoot+file;
+ },{once:true});
+ $('stage').append(v);
+ v.src='./'+file;
+ v.play().catch(()=>{ /* Native playback controls remain available. */ });
+}
+function filmButton(row,large,photo=false){
+ const [title,file]=row, label=online?'Download':'Play';
+ const b=bt(photo?'thumb':'play','',()=>{
+   if(!online){view(large?book.title+' · '+title:title,file);return}
+   const a=el('a');a.href=remoteRoot+file;a.download=file;
+   document.body.append(a);a.click();a.remove();
+ });
+ b.setAttribute('aria-label',label+' '+title);
+ if(photo){
+    const poster=img(file,'');poster.style.objectPosition='50% '+row[4]+'%';b.append(poster);
+    const glyph=el('span','triangle');
+    glyph.innerHTML=online?down:play;
+    b.append(glyph);
+ }else{
+   b.innerHTML=online?down:play;
+   b.append(el('span','',label+(large?' film':'')),el('span','run',title));
+ }
+ return b;
+}
+function populate(){
+ $('local').setAttribute('aria-pressed',String(!online));
+ $('remote').setAttribute('aria-pressed',String(online));
+ $('mode').textContent=online?'Media links now download from GitHub':'Media links now open files beside this guide';
+ $('how').textContent=online?'Download from GitHub. For a split ZIP, take all pieces and join them with the instructions under Research. Checksums cover each piece separately.':'Links open the files kept beside this guide. Switch to GitHub at the top for downloads. Save checksums to verify this collection on another machine.';
+ $('open').replaceChildren(filmButton(book.films[0],true));
+ link($('heroLink'),book.hero);
+ $('links').replaceChildren(...book.links.map(([label,file])=>action(label,file)));
+ const cuts=book.films.slice(1).map(row=>{
+   const [name,file,description]=row, a=el('article'), copy=el('div'), h=el('h3'), link=action(online?'Download':'Open file',file,false);
+   const b=filmButton(row,false,true);
+   h.append(bt('',name,()=>b.click()));
+   const d=el('div','details');
+   d.append(link,el('span','','·'),document.createTextNode(unit(records.get(file).size)));
+   copy.append(h,el('p','',description),d);a.append(b,copy);return a;
+ });
+ $('program').replaceChildren(...cuts);
+ const photos=book.stills.filter(r=>r[1]!==book.hero).map(([title,name])=>{
+  const fig=el('figure'), trigger=bt('','',()=>view(title,name,true)), cap=el('figcaption');
+  trigger.setAttribute('aria-label','Enlarge '+title);
+  const picture=img(name,'');
+  picture.onload=()=>fig.classList.toggle('portrait',picture.naturalHeight>picture.naturalWidth);
+  trigger.append(picture);
+  cap.append(el('span','',title),action(name.split('.').pop().toUpperCase()+'  ·  '+unit(records.get(name).size),name,false));
+  fig.append(trigger,cap);
+  return fig;
+ });
+ $('gallery').replaceChildren(...photos);
+ listing();
+}
+
+function listing(){
+ const q=$('find').value.toLowerCase().trim(), group=$('choose').value;
+ const rows=book.files.filter(f=>(!group||group===f.group)&&[f.name,f.group,...f.parts.map(a=>a.name)].some(s=>s.toLowerCase().includes(q)));
+ $('summary').textContent=rows.length+' file'+(rows.length===1?'':'s')+' · '+(rows.length?unit(rows.reduce((n,row)=>n+row.size,0)):'0 B');
+ const out=document.createDocumentFragment(), show=all||q||group?rows:rows.slice(0,9);
+ show.forEach((row,i)=>{
+   const line=el('div','file'),h=el('div','name'),sums=el('div','sums');
+   const expand=bt('hash','SHA-256',()=>{
+     sums.hidden=!sums.hidden;expand.setAttribute('aria-expanded',String(!sums.hidden));
+   });
+   sums.id='digest-'+i;sums.hidden=true;
+   expand.setAttribute('aria-expanded','false');expand.setAttribute('aria-controls',sums.id);
+   expand.setAttribute('aria-label','SHA-256 for '+row.name);
+   for(const info of [row,...row.parts]){
+      const box=el('div','',info.name);
+      box.append(el('code','',info.sha256));sums.append(box);
+   }
+   if(online&&row.parts.length){
+     const group=el('div','split');
+     group.append(el('span','',row.name));
+     row.parts.forEach((entry,j)=>{
+       const a=el('a','','Part '+(j+1));a.href=remoteRoot+entry.name;a.title=entry.name+' · '+unit(entry.size);
+       a.setAttribute('aria-label',entry.name);group.append(a);
+     });
+     h.append(group);
+   }else h.append(action(row.name,row.name,false));
+   line.append(h,el('span','group',row.group),el('span','size',unit(row.size)),expand);
+   out.append(line,sums);
+ });
+ $('list').replaceChildren(out);
+ $('more').hidden=Boolean(q||group||rows.length<=9);
+ $('more').textContent=all?'Show fewer files':'Show all '+rows.length+' files ↓';
+ $('more').setAttribute('aria-expanded',String(all));
+}
+$('save').onclick=()=>{
+ const files=book.files.flatMap(row=>online&&row.parts.length?row.parts:[row]);
+ const data=files.map(r=>r.sha256+'  '+r.name+'\n').join('');
+ const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=online?'RELEASE.sha256':'LOCAL.sha256';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+};
+$('more').onclick=()=>{
+ all=!all;listing();
+ if(!all)$('files').scrollIntoView();
+};
+$('find').oninput=listing;
+$('choose').onchange=listing;
+$('done').onclick=()=>$('viewer').close();
+$('viewer').addEventListener('close',()=>{
+ const video=$('stage').querySelector('video');
+ if(video){video.pause();video.remove();video.removeAttribute('src');video.load()}
+ $('stage').replaceChildren();
+});
+$('viewer').addEventListener('click',e=>{
+ if(e.target===$('viewer')){
+    const r=$('viewer').getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('viewer').close();
+ }
+});
+$('local').onclick=()=>{online=false;populate()};
+$('remote').onclick=()=>{online=true;populate()};
+$('title').textContent=book.title;
+$('kicker').textContent=book.kicker;
+$('story').textContent=book.intro;
+const first=book.stills.find(r=>r[1]===book.hero)?.[0]??book.title;
+$('heroCaption').textContent=first;
+$('hero').append(img(book.hero,first));
+$('hero').onclick=()=>view(first,book.hero,true);
+$('repo').href=hub;$('release').href=hub+'/releases/tag/'+book.tag;
+for(const name of new Set(book.files.map(r=>r.group)))$('choose').add(new Option(name,name));
+for(const [title,path,note] of book.resources){
+ const a=el('a','',title);a.href=hub+'/blob/'+book.tag+'/'+path;a.target='_blank';a.rel='noopener';a.insertAdjacentHTML('beforeend',arrow);
+ const card=el('article');card.append(a,el('p','',note));$('reading').append(card);
+}
+populate();
+</script>
+</body>
+</html>
