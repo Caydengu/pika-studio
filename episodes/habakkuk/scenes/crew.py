@@ -234,8 +234,8 @@ def _pleat(garment, a, z):
 def _satchel():
     """Soft tool bag, centre of the rolled handle at the origin."""
     bag = _Part()
-    cloth = _fabric("Flax canvas", (0.228, 0.155, 0.083), True, 0.84)
-    flap = _fabric("Waxed canvas", (0.128, 0.097, 0.052), True, 0.64)
+    cloth = _fabric("Flax canvas", (0.379, 0.261, 0.152), True, 0.84)
+    flap = _fabric("Waxed canvas", (0.207, 0.157, 0.087), True, 0.64)
     hide = _fabric("Harness leather", (0.059, 0.026, 0.012), True, 0.44)
     brass = _fabric("Brass stud", (0.35, 0.187, 0.055), False, 0.31)
     bag.shell(
@@ -327,6 +327,11 @@ def _satchel():
             0.005,
             hide,
         )
+    # Compact canvas bag. Preserve the grip and the height of the handle,
+    # shorten the body so the lifted heel clears the lower leather edge.
+    for point in bag.v:
+        point.z -= 0.40 * min(0.0, point.z + 0.112)
+        point.y *= 0.9
     return bag
 
 
@@ -408,6 +413,7 @@ def _storm_collar(torso, coat, trim, scarf):
 
 def _watch_cap(head, cap, hair, skin, umber):
     # Ribbed turn-up and a crown pulled back by the wind.
+    cuff = _fabric("Marl ribbing", (0.243, 0.208, 0.155), True, 0.86)
     head.shell(
         [
             (0.047, 0.109, 0.122, -0.009),
@@ -423,8 +429,8 @@ def _watch_cap(head, cap, hair, skin, umber):
         28,
         0.004,
     )
-    head.band(0, -0.009, 0.046, 0.112, 0.129, 0.006, cap)
-    head.band(0, -0.016, 0.091, 0.12, 0.134, 0.006, cap)
+    head.band(0, -0.009, 0.046, 0.112, 0.129, 0.006, cuff)
+    head.band(0, -0.016, 0.091, 0.12, 0.134, 0.006, cuff)
     for j in range(48):
         a = T * j / 48
         head.cord(
@@ -434,7 +440,7 @@ def _watch_cap(head, cap, hair, skin, umber):
                 (0.12 * cos(a), 0.135 * sin(a) - 0.016, 0.09),
             ],
             0.0047,
-            cap,
+            cuff,
             6,
         )
     for s in (-1, 1):
@@ -497,7 +503,7 @@ def _geometry(v, carrying=False, guiding=False):
     slate = _fabric("Coal", (0.033, 0.037, 0.042))
     capred = _fabric("Rust", (0.233, 0.051, 0.027))
     grey = _fabric("Ecru", (0.382, 0.325, 0.236))
-    cork = _fabric("Kapok", (0.435, 0.19, 0.029))
+    cork = _fabric("Kapok", (0.347, 0.161, 0.041))
     cord = _fabric("Webbing", (0.149, 0.115, 0.071))
     leather = _fabric("Boot leather", (0.042, 0.028, 0.021), True, 0.418)
     glove = _fabric("Glove", (0.093, 0.061, 0.036), True, 0.606)
@@ -531,9 +537,9 @@ def _geometry(v, carrying=False, guiding=False):
         cap = _fabric("Faded terracotta", (0.373, 0.112, 0.067), True, 0.87)
     if carrying:
         # Warm wool breaks the silhouette free of the wet tarmac.
-        coat = _fabric("Ochre oilcloth", (0.364, 0.151, 0.024), True, 0.55)
+        coat = _fabric("Ochre oilcloth", (0.279, 0.137, 0.043), True, 0.55)
         leather = _fabric("Weathered boots", (0.048, 0.029, 0.014), True, 0.54)
-        cap = _fabric("Fisherman wool", (0.56, 0.497, 0.35), True, 0.87)
+        cap = _fabric("Fisherman wool", (0.391, 0.338, 0.232), True, 0.87)
         scarf = _fabric("Red marl scarf", (0.193, 0.041, 0.022), True, 0.82)
         pants = _fabric("Weathered serge", (0.060, 0.090, 0.116), True, 0.77)
         trim = _fabric("Oiled hems", (0.206, 0.092, 0.027), True, 0.51)
@@ -1286,34 +1292,52 @@ def _guide(frame, phase, scale, v):
     """A single broad cue from a braced stance, one hand at the ear."""
     t = T * (frame / 64.0 + phase)
     gait = {}
-    reach = 0.5 + 0.5 * sin(t)
-    hip = Vector((0.114 * reach - 0.067, -0.042, 0.897 + 0.028 * reach))
-    yaw = 0.17 * reach - 0.219
+    # The forward boot takes the weight before the arm reaches full height.
+    # Let the shoulder lead the glove up. Set the back heel down before
+    # the body returns across the stance, keeping some bend in both knees.
+    u = (frame / 64.0 + phase - 0.75) % 1.0
+    load = _smooth((u - 0.067) / 0.331) - _smooth((u - 0.50) / 0.415)
+    reach = _smooth((u - 0.015) / 0.428) - _smooth((u - 0.516) / 0.418)
+    wrist = _smooth((u - 0.054) / 0.419) - _smooth((u - 0.558) / 0.417)
+    lift = _smooth((u - 0.205) / 0.185) - _smooth((u - 0.455) / 0.188)
+    shift = 2.0 * load - 1.0
+    hip = Vector(
+        (0.116 * shift + 0.008, 0.049 * shift - 0.008, 0.896 + 0.025 * load - 0.013 * cos(2 * t + 1.30))
+    )
+    hipturn = Quaternion(Z, 0.036 - 0.051 * shift) @ Quaternion(Y, -0.024 * shift)
     coat = (
-        Quaternion(Z, yaw)
-        @ Quaternion(Y, -0.146 + 0.171 * reach)
-        @ Quaternion(X, -0.127 - 0.043 * reach)
+        Quaternion(Z, -0.209 + 0.227 * reach + 0.021 * sin(t + 0.42))
+        @ Quaternion(Y, -0.086 + 0.117 * reach - 0.022 * cos(t))
+        @ Quaternion(X, -0.151 - 0.046 * cos(t - 0.54))
     )
     gait["Coat"] = (hip, coat)
     gait["Head"] = (
         hip + coat @ Vector((0, 0.037, 0.664)),
-        Quaternion(Z, -0.273 + 0.124 * reach) @ Quaternion(X, 0.202 + 0.046 * cos(t)),
+        Quaternion(Z, -0.26 + 0.149 * reach) @ Quaternion(X, 0.155 + 0.043 * cos(t - 0.22)),
     )
     for s in (-1, 1):
         side = str(s)
-        pelvis = hip + Quaternion(Z, 0.045) @ Vector((s * 0.101, 0, 0))
+        pelvis = hip + hipturn @ Vector((s * 0.101, 0, 0))
         sole = Vector((s * 0.257, s * 0.161, 0))
         boot = Quaternion(Z, -s * 0.26 + 0.073)
+        if s < 0:
+            # Unweight the rear heel. Rotate about the sole's front pad so
+            # the toe stays in place while the calf follows the ankle.
+            pivot = Vector((0, 0.18, 0))
+            bank = Quaternion(X, -0.159 * lift)
+            sole += boot @ (pivot - bank @ pivot)
+            boot = boot @ bank
         knee, thigh, shin = _leg(pelvis, sole + boot @ Vector((0, 0, 0.113)))
         gait["Boot" + side] = (sole, boot)
         gait["Thigh" + side] = (pelvis, thigh)
         gait["Calf" + side] = (knee, shin)
         shoulder = hip + coat @ Vector((s * 0.227, -0.014, 0.482))
         if s > 0:
+            shoulder.z += 0.031 * reach
             upper = Quaternion(Z, 0.31) @ Quaternion(Y, -1.22 - 0.91 * reach) @ Quaternion(X, 0.187)
             fore = (
                 Quaternion(Z, 0.294)
-                @ Quaternion(Y, -1.88 - 1.29 * reach - 0.143 * cos(t))
+                @ Quaternion(Y, -1.95 - 1.194 * wrist - 0.137 * cos(t))
                 @ Quaternion(X, 0.179 + 0.108 * cos(t))
             )
         else:
@@ -1341,11 +1365,11 @@ def _carry(frame, phase, scale, v):
     hip = gait["Coat"][0]
     # Weight in the right hand. Counterbalance across the rib cage, lift
     # the loaded shoulder slightly and lead into the breeze.
-    twist = 0.125 * cos(a - 0.225) + 0.064 + 0.051 * cos(b - 0.34)
+    twist = 0.142 * cos(a - 0.31) + 0.064 + 0.059 * cos(b - 0.34)
     coat = (
         Quaternion(Z, twist)
-        @ Quaternion(Y, -0.064 + 0.037 * sin(a - 0.12))
-        @ Quaternion(X, -0.166 + 0.029 * cos(2 * a - 0.36))
+        @ Quaternion(Y, -0.071 + 0.049 * sin(a - 0.27))
+        @ Quaternion(X, -0.157 + 0.036 * cos(2 * a - 0.60) - 0.014 * sin(b))
     )
     gait["Coat"] = (hip, coat)
     neck = hip + coat @ Vector((0.0, 0.058, 0.664))
@@ -1367,7 +1391,7 @@ def _carry(frame, phase, scale, v):
     fore = (
         Quaternion(Z, -0.06 + 0.336 * swing)
         @ Quaternion(Y, 0.047)
-        @ Quaternion(X, 0.414 - 0.656 * cos(a - 0.35))
+        @ Quaternion(X, 0.447 - 0.655 * cos(a - 0.44))
     )
     gait["Sleeve-1"] = (shoulder, upper)
     gait["Cuff-1"] = (shoulder + upper @ Vector((0, 0, -0.316)), fore)
@@ -1378,9 +1402,9 @@ def _carry(frame, phase, scale, v):
     upper = (
         Quaternion(Z, twist)
         @ Quaternion(Y, -0.404 + 0.025 * sin(a))
-        @ Quaternion(X, -0.244 + 0.179 * cos(a - 0.17))
+        @ Quaternion(X, -0.343 + 0.214 * cos(a - 0.17))
     )
-    fore = Quaternion(Y, -0.156 + 0.033 * sin(a - 0.31)) @ Quaternion(X, 0.104 + 0.096 * cos(a - 0.239))
+    fore = Quaternion(Y, -0.156 + 0.033 * sin(a - 0.31)) @ Quaternion(X, 0.046 + 0.125 * cos(a - 0.239))
     elbow = shoulder + upper @ Vector((0, 0, -0.316))
     gait["Sleeve1"] = (shoulder, upper)
     gait["Cuff1"] = (elbow, fore)
@@ -1389,7 +1413,7 @@ def _carry(frame, phase, scale, v):
     hang = (
         Quaternion(Z, 0.053 * sin(a + 0.92))
         @ Quaternion(Y, -0.067 + 0.041 * sin(a - 0.66))
-        @ Quaternion(X, 0.134 * cos(a - 0.78))
+        @ Quaternion(X, 0.172 * cos(a - 0.78))
     )
     gait["Tool bag"] = (grip, hang)
     return gait

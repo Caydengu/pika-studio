@@ -13,12 +13,62 @@ from math import sin, cos, pi, sqrt, atan2, asin
 from mathutils import Vector, Matrix
 from mathutils.geometry import delaunay_2d_cdt
 from bisect import bisect_right
+from scenic import Shader
 
 _TAU = 2 * pi
 _X, _Y, _Z = (Vector(v) for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
 
 
-def _surface(tag, color, metal=0.0, rough=0.4, grain=False, coat=0.0, glazed=False):
+def _duralumin(i, value):
+    """Cladding in aircraft space. Oil and wiped salt move with the airframe."""
+    name = f"Transport • Clad {i}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    base = (0.665 * value, 0.69 * value, 0.715 * value)
+    g = Shader(name, base)
+    g.mat.diffuse_color = (*base, 1.0)
+    p = g.node("TexCoord").outputs["Object"]
+    x, y, z = g.xyz(p)
+    # Object tint gives weathered parked machines individual finishes while
+    # keeping their geometry linked. White is the polished lead transport.
+    tint = g.node("ObjectInfo").outputs["Color"]
+    age = g.sub(1, tint)
+    wash = g.noise(g.vec("MULTIPLY", p, (5.2, 0.68, 5.6)), 1, 3, 0.61, 0.23)
+    bloom = g.noise(p, 1.22, 4, 0.67)
+    salt = g.range(g.add(g.mul(wash, 0.46), g.mul(bloom, 0.54)), 0.32, 0.69)
+    # Aft of each radial, the oil streak widens and feathers into the
+    # surrounding finish. Wipe marks also collect under the window sills.
+    station = g.ab(x)
+    aft = g.range(y, -1.59, 3.71)
+    drift = g.add(3.53, g.mul(g.sub(1, aft), 0.22))
+    streak = g.ab(g.sub(station, g.add(drift, g.mul(g.sub(bloom, 0.5), 0.32))))
+    trail = g.range(g.add(streak, g.mul(aft, 0.41)), 0.19, 1.17, 1, 0)
+    trail = g.mul(trail, g.mul(g.range(y, 3.23, 3.77, 1, 0), g.range(y, -1.64, 1.02)))
+    sill = g.mul(g.range(station, 1.28, 1.6, 1, 0), g.range(z, -0.04, 0.23, 1, 0))
+    grime = g.add(g.mul(sill, 0.24), g.mul(trail, 0.56))
+    stain = g.mul(grime, g.range(wash, 0.32, 0.67, 0.13, 1.08))
+    # Patchy oxide on the crown, streaky marks along the flight direction.
+    # The smaller scale breaks up the low sun reflected across several panels.
+    haze = g.noise(p, 3.82, 3, 0.61, 0.18)
+    film = g.range(g.add(g.mul(haze, 0.73), g.mul(salt, 0.27)), 0.32, 0.71)
+    tarnish = g.range(film, 0.51, 0.94, 0.0, 0.145)
+    # Finger-width, overlapping smears confined to the rear latch and jamb.
+    latch = g.add(g.ab(g.add(y, 3.074)), g.mul(g.ab(g.sub(z, 0.012)), 0.57))
+    touch = g.noise(g.vec("MULTIPLY", p, (5, 33, 12)), 1, 2, 0.58, 0.64)
+    rub = g.mul(g.range(latch, 0.065, 0.312, 1, 0), g.range(touch, 0.36, 0.69, 0.0, 0.39))
+    oxidized = g.add(g.add(g.mul(salt, 0.089), stain), g.add(tarnish, rub))
+    g.set("Base Color", g.mix(g.mix(base, tint, 1, "MULTIPLY"), (0.124, 0.092, 0.063), oxidized))
+    g.set("Metallic", g.sub(0.952, g.mul(oxidized, 0.49)))
+    rough = g.add(0.159 + 0.012 * i, g.mul(film, 0.231))
+    g.set("Roughness", g.add(rough, g.add(g.mul(g.add(stain, rub), 0.32), g.mul(age, 0.235))))
+    # Shallow waviness in the sheet, with fine irregularities in the polish.
+    roll = g.bump(g.add(bloom, g.mul(haze, 0.41)), 0.0051, 0.39)
+    tooth = g.bump(g.noise(p, 75, 2), 0.00006, 0.28)
+    g.feed(tooth, "Normal", roll.outputs[0])
+    return g.finish()
+
+
+def _surface(tag, color, metal=0.0, rough=0.4, grain=False, coat=0.0, glazed=0.0):
     name = "Transport • " + tag
     m = bpy.data.materials.get(name)
     if m:
@@ -70,7 +120,7 @@ def _surface(tag, color, metal=0.0, rough=0.4, grain=False, coat=0.0, glazed=Fal
         # Thin tinted glazing. One optical sheet, so a dark cabin can be read
         # without treating a single plane as the face of a deep glass solid.
         clear = nodes.new("ShaderNodeBsdfTransparent")
-        clear.inputs[0].default_value = (0.675, 0.788, 0.815, 1.0)
+        clear.inputs[0].default_value = (*color, 1.0)
         # Two reflected interfaces share a single thin surface.
         bsdf.inputs["Metallic"].default_value = 1.0
         bsdf.inputs["Base Color"].default_value = (0.76, 0.891, 0.982, 1.0)
@@ -80,7 +130,7 @@ def _surface(tag, color, metal=0.0, rough=0.4, grain=False, coat=0.0, glazed=Fal
         weight = nodes.new("ShaderNodeMath")
         weight.operation = "MULTIPLY_ADD"
         weight.inputs[1].default_value = 1.68
-        weight.inputs[2].default_value = 0.032
+        weight.inputs[2].default_value = glazed
         weight.use_clamp = True
         mix = nodes.new("ShaderNodeMixShader")
         links.new(fres.outputs[0], weight.inputs[0])
@@ -381,39 +431,38 @@ def build_airliner(name="Transport", flying=False, occupied=False):
     bpy.context.collection.objects.link(root)
     root.empty_display_type = "PLAIN_AXES"
     root.empty_display_size = 0.45
-    plates = [
-        _surface("Clad %d" % i, (0.665 * d, 0.69 * d, 0.715 * d), 0.91, 0.247 + 0.012 * i, True)
-        for i, d in enumerate((1.0, 0.935, 0.988, 0.898))
-    ]
+    plates = [_duralumin(i, d) for i, d in enumerate((1.0, 0.935, 0.988, 0.898))]
     al = plates[0]
     silver = _surface("Polished edges", (0.75, 0.77, 0.79), 0.96, 0.158, True)
     rail = _surface("Brushed fittings", (0.43, 0.455, 0.465), 0.83, 0.301, True)
     seal = _surface("Gaskets", (0.009, 0.012, 0.016), 0.12, 0.455)
+    lap = _surface("Sheet laps", (0.287, 0.305, 0.322), 0.78, 0.345)
     seams = _surface("Seams", (0.076, 0.085, 0.097), 0.62, 0.38)
     red = _surface("Oxide vermilion", (0.369, 0.022, 0.008), 0.16, 0.265, True, 0.2)
+    ruby = _surface("Ruby lens", (0.37, 0.018, 0.009), 0.25, 0.122, False, 0.5)
     blue = _surface("Petrol enamel", (0.013, 0.04, 0.068), 0.24, 0.26, True, 0.22)
     black = _surface("Anti-glare", (0.012, 0.017, 0.019), 0.08, 0.455, True)
     tires = _surface("Rubber", (0.016, 0.018, 0.020), 0.0, 0.68, True)
     gold = _surface("Tip yellow", (0.91, 0.52, 0.047), 0.16, 0.32)
     smoke = _surface("Exhaust", (0.12, 0.092, 0.083), 0.72, 0.4, True)
+    # Clear and aged replacement panes, small differences in surface haze.
     glass = [
-        _surface(
-            "Cabin glass %d" % i,
-            (0.006 * d, 0.016 * d, 0.021 * d),
-            0.27,
-            0.093 + 0.012 * i,
-            False,
-            0.52,
-            True,
+        _surface(f"Cabin glass {i}", tint, rough=blur, glazed=glint)
+        for i, (tint, blur, glint) in enumerate(
+            (
+                ((0.78, 0.872, 0.89), 0.057, 0.013),
+                ((0.68, 0.768, 0.77), 0.135, 0.079),
+                ((0.63, 0.755, 0.803), 0.085, 0.032),
+                ((0.74, 0.821, 0.84), 0.169, 0.162),
+            )
         )
-        for i, d in enumerate((1.0, 0.62, 1.45))
     ]
     upholstery = _surface("Upholstery", (0.032, 0.044, 0.053), 0.04, 0.65)
     dark = _surface("Inside", (0.009, 0.008, 0.008), 0.0, 0.79)
     cloth = _surface("Window drapes", (0.395, 0.315, 0.203), 0.0, 0.78)
     cabin = _surface("Cabin wall", (0.128, 0.104, 0.072), 0.0, 0.83)
     glow = _surface("Cabin bounce", (0.49, 0.331, 0.19), 0.0, 0.9)
-    for mat, level in ((cabin, 0.075), (cloth, 0.129), (glow, 0.42)):
+    for mat, level in ((cabin, 0.075), (cloth, 0.275), (glow, 0.60)):
         lit = mat.node_tree.nodes.get("Principled BSDF")
         lit.inputs["Emission Color"].default_value = mat.diffuse_color
         lit.inputs["Emission Strength"].default_value = level
@@ -537,7 +586,7 @@ def build_airliner(name="Transport", flying=False, occupied=False):
 
         def arc(a, b):
             n = max(3, int((b - a) * 13.5))
-            trim.pipe([hull(y, a + (b - a) * j / n, 0.0014) for j in range(n + 1)], 0.0026, seams, 4)
+            trim.pipe([hull(y, a + (b - a) * j / n, 0.0014) for j in range(n + 1)], 0.0018, lap, 4)
 
         if 6.45 < y < 8.51:
             arc(pi - 0.061, _TAU + 0.061)
@@ -545,7 +594,7 @@ def build_airliner(name="Transport", flying=False, occupied=False):
             arc(pi + 0.076, _TAU - 0.076)
             arc(0.88, pi - 0.88)
         else:
-            trim.pipe([hull(y, _TAU * j / 80, 0.0015) for j in range(80)], 0.0026, seams, 4, True)
+            trim.pipe([hull(y, _TAU * j / 80, 0.0015) for j in range(80)], 0.0018, lap, 4, True)
         for j in range(106):
             a = _TAU * j / 106
             if (-3.92 < y < 5.64 and -0.076 < sin(a) < 0.775) or (6.4 < y < 8.6 and sin(a) > 0.061):
@@ -560,7 +609,7 @@ def build_airliner(name="Transport", flying=False, occupied=False):
             4,
         )
     for a in (0.88, 2.262, -0.74, pi + 0.74, -1.56):
-        trim.pipe([hull(y, a, 0.001) for y in stations[2:-3] if y < 6.4 or sin(a) < 0], 0.003, seams, 4)
+        trim.pipe([hull(y, a, 0.001) for y in stations[2:-3] if y < 6.4 or sin(a) < 0], 0.0019, lap, 4)
 
     for s in (-1, 1):
         # Narrow painted coachlines wrap the fuselage without any branding.
@@ -574,7 +623,7 @@ def build_airliner(name="Transport", flying=False, occupied=False):
 
             trim.net([[stripe(y, j) for j in (-0.5, 0, 0.5)] for y in ys], mat, False, reverse=s > 0)
 
-        def aperture(y, z, w, h, rad, mat, border=0.028, d=0.009):
+        def aperture(y, z, w, h, rad, mat, draw=0, border=0.028, d=0.009):
             rows = []
             for t, lift in (
                 (0, 0),
@@ -621,16 +670,14 @@ def build_airliner(name="Transport", flying=False, occupied=False):
             trim.lathe(
                 ctr, _Z, [(-0.06, 0.129), (0.13, 0.121), (0.197, 0.097), (0.208, 0.071)], upholstery, 10
             )
-            if y > 0.95 or y < -1.2:
+            if draw:
                 curtain = []
                 for j in range(5):
                     curtain.append(
                         [
                             side(
                                 s,
-                                y
-                                - w * 0.49
-                                + w * (0.42 + 0.25 * cos(y * 4.281) + 0.09 * cos(j * 1.33)) * i / 10,
+                                y - w * 0.49 + w * (draw + 0.065 * cos(j * 1.33)) * i / 10,
                                 z + (j / 4 - 0.5) * h,
                                 -0.073 + 0.009 * cos(i * 2.77),
                             )
@@ -642,7 +689,8 @@ def build_airliner(name="Transport", flying=False, occupied=False):
             # the sky independently across the cabin.
             # An even grid follows the skin. Shared normals give the moving
             # cloud reflections a continuous tangent across the pane.
-            tilt = 0.023 * sin(y * 12.781 + s * 1.23)
+            tilt = 0.022 * sin(y * 4.712 + s * 1.23)
+            rake = 0.032 * cos(y * 2.39 - s * 0.57)
             glazed = []
             hw = w * 0.5 - border - 0.020
             hh = h * 0.5 - border - 0.020
@@ -651,9 +699,9 @@ def build_airliner(name="Transport", flying=False, occupied=False):
                 v = hh * (j / 9 - 1)
                 u = hw - cr + sqrt(max(0, cr * cr - max(0, abs(v) - hh + cr) ** 2))
 
-                def pane_x(t):
+                def pane_x(t, v=v):
                     # Slight differences in the angle and camber of the glass.
-                    q = d + 0.0075 + tilt * t + 0.002 * (1.0 - (t / hw) ** 2)
+                    q = d + 0.0075 + tilt * t + rake * v + 0.002 * (1.0 - (t / hw) ** 2)
                     return side(s, y + t, z + v, q)
 
                 glazed.append([pane_x(u * (i / 12 - 1)) for i in range(25)])
@@ -662,9 +710,11 @@ def build_airliner(name="Transport", flying=False, occupied=False):
                 if i % 5 == 2:
                     trim.dot(pt + _X * s * 0.0016, _X * s, 0.0047, seams)
 
-        for i in range(8):
+        # Pane index and fraction of each curtain pulled across the window.
+        shades = ((2, 0.18), (0, 0.68), (3, 0.0), (1, 0.21), (0, 0.87), (2, 0.38), (1, 0.0), (3, 0.58))
+        for i, (pane_index, draw) in enumerate(shades if s > 0 else reversed(shades)):
             y = 5.27 - i * 1.036
-            aperture(y, 0.279, 0.523, 0.437, 0.072, glass[(i + (s > 0)) % 3])
+            aperture(y, 0.279, 0.523, 0.437, 0.072, glass[pane_index], draw)
         cy = -3.46
         corners = _rounded(0.914, 1.505, 0.169, 8)
         doorframe = []
@@ -893,16 +943,19 @@ def build_airliner(name="Transport", flying=False, occupied=False):
             ]
             hinge = 0.732 if large else (0.636 if vertical else 0.674)
             for t in (0.145, 0.41, hinge):
-                trim.pipe([at(a, t, face, 0.003) for a in aa], 0.010 if t == hinge else 0.003, seams, 5)
+                trim.pipe(
+                    [at(a, t, face, 0.003) for a in aa],
+                    0.008 if t == hinge else 0.002,
+                    seams if t == hinge else lap,
+                    5,
+                )
             spans = (
                 [1.7, 2.7, 4.72, 5.59, 6.51, 7.47, 8.43, 9.38, 10.35, 11.32, 12.28, 13.25, 13.91]
                 if large
                 else ([1.1, 1.87, 2.63, 3.265] if vertical else [1.1, 1.88, 2.66, 3.43, 4.22, 4.75])
             )
             for k, a in enumerate(spans):
-                trim.pipe(
-                    [at(a, t, face, 0.002) for t in chord], 0.005 if k % 3 == 0 else 0.003, seams, 5
-                )
+                trim.pipe([at(a, t, face, 0.002) for t in chord], 0.003 if k % 3 == 0 else 0.002, lap, 5)
                 if large and face > 0 and k % 2 == 0:
                     for j in range(38):
                         trim.dot(at(a + 0.02, 0.046 + 0.902 * j / 37, face, 0.005), _Z, 0.006, rail)
@@ -934,7 +987,7 @@ def build_airliner(name="Transport", flying=False, occupied=False):
             light = (
                 _surface("Starboard green", (0.025, 0.30, 0.123), 0.25, 0.122, False, 0.5)
                 if s > 0
-                else red
+                else ruby
             )
             trim.lathe(
                 at(14.38, 0.37),
@@ -1294,7 +1347,7 @@ def build_airliner(name="Transport", flying=False, occupied=False):
     trim.rod((0, 4.05, 1.79), (0, -8.518, 3.62), 0.0035, seams, 5)
     trim.rod((0, -0.16, 1.251), (0, -0.236, 1.53), 0.045, rail, 10, 0.018)
     trim.lathe((0, 2.16, 1.318), _Z, [(0, 0.113), (0.048, 0.103), (0.066, 0.072)], rail, 20)
-    trim.lathe((0, 2.16, 1.376), _Z, [(0, 0.072), (0.049, 0.069), (0.089, 0.039)], red, 20)
+    trim.lathe((0, 2.16, 1.376), _Z, [(0, 0.072), (0.049, 0.069), (0.089, 0.039)], ruby, 20)
     if not flying:
         # The unloaded tyre profile is round. Compress only the contact patch,
         # preserving shoulder geometry while seating all three tyres at z=0.

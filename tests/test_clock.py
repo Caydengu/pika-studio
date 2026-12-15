@@ -18,17 +18,17 @@ def episode(tmp_path, variant=None):
 
 def test_clock_and_audio_marks(tmp_path):
     ep = episode(tmp_path)
-    assert (ep.fps, ep.total, ep.seconds, ep.mix_samples) == (24, 1308, 54.5, 2616000)
+    assert (ep.fps, ep.total, ep.seconds, ep.mix_samples) == (24, 1368, 57.0, 2736000)
     assert marks(ep)["ice_break"] == dict(frame=445, shot="ice", local=38, time=18.541667, sample=890000)
-    assert marks(ep)["roof"]["sample"] == 1458000
+    assert marks(ep)["roof"]["sample"] == 1474000
     assert marks(ep)["dive"]["local"] == 1
-    assert timestamp(ep.total, ep.fps) == "00:00:54,500"
+    assert timestamp(ep.total, ep.fps) == "00:00:57,000"
 
 
 def test_competing_hooks_leave_rest_fixed(tmp_path):
     a = episode(tmp_path)
     b = episode(tmp_path, "wide")
-    assert len(a.shots) == len(b.shots) == 14
+    assert len(a.shots) == len(b.shots) == 15
     assert a.shots[:2] != b.shots[:2] and a.shots[2:] == b.shots[2:]
     assert a.shots[1].end == b.shots[1].end == 121
     assert a.lines == b.lines

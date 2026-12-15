@@ -40,17 +40,17 @@ python -m studio render --scale 50 --samples 24
 python -m studio cut --scale 50 --samples 24 --output build/proof.mp4
 python -m studio cut --scale 50 --samples 24 --graphics-only --output build/graphics.mp4
 python -m studio verify build/proof.mp4 --proof-scale 50
-python -m studio.caption_parity build/proof.mp4 build/graphics.mp4 --out build/subtitles.json
+python -m studio.caption_parity build/proof.mp4 build/graphics.mp4 --episode habakkuk --out build/subtitles.json
 ```
 
-A proof is half resolution. Use the same flags throughout. A repeat render resumes from complete frames whose recipe still matches. The script, shot list, assumptions and alternate opening are in [episode.json](episodes/habakkuk/episode.json). The third edit has 1,308 frames at 24 fps and a 48 kHz mix. One frame spans 2,000 samples per channel.
+A proof is half resolution. Use the same flags throughout. A repeat render resumes from complete frames whose recipe still matches. The script, shot list, assumptions and alternate opening are in [episode.json](episodes/habakkuk/episode.json). The 57-second fourth edit has 1,368 frames at 24 fps and a 48 kHz mix. One frame spans 2,000 samples per channel.
 
 | Job | Read |
 |---|---|
 | Plan the next episode | [Six pitches](research/NEXT_FILMS.md) and [production workflow](research/WORKFLOWS.md) |
 | Audit the script or change the performance | [Source guide](docs/EVIDENCE.md), [voice](docs/VOICE.md) and [alignment](docs/align.md) |
 | Set type and draw a length | [House style](assets/styles/documentary.json), [caption timing](docs/CUES.md) and [projected graphics](docs/MEASUREMENT.md) |
-| Review actual encoded frames | [Light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md) and [caption parity](docs/CAPTION_CHECK.md) |
+| Review actual encoded frames | [Finishing](docs/FINISH.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md) and [caption parity](docs/CAPTION_CHECK.md) |
 | Prepare a master | [Delivery checks](docs/DELIVERY.md) and [Blender motion](docs/MESH_BAKE.md) |
 
 Run `python -m pytest -q` and `ruff check studio tests episodes`. Add `PIKA_TEST_BLENDER=1` for the Blender fixtures. Keep raw reference footage and private credentials outside the checkout. Nothing here posts a film or buys a service automatically.

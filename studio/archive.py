@@ -1,0 +1,221 @@
+"""Make a portable ZIP from an artist delivery or the reviewed audio stems."""
+
+import argparse
+import hashlib
+import os
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import uuid
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, BadZipFile
+
+from .backends import ocean_backend
+from .package_motion import validate, _writer
+from .project import digest, Episode, fingerprint, need, read
+from .renderer import folder, recipe, package_inputs, package_ok
+from .sound import checked_master, levels_for
+
+LIST = "SHA256SUMS"
+
+
+def _valid(key):
+    need(isinstance(key, str) and key and not any(ord(c) < 32 for c in key), "Invalid archive name")
+    name = PurePosixPath(key)
+    need(
+        key.casefold() != LIST.casefold()
+        and name.parts
+        and not name.is_absolute()
+        and ".." not in name.parts
+        and name.as_posix() == key
+        and "\\" not in key
+        and ":" not in key,
+        f"Invalid archive name {key!r}",
+    )
+
+
+def inspect_archive(path):
+    """Check every stream without extracting it. Compare the external SHA separately."""
+    with ZipFile(path) as z:
+        keys = z.namelist()
+        need(
+            len(keys) == len(set(k.casefold() for k in keys)) and LIST in keys,
+            "Missing or duplicate archive members",
+        )
+        listed = {}
+        for row in z.read(LIST).decode("utf8").splitlines():
+            checksum, _, name = row.partition("  ")
+            _valid(name)
+            need(re.fullmatch(r"[0-9a-f]{64}", checksum) and name not in listed, "Bad checksum row")
+            listed[name] = checksum
+        need(listed and set(keys) == set(listed) | {LIST}, "Unlisted or missing archive files")
+        for name, checksum in listed.items():
+            with z.open(name) as f:
+                need(
+                    hashlib.file_digest(f, "sha256").hexdigest() == checksum,
+                    f"Bad archive checksum for {name}",
+                )
+    return listed
+
+
+def publish(target, files):
+    """Never publish a partial archive, overwrite a prior cut or include unchecked files."""
+    target = Path(target)
+    need(files, "Supply inputs to archive")
+    need(
+        target.suffix.lower() == ".zip" and not target.exists() and not target.is_symlink(),
+        f"{target} already exists or needs a .zip extension",
+    )
+    for key, value in files.items():
+        _valid(key)
+        need(
+            isinstance(value, bytes)
+            or (isinstance(value, Path) and value.is_file() and not value.is_symlink()),
+            "Expected regular files or in-memory bytes",
+        )
+    expected = {
+        k: hashlib.sha256(v).hexdigest() if isinstance(v, bytes) else digest(v) for k, v in files.items()
+    }
+    target.parent.mkdir(exist_ok=True, parents=True)
+    stage = target.with_name(f".{uuid.uuid4().hex}.zip")
+    try:
+        with ZipFile(stage, "x", ZIP_DEFLATED, compresslevel=4, allowZip64=True) as z:
+            for name, value in sorted(files.items()):
+                if isinstance(value, bytes):
+                    z.writestr(name, value)
+                else:
+                    z.write(
+                        value,
+                        arcname=name,
+                        compress_type=ZIP_STORED if name.endswith(".blend") else ZIP_DEFLATED,
+                    )
+            z.writestr(LIST, "".join(f"{h}  {k}\n" for k, h in sorted(expected.items())))
+        need(inspect_archive(stage) == expected, "Archive differs from the source payload")
+        os.link(stage, target)
+    finally:
+        stage.unlink(missing_ok=True)
+    return target
+
+
+def _credits(ep, audio=False):
+    return {
+        "Credits/" + p.parent.name + ".md": p
+        for p in sorted((ep.home / "assets").glob("*/CREDITS.md"))
+        if (p.parent.name == "sound") == audio
+    }
+
+
+def _notes(ep, body):
+    return (
+        f"# {ep.data['title']}\n\n"
+        + body.strip()
+        + "\n\nRead the production notes at [Pika Studio](https://github.com/Caydengu/pika-studio).\n"
+        "The file SHA256SUMS covers the contents of this archive. Compare its external archive digest before opening.\n"
+    ).encode("utf8")
+
+
+def motion(ep, name):
+    shot = ep.select(name)[0]
+    need(shot.id == name and ocean_backend(shot), "Choose one animated ocean shot")
+    root = ep.path("motion", name)
+    scene, record = validate(root)
+    need(
+        record["recipe_sha256"] == fingerprint(recipe(ep, shot, 200)) and record["writer"] == _writer(),
+        "Bake the changed animation before packaging it",
+    )
+    files = {name + "/" + rel: root / rel for rel in [*record["files"], "manifest.json"]}
+    files.update(_credits(ep))
+    files["README.md"] = _notes(
+        ep,
+        f"""
+Extract the complete archive. Open `{name}/{scene.name}` in Blender 4.2 with automatic script execution disabled. Keep the `cache` directory next to the Blender file. Change the render device for your machine before rendering.
+
+**{shot.kind.capitalize()}** · {shot.purpose}
+
+Local frames 1 through {shot.count} cover the interval [{shot.start}, {shot.end}) on the film’s zero-based {ep.fps} fps timeline. This file contains the scene before the film’s optical treatment, lettering and sound.
+
+The camera, materials and lighting are editable. The water has been recorded in Geometry Nodes. Scrub freely. Interpolated motion blur can differ from the continuous solver used in the film. To change the waves, regenerate from the source. The recorded geometry and verification results are listed alongside the scene.
+""",
+    )
+    return files
+
+
+def native(ep):
+    files = _credits(ep)
+    entries = []
+    for i, shot in enumerate(ep.shots, 1):
+        if ocean_backend(shot):
+            continue
+        stage = folder(ep, shot, 200)
+        spec = recipe(ep, shot, 200)
+        file = stage / (shot.id + ".blend")
+        need(package_ok(file, package_inputs(spec)), f"Missing or stale scene for {shot.id}")
+        key = f"{i:02d}-{shot.id}"
+        files[key + ".blend"] = file
+        files["Receipts/" + key + ".json"] = file.with_suffix(".blend.json")
+        entries.append(f"| {key}.blend | {shot.start}–{shot.end - 1} | {shot.kind} | {shot.purpose} |")
+    need(entries, "No native scenes to package")
+    files["README.md"] = _notes(
+        ep,
+        f"""
+These scenes use native Blender animation. Scenes with a recorded ocean have separate downloads. Open with Blender 4.2 and automatic script execution disabled. The project files contain the cameras, materials and lighting. Text, optical treatment and sound are added at assembly.
+
+Each Blender timeline starts at one. The table shows the corresponding first and last master frames at {ep.fps} fps, counted from zero.
+
+| File | Master frames | Status | Action |
+|---|---|---|---|
+"""
+        + "\n".join(entries),
+    )
+    return files
+
+
+def stems(ep):
+    master = checked_master(ep)
+    metadata = master.with_suffix(".json")
+    receipt = read(metadata)
+    names = {"dialogue", "master", *levels_for(ep)}
+    files = {name + ".wav": master.with_name(name + ".wav") for name in names}
+    need(
+        {k: digest(v) for k, v in files.items()} == receipt["hashes"],
+        "The mix stems changed. Remix first.",
+    )
+    files.update(_credits(ep, True))
+    files["master.json"] = metadata
+    files["README.md"] = _notes(
+        ep,
+        f"""
+All WAV files are stereo at {ep.sr} Hz, starting at sample zero. The film has {ep.mix_samples:,} samples per channel. Align every stem at the start, leave the faders at unity and mute master.wav. Use master.wav alone to hear the approved mix.
+
+The dialogue is an original synthetic performance. The effects and music were created for this reconstruction. See the sound credits for the source of the sampled instruments.
+""",
+    )
+    return files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--episode", default="habakkuk")
+    parser.add_argument("--build-root", type=Path)
+    parser.add_argument("--variant")
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--motion", metavar="SHOT")
+    selection.add_argument("--stems", action="store_true")
+    selection.add_argument("--native", action="store_true")
+    selection.add_argument("--check", type=Path)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    if args.check:
+        print(f"Read and verified {len(inspect_archive(args.check))} files")
+        return
+    need(args.out, "Set --out to a new ZIP path")
+    ep = Episode(args.episode, args.variant, args.build_root)
+    payload = motion(ep, args.motion) if args.motion else native(ep) if args.native else stems(ep)
+    path = publish(args.out, payload)
+    print(f"{digest(path)}  {path.name}  {path.stat().st_size:,} bytes")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, BadZipFile, RuntimeError) as exc:
+        sys.exit(f"Pika · {exc}")

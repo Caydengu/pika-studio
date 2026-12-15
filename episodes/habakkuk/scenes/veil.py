@@ -95,6 +95,7 @@ class Sheet:
         mesh.polygons.foreach_set("loop_start", np.arange(0, loops.size, 4, dtype=np.int32))
         mesh.attributes.new("curl", "FLOAT_VECTOR", "POINT")
         mesh.attributes.new("mass", "FLOAT", "POINT")
+        self.obj = ob
         self.mesh = mesh
         self.first = True
         self.x = np.linspace(0.0, 1.0, nx)[None, None, :]
@@ -271,13 +272,118 @@ class Spume(Sheet):
         self.submit(xy, z, mass, q)
 
 
+class Runup(Sheet):
+    """Trace a winding crest up the actual stern, leaving quiet water between hits."""
+
+    def __init__(self, root, source, duration, wall, spray):
+        # Use the undisplaced top row for stationing. Read the irregular toe
+        # from the same columns, so cutbacks in the wall stay in register.
+        self.sea, self.surf, epoch = source.swell
+        vertices = np.empty((len(wall.data.vertices), 3), np.float32)
+        wall.data.vertices.foreach_get("co", vertices.ravel())
+        grid = vertices.reshape(-1, wall["curve_count"], 3)
+        rim = grid[-1, :, :2]
+        i = np.argmin(rim[:, 0] + abs(rim[:, 1] + 167))
+        j = np.argmin(-rim[:, 0] + abs(rim[:, 1] + 167))
+        ids = np.arange(i, j + len(rim) + 1) % len(rim)
+        arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rim[ids], axis=0), axis=1))]
+        n = round(arc[-1] / 0.32)
+        self.s = np.linspace(0, arc[-1], n)[:, None]
+        index = np.interp(self.s[:, 0], arc, np.arange(len(ids)))
+        row = np.argmin(abs(grid[:, :, 2].mean(axis=1) - 0.68))
+        toe = grid[row - 2 : row + 3, ids, :2].mean(axis=0)
+
+        def sample(path):
+            return np.stack([np.interp(index, np.arange(len(ids)), c) for c in path.T], axis=-1)
+
+        self.toe = sample(toe)
+        guide = sample(rim[ids])
+        tangent = np.gradient(guide, axis=0)
+        tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
+        self.normal = tangent[:, (1, 0)] * (1, -1)
+        # Gather a compact strip of spectral history once. The vertical
+        # velocity tests the rising face, with no dependence on playback order.
+        self.dt = 0.125
+        times = np.arange(-3.75, duration + 0.42, self.dt)
+        at = self.toe + 0.49 * self.normal
+        self.z = np.array([self.surf.probe(epoch + t, at) for t in times])
+        self.t0 = times[0]
+        up = np.gradient(self.z, self.dt, axis=0)
+        self.force = ramp((self.z - 0.09) / 0.52) * ramp((up - 0.13) / 0.90)
+        self.station = np.arange(n)[:, None]
+        super().__init__(root, "Wind | ice run-up", 1, 15, n, veil_material(spray, True))
+
+        # A sparse band of the sea mesh samples delayed return waves from
+        # its nearest point on the nominal rim. Freeze indices across the take.
+        x, y, _ = self.surf.xyz.T
+        self.rows = np.flatnonzero(
+            (abs(x) < 71) & (y < -142) & (y > -332) & ((abs(x) > 28) | (y < -284))
+        )
+        points = self.surf.xyz[self.rows, :2]
+        self.closest = (
+            np.concatenate(
+                [
+                    np.argmin(np.sum((block[:, None] - guide[None, ::3]) ** 2, axis=2), axis=1)
+                    for block in np.array_split(points, 16)
+                ]
+            )
+            * 3
+        )
+
+    def rebound(self, t):
+        # Art-directed low, spreading impulse. Stagger the return to leave
+        # some white water behind after a crest slides along the wall.
+        r = self.rows
+        k = self.closest
+        x, y = self.surf.xyz[r, :2].T
+        d = np.linalg.norm(self.surf.xyz[r, :2] - self.toe[k], axis=1)
+        eddy = np.sin(0.92 * x + 0.53 * y - t) + 0.72 * np.cos(1.68 * y - 1.1 * x - 2.51 * t)
+        age = np.maximum(d + 0.48 * eddy - 0.73, 0) / 4.65
+        when = (t - self.t0 - age) / self.dt
+        i = np.clip(when.astype(int), 0, len(self.z) - 2)
+        u = np.clip(when - i, 0, 1)
+        hit = self.force[i, k] * (1 - u) + self.force[i + 1, k] * u
+        decay = np.exp(-0.116 * d) * ramp((14 - d) / 4) * ramp((1 - abs(self.y[0, k, 0])) * 9)
+        crest = hit * decay * (1.0 + 0.23 * eddy)
+        co = self.surf.xyz.copy()
+        co[r, 2] += 0.79 * crest
+        foam = self.surf.foam.copy()
+        foam[r] = np.maximum(foam[r], np.minimum(1, crest * 2.36))
+        mesh = self.sea.data
+        mesh.attributes["position"].data.foreach_set("vector", co.ravel())
+        mesh.attributes["foam"].data.foreach_set("value", foam)
+        mesh.update()
+
+    def update(self, t):
+        self.rebound(t)
+        v, s = self.x[0], self.s
+        split = 0.54 * np.sin(s * 1.51 - 4.1 * t) + 0.46 * np.cos(s * 4.4 + 3.3 * t)
+        age = v * (1.06 + 0.13 * split)
+        when = (t - age - self.t0) / self.dt
+        i = np.clip(when.astype(int), 0, len(self.z) - 2)
+        u = np.clip(when - i, 0, 1)
+
+        def history(a):
+            return a[i, self.station] * (1 - u) + a[i + 1, self.station] * u
+
+        force = history(self.force)
+        speed = (3.3 + 2.74 * np.sqrt(force)) * (0.92 + 0.24 * split)
+        z = history(self.z) + 0.39 * force - 0.21 + (speed - 4.905 * age) * age
+        dist = 0.36 + (1.75 + 0.7 * split) * age
+        wind = age * age * (1.55 + 0.44 * split)
+        xy = self.toe[:, None] + self.normal[:, None] * dist[..., None] + WIND * wind[..., None]
+        mass = 0.42 * force * ramp((1 - v) / 0.88) * ramp(v / 0.09) * ramp((1 - abs(self.y[0])) * 9)
+        uvw = np.stack((z * 0.66, s + 0.71 * age, age + t * 0.54), axis=-1)
+        self.submit(xy, z, mass, uvw)
+
+
 def build(sea, *, density=0.86, spray=0.86, seed=61):
     """Add to the aerial establishing shot after lighting and ocean creation.
 
     Set density (sea smoke) or spray (crest flags) to zero to omit either.
     Use the same seed for every frame. Effects move in world coordinates,
     so an adjusted lens or camera path keeps the same wind. The return value
-    is an empty parenting the two meshes. Frame handlers require a live script.
+    is an empty parenting the atmospheric meshes. Frame handlers require a live script.
     """
     source = next(
         (h for h in bpy.app.handlers.frame_change_pre if hasattr(h, "swell") and h.swell[0] == sea),
@@ -297,9 +403,18 @@ def build(sea, *, density=0.86, spray=0.86, seed=61):
         if peaks:
             layers.append(Spume(root, peaks, spray, np.random.default_rng(seed)))
 
+        wall = bpy.data.objects.get("Visible frozen material • illustrative section")
+        if wall and wall.get("curve_count"):
+            runup = Runup(root, source, sc.frame_end / fps, wall, spray)
+            layers.append(runup)
+
+    surf.motion_meshes.extend(layer.obj for layer in layers)
+
     def update(scene, depsgraph=None):
         if source not in bpy.app.handlers.frame_change_pre:
             bpy.app.handlers.frame_change_pre.remove(update)
+            return
+        if surf.prop_sample(scene):
             return
         t = (scene.frame_current_final - 1) / fps
         for layer in layers:

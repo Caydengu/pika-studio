@@ -28,10 +28,18 @@ This option needs FFmpeg. It checks the movie hash, cut receipt checksum and cur
 - The top triangle marks the closest estimated word start from 125 ms before the cue up to, but excluding, 175 ms after. Ties go to the earlier word. The phrase shows nearby **spoken** tokens, which can include pronunciation spellings. A dash means no aligned start in range. A word already underway at the cue may still be shown. Words are selected by proximity. Verify their meaning before treating one as the intended anchor.
 - The lower triangle marks the beginning of the strongest Foley bin in that interval. Equal peaks use the earliest bin. A silent or subthreshold window has no marker. Negative offsets occur before the scheduled frame. A peak may be a tail, ambience or another effect.
 
-On the 1,308-frame Habakkuk edit, frame 99 carries both `ice_word` and `crest`. Frame 729 carries the `lake` cut and `roof` event. At frame 445 the first ice knock and the louder fracture are deliberately separated. Listen for the consonant in “cracks” and watch for the first visible split. Moving the largest peak onto the frame would change the design.
+On the 1,368-frame Habakkuk edit, frame 99 carries both `ice_word` and `crest`. Frame 737 carries the `lake` cut and `roof` event. At frame 445 the first ice knock and the louder fracture are deliberately separated. Listen for the consonant in “cracks” and watch for the first visible split. Moving the largest peak onto the frame would change the design.
 
 ## Trust and limits
 
 The report requires a reviewed English take, dry timings, pause edits, current house master and receipt, matching stereo `foley.wav`, and the conformed `voice.flac` and `voice.words.json`. It rebuilds the voice and word clock in temporary storage and compares them to the active files. It checks source and mix inputs before and after analysis. It never changes the active mix. If the take has changed, review the transcript and timing before mixing again.
 
 The hashes at the end describe one snapshot. A failed retry leaves any earlier report in place. Check the command result and regenerate after changes. The plots measure pre-encode audio. They cannot establish first visible action, speech intelligibility, or what survived AAC encoding. Watch and listen to the full cut and run the separate [delivery checks](DELIVERY.md).
+
+The 57-second edit has 29 named events and 14 internal picture cuts. Several share a timestamp. The report preserves the 43 labels across 28 unique moments. For any new edit, derive these from `python -m studio events`.
+
+## Shape the spoken line
+
+`level_rides.dialogue` uses the same timing as the other stems. Each point gives an event or zero, a signed offset in seconds and a gain in dB. The mixer interpolates in dB, holds the first and last values beyond the curve, and sends the adjusted dialogue to the music ducking circuit. Restore zero at the end of a local correction. For instance, the pilot eases the attack of “Project” and returns to unity as the next clause begins.
+
+A ride does not change the transcript, word alignment or edit clock. A breath edit only affects space between words. Rebuild the mix and listen in context whenever either changes.

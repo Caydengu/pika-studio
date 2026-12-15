@@ -89,13 +89,32 @@ def _texture_path(path):
     return "//textures/" + name
 
 
+def _browsers():
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "FILE_BROWSER" and space.params:
+                    yield space.params
+
+
 def _paths():
-    """The inner packed entry can retain the import path after filepath_raw changes."""
+    """Clear old names in fixed-size Blender fields before writing shorter ones.
+
+    A short assignment alone leaves bytes after the string terminator, including
+    the factory Shading workspace's home directory and texture source folders.
+    """
+    for params in _browsers():
+        params.directory = b"/" * 768
+        params.directory = b"//"
     for image in _file_images():
         _check(image.packed_files, f"Pack before delivery: {image.name}")
+        local = _texture_path(image.filepath)
         for part in image.packed_files:
-            part.filepath = _texture_path(part.filepath or image.filepath)
-        image.filepath_raw = _texture_path(image.filepath)
+            inner = _texture_path(part.filepath or image.filepath)
+            part.filepath = "/" * 1023
+            part.filepath = inner
+        image.filepath_raw = "/" * 1023
+        image.filepath_raw = local
 
 
 def _clock(sc):
@@ -231,6 +250,7 @@ def _verify_structure(sc):
     )
     _check(not any(t.use_module for t in bpy.data.texts), "Text registered for execution")
     _check(not bpy.data.libraries, "External library link")
+    _check(all(p.directory == b"//" for p in _browsers()), "Absolute file browser start directory")
     _check(_relative(sc.render.filepath), "Output must be relative to the blend")
     for path in bpy.utils.blend_paths(packed=True):
         _check(not path or _relative(path), "Nonportable datablock path")

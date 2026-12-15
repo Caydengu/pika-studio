@@ -252,6 +252,7 @@ def render(sr, n, at):
     skin(cooling + 2.66, 41, 0.28)
 
     # Two increasingly close bass changes. Leave the verdict exposed.
+    wire(at["summer"] + 0.135, 64, 0.168, 1.744, 0.128)
     keel(ledger, 35, 0.362, 1.38)
     skin(ledger, 37, 0.087)
     air(ledger - 0.4, [50, 57, 61], 0.128, 2.55, 0.42)

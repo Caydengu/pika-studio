@@ -4,7 +4,7 @@ from json import JSONDecodeError
 from pathlib import Path
 import re
 
-from . import titles
+from . import titles, look
 from .style import role_hashes
 from .graphics import track
 from .project import ROOT, digest, fingerprint, need, read, write
@@ -61,7 +61,7 @@ def audio_input(ep, silent=False, external=None):
 
 def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
     captions, graphics = LAYERS[mode]
-    engine = ["finish.py", "provenance.py", "project.py", "renderer.py"]
+    engine = ["finish.py", "look.py", "provenance.py", "project.py", "renderer.py"]
     if captions or graphics:
         engine.extend(["titles.py", "graphics.py", "style.py"])
     if captions:
@@ -85,6 +85,7 @@ def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
         edit_sha256=fingerprint(ep.data),
         claims_sha256=digest(ep.home / "source/claims.json"),
         style=role_hashes(captions, graphics),
+        plate_look=look.for_timeline(ep),
         episode_file_sha256=digest(ep.home / "episode.json"),
         fps=ep.fps,
         sample_rate=ep.sr,

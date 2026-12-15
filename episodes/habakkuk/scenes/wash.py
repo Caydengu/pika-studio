@@ -14,6 +14,10 @@ def ship_wakes(sea, ships):
         h for h in bpy.app.handlers.frame_change_pre if hasattr(h, "swell") and h.swell[0] == sea
     )
     _, surface, t0 = source.swell
+    # Keep the close convoy treatment intact. The high aerial view resolves
+    # much more of the ageing wake, for which a symmetric envelope reads as
+    # a straight stripe even through the scud.
+    aerial = bpy.context.scene.name == "flight"
     vessels = []
     for ship in ships:
         data = ship.animation_data.action.fcurves
@@ -68,10 +72,29 @@ def ship_wakes(sea, ships):
             high = 0.65 * shoulders - 0.14 * far
             heights[rows] += high * scale
             stern = np.maximum(0.0, behind)
-            v = np.exp(-np.square((x + jitter) / (5.95 + stern * 0.031)))
-            lace = np.exp(-np.square((x - 4.6 - stern * 0.061 + jitter) / (4.37 + stern * 0.019)))
+            radius = 5.95 + stern * 0.031
+            mixed = foam_edge = x
             wash = np.clip((behind + 11.0) / 14.0, 0.0, 1.0) * np.clip(
                 (352.0 - behind) / 213.0, 0.0, 1.0
+            )
+            if aerial:
+                # Advect spent bubbles across the track. Disturbances in
+                # water coordinates persist as the ships travel overhead.
+                old = np.clip((stern - 9.0) / 98.0, 0, 1)
+                old = old * old * (3.0 - 2.0 * old)
+                u = points[rows, 0] - 0.79 * s
+                w = points[rows, 1] - 0.46 * s
+                roll = np.sin(w * 0.105 + u * 0.042 + 0.52 * np.sin(0.35 * w))
+                drift = 0.032 * stern + 3.46 * roll + 1.7 * np.cos(w * 0.22 - u * 0.105)
+                slip = xp * a + yp * b - old * drift
+                eddy = np.sin(0.32 * u + 0.19 * w) + 0.63 * np.cos(0.234 * w - 0.56 * u)
+                mixed = np.abs(slip + old * (1.52 * eddy + 1.16 * heights[rows]))
+                radius += old * (2.75 + 1.82 * roll + 1.43 * eddy)
+                foam_edge = np.abs(slip - old * (0.85 * eddy + 1.13 * roll))
+                wash *= np.clip(1 - old * (0.16 + 0.17 * eddy + 0.105 * roll), 0.43, 1.14)
+            v = np.exp(-np.square((mixed + jitter) / radius))
+            lace = np.exp(
+                -np.square((foam_edge - 4.6 - stern * 0.061 + jitter) / (4.37 + stern * 0.019))
             )
             strength = np.maximum(shoulders * 0.79, (v * 0.84 + lace * 0.43) * wash)
             foam[rows] = np.maximum(foam[rows], strength)

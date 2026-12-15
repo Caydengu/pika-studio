@@ -151,6 +151,8 @@ def render(sr, n, at):
     strings(
         cooling - 0.64, 5.12, [("cello", 43, 0.33), ("viola", 57, 0.24), ("viola", 62, 0.18)], 1.25, 1.17
     )
+    # A high, open fourth connects summer light to the cue under the model.
+    strings(at["summer"] - 0.18, 2.64, [("viola", 62, 0.13), ("violin", 67, 0.124)], 0.63, 0.98)
     strings(ledger - 0.44, 2.14, [("cello", 45, 0.36), ("viola", 61, 0.19)], 0.67, 0.89)
     strings(
         aircraft - 0.9, 4.0, [("cello", 46, 0.52), ("viola", 62, 0.36), ("violin", 69, 0.33)], 1.05, 0.95

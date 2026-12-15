@@ -40,3 +40,32 @@ For double dimensions, render at 200%, cut with `--scale 200 --native` and add `
 Each new cut invalidates its previous default checks report. Verification clears that report before retrying. Treat exported copies as snapshots. Compare the movie and cut receipt SHA-256 values with the report and rerun the release check after changing sources. If the mix is stale, rerun `mix`. If a shot recipe changed, render the affected shots before cutting again. Never patch a receipt to fit a new edit.
 
 The hashes detect local changes. Anyone able to replace the files can also regenerate the receipts. The checks cannot establish authorship, prove the origin of a supplied PNG or substitute for listening and watching. Review the exact encoded file at phone size, inspect flagged frames and confirm the claims and source rights before publication.
+
+## Pack the edit sources
+
+Each package stands on its own. Create the [recorded motion](MESH_BAKE.md) for all five ocean shots before packaging them. The remaining scenes use Blender’s native animation. The following commands use the pilot's default episode. Start with new archive names on each pass.
+
+```sh
+python -m studio render --blend --scale 200 --device cpu --frames none \
+  --shots gap,ice,pulp,match,lake,pipes,summer,cost,lake_end,wreck
+
+mkdir -p build/delivery
+python -m studio.archive --native --out build/delivery/Habakkuk-native.zip
+python -m studio.archive --stems --out build/delivery/Habakkuk-stems.zip
+for shot in threshold island convoy long flight
+do
+  python -m studio.archive --motion "$shot" --out "build/delivery/Habakkuk-$shot.zip"
+done
+```
+
+The packager checks current inputs and receipts, writes only the selected payload, adds credits, a readme and an inner checksum list, then reopens every member before making the ZIP visible. The printed digest covers the entire ZIP. Record it separately. Keep enough free space for both the bake directory and the archive. The longest shots can exceed a host’s single-file size limit.
+
+After a transfer, verify the archive’s external digest against the release record. Then check the inner list without extracting it.
+
+```sh
+python -m studio.archive --check build/delivery/Habakkuk-convoy.zip
+```
+
+Extract each scene package to a separate directory. Keep each motion cache next to its Blender file. Open with automatic script execution disabled. Check the first, middle and last frames after moving the directory. The source and cache manifests provide a way to diagnose differences after moving between machines. A second copy of a complete folder with the same checksums still needs to be opened to check playback on its destination device.
+
+All audio files start on the first sample. Use the master on its own or sum the stems at unity. Keep the SRT available for the graphics-only version. The captioned version already contains the words.

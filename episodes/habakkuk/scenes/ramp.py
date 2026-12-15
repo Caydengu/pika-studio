@@ -37,7 +37,7 @@ def deck_shader():
     trough = field(0.22, 0.049, 2)
     # A shallow wet film over most of the aggregate. Still water collects
     # selectively in linear hollows and around sunken edges of old panels.
-    low = g.add(g.mul(trough, 0.39), g.mul(swath, 0.36))
+    low = g.add(g.mul(trough, 0.39), g.mul(swath, 0.355))
     low = g.add(low, g.add(g.mul(rub, 0.14), g.mul(grain, 0.11)))
     low = g.add(low, g.add(g.mul(fringe, 0.025), g.mul(g.sub(repair, 0.5), 0.032)))
 
@@ -50,8 +50,8 @@ def deck_shader():
     front = hollow(23.24, -226.7, 1.23, 3.88)
     dip = g.mx(g.mul(back, 0.17), g.mul(front, 0.135))
     low = g.add(low, g.mul(dip, g.range(field(1.8, 1.07), 0.28, 0.72, 0.36, 1.18)))
-    wet = g.range(low, 0.395, 0.61)
-    pool = g.range(low, 0.563, 0.607)
+    wet = g.range(low, 0.392, 0.649)
+    pool = g.range(low, 0.562, 0.622)
     uv = g.vec("MULTIPLY", pos, (0.097, 0.097, 0.097))
     gravel = g.image("asphalt_02_diff_2k.jpg", uv)
     rough = g.image("asphalt_02_rough_2k.jpg", uv, True)
@@ -65,7 +65,7 @@ def deck_shader():
     # Rubber polished into the surface. Uneven runs, occasional oblique scuffs.
     runs = g.range(g.ab(g.sub(X, 4.3)), 0.7, 7.2, 1, 0)
     rubs = g.mul(g.range(rub, 0.48, 0.69), g.range(swath, 0.28, 0.63))
-    tracks = g.mul(g.add(g.mul(runs, 0.58), 0.21), rubs)
+    tracks = g.mul(g.add(g.mul(runs, 0.474), 0.17), rubs)
     cross = g.combine(g.add(x, g.mul(y, 0.26)), y)
     scuff = g.noise(g.vec("MULTIPLY", cross, (5.1, 0.19, 1)), 1, 2)
     tracks = g.mx(tracks, g.mul(g.range(scuff, 0.572, 0.736), g.range(swath, 0.43, 0.66)))
@@ -79,7 +79,7 @@ def deck_shader():
     fade = g.mul(g.range(x, 16, 21), g.range(y, -222, -225))
     sweep = g.mul(g.range(wheel, 0.028, 0.139, 1, 0), fade)
     sweep = g.mul(sweep, g.range(grain, 0.21, 0.68, 0.04, 0.93))
-    tracks = g.mx(tracks, sweep)
+    tracks = g.mx(g.mul(tracks, 0.74), sweep)
     base = g.mix(base, (0.008, 0.011, 0.014), tracks)
     base = g.mix(base, (0.010, 0.012, 0.015), g.add(g.mul(seams, 0.72), g.mul(fringe, 0.18)))
 
@@ -110,7 +110,7 @@ def deck_shader():
 
     film = g.add(g.mul(wet, 0.36), g.mul(pool, 0.64))
     film = g.mul(film, g.sub(1, snow))
-    finish = g.range(film, 0, 1, 0.441, 0.135)
+    finish = g.range(film, 0, 1, 0.441, 0.179)
     finish = g.add(finish, g.mul(rough, 0.115))
     finish = g.add(finish, g.mul(g.sub(repair, 0.5), 0.056))
     texture = g.add(g.mul(g.sub(grain, 0.5), 0.36), g.mul(g.sub(rub, 0.5), 0.13))

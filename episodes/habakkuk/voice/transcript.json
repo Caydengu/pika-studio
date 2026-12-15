@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "narration_sha256": "8b876b935805ba8dcc2bb2a6cec4b01212b5f8896b0b3c1227f94b4e698eeaa8",
-  "profile_sha256": "ba2c7f171295e267572bf4dd70506f9b3ee3042c5b75e1ff8ff165b345053ba6",
-  "metadata_sha256": "eee0b62c15eb0abe4d93c97ccbdf9b4e2aeae1c5b3fb3bd9867fed0ba25149e7",
-  "audio_sha256": "0f6236ce829e542bcefa85b5a02f2bb8acfe7ae13e92496bdffa7044a1efb795",
-  "timings_sha256": "3267539d27d9ee5b759b83746156d62aa4ea25c258ef888b6a16c5a4789102cc",
+  "narration_sha256": "117161968d7f8776fbd75cb93fc485d96e41d3e7576f37c9d8494f8ed71887ef",
+  "profile_sha256": "428678b8d0fd98f0a53abe1c9484ae082dc26226554202f9cb11c8f20b81b1c0",
+  "metadata_sha256": "2d155629a05947a688a3d5360e740cf6d56151604b22910edfd946184bbf7a50",
+  "audio_sha256": "9ac6a411f24d4819e802b65ad25367a3689e4cd4e6ecc5d0a6a4fda14abd5a56",
+  "timings_sha256": "41e52464f1eed1940615a8d76b5b299f799cb741d171438924917cb969401c00",
   "sample_rate": 24000,
-  "frames": 1397760,
-  "tokens": 130
+  "frames": 1393920,
+  "tokens": 137
 }

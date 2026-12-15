@@ -15,18 +15,18 @@ def base():
 
 
 def test_all_cards_and_links(base):
-    assert (len(base["lines"]), len(base["cards"]), len(base["shots"])) == (12, 36, 14)
+    assert (len(base["lines"]), len(base["cards"]), len(base["shots"])) == (12, 36, 15)
     review = base["review"]
     assert set(base["cards"]) == {n for entry in review.values() for n in entry["cards"]}
     assert set(base["shots"]) == {s for entry in review.values() for s in entry["shots"]}
-    assert review["stacey"] == dict(
-        claims=["comparison"], lines=["bill"], cards=["28", "29"], shots=["cost"]
-    )
+    assert review["stacey"] == dict(claims=["comparison"], lines=["bill"], cards=["29"], shots=["cost"])
     assert review["divers"]["shots"] == ["lake_end", "wreck"]
     assert review["nrc"]["lines"] == []
-    assert base["cards"]["6"]["shots"] == ["convoy", "gap"]
-    assert base["cards"]["24"]["shots"] == ["lake"]
+    assert base["cards"]["5"]["shots"] == ["convoy", "gap"]
+    assert base["cards"]["23"]["shots"] == ["lake"]
     assert base["cards"]["25"]["shots"] == ["pipes"]
+    assert base["cards"]["28"]["shots"] == ["summer"]
+    assert "summer" in review["mcevoy"]["claims"]
 
 
 def test_split_card_can_cross_lines_or_repeat_words():
@@ -50,7 +50,7 @@ def test_edition_change_and_reading_copy(base):
     assert delta["perutz"]["after"]["shots"][:2] == ["establish", "flyover"]
     assert set(delta) == {"perutz", "museum"}
     page = markdown(base, "stacey")
-    assert "steel ship" in page and "Cards 28, 29" in page and "### ref-stacey" in page
+    assert "steel ship" in page and "Cards 29" in page and "### ref-stacey" in page
     assert "Britain once planned" not in page
     assert all(f"### ref-{k}" in page for k in ("mcevoy", "stacey"))
     assert "Background reading only" in markdown(base, "nrc")

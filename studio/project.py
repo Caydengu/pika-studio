@@ -41,6 +41,58 @@ def need(condition, message):
         raise ValueError(message)
 
 
+SHOT_KINDS = {"illustration", "proposal", "reconstruction", "archive"}
+
+
+def label_schedule(ep):
+    """Collect consecutive shots into a single held context cue."""
+    cues = []
+    source = ep.data.get("editorial_labels", [])
+    need(isinstance(source, list), "Editorial labels must be a list")
+    for segment in source:
+        need(
+            isinstance(segment, dict) and set(segment) == {"first", "stop", "text"},
+            "Use first/stop/text for an editorial label",
+        )
+        a, b = (
+            ep.data.get("events", {}).get(anchor, anchor)
+            for anchor in (segment["first"], segment["stop"])
+        )
+        txt = segment["text"]
+        need(
+            isinstance(txt, str) and txt.strip() == txt and txt and len(txt.splitlines()) == 1,
+            "Keep a short label on one line",
+        )
+        need(
+            type(a) is int and type(b) is int and 0 <= a < b <= ep.total and b - a >= ep.fps,
+            "Label needs a full second on the clock",
+        )
+        need(not cues or a >= cues[-1][1], "Order the labels and leave only one on screen")
+        cues.append((a, b, txt))
+    # Optional editorial policy for a film mixing images of different status.
+    # Keep a single disclosure through adjoining views. A rule requires the
+    # cue to *start* on the transition, allowing an early fade before artwork.
+    rules = ep.data.get("context_rules", {})
+    need(isinstance(rules, dict) and rules.keys() <= SHOT_KINDS, "Unknown kind in context rules")
+    need(
+        all(isinstance(text, str) and text.strip() == text and text for text in rules.values()),
+        "Use nonempty text for each context rule",
+    )
+    need(len(set(rules.values())) == len(rules), "Give each image status its own label")
+    if rules:
+        by_start = {a: txt for a, _, txt in cues}
+        previous = None
+        for shot in ep.shots:
+            title = rules.get(shot.kind)
+            if title and shot.kind != previous:
+                need(by_start.get(shot.start) == title, f"Open {shot.id} with {title!r}")
+            for a, b, text in cues:
+                if text in rules.values() and max(shot.start, a) < min(shot.end, b):
+                    need(text == title, f"Wrong label {text!r} over {shot.id}")
+            previous = shot.kind
+    return cues
+
+
 def executable(name):
     cmd = os.environ.get(name.upper(), name)
     abspath = shutil.which(cmd)
@@ -142,7 +194,7 @@ class Episode:
                 f"Gap, overlap or non-integer frame at {shot.id}",
             )
             need(
-                shot.purpose and shot.kind in {"illustration", "proposal", "reconstruction", "archive"},
+                shot.purpose and shot.kind in SHOT_KINDS,
                 f"Missing visual status at {shot.id}",
             )
             need(type(shot.samples) is int and shot.samples > 0, "Invalid sample budget")
@@ -187,6 +239,7 @@ class Episode:
                         f"Source needs URL and locator {ref}",
                     )
         need(used, "Provide a script")
+        label_schedule(self)
 
     def select(self, selected="all"):
         if selected == "all":

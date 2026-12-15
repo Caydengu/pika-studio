@@ -46,3 +46,11 @@ PY
 | pykrete | [433,471) | `long` [456,471), 15 frames on the proposed runway |
 
 Retime or rebreak the card, or move the cut, then check reading speed and voice sync again. The guard checks shot IDs and timing. A reviewer still needs to verify the pictures and the claim.
+
+## Mark the first image of a reconstruction
+
+The pilot’s `episode.json` includes two independent fields. `editorial_labels` sets what appears and for how long. The optional `context_rules` maps an image kind to the exact words the viewer needs to see when that kind first appears. For example, `{"proposal":"Proposed design","reconstruction":"Reconstruction"}` makes the first lake image carry “Reconstruction”. The same rule applies after a different kind of picture interrupts the sequence.
+
+The label begins at the cut and remains for at least one second. Hold it across adjacent views of the same kind or let it clear early for a graphic. The proposed runway in the pilot loses its label as the gold line starts drawing. A label covered by a rule cannot spill onto a different kind of image. Ungoverned labels such as a place name can still have their own timing.
+
+These rules validate editorial intent. Watch the actual encoded frame on a phone to judge attention, legibility and platform controls. The clean export omits every label and belongs in an editor, where the context can be restored.

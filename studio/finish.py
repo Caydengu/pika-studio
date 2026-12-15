@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from . import look
 from .graphics import labels, stroke, track
 from .provenance import audio_input, check_stages, cut_inputs, default_movie, publish
 from .project import executable, need
@@ -73,6 +74,8 @@ def cut(
         audio = audio_input(ep, silent, external_mix)
         return cut_inputs(ep, shots, mode, scale, samples, native, crf, audio)
 
+    settings = look.for_timeline(ep)
+    choices = {n: settings[s.id] for s in shots for n in range(s.start, s.end)}
     inputs = inputs_now()
     paths = sequence(ep, scale, samples, shots)
     start, end = shots[0].start, shots[-1].end
@@ -175,6 +178,7 @@ def cut(
                         frame = cv2.cvtColor(np.asarray(src.convert("RGB")), cv2.COLOR_RGB2BGR)
                     if frame.shape[1::-1] != size:
                         frame = cv2.resize(frame, size, interpolation=cv2.INTER_AREA)
+                    frame = look.process(frame, n, choices[n])
                     if n in marks:
                         stroke(frame, *marks[n], caption=slot.get(n))
                     if inputs["graphics"]:

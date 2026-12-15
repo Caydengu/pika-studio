@@ -148,11 +148,11 @@ def test_stale_inputs_fail_without_publishing(ep, case):
 
 def test_real_moment_counts():
     base = sync.events.moments(Episode("habakkuk"))
-    assert len(base) == 24
-    assert sum(len(v["events"]) + int(v["cut"] is not None) for v in base.values()) == 38
+    assert len(base) == 28
+    assert sum(len(v["events"]) + int(v["cut"] is not None) for v in base.values()) == 43
     assert base[99] == dict(cut=None, events=["ice_word", "crest"])
     assert base[121] == dict(cut="convoy", events=["convoy"])
-    assert base[729] == dict(cut="lake", events=["roof"])
+    assert base[737] == dict(cut="lake", events=["roof"])
 
 
 def test_fresh_excerpts_and_bad_cut(ep, tmp_path):

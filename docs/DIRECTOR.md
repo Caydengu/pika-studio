@@ -19,7 +19,7 @@ For Habakkuk, ask **what actually floated?** A runway seen beside an aircraft an
 - Establish why a runway at sea seemed useful, then show how little of the proposal reached the water.
 - Feel air moving past metal before the eye can measure the deck.
 - Hold a leading corner through a cut from runway to roof. Let the distant mountains and smaller waves change the sense of scale.
-- Keep the 54.5-second vertical edit at 1080 × 1920, 24 fps and 48 kHz. Preserve the locked read and source notes. Test at half resolution before authorizing a full render.
+- Keep the 57-second vertical edit at 1080 × 1920, 24 fps and 48 kHz. Preserve the locked read and source notes. Test at half resolution before authorizing a full render.
 - Ask what was built. An answer that puts an operational ice carrier in the Atlantic sends the cut back to the edit.
 
 The open choice is whether the first five seconds work better close to the plane or far enough away to see the runway immediately.
@@ -77,7 +77,7 @@ python -m studio --build-root build/audition01 cut --shots ice,pulp --scale 50 -
 
 **First comparison** · Global frames 465 and 466 are `ice` local 58 and `pulp` local 1. The pose should persist as the visible interior changes. In the 176-frame excerpt, this edit is at **2.417 seconds**. Add 408 to a zero-based excerpt frame to locate it in the film.
 
-**Second comparison** · At frames 684 and 685, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `long,match,lake` sequence and listen for the change from open ocean to enclosed water. In that excerpt the roof arrives at **4.208 seconds** and the water-level shot starts at **6.042 seconds**.
+**Second comparison** · At frames 697 and 698, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `long,match,lake` sequence and listen for the change from open ocean to enclosed water. In that excerpt the roof arrives at **4.208 seconds** and the water-level shot starts at **6.042 seconds**.
 
 ## 7 · Give picture and sound the same clock
 
@@ -90,15 +90,16 @@ Global frames start at zero. Blender starts at one for each shot. Ends are exclu
 | ice_break | 445 | ice 38 | 18.5417 | 890,000 |
 | pulp_reveal | 466 | pulp 1 | 19.4167 | 932,000 |
 | runway | 584 | long 1 | 24.3333 | 1,168,000 |
-| roof_top | 685 | match 1 | 28.5417 | 1,370,000 |
-| roof | 729 | lake 1 | 30.3750 | 1,458,000 |
-| cooling | 835 | pipes 1 | 34.7917 | 1,670,000 |
-| ledger | 944 | cost 1 | 39.3333 | 1,888,000 |
-| aircraft | 1030 | flight 1 | 42.9167 | 2,060,000 |
-| lake_return | 1128 | lake_end 1 | 47 | 2,256,000 |
-| dive | 1190 | wreck 1 | 49.5833 | 2,380,000 |
+| roof_top | 698 | match 1 | 29.0833 | 1,396,000 |
+| roof | 737 | lake 1 | 30.7083 | 1,474,000 |
+| cooling | 850 | pipes 1 | 35.4167 | 1,700,000 |
+| summer | 978 | summer 1 | 40.7500 | 1,956,000 |
+| ledger | 1030 | cost 1 | 42.9167 | 2,060,000 |
+| aircraft | 1082 | flight 1 | 45.0833 | 2,164,000 |
+| lake_return | 1188 | lake_end 1 | 49.5000 | 2,376,000 |
+| dive | 1253 | wreck 1 | 52.2083 | 2,506,000 |
 
-These are editorial targets. A lap that starts 0.1 s before the aerial roof reveal begins at sample 1,365,200. Keep that offset if it helps the viewer anticipate the new space. The 54.5-second programme ends just before sample 2,616,000. Run `python -m studio events` after any recut and review [voice and Foley together](SYNC.md).
+These are editorial targets. A lap that starts 0.1 s before the aerial roof reveal begins at sample 1,391,200. Keep that offset if it helps the viewer anticipate the new space. The 57-second programme ends just before sample 2,736,000. Run `python -m studio events` after any recut and review [voice and Foley together](SYNC.md).
 
 ## 8 · Review, repair and hand off
 

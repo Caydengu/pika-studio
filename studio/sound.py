@@ -45,7 +45,10 @@ def envelope(voice, sr):
 def rides_for(ep):
     """Gain curves use [event, signed offset in seconds, dB]. Zero names frame 0."""
     rides = ep.data.get("level_rides", {})
-    need(isinstance(rides, dict) and set(rides).issubset(levels_for(ep)), "Unknown track in level rides")
+    need(
+        isinstance(rides, dict) and set(rides).issubset(set(levels_for(ep)) | {"dialogue"}),
+        "Unknown track in level rides",
+    )
     result = {}
     for stem, rows in rides.items():
         need(isinstance(rows, list) and rows, f"Missing level rides for {stem}")
@@ -191,6 +194,8 @@ def mix(ep):
     level = meter.integrated_loudness(dry)
     need(np.isfinite(level), "No measurable dialogue")
     dry *= gain(-18.5 - level)
+    # Ride the spoken stem after levelling, before keying the other stems.
+    dry *= gain(fader(ep.mix_samples, before["level_rides"].get("dialogue")))
     bus = np.column_stack((dry, dry))
     duck = envelope(dry, sr)
     levels = levels_for(ep)

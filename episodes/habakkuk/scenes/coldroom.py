@@ -299,8 +299,8 @@ def site(mats):
             y = -0.979 - 0.352 * (xx - 0.061) + t
             z = 0.183 - 0.013 * (xx - 0.061) + 0.078 * t
             size = 0.001 + 0.008 * r.random() ** 2
-            frost.shard(V((xx, y, z)), size, r.choice((0, 1, 1, 2)))
-    frost.finish("Snow caught on the boards", mats)
+            frost.chip(V((xx, y, z)), size, r.choice((0, 1, 1, 2)))
+    frost.finish("Snow caught on the boards", mats, True)
     # Darkened heads at the shadowed joins in the old staging.
     for x in (-1.215, -0.671, -0.302, 0.206, 0.697):
         for z in (1.162, 1.254, 1.661):
@@ -856,6 +856,42 @@ class Scatter:
             self.f.extend([(k + i, k + j, k + n + 1), (k + j, k + i, k + n)])
             self.ids.extend((kind, kind))
 
+    def chip(self, c, size, kind):
+        # Truncated fracture faces. The pair of uneven shoulders catches
+        # light where an exposed edge has started to melt.
+        r = self.r
+        if size < 0.003:
+            self.shard(c, size, kind)
+            return
+        n = r.randint(5, 8)
+        rot = Euler((r.uniform(-0.7, 0.7), r.uniform(-0.95, 0.95), r.random() * TAU)).to_matrix()
+        width = r.uniform(0.43, 0.93)
+        depth = r.uniform(0.32, 0.74)
+        taper = r.uniform(-0.33, 0.33)
+        k = len(self.v)
+        for i in range(n):
+            a = (i + r.uniform(-0.24, 0.24)) * TAU / n
+            radius = r.uniform(0.76, 1.19)
+            x, y = radius * cos(a), radius * sin(a) * width
+            z = 1 + taper * x
+            for h, scale in [(-1, 0.63), (-0.46, 0.99), (0.6, 0.94), (1, 0.69)]:
+                u = scale * r.uniform(0.8, 1.13)
+                v = depth * z * (h + r.uniform(-0.14, 0.14))
+                self.v.append(c + rot @ V((size * x * u, size * y * u, size * v)))
+            j = k + i * 4
+            b = k + ((i + 1) % n) * 4
+            self.f.extend((j + h, b + h, b + h + 1, j + h + 1) for h in range(3))
+        self.f.append(tuple(k + i * 4 for i in reversed(range(n))))
+        self.f.append(tuple(k + i * 4 + 3 for i in range(n)))
+        # Large chalky clumps are a clouded core carrying much finer frost.
+        snow = kind == 0
+        self.ids.extend([2 if snow else kind] * (3 * n + 2))
+        if snow:
+            for _ in range(r.randint(8, 18)):
+                j = k + 4 * r.randrange(n)
+                p = self.v[j + 2].lerp(self.v[j + 3], r.random())
+                self.shard(p, r.uniform(0.00043, 0.00221), r.choice((0, 0, 1, 2)))
+
     def dew(self, c, norm, size, rise=1, N=7):
         u = norm.cross(V((0, 0.1, 1))).normalized()
         w = norm.cross(u)
@@ -920,6 +956,35 @@ def hoar(points, mats):
     wet.feed(wet.bs, "Transmission Weight", 0.906)
     wet.feed(wet.bs, "IOR", 1.333)
     beads.finish("Dew on metal", wet.finish(), True)
+
+
+def chip_ice(frost):
+    g = Surface("Sawn ice • cloudy fracture" if frost else "Sawn ice • clear fracture")
+    pitting = g.noise(g.p, 310, 2, 0.59, 0.11)
+    cloud = g.noise(g.p, 91, 3, 0.62, 0.22)
+    fog = g.ramp(cloud, 0.36, 0.72, 0.21, 0.90) if frost else g.ramp(cloud, 0.52, 0.74, 0, 0.46)
+    g.feed(g.bs, "Base Color", g.mix((0.891, 0.969, 0.991), (0.731, 0.871, 0.903), fog))
+    g.feed(g.bs, "Transmission Weight", g.ramp(fog, 0, 1, 0.987, 0.18))
+    g.feed(g.bs, "Roughness", g.ramp(fog, 0, 1, 0.054, 0.38))
+    g.feed(g.bs, "IOR", 1.309)
+    # Keep a flat core to each face as the edges catch the skylight.
+    g.feed(g.bs, "Coat Weight", g.ramp(fog, 0, 1, 0.84, 0.19))
+    g.feed(g.bs, "Coat IOR", 1.333)
+    g.feed(g.bs, "Coat Roughness", 0.061)
+    normal = g.mix(g.geo.outputs["True Normal"], g.geo.outputs["Normal"], 0.37)
+    g.feed(g.bs, "Coat Normal", normal)
+    bump = g.bump(pitting, 0.00046, 0.38)
+    g.feed(bump, "Normal", normal)
+    # Let sky through a shallow bed of slivers on shadow rays. The camera
+    # and reflections still see both sides of the refractive surface.
+    shadow = g.node("BsdfTransparent")
+    g.feed(shadow, "Color", g.mix((0.716, 0.813, 0.857), (0.166, 0.241, 0.276), fog))
+    mix = g.node("MixShader")
+    g.feed(mix, 0, g.node("LightPath").outputs["Is Shadow Ray"])
+    g.feed(mix, 1, g.bs.outputs[0])
+    g.feed(mix, 2, shadow.outputs[0])
+    g.feed(g.out, "Surface", mix.outputs[0])
+    return g.finish()
 
 
 def pack(mats):
@@ -1002,11 +1067,11 @@ def pack(mats):
         z = height(x, y)
         rad = 0.00198 + 0.0073 * r.random() ** 2.7
         if r.random() < 0.027:
-            rad *= 1.846
+            rad *= 2.22
         spot = noise.noise(V((x * 19, y * 23, 1.14)))
         if spot + 0.29 * r.random() < 0.01:
             continue
-        spill.shard(V((x, y, z - 0.168 * rad)), rad, r.choice((0, 1, 1, 1, 2, 2, 2)))
+        spill.chip(V((x, y, z - 0.168 * rad)), rad, r.choice((0, 1, 1, 1, 2, 2, 2)))
     for k in range(8900):
         u = r.uniform(-0.116, 0.581)
         width = r.gauss(0.118, 0.048) * r.choice((-1, 1))
@@ -1017,16 +1082,16 @@ def pack(mats):
             continue
         size = r.uniform(0.0028, 0.0093)
         if r.random() < 0.065:
-            size *= 1.74
-        spill.shard(V((xx, yy, max(0.003, h) - size * 0.116)), size, r.choice((0, 1, 1, 1, 2, 2)))
+            size *= 2.11
+        spill.chip(V((xx, yy, max(0.003, h) - size * 0.116)), size, r.choice((0, 1, 1, 1, 2, 2)))
     # Shards knocked off along the walking boards.
     for cx, cy, size in [(-0.231, -0.462, 0.033), (-0.203, -0.482, 0.021), (-0.279, -0.49, 0.022)]:
-        spill.shard(V((cx, cy, 0.005 + size * 0.43)), size, 1)
+        spill.chip(V((cx, cy, 0.005 + size * 0.43)), size, 1)
         for _ in range(117):
             x, y = r.gauss(cx, 0.051), r.gauss(cy, 0.055)
             scale = r.uniform(0.002, 0.013)
-            spill.shard(V((x, y, 0.004 + scale * 0.28)), scale, r.choice((0, 1, 1, 2)))
-    spill.finish("Chopped pack at the foot", mats)
+            spill.chip(V((x, y, 0.004 + scale * 0.28)), scale, r.choice((0, 1, 1, 2)))
+    spill.finish("Chopped pack at the foot", mats, True)
 
 
 def crystals(blocks, mats):
@@ -1057,8 +1122,8 @@ def crystals(blocks, mats):
                 rad = 0.00071 + 0.0069 * r.random() ** 2
                 if r.random() < 0.047:
                     rad *= 1.93
-                crust.shard(p, rad, r.choice([0, 0, 1, 1, 2]))
-    crust.finish("Snow left on the sawn blocks", mats)
+                crust.chip(p, rad, r.choice([0, 0, 1, 1, 2]))
+    crust.finish("Snow left on the sawn blocks", mats, True)
 
 
 def buried():
@@ -1212,13 +1277,14 @@ def build(shot):
     sc = bpy.context.scene
     lighting(sc)
     mats = grains()
-    site(mats)
+    chips = [mats[0], chip_ice(False), chip_ice(True)]
+    site(chips)
     hoar(pipe(), mats)
     coupling()
     blocks = masonry()
     bpy.context.view_layer.update()
-    crystals(blocks, mats)
-    pack(mats)
+    crystals(blocks, chips)
+    pack(chips)
     buried()
     motes(sc)
     condensation(sc)

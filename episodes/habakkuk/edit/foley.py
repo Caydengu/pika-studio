@@ -377,7 +377,8 @@ def render(sr, n, at):
     creak(roof + 3.55, 0.55, 161, 0.28)
 
     # Duct air. Keep a steady mechanical pulse well below the reader.
-    t = clock(ledger - cooling + 0.31)
+    summer = at["summer"]
+    t = clock(summer - cooling + 0.31)
     rotation = tau * np.cumsum(29.97 + 0.078 * gust(t, 4.25)) / sr
     fan = 0.097 * np.sin(2 * rotation) + 0.11 * np.sin(4 * rotation) + 0.056 * np.sin(6 * rotation)
     wind = noise(t, 89, 671) * 0.19 + noise(t, 370, 1780) * 0.063
@@ -385,6 +386,34 @@ def render(sr, n, at):
     add(cooling - 0.105, (fan + wind + ducts) * (0.68 + 0.31 * gust(t, 1.8)), 0.107, 0.14)
     knock(cooling + 1.26, 145, 0.39, 0.086, -0.21, 0.23)
     knock(cooling + 1.33, 312, 0.13, 0.043, -0.16, 0.15)
+    # As the camera returns to shore the ventilation gives way to water,
+    # air moving through leaves and a few distant, widely spaced calls.
+    length = ledger - summer
+    air(
+        summer - 0.14, length + 0.27, [(0, 0), (0.34, 0.098), (length - 0.21, 0.075), (length + 0.27, 0)]
+    )
+    spray(summer - 0.18, 1.46, 0.294, 0.14, lake=True)
+    spray(summer + 0.93, 1.02, 0.213, -0.42, lake=True)
+    for side in [-0.59, 0.68]:
+        t = clock(length + 0.18)
+        rustle = noise(t, 1700, 8100) * (0.18 + 0.81 * gust(t, 3.6)) * gust(t, 27)
+        add(summer - 0.08, rustle * 0.033, side, 0.19)
+    for dt, hz, change, duration, strength in [
+        (-0.011, 2550, -431, 0.162, 0.058),
+        (0.225, 2320, 460, 0.145, 0.038),
+        (0.388, 2790, -498, 0.163, 0.032),
+        (1.415, 2920, -244, 0.231, 0.027),
+        (1.69, 2576, 269, 0.152, 0.022),
+    ]:
+        t = clock(duration)
+        tr = t / duration
+        bend = np.sin(np.pi * tr) ** 0.46
+        phase = np.cumsum(hz + change * tr + 51 * np.sin(t * 87) + 112 * bend) * tau / sr
+        bird = np.sin(phase) + 0.107 * np.sin(phase * 2) + 0.051 * noise(t, 2010, 4370)
+        bird *= bend**3 * (0.78 + 0.21 * gust(t, 55)) * strength
+        add(summer + dt, bird, -0.33 if dt < 1 else 0.41)
+        add(summer + dt + 0.054, bird * 0.286, 0.22)
+
     knock(ledger - 0.09, 176, 0.17, 0.048, 0.11, 0.21)
 
     # Shift the paper as we see the estimate. Dry, close room after the fan.

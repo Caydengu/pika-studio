@@ -48,7 +48,7 @@ def test_edition_clock_in_player_and_master(tmp_path):
     gen.write_text("import numpy as np\ndef render(sr,n,at):\n return np.full((n,2),at['turn']/sr)\n")
     first = music(gen, ep)
     assert first.shape == (48000, 2)
-    assert first[0, 0] == pytest.approx(265 / 24 / 48000)
+    assert first[0, 0] == pytest.approx(267 / 24 / 48000)
     t = np.arange(ep.mix_samples) / ep.sr
     d = np.sin(2 * np.pi * 590 * t) * 0.061
     d[len(d) // 2] = 2
@@ -130,3 +130,34 @@ def test_invalid_rides(rows):
     ep.data["level_rides"] = rows
     with pytest.raises(ValueError):
         rides_for(ep)
+
+
+def test_voice_automation_changes_monitor_without_recutting_take(tmp_path):
+    # Uncompressed dialogue stays available for a real mix session. A ride
+    # changes a phrase on that stem, never the input performance or clock.
+    ep = Episode("habakkuk", build_root=tmp_path)
+    ep.home = tmp_path / "source"
+    ep.total = ep.fps
+    ep.data["mix"] = {}
+    ep.data.pop("transcript", None)
+    voice = ep.home / "voice"
+    voice.mkdir(parents=True)
+    t = np.arange(ep.sr) / ep.sr
+    sf.write(voice / "take.flac", 0.06 * np.sin(2 * np.pi * 268 * t), ep.sr)
+    write(voice / "edits.json", [[0, 0.96, 0.02]])
+    original = digest(voice / "take.flac")
+    ep.data["events"] = {"line": 12}
+    ep.data["level_rides"] = {"dialogue": [[0, 0, 0], ["line", -0.12, 0], ["line", 0.12, -5.2]]}
+    file = mix(ep)
+    pair, sr = sf.read(file.parent / "dialogue.wav")
+    assert pair.shape == (sr, 2)
+    assert np.array_equal(pair[:, 0], pair[:, 1])
+    ratio = np.linalg.norm(pair[7 * sr // 10 : 9 * sr // 10]) / np.linalg.norm(
+        pair[sr // 5 : 2 * sr // 5]
+    )
+    assert 20 * np.log10(ratio) == pytest.approx(-5.2, abs=0.05)
+    assert digest(voice / "take.flac") == original
+    assert checked_master(ep) == file
+    ep.data["level_rides"]["dialogue"][2][2] = -3.0
+    with pytest.raises(ValueError, match="changed"):
+        checked_master(ep)

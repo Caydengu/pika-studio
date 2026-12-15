@@ -36,7 +36,11 @@ mat=bpy.data.materials.new("Paint")
 mat.use_nodes=True
 nodes=mat.node_tree.nodes
 tex=nodes.new('ShaderNodeTexImage')
-tex.image=bpy.data.images.load(str(here/'swatch.png'))
+marker = 'raw-studio-directory-' * 6
+folder = here/marker
+folder.mkdir()
+(here/'swatch.png').replace(folder/'swatch.png')
+tex.image=bpy.data.images.load(str(folder/'swatch.png'))
 mat.node_tree.links.new(tex.outputs[0],nodes['Principled BSDF'].inputs['Base Color'])
 plane.data.materials.append(mat)
 sc.world=bpy.data.worlds.new('Light')
@@ -48,11 +52,17 @@ bpy.ops.file.pack_all()
 source=bpy.data.texts.new('test.py')
 source.write("raise RuntimeError('Source must stay passive')")
 source.use_module=True
+browsers=[sp.params for scr in bpy.data.screens for region in scr.areas for sp in region.spaces if sp.type=="FILE_BROWSER" and sp.params]
+for params in browsers:
+    params.directory=b"/guest/private-user-folder-never-export/"
 info=prepare_for_artist(sc,recipe)
 assert not source.use_module
 assert sc.camera.location.x==0 and sc.frame_current==1
 assert not info['rebuild_animation']
-bpy.ops.wm.save_as_mainfile(filepath=str(here/'test.blend'),relative_remap=False)
+bpy.ops.wm.save_as_mainfile(filepath=str(here/'test.blend'),relative_remap=False,compress=False)
+raw=(here/'test.blend').read_bytes()
+assert b'private-user-folder' not in raw, 'File Browser leaked its start directory'
+assert b'raw-studio-directory' not in raw, 'Packed image leaked its original source'
 """
 
 

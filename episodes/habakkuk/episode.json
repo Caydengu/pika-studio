@@ -5,7 +5,7 @@
     1080,
     1920
   ],
-  "frames": 1308,
+  "frames": 1368,
   "audio_rate": 48000,
   "shots": [
     {
@@ -61,7 +61,7 @@
       "id": "convoy",
       "module": "ocean",
       "start": 121,
-      "end": 196,
+      "end": 175,
       "purpose": "Stay close to a low ship crossing the open North Atlantic.",
       "kind": "illustration",
       "inputs": [
@@ -78,7 +78,7 @@
     {
       "id": "gap",
       "module": "chart_coda",
-      "start": 196,
+      "start": 175,
       "end": 408,
       "purpose": "Two model planes turn away. The ship keeps moving until someone supplies a runway.",
       "kind": "illustration",
@@ -120,7 +120,7 @@
       "id": "long",
       "module": "ocean",
       "start": 584,
-      "end": 685,
+      "end": 698,
       "purpose": "A passing aircraft clears the frame. Mark the proposed 600 m runway.",
       "kind": "proposal",
       "inputs": [
@@ -154,8 +154,8 @@
     {
       "id": "match",
       "module": "lakeair",
-      "start": 685,
-      "end": 729,
+      "start": 698,
+      "end": 737,
       "purpose": "Cut to the same angle on what actually floated, a roof on a lake.",
       "kind": "reconstruction",
       "inputs": [
@@ -167,8 +167,8 @@
     {
       "id": "lake",
       "module": "patricia",
-      "start": 729,
-      "end": 835,
+      "start": 737,
+      "end": 850,
       "purpose": "See the 60-foot test structure at water level on Patricia Lake.",
       "kind": "reconstruction",
       "inputs": [
@@ -178,8 +178,8 @@
     },
     {
       "id": "pipes",
-      "start": 835,
-      "end": 944,
+      "start": 850,
+      "end": 978,
       "purpose": "Follow cold air between blocks of plain lake ice in the roofed experiment.",
       "samples": 128,
       "module": "coldroom",
@@ -187,10 +187,23 @@
       "inputs": []
     },
     {
+      "id": "summer",
+      "module": "summer",
+      "purpose": "Watch the roof float through the heat of a summer afternoon.",
+      "kind": "reconstruction",
+      "inputs": [
+        "scenes/patricia.py",
+        "assets/patricia"
+      ],
+      "samples": 108,
+      "start": 978,
+      "end": 1030
+    },
+    {
       "id": "cost",
       "module": "ledger",
-      "start": 944,
-      "end": 1030,
+      "start": 1030,
+      "end": 1082,
       "purpose": "A study on a draughting table as the estimated cost changes the picture.",
       "kind": "illustration",
       "inputs": [
@@ -201,8 +214,8 @@
     {
       "id": "flight",
       "module": "ocean",
-      "start": 1030,
-      "end": 1128,
+      "start": 1082,
+      "end": 1188,
       "purpose": "Climb above the cloud to see the transport and a convoy together.",
       "kind": "illustration",
       "inputs": [
@@ -225,8 +238,8 @@
     {
       "id": "lake_end",
       "module": "patricia",
-      "start": 1128,
-      "end": 1190,
+      "start": 1188,
+      "end": 1253,
       "purpose": "Return to a wet, unlit roof sitting lower on its moorings.",
       "kind": "reconstruction",
       "inputs": [
@@ -237,8 +250,8 @@
     {
       "id": "wreck",
       "module": "wreck",
-      "start": 1190,
-      "end": 1308,
+      "start": 1253,
+      "end": 1368,
       "purpose": "The elbow we saw under the roof echoes in a tangle of pipes below the lake.",
       "kind": "reconstruction",
       "inputs": [],
@@ -273,7 +286,6 @@
     "One problem": "ice",
     "Ice cracks": "ice",
     "pykrete": "pulp",
-    "Project Habakkuk’s": "long",
     "nearly 2,000 feet": "long",
     "What actually floated": "match",
     "60-foot test model": "lake",
@@ -284,7 +296,9 @@
       "lake_end"
     ],
     "The model’s ice melted": "lake_end",
-    "its cooling pipes": "wreck"
+    "its cooling pipes": "wreck",
+    "Project Habakkuk": "long",
+    "The model survived the summer": "summer"
   },
   "narration": [
     {
@@ -325,7 +339,7 @@
     },
     {
       "id": "airfield",
-      "text": "Project Habakkuk’s runway would stretch nearly 2,000 feet.",
+      "text": "Project Habakkuk called for a runway nearly 2,000 feet long.",
       "claims": [
         "runway",
         "proposal"
@@ -340,23 +354,23 @@
     },
     {
       "id": "pipes",
-      "text": "But the model used ordinary lake ice. Pipes carried cold air to keep it frozen.",
+      "text": "Beneath that roof were blocks of ordinary lake ice. Pipes carried cold air to keep them frozen. The model survived the summer.",
       "claims": [
         "cooling",
-        "model"
+        "model",
+        "summer"
       ]
     },
     {
       "id": "bill",
-      "text": "Then came the estimates. A steel ship could cost less.",
+      "text": "But a steel ship could cost less.",
       "claims": [
-        "comparison",
-        "expense"
+        "comparison"
       ]
     },
     {
       "id": "range",
-      "text": "Longer-range planes were closing the gap.",
+      "text": "And longer-range planes were closing the gap.",
       "claims": [
         "range"
       ]
@@ -383,27 +397,31 @@
     "ice_word": 99,
     "crest": 99,
     "convoy": 121,
-    "chart": 196,
-    "turn": 265,
-    "sailing": 304,
-    "touch": 380,
+    "chart": 175,
+    "turn": 267,
+    "sailing": 306,
+    "touch": 383,
     "ice": 408,
     "ice_break": 445,
     "pulp_reveal": 466,
+    "stress": 514,
     "macro": 525,
+    "pykrete": 564,
     "runway": 584,
-    "draw": 621,
-    "span": 640,
-    "clear": 682,
-    "roof_top": 685,
-    "roof": 729,
-    "cooling": 835,
-    "ledger": 944,
-    "steel": 989,
-    "aircraft": 1030,
-    "lake_return": 1128,
-    "dive": 1190,
-    "pipe": 1252
+    "name": 594,
+    "draw": 626,
+    "span": 656,
+    "clear": 695,
+    "roof_top": 698,
+    "roof": 737,
+    "cooling": 850,
+    "summer": 978,
+    "ledger": 1030,
+    "steel": 1040,
+    "aircraft": 1082,
+    "lake_return": 1188,
+    "dive": 1253,
+    "pipe": 1311
   },
   "measurements": [
     {
@@ -470,12 +488,32 @@
       [
         "macro",
         -0.2,
-        -2.11
+        -2.36
+      ],
+      [
+        "pykrete",
+        -0.1,
+        -2.64
       ],
       [
         "runway",
-        0.2,
-        -0.68
+        -0.26,
+        -3.05
+      ],
+      [
+        "name",
+        0.08,
+        -3.86
+      ],
+      [
+        "name",
+        0.96,
+        -2.62
+      ],
+      [
+        "draw",
+        0.21,
+        -1.42
       ],
       [
         "span",
@@ -575,19 +613,29 @@
         -10.05
       ],
       [
-        "pulp_reveal",
-        0.23,
-        -4.17
-      ],
-      [
         "macro",
         0.05,
         -4.79
       ],
       [
+        "pykrete",
+        -0.1,
+        -6.66
+      ],
+      [
         "runway",
         0.05,
         -9.08
+      ],
+      [
+        "runway",
+        0.2,
+        -10.4
+      ],
+      [
+        "name",
+        0.12,
+        -11.76
       ],
       [
         "draw",
@@ -649,12 +697,79 @@
         0.16,
         0.17
       ]
+    ],
+    "dialogue": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        "stress",
+        -0.17,
+        0
+      ],
+      [
+        "stress",
+        0,
+        -0.79
+      ],
+      [
+        "stress",
+        0.43,
+        -0.34
+      ],
+      [
+        "stress",
+        0.86,
+        0
+      ],
+      [
+        "pykrete",
+        -0.17,
+        0
+      ],
+      [
+        "pykrete",
+        0.13,
+        -0.85
+      ],
+      [
+        "pykrete",
+        0.64,
+        -0.56
+      ],
+      [
+        "name",
+        -0.075,
+        -1.57
+      ],
+      [
+        "name",
+        0.18,
+        -1.38
+      ],
+      [
+        "name",
+        0.38,
+        -0.17
+      ],
+      [
+        "name",
+        0.72,
+        0.28
+      ],
+      [
+        "name",
+        0.94,
+        0
+      ]
     ]
   },
   "transcript": {
     "required": true,
     "pronunciations": {
-      "Habakkuk’s": "Habakuk's"
+      "Habakkuk": "Habakuk"
     }
   },
   "editorial_labels": [
@@ -664,9 +779,120 @@
       "text": "Proposed design"
     },
     {
+      "first": "runway",
+      "stop": "draw",
+      "text": "Proposed design"
+    },
+    {
+      "first": "roof_top",
+      "stop": "ledger",
+      "text": "Reconstruction"
+    },
+    {
       "first": "lake_return",
-      "stop": 1308,
+      "stop": 1368,
       "text": "Reconstruction"
     }
-  ]
+  ],
+  "context_rules": {
+    "proposal": "Proposed design",
+    "reconstruction": "Reconstruction"
+  },
+  "look": {
+    "base": {
+      "strength": 1.03,
+      "lift": 3.47,
+      "falloff": 0.098,
+      "crisp": 0.092,
+      "grain": 1.51,
+      "chroma": 0.977,
+      "bloom": 0.48,
+      "balance": 0.835
+    },
+    "shots": {
+      "threshold": {
+        "crisp": 0.121,
+        "falloff": 0.1
+      },
+      "establish": {
+        "crisp": 0.121,
+        "falloff": 0.1
+      },
+      "island": {
+        "lift": 4.61,
+        "falloff": 0.114,
+        "crisp": 0.125,
+        "grain": 1.82,
+        "balance": 1.16
+      },
+      "flyover": {
+        "lift": 4.61,
+        "falloff": 0.114,
+        "crisp": 0.125,
+        "grain": 1.82,
+        "balance": 1.16
+      },
+      "convoy": {
+        "balance": 0.66,
+        "crisp": 0.132,
+        "lift": 5.3
+      },
+      "gap": {
+        "chroma": 1.01,
+        "crisp": 0.06,
+        "falloff": 0.065
+      },
+      "ice": {
+        "lift": 2.2,
+        "crisp": 0.05,
+        "bloom": 0.24,
+        "grain": 1.31
+      },
+      "pulp": {
+        "lift": 3.05,
+        "crisp": 0.087,
+        "bloom": 0.26,
+        "grain": 1.31
+      },
+      "long": {
+        "lift": 4.9,
+        "crisp": 0.129,
+        "falloff": 0.071
+      },
+      "match": {
+        "chroma": 0.865,
+        "lift": 5.22
+      },
+      "lake": {
+        "lift": 3.75,
+        "crisp": 0.069
+      },
+      "pipes": {
+        "bloom": 0.285,
+        "crisp": 0.06
+      },
+      "summer": {
+        "chroma": 0.827,
+        "falloff": 0.126,
+        "lift": 1.55,
+        "balance": 0.68
+      },
+      "flight": {
+        "lift": 5.12,
+        "crisp": 0.117,
+        "balance": 0.82
+      },
+      "lake_end": {
+        "chroma": 0.887,
+        "lift": 2.8,
+        "falloff": 0.109
+      },
+      "wreck": {
+        "chroma": 0.905,
+        "falloff": 0.137,
+        "crisp": 0.072,
+        "bloom": 0.136
+      }
+    }
+  }
 }

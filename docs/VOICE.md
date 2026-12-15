@@ -8,7 +8,7 @@ The following observations come from listening to the [dry recording](../episode
 |---|---|
 | 0–5 s | The reader gives the material reveal its own short phrase after a distinct pause. Judge whether the pause earns its time on a phone. |
 | 21–30 s | The voice separates the explanation of wood pulp from the name of the material. Listen closely to the stresses in “pykrete” and “Habakkuk.” Compare with the pronunciation references in the recording notes. |
-| 52–58.24 s | A short statement about melting gives way to a quieter account of the divers’ discovery. Preserve that change in pace and leave room to hear the transition underwater. |
+| 52–58.08 s | A short statement about melting gives way to a quieter account of the divers’ discovery. Preserve that change in pace and leave room to hear the transition underwater. |
 
 No external provider audio was generated or heard for this comparison. The optional code was verified against simulated responses only. The contrasts below are proposed tests based on published capabilities. All narrator directions describe a fictional adult. The effects are creative reconstructions. No historical speaker or archival sound recording is being presented.
 

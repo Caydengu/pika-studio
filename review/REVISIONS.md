@@ -107,3 +107,39 @@ A [source reading of Huashu Motion](../research/HUASHU.md) led to a test of our 
 ## 22 · Follow a correction all the way to the picture
 
 The [OpenCreator and UI study](../research/OPEN_TOOLS.md) exposed an editorial hole. Changing a page locator could escape review. Map each reference to its claims, spoken lines, displayed cards and shots. Pin the source register in the cut receipt. Keep the image cache reusable. Compare every encoded caption against an export with the same graphics and no captions. Share [type and colour roles](../assets/styles/documentary.json). In the [review room](README.md) bind feedback to the actual movie bytes and carry note history through edits, reopens and explicit transfers. A matching filename alone was unsafe.
+
+## 23 · Keep the waves when the animation leaves the machine
+
+The artist file retained the camera and props, yet a normal reopen could lose the painted foam and the animated water. A static sample works for lighting. An editor timing a breaker needs the full motion. Register the sea and secondary moving meshes, preserve the first and last shutter handles and record the complete set in a [portable directory](../docs/MESH_BAKE.md). After moving it, reopen with scripts disabled, compare every integer geometry field against the simulation and check probes halfway between samples.
+
+The first two-shot trial matched all 497 field checks on the deck reveal and 464 on the approach. The eight image comparisons exposed small differences in motion blur on moving water. Interpolation between cached samples approximates the simulation. Keep the live solver as the source for the film. Include the verification report in the package checksum list and reject moved cache links, stale topology and mismatched clocks.
+
+## 24 · Mark the first reconstruction and let the experiment have an outcome
+
+The third cut’s first roof looked like footage. Two independent screenings flagged the same problem. [Context rules](../studio/project.py) now check each change from one image status to another. A proposed design can lose its label when the measurement begins. The lake, interior and summer views carry one continuous reconstruction label.
+
+The 7-second convoy beat needed a reason to stay. Bring the map in 21 frames earlier. Give the project name a whole clause, keep the measurement out of the label, and let the model’s roof lead into the ice inside. A summer view and a documented survival line answer what the experiment showed. Preserve the disagreement about when cooling stopped in [the source notes](../episodes/habakkuk/source/NOTES.md).
+
+## 25 · Listen to each phrase against the swell in the score
+
+The audio reviewer preferred the later read on its own and in a filtered mono check of the middle. The sequence from “much less brittle” through “Project Habakkuk” still had three hard accents in a row. Give the project line 165 milliseconds more space, pull the score back around those words and reduce the initial stress on the spoken stem. Individual dialogue gain moves are now tied to events, tested against the recorded waveform and included in the receipt. They leave the approved take and clock intact. Let the sound of the cooling fan give way to open air when the camera moves out to the shore.
+
+## 26 · Keep the exception that caused a rejected frame
+
+A failed test scene produced only the first line of a Python traceback. Waiting for the entire render to end would waste time when a frame callback failed. The renderer now gives a split traceback up to 750 milliseconds to finish, retains the cause beside the quarantined images and still stops on a Cycles or GPU error immediately. A delayed test reproduces the original lost message.
+
+## 27 · Verify that a material sees the data the simulation wrote
+
+Against identical white control patches, the field named `density` came back black on a mesh in Blender 4.2.9. Its values existed and were correctly cached. The shader ignored them. Changing just the name to `mist_coat` revealed the missing fine spray on both CPU and OptiX. The first correction was too opaque. In the final trial, cluster the remaining drops nearer the crest and let translucent wisps break against the wall.
+
+Run [the shader check](../studio/mask_check.py) before committing the full sequence. It draws white and black patches for each literal field name the pilot’s shader builders use. This tests Cycles lookup on CPU. It cannot judge the amount of mist or the shape of the wave.
+
+## 28 · Fix the tell before changing the grade
+
+Two viewers compared anonymous aerials and waterline frames. Both picked the broken edge over the smooth blue border. They split on the aircraft. Retain the better window reflections, put the irregular oxide back into the metal skin and shift weight from a planted toe. Taper angular shelves into sheltered parts of the wet edge. Let the camera move more slowly as it leaves the two figures and meet the same wave on frame 99.
+
+After comparing three print responses, add a restrained [shot look](../studio/look.py) to the plates. Control highlight roll-off, grain and corner attenuation once per shot. Preserve the original render cache. Apply type afterward. Check the daylight view, submerged pipe and high-contrast glints for changes at phone size and full resolution.
+
+## 29 · Check the bytes as well as Blender’s visible paths
+
+The Shading workspace remembered a local home directory. Shortening the File Browser path and the two texture path fields to relative names left parts of the old names after their string terminators. A new fixture adds distinctive long names, saves an uncompressed file and checks for residual text. Clear the entire field first and verify the portable paths after a move. Rebuild the affected scene packages, retaining the rendered plates.

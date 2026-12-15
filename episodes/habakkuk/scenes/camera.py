@@ -54,8 +54,12 @@ def reveal(sc, alternate=False):
 
     def clock(f):
         if f <= beat:
-            return 1 + 45 * (f - 1) / (beat - 1)
-        return 46 + 26 * (f - beat) / (sc.frame_end - beat)
+            u = (f - 1) / (beat - 1)
+            return 1 + 45 * (u + u * (1 - u) * (-0.247 + 0.127 * u))
+        u = (f - beat) / (sc.frame_end - beat)
+        # Match velocity on the way past the fixed impact beat.
+        enter = 45 * 1.12 / (beat - 1) * (sc.frame_end - beat) / 26
+        return 46 + 26 * (u + u * (1 - u) * (enter - 1))
 
     times = [clock(f) for f in range(1, sc.frame_end + 1)]
     poses = [spline(eye, n) for n in times]
@@ -68,7 +72,8 @@ def reveal(sc, alternate=False):
         poses = [v + V((-0.76, 0.83, 2.67)) * (a * a * (3.0 - 2.0 * a)) for v, a in zip(poses, lift)]
     looks = [spline(aim, n) for n in times]
     roll = [math.radians(0.271 - 1.45 * math.sin(math.pi * (n - 0.8) / 71)) for n in times]
-    return dolly("Following the rim", poses, looks, 32.56 if not alternate else 34.1, 4.8, bank=roll)
+    sc.render.motion_blur_shutter = 0.265
+    return dolly("Following the rim", poses, looks, 32.56 if not alternate else 34.1, 8.6, bank=roll)
 
 
 def approach(sc, wide=False):

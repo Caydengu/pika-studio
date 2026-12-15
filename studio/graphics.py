@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import cv2
 import numpy as np
 
-from .project import need
+from .project import need, label_schedule as label_schedule
 from .renderer import projection
 from .titles import plate, font
 from .style import LABEL, WIDTH, MEASURE, colour as bgr
@@ -137,34 +137,6 @@ def stroke(bgr, uv, progress, opacity, caption=None, colour=GOLD):
     pixels = region * (1 - np.clip(shadow * (1.44 * opacity), 0, 0.52))[:, :, None]
     mix = light[:, :, None] * opacity
     region[:] = np.rint(pixels * (1 - mix) + np.asarray(colour) * mix).clip(0, 255).astype(np.uint8)
-
-
-def label_schedule(ep):
-    """Collect consecutive shots into a single held context cue."""
-    cues = []
-    source = ep.data.get("editorial_labels", [])
-    need(isinstance(source, list), "Editorial labels must be a list")
-    for segment in source:
-        need(
-            isinstance(segment, dict) and set(segment) == {"first", "stop", "text"},
-            "Use first/stop/text for an editorial label",
-        )
-        a, b = (
-            ep.data.get("events", {}).get(anchor, anchor)
-            for anchor in (segment["first"], segment["stop"])
-        )
-        txt = segment["text"]
-        need(
-            isinstance(txt, str) and txt.strip() == txt and txt and len(txt.splitlines()) == 1,
-            "Keep a short label on one line",
-        )
-        need(
-            type(a) is int and type(b) is int and 0 <= a < b <= ep.total and b - a >= ep.fps,
-            "Label needs a full second on the clock",
-        )
-        need(not cues or a >= cues[-1][1], "Order the labels and leave only one on screen")
-        cues.append((a, b, txt))
-    return cues
 
 
 @lru_cache(maxsize=12)

@@ -149,21 +149,42 @@ def jet_material():
     coarse = g.noise(drift, 0.87, 4, 0.61, 0.46)
     cells = g.noise(g.vec("MULTIPLY", drift, (1, 1, 0.52)), 5.2, 3.7, 0.64, 0.29)
     grain = g.noise(p, 25, 3, 0.55, 0.42)
-    lace = g.add(g.mul(coarse, 0.58), g.mul(cells, 0.42))
+    # Short-lived capillary webs travel upward, breaking around clear holes.
+    _, along, high = g.xyz(drift)
+    field = g.combine(along, g.mul(high, 0.44), 0.0)
+    swirl = g.node("TexNoise")
+    g.feed(swirl, "Vector", field)
+    g.feed(swirl, "Scale", 1.45)
+    g.feed(swirl, "Detail", 3.6)
+    g.feed(swirl, "Roughness", 0.54)
+    g.feed(swirl, "Distortion", 0.25)
+    bent = g.vec("ADD", field, g.vec("MULTIPLY", swirl.outputs["Color"], (1.29, 1.48, 0)))
+    cell = g.node("TexVoronoi")
+    cell.voronoi_dimensions = "2D"
+    cell.feature = "DISTANCE_TO_EDGE"
+    g.feed(cell, "Scale", 5.18)
+    g.feed(cell, "Vector", bent)
+    web = g.range(cell.outputs["Distance"], 0.023, 0.172, 1, 0)
+    lace = g.add(g.mul(coarse, 0.49), g.add(g.mul(cells, 0.40), g.mul(web, 0.14)))
     bubbles = g.attribute("froth")
     foam = g.range(g.add(g.mul(g.sub(lace, 0.5), 2.65), bubbles), 0.08, 1.04)
     color = g.mix((0.023, 0.102, 0.13), (0.64, 0.79, 0.82), foam)
     g.set("Base Color", color)
     g.set("Roughness", g.add(0.107, g.mul(foam, 0.39)))
     g.set("IOR", 1.337)
-    g.set("Emission Color", (0.27, 0.42, 0.49))
-    g.set("Emission Strength", 0.26)
+    g.set("Emission Color", (0.41, 0.51, 0.53))
+    g.set("Emission Strength", g.add(0.285, g.mul(web, 0.138)))
     porous(
         g,
-        g.range(g.add(g.attribute("veil"), g.mul(g.sub(lace, 0.53), 1.54)), 0.05, 0.97),
+        g.mul(
+            g.range(g.attribute("veil"), 0, 0.18),
+            g.range(g.add(g.attribute("veil"), g.mul(g.sub(lace, 0.53), 2.7)), 0.04, 0.95),
+        ),
     )
-    g.bump(g.add(g.mul(coarse, 2.8), g.add(cells, g.mul(grain, 0.29))), 0.093, 0.84)
-    return g.finish()
+    g.bump(g.add(g.mul(coarse, 2.8), g.add(cells, g.mul(grain, 0.29))), 0.154, 0.94)
+    mat = g.finish()
+    mat.cycles.emission_sampling = "NONE"
+    return mat
 
 
 def porous(g, opacity):
@@ -178,13 +199,15 @@ def froth_shader(aerosol):
     g = Shader("Suspended spray" if aerosol else "Entrained bubbles", (0.65, 0.77, 0.80), 0.48)
     g.set("IOR", 1.337)
     g.set("Emission Color", (0.78, 0.85, 0.85))
-    g.set("Emission Strength", 0.206)
+    g.set("Emission Strength", 0.12 if aerosol else 0.09)
     if aerosol:
         p = g.shift(g.pos(), (1.0, 1.6, 1.85))
         noise = g.noise(p, 7.4, 3.7, 0.61, 0.53)
         soft = g.range(g.node("LayerWeight").outputs["Facing"], 0, 0.81, 0.84, 0.014)
-        porous(g, g.mul(g.range(noise, 0.3, 0.7, 0.057, 0.49), soft))
-    return g.finish()
+        porous(g, g.mul(g.range(noise, 0.3, 0.7, 0.035, 0.37), soft))
+    mat = g.finish()
+    mat.cycles.emission_sampling = "NONE"
+    return mat
 
 
 def drops_mesh(root, n, nclear):
@@ -218,11 +241,89 @@ def drops_mesh(root, n, nclear):
     return ob
 
 
+class Blowoff:
+    """Optically thin drifting mist carried away from the wet face."""
+
+    def __init__(self, root, packet):
+        # One scattering layer avoids the dark core caused by overlapping
+        # transparent droplets exceeding the camera's transparency budget.
+        g = Shader("Wind | suspended mist")
+        p = g.shift(g.pos(), (1.85, 1.63, 2.21))
+        billow = g.noise(g.vec("MULTIPLY", p, (0.71, 1.18, 0.81)), 1.38, 4.3, 0.59, 0.42)
+        fine = g.noise(g.vec("MULTIPLY", p, (1.28, 1.72, 0.88)), 6.9, 3.1, 0.62, 0.53)
+        # Stretched foamy threads caught in the rising sheet, broken up
+        # successively by the larger eddies and the finest capillary spray.
+        # Disturb the streaks with a broader curl before the finer breakup.
+        eddy = g.node("TexNoise")
+        g.feed(eddy, "Vector", p)
+        g.feed(eddy, "Scale", 0.96)
+        g.feed(eddy, "Detail", 3.8)
+        g.feed(eddy, "Roughness", 0.54)
+        g.feed(eddy, "Distortion", 0.48)
+        bend = g.vec("MULTIPLY", eddy.outputs["Color"], (0.82, 0.58, 1.26))
+        bundle = g.vec("MULTIPLY", g.vec("ADD", p, bend), (0.43, 1.79, 0.42))
+        tangled = g.noise(bundle, 2.8, 4.6, 0.61, 0.93)
+        lace = g.add(g.mul(tangled, 0.58), g.mul(fine, 0.42))
+        rag = g.range(g.add(g.mul(billow, 0.63), g.mul(lace, 0.37)), 0.35, 0.74)
+        threads = g.range(lace, 0.45, 0.62, 0.11, 1.28)
+        # Cycles treats the name "density" as a volume channel. It would
+        # suppress the mesh mask despite valid data on the animated points.
+        mass = g.mul(g.attribute("mist_coat"), g.mul(rag, threads))
+        # Integrate extinction and in-scatter on the same camera ray.
+        transmit = g.math("POWER", 2.7182818, g.mul(-0.74, mass))
+        clear = g.node("BsdfTransparent")
+        g.feed(clear, "Color", g.combine(transmit, transmit, transmit))
+        fog = g.node("Emission")
+        g.feed(fog, "Color", (0.78, 0.88, 0.93))
+        g.feed(fog, "Strength", g.sub(1, transmit))
+        blend = g.node("AddShader")
+        g.feed(blend, 0, clear.outputs[0])
+        g.feed(blend, 1, fog.outputs[0])
+        g.feed(g.out, "Surface", blend.outputs[0])
+        mat = g.finish()
+        mat.cycles.emission_sampling = "NONE"
+        self.v = np.linspace(0, 1, 29)[:, None]
+        self.q = packet.q[::2]
+        self.obj = grid_mesh(root, "Mist | drifting fan", len(self.v), len(self.q), mat, ("mist_coat",))
+        self.obj.visible_shadow = self.obj.visible_diffuse = self.obj.visible_glossy = False
+        # Airborne mist integrates over a broader footprint than the jet.
+        # Resolve the launch against the wet wall, then smooth the carrier
+        # mesh so it does not retain a vertical fold at every cleft.
+        kernel = bell(np.arange(-13, 14) / 5.2)
+        self.weights = kernel / kernel.sum()
+        self.x = self.smooth(packet.wall.x(packet.z0)[::2])
+        self.y = packet.y[::2]
+        self.z = self.smooth(packet.z0[::2])
+        self.delay = self.smooth(line_time(self.q))
+        self.reach = self.smooth(impact_strength(self.q))
+
+    def smooth(self, values):
+        radius = len(self.weights) // 2
+        return np.convolve(np.pad(values, radius, mode="edge"), self.weights, mode="valid")
+
+    def update(self, t, base, init):
+        v, q = self.v, self.q
+        dt = t - self.delay
+        age = np.clip(dt + 0.09, 0, 1.4)
+        curl = 0.63 * np.sin(1.36 * q - 1.64 * age + 2.4 * v)
+        curl += 0.37 * np.cos(q * 2.53 + 3.4 * v - 1.5 * age)
+        lift = (6.64 + 1.54 * curl) * np.sqrt(self.reach) * age - 3.91 * age**2
+        water = self.smooth(base[::2])
+        z = water - 0.84 + v * np.maximum(0.0, 1.14 + self.z - water + lift)
+        x = self.x + 0.62 + age * (1.13 + 0.96 * v + 0.12 * curl) + 0.58 * age**2
+        y = self.y + age * (0.53 + 1.69 * v + 0.09 * curl)
+        density = ease((dt + 0.03) / 0.33) * ease((1.37 - dt) / 0.72) * self.reach
+        envelope = ease((1 - v) / 0.61) * ease(v / 0.33)
+        gust = np.sin(3.28 * q + 0.92 * v - 2.12 * age) * np.cos(2.68 * q + 6.22 * v)
+        mass = density * envelope * (1.22 + 0.73 * curl + 0.45 * gust)
+        set_mesh(self.obj, np.stack((x, y, z), axis=-1), init, mist_coat=mass)
+
+
 class Spray:
     def __init__(self, root, packet, seed):
         rng = np.random.default_rng(seed)
-        n = 39800
-        fog = 2500
+        n = 37300
+        fog = 640
         self.obj = drops_mesh(root, n, fog)
         # Correlated water fingers concentrated at impact, with secondary
         # disintegration at finer scales and faster drift on smaller drops.
@@ -254,12 +355,25 @@ class Spray:
         )
         self.vel[:, 1] = rng.normal(0.93, 1.42, jets)[finger] + rng.normal(0, 0.63, n) + 0.072 * q
         self.wind = fine * fine
-        self.r = (0.0052 + 0.048 * (1 - fine) ** 2.04) * rng.uniform(0.52, 1.33, n) * gate**0.37
-        self.r[-fog:] = rng.uniform(0.052, 0.198, fog) * gate[-fog:] ** 0.6
+        self.r = (0.0041 + 0.022 * (1 - fine) ** 2.31) * rng.uniform(0.52, 1.33, n) * gate**0.37
+        self.r[-fog:] = rng.uniform(0.016, 0.053, fog) * gate[-fog:] ** 0.6
         # The mist fraction has a wider distribution and drifts downwind.
         self.wind[-fog:] += rng.uniform(0.4, 1.0, fog)
         self.vel[-fog:, 1] += rng.normal(0.92, 0.5, fog)
         self.vel[-fog:, 2] += rng.normal(0.31, 0.52, fog)
+        self.fingers = rng.uniform(0.41, 4.63, n)
+        self.fingers[-fog:] = rng.uniform(0.42, 1.11, fog)
+        # Leave only a few coherent, fast fingers aloft. The rest
+        # disintegrate into the optically integrated plume above.
+        clumps = rng.beta(1.13, 2.15, jets)[finger]
+        self.r *= (0.17 + 0.59 * clumps) * rng.uniform(0.54, 1.18, n)
+        self.tearing = rng.uniform(0.09, 0.29, n) + 0.12 * clumps
+        # Fragments with more inertia stay low and land sooner. The finest
+        # spume can detach and drift, only in sparse fingers that clear the lip.
+        scatter = rng.beta(1.46, 2.41, jets)[finger]
+        self.vel[:, 2] *= 0.44 + 0.37 * scatter + 0.31 * fine
+        self.vel[:, 0] *= 0.67 + 0.58 * scatter
+        self.vel[:, 1] += 0.63 * np.sin(q * 1.72)
         self.duration = np.clip(0.22 + self.vel[:, 2] * 2 / 9.81, 0.36, 2.1)
         self.shape = np.array(
             ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)),
@@ -278,10 +392,20 @@ class Spray:
             self.r * ease(dt / 0.062) * ease((self.duration - dt) / 0.3) * (1 - 0.3 * dt / self.duration)
         )
         size *= np.exp(-(np.maximum(0, dt - self.vel[:, 2] / 9.81 - 0.045) ** 1.8) / 0.242)
-        self.xyz[:] = center[:, None, :] + size[:, None, None] * self.shape
-        stretch = np.minimum(0.075, abs(self.vel[:, 2] - 9.81 * dt) * 0.006) * ease(size / 0.027)
-        self.xyz[:, 4, 2] += stretch
-        self.xyz[:, 5, 2] -= stretch
+        size *= 1 - 0.87 * ease((dt - self.tearing) / 0.22)
+        # Tear the aerated fingers along their own instantaneous motion.
+        # Velocity becomes continuous through the apex and points down in the fall.
+        axis = self.vel.copy()
+        axis[:, 0] += 1.76 * self.wind * dt
+        axis[:, 1] += 0.94 * self.wind * dt
+        axis[:, 2] -= 9.81 * dt
+        speed = np.linalg.norm(axis, axis=1)
+        axis /= np.maximum(speed[:, None], 1e-6)
+        stretch = self.fingers * np.minimum(speed / 3.84, 1.3)
+        projection = axis[:, (0, 0, 1, 1, 2, 2)] * (1, -1, 1, -1, 1, -1)
+        self.xyz[:] = center[:, None, :] + size[:, None, None] * (
+            self.shape + (stretch[:, None] * projection)[:, :, None] * axis[:, None, :]
+        )
         set_mesh(self.obj, self.xyz, init)
 
 
@@ -384,7 +508,7 @@ def foam_shader(obj):
         g.mul(turbulence.outputs["Fac"], 0.45),
         g.add(g.mul(whirl, 0.36), g.mul(granules, 0.19)),
     )
-    pockets = g.add(g.mul(g.sub(lace, 0.5), 2.4), g.mul(edge, 0.26))
+    pockets = g.add(g.mul(g.sub(lace, 0.5), 2.6), g.mul(edge, 0.29))
     opacity = g.mul(g.range(g.add(pockets, coat), 0.37, 0.92), g.range(coat, 0.015, 0.36, 0.0, 0.97))
     white = g.mix(
         (0.21, 0.43, 0.49),
@@ -393,6 +517,9 @@ def foam_shader(obj):
     )
     g.set("Emission Color", g.mix((0, 0, 0), (0.59, 0.76, 0.78), opacity))
     g.set("Emission Strength", 0.166)
+    # Whitewater emission stands in for scattered daylight. Keep it out
+    # of the direct-light sampler, as in the parent ocean material.
+    g.mat.cycles.emission_sampling = "NONE"
     g.coat(g.mul(opacity, 0.887), white, g.range(granules, 0.28, 0.68, 0.23, 0.51))
 
 
@@ -431,6 +558,8 @@ class Swash:
         # Eddies break into a few islands of returning water.
         gap = bell((lateral - 1.52 + 0.74 * bend - 0.46 * flow) / 1.42)
         coat *= np.maximum(0.08, 1.0 - gap * 0.93 * age)
+        # Catch the falling sheet with a low shelf of entrained bubbles.
+        coat += 0.74 * age * reach * bell((d - 0.8 + 0.89 * bend) / 1.24)
         coat += (
             0.462
             * bell((q + 10.21 + d * 0.211 + 0.57 * bend) / 3.32)
@@ -479,7 +608,8 @@ class Packet:
         xyz = self.surface.xyz
         bind_drainage(self)
         self.spray = Spray(root, self, seed)
-        self.surface.motion_meshes.extend((self.jet, self.spray.obj))
+        self.mist = Blowoff(root, self)
+        self.surface.motion_meshes.extend((self.jet, self.spray.obj, self.mist.obj))
         self.jet.visible_shadow = False
         self.rows = np.flatnonzero((xyz[:, 0] > 30) & (xyz[:, 0] < 93) & (abs(xyz[:, 1] - y) < 39))
         self.xy = xyz.copy()
@@ -526,14 +656,14 @@ class Packet:
         dt = t - self.delay
         v = self.v
         speed = (
-            4.63
+            5.03
             * np.sqrt(np.maximum(0, self.reach))
             * (1.0 + 0.21 * np.sin(q * 2.42) + 0.093 * np.sin(q * 4.41 + 0.28))
         )
         time = np.maximum(dt, 0)
-        run = speed * time - 5.95 * time * time
+        run = speed * time - 5.49 * time * time
         activate = ease((dt + 0.12) / 0.22) * ease((self.reach - 0.08) / 0.25)
-        want = np.maximum(run + 0.25 * (self.z0 - base), 0) * activate
+        want = np.maximum(run + 0.44 * (self.z0 - base), 0) * activate
         height = np.maximum(0, want + 0.125 * np.sin(q * 13.2 + dt * 4) * activate)
         z = base - 0.95 + v * (height + 1.02)
         z += 0.066 * np.sin(11.3 * q + v * 2.3 - 3.7 * dt) * activate * v
@@ -545,13 +675,15 @@ class Packet:
         fold += 0.088 * np.sin(10 * q - 7.4 * v + 8.6 * dt) + 0.029 * np.cos(
             q * 22.4 + 18.2 * v - 13.3 * dt
         )
-        thick = 1.74 * np.square(1 - v) + 0.29 + 0.17 * bell((v - 0.73) / 0.24) + 0.82 * fold
-        x = contour + surf * thick - 0.05 - 0.23 * ease((v - 0.89) / 0.11)
+        thick = 2.13 * np.square(1 - v) + 0.29 + 0.17 * bell((v - 0.73) / 0.24) + 0.82 * fold
+        curl = ease((v - 0.47) / 0.53) * surf
+        shear = np.sin(q * 3.77 + v * 8.5 - dt * 4.73) * np.cos(q * 2.31 - v * 10.1)
+        x = contour + surf * (thick + 0.22 * shear) + curl * (0.77 + 0.41 * np.sin(q * 2.87 + dt * 4.42))
         x -= 1.05 * (1 - ease(height / 0.34))
-        y = self.y + 0.05 * np.sin(q * 8.4 + v * 7 - 4.97 * dt) * surf
+        y = self.y + 0.083 * np.sin(q * 8.4 + v * 7 - 4.97 * dt) * surf + curl * 0.21
         coverage = (
-            0.58
-            + 0.33 * ease((v - 0.38) / 0.53)
+            0.72
+            + 0.25 * ease((v - 0.38) / 0.53)
             + fold * 0.4
             + 0.16 * np.sin(q * 1.4 - v * 8 + dt * 3.1)
         )
@@ -560,7 +692,9 @@ class Packet:
             np.stack((x, y, z), axis=2),
             init,
             froth=coverage,
-            veil=(1.0 - ease((v - 0.32) / 0.7)) * ease(height / 0.5),
+            veil=(1.0 - ease((v - 0.41) / 0.58))
+            * ease(height / 0.69)
+            * (0.79 + 0.53 * fold + 0.33 * shear),
         )
 
     def update(self, scene, depsgraph=None):
@@ -574,6 +708,7 @@ class Packet:
         base = self.ocean(t)
         self.sheet(t, base, self.last is None)
         self.spray.update(t, self.last is None)
+        self.mist.update(t, base, self.last is None)
         self.last = f
 
 

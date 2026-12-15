@@ -34,7 +34,20 @@ def turn_props(aircraft, clock=0.0, speed=1.0):
         linear(item)
 
 
-def parked(original, name, accent):
+def paint(root, accent, band, tint):
+    # Material overrides are per machine. The tinted metal still reflects
+    # the same sky and the navigation lenses retain their own colours.
+    paints = {"Transport • Oxide vermilion": accent, "Transport • Petrol enamel": band}
+    for obj in root.children:
+        obj.color = (*tint, 1.0)
+        for slot in obj.material_slots:
+            if slot.material and slot.material.name in paints:
+                replacement = paints[slot.material.name]
+                slot.link = "OBJECT"
+                slot.material = replacement
+
+
+def parked(original, name, turn):
     root = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(root)
     for item in original.children:
@@ -44,11 +57,7 @@ def parked(original, name, accent):
         new.parent = root
         if " • Prop " in item.name:
             # Different resting angles. Mesh data stay linked.
-            new.rotation_euler.y += 0.52 if " R" in item.name else -0.74
-        for slot in new.material_slots:
-            if slot.material and "Oxide vermilion" in slot.material.name:
-                slot.link = "OBJECT"
-                slot.material = accent
+            new.rotation_euler.y += turn if " R" in item.name else -1.63 * turn
     return root
 
 
@@ -143,7 +152,8 @@ def figures(z, clock):
     for i, (x, y, h, pose, variant) in enumerate(marks):
         phase = rnd.random()
         if pose == "carry":
-            phase = 0.485
+            # Transfer on the first frame. Clear the passing boot on the next step.
+            phase = 0.552
         elif pose == "guide":
             phase = 0.892
         person = build_person("Apron worker %02d" % (i + 1), variant, pose, phase=phase, offset=offset)
@@ -202,15 +212,22 @@ def ground_haze(clock, z):
 def populate(p, z, clock=0.0, workers=True):
     lead = place(build_airliner("Dawn transport", occupied=True), 0.0, -217.0, z)
     hangar = place(build_airliner("Blue tail"), -33.11, -143.5, z, -86.0)
-    for i, (x, y, hue, angle) in enumerate(
+    # A mix of faded and recently polished transports on the same apron.
+    # Vary the parking angles inside the shoulders and leave the two service
+    # groups beside the near pair of aircraft in the clear.
+    for i, (x, y, angle, edge, band, tint, turn) in enumerate(
         [
-            (33.6, -128.0, "lead0", 83.0),
-            (-33.69, -5.44, "gold", -77.0),
-            (-33.60, 33.1, "lead0", -80.0),
-            (33.65, 156.0, "red", 80.0),
+            (33.6, -128.0, 104.0, "gold", "gold", (0.63, 0.61, 0.56), 0.33),
+            (-33.69, -5.44, -57.0, "lead0", "white", (0.83, 0.88, 0.89), 1.22),
+            (-33.60, 33.1, -98.0, "white", "red", (0.56, 0.59, 0.59), 0.74),
+            (33.65, 156.0, 68.0, "red", "white", (0.90, 0.86, 0.78), -0.45),
         ]
     ):
-        place(parked(hangar, "Parking %02d" % (i + 1), p[hue]), x, y, z, angle)
+        plane = parked(hangar, f"Parking {i + 1:02d}", turn)
+        paint(plane, p[edge], p[band], tint)
+        place(plane, x, y, z, angle)
+    # This machine is also visible behind the lead during the reveal.
+    paint(hangar, p["white"], p["lead0"], (0.76, 0.81, 0.84))
     turn_props(lead, clock)
     equipment(p, z)
     if workers:
