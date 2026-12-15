@@ -38,6 +38,10 @@ The map provides review coordinates. Browser seeks can land on a neighboring pic
 - Choose a note's timecode with a pin icon to pause on its frame and highlight the point in amber. White rings show other visible notes on that frame. Pins disappear during playback and while seeking. The eye button hides or shows pins independently of guides and timeline markers. Selecting a pinned note brings its pin back.
 - To change a saved point, choose **Edit**, then **Move pin** or **Clear pin** and **Save edit**. Clearing keeps the text and time. Moving returns to the draft's locked frame. **Use current frame** carries the same position to the new frame. Check that it still points to the intended detail.
 
+## Return to a shot in Blender
+
+After export, [build a handoff](../docs/PINS.md) from the JSON and its release-checked movie. The report shows each pin, adjacent decoded frames, the shot ID and the one-based render number. Optionally compare a second edition. A changed or trimmed picture still has its original Blender shot and frame number. The report never places a pin on the second film for you.
+
 ## Trace a note across passes
 
 Choose **History** beside **Resolve** or **Reopen**. The number counts recorded actions. The current note appears at the top, followed by the newest changes first. An edit shows the previous wording and any changes to timing, pin, category or severity. Times in seconds refer to the movie. Dates use your device’s local time. Choose **Show earlier activity** for the next 20 entries.

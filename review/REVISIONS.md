@@ -471,3 +471,7 @@ A producer following the old directions could inherit the previous episode’s t
 ## 108 · Control the grade comparison, then play it
 
 A denser picture won on wood, summer water, the submerged remains and a disappearing roof. The last preference weakened when two new readers saw motion. Keep the mist from the original response, trim saturation on the return, soften the first view of the lake and carry the denser finish on the fibres, summer and wreck. The [review](COLOUR.md) preserves the comparisons, a false distinction on identical pictures and the moving controls. [Unlabelled cards](../docs/FINISH.md#compare-finishes-without-showing-the-key) now carry an independent key for future edits. A second export from six 4K frames reproduced all six card hashes.
+
+## 109 · Find the Blender picture after a recut
+
+A timestamp copied into a different edition can point at the wrong ship. Keep the film and note identities together. The [handoff](../docs/PINS.md) pairs shot ID, local render, full recipe and PNG digest, including an explicit result when no picture survives. A missing or unverified set of landmarks never moves a pin. Review exposed two further cases. Recovered notes may carry a null source and a new render recipe can yield identical PNG bytes. Both now have separate messages. The Greenwich check exports three real browser notes and compares the decoded frames across the captioned and graphics passes.
