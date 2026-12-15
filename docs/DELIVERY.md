@@ -60,6 +60,22 @@ For a download, extract the review ZIP alongside its MP4s in a fresh folder. Run
 
 To show a cut with its source notes, make an [offline film programme](SCREENING.md) from the checked captioned MP4. Either embed the film or send a small HTML companion that recognises the matching download.
 
+## Compare the two sizes on a phone
+
+The two exports use the same plates but the smaller movie scales each one *before* grading, drawing lines and setting type. Check the actual decoded results. On a download, unpack the matching review ZIP in each movie’s own directory. Keep each MP4 beside its cut and verification files.
+
+```sh
+base=build/habakkuk/edits/feature/masters
+python -m studio.sizes "$base/Habakkuk/Habakkuk.mp4" \
+    "$base/Habakkuk-4K/Habakkuk-4K.mp4" --out build/phone
+```
+
+Open `build/phone/index.html` locally. Every row compares one moment at phone size. Swipe across on small screens. The third image shows the absolute difference amplified five times. Look inside the gold square first. Check whether a line wraps, a letter loses a counter or a patch of sky changes brightness. Replay both films to see whether the discrepancy draws attention in motion.
+
+The command checks the release files and their verification reports, the complete source-frame correspondence and the matching finish settings. It requires identical decoded 32-bit floating-point stereo, including any final AAC padding. The JSON distinguishes decoded samples from the intended timeline. Use one FFmpeg installation for both sides of the comparison.
+
+For a 9:16 film, FFmpeg converts both BT.709 pictures to 270 × 480 RGB with area averaging. At each frame the tool slides an 18 × 18 square by one pixel across the entire picture, edges included, and records the highest mean absolute channel difference. Each row shows the strongest local change for that shot. The adjacent `frames.json` includes both file hashes, the stereo hash, the full frame series, and the extreme box in each frame. Coordinates are in phone pixels with exclusive right and bottom edges. One outlying frame calls for inspection. It does not establish bad typography, bad compression or a display-specific problem. A phone-width review also misses detail that can be seen at full resolution. Inspect [small native highlights](GLINTS.md) separately.
+
 ## Take a clean excerpt
 
 The four-shot lake review reached the right exterior, but the final eight frames began the next caption. Start with the desired first shot. Keep its `.cut.json` beside the movie. From a built copy of the selected edit, try the following.

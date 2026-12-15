@@ -493,3 +493,64 @@ def test_report_rechecks_selected_movie_after_decoding(pair, tmp_path, monkeypat
     with pytest.raises(ValueError, match="Movie differs"):
         glints.export(pair[0], dest)
     assert not dest.exists() and not dest.with_suffix(".json").exists()
+
+
+@pytest.mark.parametrize("x,y", [(0, 0), (1, 3), (15, 12), (24, 14)])
+def test_moving_square_includes_both_edges(x, y):
+    from studio import sizes
+
+    a = np.zeros((32, 42, 3), np.uint8)
+    b = a.copy()
+    b[y : y + 18, x : x + 18] = [20, 70, 90]
+    assert sizes.locate(a, b, 18) == dict(
+        box=[x, y, x + 18, y + 18], local=60.0, mean=round(18**2 * 60 / (32 * 42), 6)
+    )
+    assert sizes.locate(a, a, 18)["mean"] == 0
+    with pytest.raises(ValueError, match="outside"):
+        sizes.locate(a, b, 33)
+
+
+def test_delivery_formats(active_edit, tmp_path, monkeypatch):
+    from studio import sizes
+    from io import BytesIO
+
+    ep = active_edit
+    for shot in ep.parent.shots:
+        folder = renderer.folder(ep.parent, shot, 200)
+        write(folder / "recipe.json", renderer.recipe(ep.parent, shot, 200))
+        for n in shot.frames("all"):
+            im = Image.new("RGB", ep.parent.size(200), (41 + n * 3, 75 + shot.start, 120))
+            im.save(folder / f"{n:04d}.png")
+        frame_manifest.approve_existing(ep.parent, shot, 200)
+    reduced = ep.path("small.mp4")
+    native = ep.path("large.mp4")
+    for level, mp4 in enumerate([reduced, native]):
+        finish.cut(ep, ep.shots, 200, None, output=mp4, native=bool(level))
+        verify(ep, mp4, release="captioned", check_frames=True, uhd=bool(level))
+    dest = tmp_path / "desk"
+    sizes.main([str(reduced), str(native), "--out", str(dest)])
+    page = (dest / "index.html").read_text()
+    data = read(dest / "frames.json")
+    assert data["sizes"] == [[216, 384], [432, 768]]
+    assert data["movies"][0]["sha256"] == digest(reduced)
+    assert data["movies"][1]["sha256"] == digest(native)
+    assert data["frames"] == 36
+    assert data["timeline_samples_per_channel"] == 72000
+    assert [i["frame"] for s in data["shots"] for i in s["frames"]] == list(range(36))
+    assert [(s["id"], len(s["frames"])) for s in data["shots"]] == [("sky", 18), ("sea", 18)]
+    assert page.count("data:image/png;base64,") == 6
+    assert "Private title &lt;/script&gt;" in page and str(tmp_path) not in page
+    assert all(0 < s["peak"]["local"] < 100 for s in data["shots"])
+    with pytest.raises(ValueError, match="new output"):
+        sizes.export(reduced, native, dest)
+    with pytest.raises(ValueError, match="Supply"):
+        sizes.export(native, reduced, tmp_path / "x")
+    with pytest.raises(ValueError, match="Incomplete"):
+        sizes._picture(BytesIO(b"bad"), 2, 1)
+    monkeypatch.setattr(sizes, "_audio", lambda m: dict(samples_per_channel=72000, sha256=digest(m)))
+    with pytest.raises(ValueError, match="stereo"):
+        sizes.export(reduced, native, tmp_path / "x")
+    mutate(native, lambda d: d["inputs"].update(crf=19))
+    with pytest.raises(ValueError, match="Match the edit"):
+        sizes.export(reduced, native, tmp_path / "x")
+    assert not (tmp_path / "x").exists()

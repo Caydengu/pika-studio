@@ -583,3 +583,7 @@ The ten-second reel has its own picture plan, five stereo layers and no dialogue
 ## 135 · Follow the camera after a trim
 
 The comparison page assumed every image sequence began with camera frame one. That excluded the new longer edit, where only the tail of the extended overflight is visible. The [updated command](../docs/FRAME_APPROVAL.md#check-a-shortened-or-reordered-shot) compares only the frames that survive the edit, reads the full camera recipe and projects the film and Blender numbers together. A regression test reverses two scenes, deletes their unused frames and checks both ends of the new timeline, including projected marks. On the real photo insert, film 118–160 mapped to Blender 4–46 with no suspected shift or repeated frame. The highest mean absolute difference between scales was 0.747 of 255 at film frame 150.
+
+## 136 · Measure the same finished film at two sizes
+
+HD and 4K use the same pictures but apply type and grain at different sizes. The [phone comparison](../docs/DELIVERY.md#compare-the-two-sizes-on-a-phone) now requires two checked releases with the same sources, edit, audio and finishing choices. It compares decoded stereo sample for sample, then finds the strongest local colour difference in each shot after reduction to a common width. Tests paired both sizes of a two-shot, 36-frame recut. They caught changed audio and conflicting settings, and located a moving square at the very edges of the picture. The ranking points an editor to a place to look. It makes no judgement about legibility.
