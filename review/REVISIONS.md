@@ -519,3 +519,7 @@ The [three final independent readings](TEMPO.md#put-the-question-the-answer-and-
 ## 119 · Keep the last intended picture when trimming for review
 
 Trimming the lake scene by packet count alone dropped presentation frame 319 and replaced it with frame 320. The stream still reported 320 pictures. Inspect timestamps before copying any H.264 prefix. Compare the decoded result to the same number of source frames. The [excerpt command](../docs/DELIVERY.md#take-a-clean-excerpt) only shortens when the editor gives a frame allowance. On the lake encode 321 consecutive pictures fit before the next line. Use the original mix, ensure neither end cuts speech and listen again.
+
+## 120 · Keep the photograph credit attached to the right cut
+
+The two narratives share the aircraft and ice reveal. One contains a real convoy photograph and the other goes directly to a reconstructed convoy. Give each a [separate description](../docs/UPLOAD.md) and its own thumbnail time. Both captions land beside the same plane on local frame 51. Keep the word “plan” in the title, disclose the invented scene, and leave the final discovery out of the title and first lines.

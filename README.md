@@ -4,7 +4,7 @@ An independent production kit for short 3D documentaries. The pilot follows **Pr
 
 ![An imagined aerial view of the proposed runway in the North Atlantic](review/plates/atlantic.jpg)
 
-[Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Blender camera set](docs/STILLS.md) · [Moving cameras](docs/ANGLES.md) · [Review player](review/README.md) · [Pins to Blender](docs/PINS.md) · [Revision log](review/REVISIONS.md)
+[Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Blender camera set](docs/STILLS.md) · [Moving cameras](docs/ANGLES.md) · [Review player](review/README.md) · [Pins to Blender](docs/PINS.md) · [Upload copy](docs/UPLOAD.md) · [Revision log](review/REVISIONS.md)
 
 **For a first build, try [The Woman Who Sold Time](episodes/greenwich/README.md).** This 16-second exercise uses one desk, two period objects and a separate narrator. You can reframe the four cameras, listen for the moment the ticking changes and reuse the edit with a new story. It needs no ocean simulation or asset downloads after setup.
 
