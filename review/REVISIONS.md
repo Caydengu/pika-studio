@@ -559,3 +559,7 @@ The historical claim, catalogue URL and rights were already in the notes, the na
 ## 129 · Print the shot that answers the question
 
 A reader of the first [field guide](../examples/field_guide/README.md) saw a highlight where the ordinary ice should have cracked. The selected frame was early. Moving from 370 to 380 exposed the fracture. Page 8 now shows the first frame of the lake. Page 9 enlarges both pipe views and gives the return its own time. The cover labels the unbuilt proposal even when detached and the listening prompt keeps the ending a surprise. The revised proof printed twice from the same film, photographs, sound and pinned type environment with identical bytes. The check found 16 pages, 21 pictures, 37 internal jumps and 40 web links. We also inspected the rendered sheets.
+
+## 130 · Follow the reflection before treating it as a defect
+
+A moving patch of reflected sun can look like an isolated flash in a numerical check. [The light study](../docs/GLINTS.md) now shows the same native crop on either side of every selected frame, searches for matching movement, and reports both readings. A flight reflection at local frame 5 dropped from 32.23 to less than 0.01 grey levels after translation. A crack remained visible on the ice. A fast disappearance keeps its original reading. The Greenwich graphics check inspected 376 triples and opened with working controls at 1,440, 390 and 320 pixels wide, offline. These leads still need a viewing at normal speed.

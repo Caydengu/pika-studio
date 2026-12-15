@@ -447,3 +447,49 @@ def test_excerpt_rejects_wrong_cut_and_wrong_directory(active_edit, releases, tm
     shutil.copyfile(releases[1].with_suffix(".cut.json"), copied.with_suffix(".cut.json"))
     with pytest.raises(ValueError, match="receipt changed"):
         excerpt.export(active_edit, copied, active_edit.path("unsigned.mp4"), 36)
+
+
+def test_glint_sheet_uses_trimmed_ranges_and_camera_changes(pair, tmp_path):
+    from studio import glints
+
+    cut = pair[1]
+    check = cut.with_suffix(".checks.json")
+    report = read(check)
+    report["motion"]["authored_cuts"].insert(0, dict(frame=10, mark="macro"))
+    write(check, report)
+    output = tmp_path / "light.html"
+    result = glints.export(cut, output)
+    assert result["sha256"] == digest(cut) and result["checks_sha256"] == digest(check)
+    assert [x["source_in"] for x in result["sections"]] == [4, 14, 2]
+    assert result["results"][1]["probes"][0]["local_blender"] == 16
+    assert [r["frame"] for section in result["results"] for r in section["probes"]] == [
+        *range(1, 9),
+        *range(11, 17),
+        *range(19, 35),
+    ]
+    assert read(output.with_suffix(".json")) == result
+    assert output.read_text().count("data:image/jpeg;base64,") == 12
+    assert "Private title" not in output.read_text()
+    with pytest.raises(ValueError, match="fresh"):
+        glints.export(cut, output)
+    report["motion"]["authored_cuts"] = [dict(frame=10, mark="macro")]
+    write(check, report)
+    with pytest.raises(ValueError, match="motion boundaries"):
+        glints.scan(cut)
+
+
+def test_report_rechecks_selected_movie_after_decoding(pair, tmp_path, monkeypatch):
+    from studio import glints
+
+    original = glints._decode
+
+    def change(file, info):
+        yield from original(file, info)
+        with file.open("ab") as f:
+            f.write(b"later")
+
+    monkeypatch.setattr(glints, "_decode", change)
+    dest = tmp_path / "film.html"
+    with pytest.raises(ValueError, match="Movie differs"):
+        glints.export(pair[0], dest)
+    assert not dest.exists() and not dest.with_suffix(".json").exists()

@@ -2,6 +2,8 @@
 
 Use this report to choose moments for editorial review. Watch each candidate at normal speed and then inspect the adjacent frames. Look for an accidental white frame, a harsh exposure jump at a cut, a repeated sparkle that steals attention or a sustained loss of detail in highlights.
 
+For a small bright spot that comes and goes within a shot, [compare a native crop across three frames](GLINTS.md). This is a separate pass on the checked encode.
+
 ## Running the audit
 
 Feed the actual decoded delivery in presentation order. Use full-size OpenCV BGR byte frames, with captions and grading already baked in. Frame 0 is the first image. A cut marks the first image of the new shot. Supply only internal boundaries.
