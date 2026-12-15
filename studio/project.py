@@ -1,6 +1,7 @@
 """One checked editorial clock, from a sourced line to a decoded frame."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+import math
 import hashlib
 import json
 import os
@@ -66,6 +67,7 @@ class Shot:
     kind: str
     inputs: list
     samples: int = 48
+    locators: dict = field(default_factory=dict)
 
     @property
     def count(self):
@@ -143,6 +145,15 @@ class Episode:
                 f"Missing visual status at {shot.id}",
             )
             need(type(shot.samples) is int and shot.samples > 0, "Invalid sample budget")
+            need(isinstance(shot.locators, dict), "Shot locators must be a dictionary")
+            for name, point in shot.locators.items():
+                need(
+                    NAME.fullmatch(name)
+                    and isinstance(point, list)
+                    and len(point) == 3
+                    and all(type(x) in {int, float} and math.isfinite(x) for x in point),
+                    f"Bad world-space locator {name} in {shot.id}",
+                )
             for rel in shot.inputs:
                 need(
                     self.home in (self.home / rel).resolve().parents and not Path(rel).is_absolute(),

@@ -52,10 +52,12 @@ def measure_picture(movie, ep, expected_size=None):
     )
 
 
-def verify(ep, movie, out=None, *, proof_scale=None):
+def verify(ep, movie, out=None, *, proof_scale=None, uhd=False):
+    need(not (uhd and proof_scale is not None), "Choose a master or a proof")
+    percentage = 200 if uhd else (proof_scale or 100)
     if proof_scale is not None:
         need(0 < proof_scale < 100, "Preview scale must be between 0 and 100 percent, exclusive")
-    expected = ep.size(proof_scale or 100)
+    expected = ep.size(percentage)
     movie = Path(movie).resolve()
     probe = json.loads(
         subprocess.check_output(
@@ -115,7 +117,7 @@ def verify(ep, movie, out=None, *, proof_scale=None):
     report = dict(
         file=movie.name,
         kind="preview" if proof_scale else "master",
-        percentage=proof_scale or 100,
+        percentage=percentage,
         bytes=movie.stat().st_size,
         sha256=digest(movie),
         duration=ep.seconds,

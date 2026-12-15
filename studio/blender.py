@@ -1,5 +1,6 @@
 """Blender-only entry point. Run via the studio render command."""
 
+import hashlib
 import importlib
 import json
 from pathlib import Path
@@ -59,8 +60,10 @@ def prepare(recipe, device):
     cyc.use_denoising = True
     cyc.samples = recipe["samples"]
     cyc.use_adaptive_sampling = True
-    cyc.adaptive_threshold = 0.018
-    cyc.adaptive_min_samples = min(cyc.samples, 12)
+    # Keep sparse sky samples in proofs. Production keeps more samples
+    # before convergence so moving highlights and clouds stay stable.
+    cyc.adaptive_threshold = 0.008 if cyc.samples >= 96 else 0.018
+    cyc.adaptive_min_samples = min(cyc.samples, 24 if cyc.samples >= 96 else 12)
     cyc.max_bounces = 10
     cyc.diffuse_bounces = 2
     cyc.glossy_bounces = 4
@@ -77,6 +80,29 @@ def prepare(recipe, device):
     scene["start_in_master"] = sh["start"]
     scene["timebase"] = f"{recipe['fps']} fps, editorial frame zero equals Blender frame one"
     return scene, graphics(scene, device)
+
+
+def project(sc, locators):
+    """Project the requested world points through this evaluated camera at shutter centre."""
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Vector
+
+    graph = bpy.context.evaluated_depsgraph_get()
+    camera = sc.camera.evaluated_get(graph)
+    result = {}
+    for name, pos in locators.items():
+        u, v, depth = world_to_camera_view(sc, camera, Vector(pos))
+        result[name] = [u, 1.0 - v, depth]
+    return result
+
+
+def save_projection(dest, shot, frame, marks):
+    with dest.open("rb") as src:
+        digest = hashlib.sha256(src.read()).hexdigest()
+    info = dict(frame=frame, shot=shot["id"], points=marks, sha256=digest)
+    tmp = dest.with_suffix(".part.json")
+    tmp.write_text(json.dumps(info, allow_nan=False) + "\n")
+    tmp.replace(dest.with_suffix(".projection.json"))
 
 
 def run():
@@ -132,11 +158,14 @@ def run():
         for frame in job["frames"]:
             before = time.monotonic()
             sc.frame_set(frame)
+            points = project(sc, shot["locators"]) if shot.get("locators") else {}
             partial = stage / f".{frame:04d}.part.png"
             sc.render.filepath = str(partial)
             bpy.ops.render.render(write_still=True)
             dest = stage / f"{frame:04d}.png"
             partial.replace(dest)
+            if points:
+                save_projection(dest, shot, frame, points)
             item = dict(
                 frame=frame, seconds=round(time.monotonic() - before, 3), bytes=dest.stat().st_size
             )

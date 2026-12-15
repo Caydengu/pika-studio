@@ -40,7 +40,13 @@ def parser():
         else:
             q.add_argument("--output", type=Path)
         if cmd == "cut":
-            q.add_argument("--clean", action="store_true", help="Skip baked-in captions")
+            q.add_argument("--clean", action="store_true", help="Skip captions and editorial graphics")
+            q.add_argument(
+                "--no-graphics", action="store_true", help="Keep captions and hide measurements"
+            )
+            q.add_argument(
+                "--native", action="store_true", help="Keep supersampled source dimensions in the output"
+            )
             q.add_argument("--silent", action="store_true", help="Omit audio for silent reviews")
             q.add_argument("--crf", type=int, default=16)
     sub.add_parser("mix", help="Mix the locked voice, original music and effects")
@@ -52,6 +58,7 @@ def parser():
     review = sub.add_parser("verify", help="Decode a finished movie and inspect its picture and sound")
     review.add_argument("movie", type=Path)
     review.add_argument("--output", type=Path)
+    review.add_argument("--uhd", action="store_true", help="Require the double-resolution master")
     review.add_argument(
         "--proof-scale",
         type=int,
@@ -104,7 +111,7 @@ def run(a):
     if a.cmd == "verify":
         from .verify import verify
 
-        verify(ep, a.movie, a.output, proof_scale=a.proof_scale)
+        verify(ep, a.movie, a.output, proof_scale=a.proof_scale, uhd=a.uhd)
         return
     shots = ep.select(a.shots)
     need(a.samples is None or a.samples > 0, "Samples must be positive")
@@ -116,7 +123,20 @@ def run(a):
     elif a.cmd == "cut":
         from .finish import cut
 
-        print(cut(ep, shots, a.scale, a.samples, a.output, a.clean, a.silent, a.crf))
+        print(
+            cut(
+                ep,
+                shots,
+                a.scale,
+                a.samples,
+                a.output,
+                a.clean,
+                a.silent,
+                a.crf,
+                graphics=not a.no_graphics,
+                native=a.native,
+            )
+        )
     elif a.cmd == "sheet":
         from .finish import sheet
 

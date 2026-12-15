@@ -2,6 +2,7 @@
 
 from dataclasses import asdict
 from pathlib import Path
+import math
 import os
 import struct
 import subprocess
@@ -22,6 +23,30 @@ def png_ok(path, dimensions):
             return f.read() == b"\0\0\0\0IEND\xaeB`\x82"
     except (OSError, struct.error):
         return False
+
+
+def projection(path, shot, n):
+    """Treat an image and its centre-of-shutter projection as one cache entry."""
+    if not shot.locators:
+        return {}
+    try:
+        info = read(path.with_suffix(".projection.json"))
+        if (
+            info["frame"] == n
+            and info["shot"] == shot.id
+            and info["points"].keys() == shot.locators.keys()
+            and all(len(p) == 3 and all(math.isfinite(x) for x in p) for p in info["points"].values())
+            and info["sha256"] == digest(path)
+        ):
+            return info["points"]
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError):
+        pass
+    return None
+
+
+def frame_ok(stage, shot, n, size):
+    file = stage / f"{n:04d}.png"
+    return png_ok(file, size) and projection(file, shot, n) is not None
 
 
 def recipe(ep, shot, percent, samples=None):
@@ -108,7 +133,7 @@ def render(ep, shot, percent=100, samples=None, frames="all", blend=False, devic
     need(wanted or blend, "Choose frames or request a scene file")
     size = ep.size(percent)
     scene_file = stage / f"{shot.id}.blend"
-    indices = [n for n in wanted if force or not png_ok(stage / f"{n:04d}.png", size)]
+    indices = [n for n in wanted if force or not frame_ok(stage, shot, n, size)]
     package = blend and (force or not scene_file.exists())
     if not indices and not package:
         print(f"{shot.id} · {len(wanted)} verified cache hits", flush=True)
@@ -138,12 +163,14 @@ def render(ep, shot, percent=100, samples=None, frames="all", blend=False, devic
     env.setdefault("SWELL_CACHE", str(ep.path("cache", "swell")))
     env.setdefault("OMP_NUM_THREADS", os.getenv("PIKA_THREADS", "6"))
     affected = [stage / f"{n:04d}.png" for n in indices]
+    if shot.locators:
+        affected.extend(stage / f"{n:04d}.projection.json" for n in indices)
     if package:
         affected.append(scene_file)
     run_blender(cmd, env, log, affected)
     if package:
         need(scene_file.is_file() and scene_file.stat().st_size > 10000, "Missing packed scene")
-    need(all(png_ok(stage / f"{n:04d}.png", size) for n in wanted), f"Damaged frame in {stage}")
+    need(all(frame_ok(stage, shot, n, size) for n in wanted), f"Damaged frame in {stage}")
     need(
         read(stage / "recipe.json") == recipe(ep, shot, percent, samples),
         f"Inputs changed during {shot.id}, rerender the changed shot",
@@ -158,6 +185,9 @@ def sequence(ep, percent=100, samples=None, selected=None):
         stage = folder(ep, shot, percent, samples)
         for n in range(1, shot.count + 1):
             path = stage / f"{n:04d}.png"
-            need(png_ok(path, ep.size(percent)), f"Missing or damaged {shot.id} frame {n} in {stage}")
+            need(
+                frame_ok(stage, shot, n, ep.size(percent)),
+                f"Missing or damaged {shot.id} frame {n} in {stage}",
+            )
             result.append(path)
     return result

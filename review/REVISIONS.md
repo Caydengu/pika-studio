@@ -59,3 +59,11 @@ The [first full screening](ROUGH_CUT.md) caught a five-frame factual error. “W
 ## 10 · Time the meaning, too
 
 Going back through the first cut frame by frame exposed three more problems. The lake-ice wording still played over the desk for three frames. The name of the material stayed up for fifteen frames of the proposed carrier. The wreck entered in type five frames before the water. Trim those ranges in the first edit. Give each [sensitive phrase a permitted shot range](../docs/CUES.md), check neighboring cues together and repeat the test for every camera variant. The editor can now lengthen the piece for a better telling without quietly invalidating the cut.
+
+## 11 · Put the sky and sea in the same air
+
+The low camera exposed a dark horizontal band where a single blue fog color met a warm sky. The new atmosphere shares a view-dependent sun and mist function across the two. A first pass left rectangles around spray cards. Exclude transparent surfaces and check a steep overhead angle as well as the horizon. The earlier monolithic ice face becomes broad facets with thinner blue layers, a wet foot and a single breaking wave. The wet deck gets joints, wheel rubs and directional wear. A paired control with and without the cheaper shutter updates showed identical ocean, spray and foam buffers at three shutter times on each of three frames. Retain full propeller sampling.
+
+## 12 · Make the unanswered question visible
+
+Two [dialogue and picture boards](TEMPO.md) challenged the fixed runtime. The longer sequence earned its time on the map. The shorter reading lost the distinction between an estimate and a bill. Keep the continuing ship, say what was under the roof and name the pipes twice. Make the cost estimate answer the obvious question about why anyone wanted ice.

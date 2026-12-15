@@ -1,0 +1,133 @@
+"""Screen-space editorial strokes attached to points in a photographed 3D scene."""
+
+from dataclasses import dataclass
+import math
+import cv2
+import numpy as np
+
+from .project import need
+from .renderer import projection
+from .titles import plate
+
+
+@dataclass(frozen=True)
+class Span:
+    """Start, full extent and exclusive exit are all master frames."""
+
+    shot: str
+    a: str
+    b: str
+    start: int
+    full: int
+    end: int
+    metres: float
+
+
+def spans(ep):
+    """Use registered frame events or explicit integers for the animation."""
+    by_id = {s.id: s for s in ep.shots}
+    cues = []
+    for raw in ep.data.get("measurements", []):
+        r = dict(raw)
+        for key in ("start", "full", "end"):
+            r[key] = ep.data["events"].get(r[key], r[key])
+            need(type(r[key]) is int, "Missing graphic event")
+        c = Span(**r)
+        s = by_id.get(c.shot)
+        need(s is not None, f"Missing measured shot {c.shot}")
+        need(
+            s.start <= c.start < c.full < c.end <= s.end and c.end - c.full >= round(0.45 * ep.fps),
+            f"Give the line a readable hold in {s.id}",
+        )
+        need(c.a in s.locators and c.b in s.locators, "Both measurement anchors are required")
+        length = math.dist(s.locators[c.a], s.locators[c.b])
+        need(
+            c.metres > 0 and abs(length - c.metres) < 0.001,
+            f"Measurement does not agree with {s.id} world coordinates",
+        )
+        need(
+            all(other.end <= c.start or other.start >= c.end for other in cues),
+            "Keep one measurement on screen at a time",
+        )
+        cues.append(c)
+    return cues
+
+
+def track(ep, selected, paths):
+    """Resolve the actual take used in this cut. No interpolation between renders."""
+    first = selected[0].start
+    lookup = {s.id: s for s in selected}
+    marks = {}
+    for c in spans(ep):
+        if c.shot not in lookup:
+            continue
+        shot = lookup[c.shot]
+        last = None
+        for frame in range(c.start, c.end):
+            pts = projection(paths[frame - first], shot, frame - shot.start + 1)
+            need(pts is not None, f"Missing camera projection at {frame}")
+            pair = np.array([pts[c.a], pts[c.b]], float)
+            need((pair[:, 2] > 0).all(), f"Measurement behind camera at {frame}")
+            uv = pair[:, :2]
+            need(
+                ((uv >= (0.070, 0.094)) & (uv <= (0.832, 0.792))).all(),
+                f"Measurement in social controls at {frame}",
+            )
+            if last is not None:
+                need(np.max(np.abs(uv - last)) < 0.033, f"Measurement jumps at {frame}")
+            last = uv
+            u = min(1.0, (frame + 1 - c.start) / (c.full + 1 - c.start))
+            progress = u * u * (3 - 2 * u)
+            opacity = min(1.0, (frame - c.start + 1) / 3, (c.end - frame) / 4)
+            marks[frame] = (uv, progress, opacity)
+    return marks
+
+
+def stroke(bgr, uv, progress, opacity, caption=None, colour=(128, 207, 252)):
+    """One warm hairline and two short square terminals. BGR display values.
+
+    Render an antialiased matte in a small bounding box, retaining fractional
+    coordinates even on a phone proof. The caption supplies the only number.
+    """
+    h, w = bgr.shape[:2]
+    a, b = uv * np.array([w, h])
+    delta = b - a
+    length = float(np.linalg.norm(delta))
+    need(length > 0.09 * w, "Measurement too short to read")
+    side = np.array([-delta[1], delta[0]]) / length
+    tip = a + progress * delta
+    margin = int(0.047 * w) + 4
+    x0, y0 = np.maximum(np.floor(np.minimum(a, tip)).astype(int) - margin, 0)
+    x1, y1 = np.minimum(np.ceil(np.maximum(a, tip)).astype(int) + margin, (w, h))
+    width = 4.7 * w / 1080
+    mag = max(2, math.ceil(5 / max(1, width)))
+    matte = np.zeros(((y1 - y0) * mag, (x1 - x0) * mag), np.uint8)
+
+    def line(p, q, size):
+        v = (np.array([p, q]) - (x0, y0)) * mag
+        start, end = np.rint(v * 256).astype(int)
+        cv2.line(matte, tuple(start), tuple(end), 255, max(1, round(size * mag) - 1), cv2.LINE_AA, 8)
+
+    line(a, tip, width)
+    for point, k in ((a, 1.0), (tip, max(0.0, (progress - 0.72) / 0.28))):
+        if k > 0:
+            normal = side * w * 0.0165 * k
+            line(point - normal, point + normal, width * 1.11)
+    matte = cv2.resize(matte, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    if caption:
+        y, _, ink = plate(caption, w, h)
+        first, end = max(y, y0), min(y + len(ink), y1)
+        if first < end:
+            glyphs = (ink[first - y : end - y, x0:x1, 1] > 103).astype(np.uint8)
+            pad = max(2, round(0.009 * w))
+            occupied = cv2.dilate(glyphs, np.ones((2 * pad + 1, 2 * pad + 1), np.uint8))
+            need(
+                not np.any(occupied & (matte[first - y0 : end - y0] > 24)),
+                f"Measurement runs through caption {caption!r}",
+            )
+    light = matte.astype(np.float32) / 255
+    shadow = cv2.GaussianBlur(light, (0, 0), max(0.85, width * 0.83))
+    region = bgr[y0:y1, x0:x1]
+    pixels = region * (1 - np.clip(shadow * (1.44 * opacity), 0, 0.52))[:, :, None]
+    mix = light[:, :, None] * opacity
+    region[:] = np.rint(pixels * (1 - mix) + np.asarray(colour) * mix).clip(0, 255).astype(np.uint8)

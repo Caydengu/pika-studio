@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from .graphics import stroke, track
 from .project import executable, need
 from .renderer import folder, sequence
 from .titles import burn, font, load
@@ -35,14 +36,27 @@ def sheet(ep, shots, scale, samples, output=None):
     return path
 
 
-def cut(ep, shots, scale, samples, output=None, clean=False, silent=False, crf=16):
+def cut(
+    ep,
+    shots,
+    scale,
+    samples,
+    output=None,
+    clean=False,
+    silent=False,
+    crf=16,
+    *,
+    graphics=True,
+    native=False,
+):
     need(
         all(a.end == b.start for a, b in pairwise(shots)), "Render a contiguous range in timeline order"
     )
     need(0 <= crf <= 40, "CRF out of range")
     paths = sequence(ep, scale, samples, shots)
     start, end = shots[0].start, shots[-1].end
-    size = ep.size(min(scale, 100))
+    size = ep.size(scale if native else min(scale, 100))
+    marks = track(ep, shots, paths) if graphics and not clean else {}
     cues = () if clean else load(ep)
     slot = {n: c.text for c in cues for n in range(c.start, c.end)}
     movie = output or ep.path(f"{ep.name}{'-clean' if clean else ''}.mp4")
@@ -132,6 +146,8 @@ def cut(ep, shots, scale, samples, output=None, clean=False, silent=False, crf=1
                     frame = cv2.cvtColor(np.asarray(src.convert("RGB")), cv2.COLOR_RGB2BGR)
                 if frame.shape[1::-1] != size:
                     frame = cv2.resize(frame, size, interpolation=cv2.INTER_AREA)
+                if n in marks:
+                    stroke(frame, *marks[n], caption=slot.get(n))
                 if n in slot:
                     burn(frame, slot[n])
                 output_stream.stdin.write(memoryview(frame))
