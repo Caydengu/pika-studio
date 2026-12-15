@@ -16,7 +16,9 @@ The report keeps at most five examples per review list, ordered by strongest loc
 
 ## How it works
 
-The audit reuses the area-reduced, 126 × 224 BGR byte image in the verification loop. The crop covers x from 8 through 108 and y from 38 through 139. It leaves room for the top label, subtitle band, right controls and bottom interface. Check the rest of the picture separately. A measurement graphic or a moving label inside the crop can still affect the readings.
+For a vertical short the audit reuses the area-reduced, 126 × 224 BGR byte image in the verification loop. The crop covers x from 8 through 108 and y from 38 through 139. It leaves room for the top label, subtitle band, right controls and bottom interface. Check the rest of the picture separately. A measurement graphic or a moving label inside the crop can still affect the readings.
+
+The [unlettered camera study](ANGLES.md) is 2:1. Its audit uses the full 256 × 128 reduced frame. An earlier approach cropped the edges as though they contained phone controls. Inspect the reported region before comparing values. Review motion within the same aspect ratio and sample size.
 
 For each pixel, the audit takes the absolute change in each color channel and averages the three values, rounded to byte levels. `change` is the mean over the crop. A local peak is the largest mean in a moving 10 × 10 box. The baseline is the median change in up to a quarter second on either side of a candidate within the same continuous segment. It excludes the candidate transitions and defaults to zero when no neighbors remain.
 

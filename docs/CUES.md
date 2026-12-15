@@ -20,22 +20,32 @@ Use `caption_guards` in `episode.json` when a shot change would change the meani
 
 ## Habakkuk R1
 
-The example above catches three spills on the original cut. To reproduce in memory from the project root, use the R1 checkout and run the following.
+From the current checkout, load the first cut’s shot ranges and captions from Git. This keeps the current guard checker and leaves the working tree untouched. The full history needs to include commit `d5dfb03`. The expected output lists the three overlaps below.
 
 ```sh
 python - <<'PY'
+import json, subprocess
+from types import SimpleNamespace
 from studio.cuecheck import check_guards
-from studio.project import Episode, read
 from studio.titles import Cue
 
-ep = Episode("habakkuk")
-ep.data["caption_guards"] = {
+def old(file):
+    return json.loads(subprocess.check_output(
+        ["git", "show", "d5dfb03:episodes/habakkuk/" + file]))
+
+shots = [SimpleNamespace(**item) for item in old("episode.json")["shots"]]
+rules = {
     "Here's what actually floated": "lake",
     "Canadian lake ice": "lake",
     "pykrete": "pulp",
 }
-cues = [Cue(*row) for row in read(ep.home / "edit/captions.json")]
-check_guards(ep, cues)
+cues = [Cue(*row) for row in old("edit/captions.json")]
+try:
+    check_guards(SimpleNamespace(shots=shots, data={"caption_guards": rules}), cues)
+except ValueError as problem:
+    print(problem)
+else:
+    raise AssertionError("Expected the three historic overlaps")
 PY
 ```
 
@@ -59,4 +69,4 @@ These rules validate editorial intent. Watch the actual encoded frame on a phone
 
 “The carrier was never built” used to continue for five frames over the collapsing lake structure. Both pictures illustrated the same story, but the sentence belongs to the proposal. Restrict it to the departing aircraft shot, `flight`. Hold a short gap after that cut before introducing the model’s ice. Only the model existed.
 
-Keep a short question together when the whole thing fits on two lines. On the map, “What if you put / a runway right here?” holds for 47 frames, so the viewer can follow the landing instead of reading the last two words as a separate cue. Check every line at the proxy and final widths. Test the small role labels over both the brightest sky and the darkest water. Their shadow now sits just under the lettering.
+Keep a short question together when the whole thing fits on two lines. On the map, “What if you put / a runway here?” holds for 42 frames, so the viewer can follow the landing instead of reading the last two words as a separate cue. Check every line at the proxy and final widths. Test the small role labels over both the brightest sky and the darkest water. Their shadow now sits just under the lettering.

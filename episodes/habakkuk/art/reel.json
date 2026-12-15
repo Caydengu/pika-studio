@@ -1,0 +1,69 @@
+{
+  "title": "Project Habakkuk · A drop on the runway",
+  "description": "An imagined Atlantic scene. The full-size ice carrier stayed on paper. All six views were animated in Blender.",
+  "fps": 24,
+  "shots": [
+    {
+      "camera": "rain",
+      "first": 1,
+      "last": 46
+    },
+    {
+      "camera": "wing",
+      "first": 1,
+      "last": 24
+    },
+    {
+      "camera": "ground",
+      "first": 25,
+      "last": 54
+    },
+    {
+      "camera": "waterline",
+      "first": 1,
+      "last": 54
+    },
+    {
+      "camera": "wash",
+      "first": 9,
+      "last": 40
+    },
+    {
+      "camera": "at_sea",
+      "first": 1,
+      "last": 54
+    }
+  ],
+  "look": {
+    "base": {
+      "strength": 0.98,
+      "lift": 3.6,
+      "falloff": 0.092,
+      "crisp": 0.103,
+      "grain": 1.27,
+      "chroma": 0.974,
+      "bloom": 0.36,
+      "balance": 0.628
+    },
+    "shots": {
+      "rain": {
+        "bloom": 0.21,
+        "strength": 0.864,
+        "lift": 4.3
+      },
+      "ground": {
+        "bloom": 0.28,
+        "lift": 4.7
+      },
+      "waterline": {
+        "strength": 0.96,
+        "chroma": 0.944
+      },
+      "at_sea": {
+        "strength": 1.09,
+        "balance": 0.81,
+        "crisp": 0.116
+      }
+    }
+  }
+}

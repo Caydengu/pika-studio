@@ -54,7 +54,7 @@ On 15 December 2026 we regenerated the complete readings using their saved profi
 
 | Profile | 24 kHz mono samples | Seconds | FLAC SHA-256 |
 | --- | ---: | ---: | --- |
-| [Habakkuk](../episodes/habakkuk/voice/take.json) | 1,432,320 | 59.68 | `5c63d1251b51de72456f0db0a1cc9226cc5a6fa00e4b9fd6ad4425bb1b0d2a94` |
+| [Habakkuk](../episodes/habakkuk/voice/take.json) | 1,562,880 | 65.12 | `10d4e1110f43cf67d203572d3e3ff1b0455addee51475bca20c0aebd4dbd1c99` |
 | [Greenwich](../episodes/greenwich/voice/take.json) | 362,880 | 15.12 | `9c3ebbb425b798eca394556816ff6dd18efded9d87be1a1856fccee886b105b0` |
 
 Each duration refers to the recording. Pause edits and the surrounding mix set the film's duration.

@@ -27,7 +27,10 @@ def _peak(image):
 class MotionAudit:
     """A single pass keeps two cropped frames and scalar measurements for each transition."""
 
-    def __init__(self, ep):
+    def __init__(self, ep, *, landscape=False):
+        # Unlettered widescreen camera studies have no phone or title exclusions.
+        self.grid = (256, 128) if landscape else (126, 224)
+        self.roi = (0, 0, *self.grid) if landscape else _ROI
         self.fps = ep.fps
         self.total = ep.total
         self.shots = ep.shots
@@ -43,12 +46,12 @@ class MotionAudit:
 
     def push(self, small):
         need(
-            small.dtype == np.uint8 and small.shape == (224, 126, 3),
-            "Motion audit expects a 126 x 224 BGR byte image",
+            small.dtype == np.uint8 and small.shape == (self.grid[1], self.grid[0], 3),
+            f"Motion audit expects a {self.grid[0]} x {self.grid[1]} BGR byte image",
         )
         n = len(self._change)
         need(n < self.total, "More frames than expected in motion audit")
-        x0, y0, x1, y1 = _ROI
+        x0, y0, x1, y1 = self.roi
         current = small[y0:y1, x0:x1].copy()
         if n:
             step = _difference(current, self._prev)
@@ -115,7 +118,7 @@ class MotionAudit:
             advisory=True,
             fps=self.fps,
             frames=self.total,
-            roi_xyxy=list(_ROI),
+            roi_xyxy=list(self.roi),
             review_count=sum(map(len, reviews.values())),
             review_counts={k: len(v) for k, v in reviews.items()},
             authored_cuts=cuts,

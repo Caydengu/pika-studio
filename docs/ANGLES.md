@@ -47,6 +47,30 @@ The export reopens the scene, matches the recording and its clock to the selecte
 
 The same two camera positions appear in each row at 448 pixels and 12 samples. Look at the underside of the near wing in the top row. The rubber needed a bounce light to separate it from the wet deck. With the light enabled across the set, it also painted a bright stripe on the aircraft. The lower row shows the light linked to the rubber alone. Check the reloaded file from **every** camera whenever a new prop or source of light is installed.
 
+## Cut a ten-second study
+
+Start at tyre height and end far enough away to see the extent of the proposal. The [edit](../episodes/habakkuk/art/reel.json) uses all six angles. Its frame numbers are local Blender frames with both ends included. The second view ends on frame 24 and the reverse starts on frame 25. Count the footsteps. The remaining cuts deliberately jump perspective in the same brief recording.
+
+For a test use a fresh audio and output directory and a 640-pixel render. Run from the project root.
+
+```sh
+wide=build/habakkuk/wide
+for eye in rain wing ground waterline wash at_sea
+do
+  python -m studio.angles render "$wide/Views" "$eye" --frames all \
+    --width 640 --samples 20 --target "$wide/renders" || exit 1
+done
+python -m episodes.habakkuk.art.tide --out "$wide/sound"
+python -m studio.reel "$wide/Views" episodes/habakkuk/art/reel.json \
+  "$wide/renders" "$wide/sound/master.wav" "$wide/first" --width 640 --samples 20
+```
+
+Play `first/film.mp4` at normal speed. Watch for a second step accidentally replayed in the reverse angle. Listen to how far the footfalls are from the camera. `film.study.json` identifies every retained camera, local frame and PNG. `film.checks.json` reports decoded motion, brightness transitions, sound level and mono compatibility. This is a standalone camera experiment without main-film labels or captions. Flag the project as an imagined proposal in any presentation. The full documentary uses its own [release verification](DELIVERY.md).
+
+To change the timing, make a copy of the edit and give its path both to the sound program with `--plan` and to the reel command. The [music](../episodes/habakkuk/art/tide.py) is written for these cameras in this order. Its mix folder contains five float stems, a 24-bit master and a list of cue times. The dry clicks of water become the upper harp part, while the bodies of the steps and the broad wave occupy the low end. The [sample bank](../episodes/habakkuk/assets/sound/CREDITS.md) is the same as on the pilot. Another story can supply its own 48 kHz stereo WAV of exactly the cut length.
+
+For a larger study, choose a fresh output directory, use `--width 3840` on both commands and remove both sample overrides. The render then uses each camera’s sample budget. For a single selected range, `--frames` on the render command accepts explicit comma-separated numbers. You can omit frames that will be trimmed.
+
 ## Change the move
 
 Copy the JSON outside the source tree. Every `eye`, `aim` or optional `focus` path holds three vectors in metres. The first two are endpoints. The third is the offset from the straight line at the midpoint. A value of `[0, 0, -0.53]` drops the camera 53 centimetres before it recovers. `roll` takes start, end and middle deviation in degrees. `ease` blends constant travel at zero with a smooth step at one. `shift` is the two-axis Blender lens shift, with horizontal sensor fit and a 36 mm sensor. The optional focus runs on its own easing curve. The signed distance along the optical axis sets the focus plane.

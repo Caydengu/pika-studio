@@ -1,0 +1,176 @@
+"""Cut points, camera provenance and the actual encoded camera study."""
+
+import ast
+from copy import deepcopy
+import shutil
+import numpy as np
+from PIL import Image
+import pytest
+import soundfile as sf
+
+from episodes.habakkuk.art import tide
+from studio import angles, reel
+from studio.project import ROOT, digest, read, fingerprint, write
+
+
+ART = ROOT / "episodes/habakkuk/art"
+
+
+@pytest.fixture
+def cameras():
+    return {"plan": read(ART / "angles.json")}
+
+
+@pytest.fixture
+def edit():
+    return read(ART / "reel.json")
+
+
+def test_cut_uses_inclusive_local_and_exclusive_master_numbers(cameras, edit):
+    film = reel.Study(cameras, edit, 640, 20)
+    shot = film.shots[1]
+    assert (shot.id, shot.start, shot.end) == ("wing", 46, 70)
+    assert shot.local() == range(1, 25)
+    assert film.shots[2].local() == range(25, 55)
+    assert film.total == 240 and film.mix_samples == 480000
+    assert film.size(100) == (640, 320)
+    assert set(film.sources) == set(film.grade)
+    assert film.sources["ground"]["samples"] == 20
+    assert reel.Study(cameras, edit, 3840).sources["rain"]["samples"] == 152
+
+
+def test_droplets_follow_blender_impacts(edit):
+    # Read the literal authored times without executing a Blender script.
+    tree = ast.parse((ART / "wet_deck.py").read_text())
+    row = next(
+        item
+        for item in tree.body
+        if isinstance(item, ast.Assign) and getattr(item.targets[0], "id", None) == "DROPS"
+    )
+    impacts = ast.literal_eval(row.value)
+    cues, n = tide.cues(edit)
+    assert n == 480000
+    assert cues["drips"] == pytest.approx([(frame - 1) / 24 for frame, *_ in impacts])
+    assert np.diff(cues["step"]) == pytest.approx([14 / 24] * 3)
+    assert (
+        cues["wing"]
+        < cues["step"][0]
+        < cues["step"][1]
+        < cues["ground"]
+        < cues["step"][2]
+        < cues["step"][3]
+        < cues["waterline"]
+    )
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("first", 0),
+        ("last", 55),
+        ("last", 0),
+        ("first", 1.0),
+        ("last", True),
+        ("camera", "nobody"),
+        ("camera", "ground"),
+    ],
+)
+def test_broken_plan(cameras, edit, field, value):
+    edit["shots"][0][field] = value
+    with pytest.raises(ValueError):
+        reel.Study(cameras, edit, 640)
+
+
+def test_wrong_rate_and_unrecognised_look(cameras, edit):
+    with pytest.raises(ValueError, match="recording"):
+        reel.Study(cameras, dict(edit, fps=25), 640)
+    edit["look"]["shots"]["bad"] = {}
+    with pytest.raises(ValueError, match="Unknown shot"):
+        reel.Study(cameras, edit, 640)
+
+
+def test_wet_footsteps_need_continuous_walk(edit):
+    edit["shots"][2]["first"] += 1
+    with pytest.raises(ValueError, match="continuous"):
+        tide.cues(edit)
+    edit["shots"][2]["first"] -= 1
+    edit["shots"][0]["first"] = 19
+    with pytest.raises(ValueError, match="audible actions"):
+        tide.cues(edit)
+
+
+@pytest.fixture
+def setup(tmp_path, cameras, edit):
+    tiny = deepcopy(edit)
+    tiny["shots"] = [dict(camera=k, first=5, last=16) for k in ("rain", "wing")]
+    del tiny["look"]
+    plan = tmp_path / "tiny.json"
+    write(plan, tiny)
+    src = tmp_path / "unit"
+    cache = src / "cache" / "0000" / "197"
+    cache.mkdir(parents=True)
+    (cache / "data").write_bytes(b"ocean")
+    (src / "Views.blend").write_bytes(b"cameras")
+    cameras.update(
+        schema=angles.SCHEMA,
+        files=angles._files(src),
+        links=[dict(directory="//cache/0000", name="Wave", bake_id=197)],
+    )
+    write(src / "manifest.json", cameras)
+    cut = reel.Study(cameras, tiny, 256, 2)
+    root = tmp_path / "image"
+    for j, shot in enumerate(cut.shots):
+        recipe = cut.sources[shot.id]
+        stage = angles.stage_path(root, recipe)
+        write(stage / "recipe.json", recipe)
+        for n in shot.local():
+            f = stage / f"{n:04}.png"
+            arr = np.full((128, 256, 3), 35 + j * 93, dtype=np.uint8)
+            arr[:, (n * 7) : (n * 7 + 34), 1] = 224
+            Image.fromarray(arr).save(f)
+            write(
+                f.with_suffix(".json"),
+                dict(frame=n, recipe_sha256=fingerprint(recipe), sha256=digest(f)),
+            )
+    audio = tmp_path / "music.wav"
+    x = np.sin(2 * np.pi * 446 * np.arange(48000) / 48000) * 0.168
+    sf.write(audio, np.stack((x, x), axis=1), 48000)
+    return cut, (src, plan, root, audio, tmp_path / "out", 256, 2)
+
+
+def test_replaced_frame_in_review_and_during_decode(setup):
+    e, (_, _, root, *_) = setup
+    f, row = next(reel.plates(e, root))
+    f.write_bytes(b"wrong")
+    with pytest.raises(ValueError, match="Missing or changed"):
+        list(reel.plates(e, root))
+    with pytest.raises(ValueError, match="after check"):
+        reel.decode(e, 0, f, row)
+
+
+def test_check_before_assembly(setup):
+    e, (src, plan, root, mix, out, width, samples) = setup
+    assert reel.check_sound(e, plan, mix) == digest(mix)
+    write(mix.parent / "mix.json", {"tracks": {"master": {"sha256": digest(mix)}}, "plan": "changed"})
+    with pytest.raises(ValueError, match="Remix"):
+        reel.check_sound(e, plan, mix)
+    sf.write(mix, np.zeros((47999, 2)), 48000)
+    with pytest.raises(ValueError, match="sample"):
+        reel.check_sound(e, plan, mix)
+    with pytest.raises(ValueError, match="unused"):
+        reel.conform(src, plan, root, mix, src / "in", width, samples)
+
+
+@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="FFmpeg required")
+def test_camera_study_end_to_end(setup):
+    _, args = setup
+    movie = reel.conform(*args)
+    report = read(movie.with_suffix(".checks.json"))
+    sources = read(movie.with_suffix(".study.json"))
+    assert report["motion"]["roi_xyxy"] == [0, 0, 256, 128]
+    assert report["decoded_frames"] == 24 and report["samples_per_channel"] == 48000
+    assert report["near_static"] == []
+    assert report["sha256"] == digest(movie) == sources["movie_sha256"]
+    assert len(sources["frames"]) == 24 and sources["frames"][12]["local"] == 5
+    with pytest.raises(ValueError, match="unused"):
+        reel.conform(*args)

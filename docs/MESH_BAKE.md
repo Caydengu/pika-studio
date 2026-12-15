@@ -10,11 +10,11 @@ Use the same Linux build, Blender 4.2 installation and C++ ocean backend as the 
 
 ```bash
 python -m studio.package_motion --shot island --inspect
-python -m studio.package_motion --shot island --output build/edit/island --reserve 10
-python -m studio.package_motion --verify build/edit/island
+python -m studio.package_motion --shot island --output build/habakkuk/motion/island --reserve 10
+python -m studio.package_motion --verify build/habakkuk/motion/island
 ```
 
-Open `build/edit/island/island.blend` from an extracted copy of the whole directory. Each shot has its own `cache/`. Keep them separate. The writer refuses to overwrite an existing destination. A failed attempt stays in its temporary directory for inspection. `--reserve` is an additional free-space check in GiB at recording time.
+Open `build/habakkuk/motion/island/island.blend` from an extracted copy of the whole directory. Each shot has its own `cache/`. Keep them separate. The writer refuses to overwrite an existing destination. A failed attempt stays in its temporary directory for inspection. `--reserve` is an additional free-space check in GiB at recording time.
 
 The recorder discovers registered surfaces, scans for other changing meshes and samples the original deformation. It then moves the entire recording and opens it in a fresh Blender process with automatic script execution disabled. The replay checks the unmodified mesh fields before any presentation modifiers. Whole frames, including handles, must match their reference hashes. At five half frames the reader compares up to 64 evenly spaced components of each field with the midpoint between its neighbours. The film uses the continuous solver for subframes. Shutter blur on a breaking wave can differ when rendering from a recording.
 
@@ -29,7 +29,7 @@ Start with an extracted archive. Keep its folder name and all files together. Th
 ```sh
 python -m studio render --shots island --scale 50 --samples 24 \
   --device cpu --frames 1,22,42,67
-python -m studio.motion_samples build/edit/island --frames 42,1,67,22,42 \
+python -m studio.motion_samples build/habakkuk/motion/island --frames 42,1,67,22,42 \
   --scale 50 --samples 24 --device cpu
 ```
 

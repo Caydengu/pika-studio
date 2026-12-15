@@ -24,7 +24,7 @@ def measure_picture(movie, ep, expected_size=None):
     levels, mad, still = [], [], []
     n = 0
     cv2.setNumThreads(2)
-    motion = MotionAudit(ep)
+    motion = MotionAudit(ep, landscape=w > h)
     light = BrightnessAudit(ep.fps, cuts=[s.start for s in ep.shots[1:]])
     while True:
         ok, frame = capture.read()
@@ -32,7 +32,7 @@ def measure_picture(movie, ep, expected_size=None):
             break
         need(frame.shape[:2] == (h, w), f"Bad dimensions at {n}")
         light.push(frame)
-        small = cv2.resize(frame, (126, 224), interpolation=cv2.INTER_AREA)
+        small = cv2.resize(frame, motion.grid, interpolation=cv2.INTER_AREA)
         motion.push(small)
         y = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
         levels.append(float(y.mean()))

@@ -77,7 +77,7 @@ python -m studio --build-root build/audition01 cut --shots ice,pulp --scale 50 -
 
 **First comparison** · Global frames 465 and 466 are `ice` local 58 and `pulp` local 1. The pose should persist as the visible interior changes. In the 176-frame excerpt, this edit is at **2.417 seconds**. Add 408 to a zero-based excerpt frame to locate it in the film.
 
-**Second comparison** · At frames 697 and 698, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `long,match,lake` sequence and listen for the change from open ocean to enclosed water. In that excerpt the roof arrives at **4.208 seconds** and the water-level shot starts at **6.042 seconds**.
+**Second comparison** · At frames 697 and 698, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `long,match,lake` sequence and listen for the change from open ocean to enclosed water. In that excerpt the roof arrives at **4.750 seconds** and the water-level shot starts at **6.375 seconds**. The excerpt begins at master frame 584. Subtract that number from the first master frame of either shot before dividing by 24.
 
 ## 7 · Give picture and sound the same clock
 

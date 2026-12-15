@@ -15,14 +15,14 @@ The shot can carry `locators` in Blender world coordinates. The studio assumes o
 }
 ```
 
-Choose on, hold and exclusive exit in the episode's master clock. This example assumes the chosen shot covers frames 640 through 709. You can also substitute the names of existing events for those integers.
+Choose on, hold and exclusive exit in the episode's master clock. The pilot uses the cues below at frames 626, 656 and 695. The shot covers frames 584 through 697. Using cue names lets another cut set its own timings.
 
 ```json
 {
   "measurements": [
     {
       "shot": "long", "a": "aft", "b": "fore", "metres": 600,
-      "start": 640, "full": 660, "end": 710
+      "start": "draw", "full": "span", "end": "clear"
     }
   ]
 }

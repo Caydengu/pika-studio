@@ -51,7 +51,7 @@ The hashes detect local changes. Anyone able to replace the files can also regen
 
 ## Pack the edit sources
 
-Each package stands on its own. Create the [recorded motion](MESH_BAKE.md) for all five ocean shots before packaging them. The remaining scenes use Blender’s native animation. The following commands use the pilot's default episode. Start with new archive names on each pass.
+Each package stands on its own. The loop below makes a fresh [motion recording](MESH_BAKE.md) for each ocean shot. If a current recording already exists, omit its recording step. The remaining scenes use Blender’s native animation. The following commands use the pilot's default episode. Start with new archive names on each pass.
 
 ```sh
 python -m studio render --blend --scale 200 --device cpu --frames none \
@@ -59,9 +59,10 @@ python -m studio render --blend --scale 200 --device cpu --frames none \
 
 mkdir -p build/delivery
 python -m studio.archive --native --out build/delivery/Habakkuk-native.zip
-python -m studio.archive --stems --out build/delivery/Habakkuk-stems.zip
+python -m studio.archive --stems --out build/delivery/Habakkuk-sound.zip
 for shot in threshold island convoy long flight
 do
+  python -m studio.package_motion --shot "$shot" --output "build/habakkuk/motion/$shot"
   python -m studio.archive --motion "$shot" --out "build/delivery/Habakkuk-$shot.zip"
 done
 ```

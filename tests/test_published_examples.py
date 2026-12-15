@@ -1,0 +1,64 @@
+"""Stop stale worked examples from surviving an edit or a voice change."""
+
+import json
+import re
+import soundfile as sf
+
+from studio.project import ROOT, Episode, digest, read
+
+DOCS = ROOT / "docs"
+
+
+def test_local_reading_table_matches_recorded_takes():
+    instructions = (DOCS / "LOCAL_VOICE.md").read_text(encoding="utf8")
+    lines = [
+        row for row in instructions.splitlines() if row.startswith("| [") and "voice/take.json" in row
+    ]
+    assert len(lines) >= 2
+    seen = set()
+    for row in lines:
+        _, link, count, duration, flac, _ = [t.strip() for t in row.split("|")]
+        name = re.search(r"\]\((.+?)\)", link).group(1)
+        path = (DOCS / name).resolve()
+        assert path.is_relative_to(ROOT / "episodes") and path.name == "take.json"
+        voice = path.with_name("take.flac")
+        metadata = read(path)
+        info = sf.info(voice)
+        assert info.samplerate == metadata["sample_rate"] == 24000 and info.channels == 1
+        assert f"{info.frames:,}" == count and f"{info.duration:.2f}" == duration
+        assert flac == "`" + digest(voice) + "`"
+        seen.add(path.relative_to(ROOT).as_posix())
+    assert {"episodes/habakkuk/voice/take.json", "episodes/greenwich/voice/take.json"} <= seen
+
+
+def test_director_table_and_excerpt_clock():
+    ep = Episode("habakkuk")
+    text = (DOCS / "DIRECTOR.md").read_text(encoding="utf8")
+    events = ep.data["events"]
+    table = text.split("| Event | Global frame |")[1].split("\n\n")[0].splitlines()[2:]
+    assert len(table) >= 8
+    for row in table:
+        _, key, frame, location, seconds, sample, _ = [t.strip() for t in row.split("|")]
+        f = events[key]
+        shot = next(s for s in ep.shots if s.start <= f < s.end)
+        assert int(frame) == f
+        assert location == f"{shot.id} {ep.local(shot, f)}"
+        assert seconds == f"{f / ep.fps:.4f}" and sample == f"{f * ep.sr // ep.fps:,}"
+    start = ep.select("long")[0].start
+    excerpt = text.split("**Second comparison**")[1].split("\n\n")[0]
+    for mark in ("roof_top", "roof"):
+        assert f"{(events[mark] - start) / ep.fps:.3f} seconds" in excerpt
+
+
+def test_measurement_example_uses_the_active_anchors():
+    ep = Episode("habakkuk")
+    raw = (DOCS / "MEASUREMENT.md").read_text(encoding="utf8")
+    samples = [json.loads(block) for block in re.findall(r"```json\n(.*?)\n```", raw, re.S)]
+    graphic = samples[1]["measurements"][0]
+    assert graphic in ep.data["measurements"]
+    shot = next(s for s in ep.data["shots"] if s["id"] == graphic["shot"])
+    for name in ("a", "b"):
+        key = graphic[name]
+        assert samples[0]["locators"][key] == shot["locators"][key]
+    frames = [ep.data["events"][graphic[k]] for k in ("start", "full", "end")]
+    assert shot["start"] <= frames[0] < frames[1] < frames[2] <= shot["end"]

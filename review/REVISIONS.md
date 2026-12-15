@@ -347,3 +347,11 @@ The exposed spray had three equally spaced fingers. [Four crops](plates/three-wa
 ## 77 · Ship the pictures a camera depends on
 
 The extra cameras play the same water as the original take. Installing the camera file alone would strand those recordings. [The new export](../docs/ANGLES.md#send-a-copy-to-another-artist) reopens the scene, checks the clock and render recipe, and packages the six lenses with their cache. In the extracted test, 679 files matched the list and all six cameras passed the 54-frame check.
+
+## 78 · Review the whole image when the screen turns
+
+The phone review excludes captions and platform controls. It lost useful picture area when used for unlettered widescreen footage. [Motion review](../docs/MOTION_CHECK.md#how-it-works) now scans the full wide image at 256 × 128. Its test encodes and decodes a moving example with the real cut and audio checks.
+
+## 79 · Keep the worked examples on the current clock
+
+A handoff review found the previous 59.68-second voice in the dry recording table and older timings for the change to the lake. The 57-second source film draws from a 65.12-second take. [Examples now under test](../tests/test_published_examples.py) cover the current recording’s samples, checksum, excerpt clock, event table and measurement anchors. Keep the first cut’s failed caption example reproducible by reading its actual files from Git.
