@@ -139,3 +139,15 @@ Two independent model reviewers saw the six unlabeled crops in different orders.
 Near the horizon, the camera could see through several folds of the thin aerial mist geometry. Removing the mist in a diagnostic shot isolated the cause. The [chosen material](../episodes/habakkuk/art/shore.py) now fades its contribution toward horizontal views. The same object stays linked to all seven scenes. The rising spray, ocean, sun and sky keep their own settings. These crops use 24 samples at 100% resolution.
 
 The point attribute in the Blender file is named **Draining ledges**. Both the still and motion versions measured 2,028,265 points, with 190,686 above a mix weight of 0.25 before the fine shader detail. The wall coordinates and material field matched by digest. [Rebuild either set](../docs/ANGLES.md#revise-the-exterior-while-keeping-the-deck) and check the surface, then judge the pictures at delivery size.
+
+## Turning away from the light
+
+![Three consecutive angles in each column. The middle row compares the profile view in three finishes.](plates/turning.jpg)
+
+Read **down** each column. In the first camera, water catches a low sun. The second faces the shadow side of the plane. The third sees the sun again past the walking deck crew. A reviewer thought the blue in the second shot had moved the story to another hour. The wet surface also looks drier when the sun is behind the viewer.
+
+Two more automated reviewers saw sampled sequences from the same 100-frame rehearsal in different orders, without the key. The left column came last for both of them. One preferred the middle version for the colour of the engine trim and the bags. The other favoured the nearly grey pavement on the right. Both expressed more confidence rejecting the first version than separating the other two.
+
+The **middle column** is the [selected grade](../episodes/habakkuk/art/reel.json). It keeps a little red on the engine and enough blue in the cloud to tell which way the camera turned. The image here comes from frames 4, 8 and 31 of the respective full-size cameras with those settings applied. The same timing preserves the four drops and the four footsteps. The second shot lasts one second. Its flatter reflection and the orderly spacing of the runway lights remain visible. The aircraft wing and a moving bag connect it to the following view.
+
+For a new shot like this, watch the contact between three successive views before correcting the sky in isolation. Lock the clock, camera and sound while comparing the grades. A later change to the look still changes the picture plan. Rebuild the sound package against that plan and compare the resulting waveforms. All six WAV files in this pass matched their earlier SHA-256 digests.

@@ -51,6 +51,11 @@
         "strength": 0.864,
         "lift": 4.3
       },
+      "wing": {
+        "balance": 1.46,
+        "chroma": 0.727,
+        "lift": 6.65
+      },
       "ground": {
         "bloom": 0.28,
         "lift": 4.7

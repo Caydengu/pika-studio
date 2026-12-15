@@ -591,3 +591,7 @@ HD and 4K use the same pictures but apply type and grain at different sizes. The
 ## 137 · Give the material comparison a clean start
 
 I followed the [director’s exercise](../docs/DIRECTOR.md#6--make-the-demonstration-earn-the-cut) in an isolated export of the repository. CPU Cycles completed the 176-frame pair. Listening exposed an editorial mistake in the instructions. The two-shot excerpt started in “cheaper” and ran into “Under”. The new example isolates the picture. The opaque wood fibres replace the clear fracture at frame 58 without moving the leading corner. The voice remains intact in the full edit. Future exercises should choose different boundaries for a geometric comparison and a spoken passage when the narration bridges a cut.
+
+## 138 · Connect the two sides of the runway
+
+The aircraft profile looked like another time of day. Two independent reviewers looked at [three grades across the cuts](DECK.md#turning-away-from-the-light) in different orders. Both put the original last. I kept the middle treatment for the red trim and blue cloud detail after comparing the same camera at 3840 pixels wide. The cut length and audio are unchanged. The sound delivery now carries the updated picture plan. Only that JSON, the mix receipt and the ZIP checksum list changed inside the package.
