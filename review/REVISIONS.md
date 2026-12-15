@@ -495,3 +495,11 @@ A print could make the Atlantic crossing feel contemporary to the viewer, but th
 In a 55.7-second cut the rowboat appeared just after “What” and before the narrator got to “floated?” Three reviewers preferred that take overall, but the edit gave the surprise away. Build a longer source take of the overflight. Continue at the old velocity from local frame 114, clear the measurement before the question and keep the water moving. In the 540 × 960 test the mean absolute change across the join was 2.04 code values per channel versus about 1.84 in nearby frames. Check the join again in the final picture.
 
 A second camera holds at the end of the dive. The lamp and focus stop but the particles keep moving. Let the last noun finish before taking away the picture. A return to the original chart shows a plane reaching the ship, so the viewer can infer why the runway lost its appeal. [Additional takes](../docs/ALTERNATES.md#add-footage-without-disturbing-the-source-edit) remain available without lengthening the parent cut.
+
+## 114 · Test the complete thought and check what the reviewer saw
+
+A four-way comparison placed the earlier cut last in every review. Two reviewers favoured the new reading that ends on “those same cooling pipes.” Two preferred a last line that locates them on the lake bed. Both approaches show the elbow. Use the [timed comparison and screening digests](TEMPO.md#let-the-audience-ask-how-far-britain-got) to preserve the disagreement. One reviewer sampling every two seconds missed the moving convoy after the photograph. Confirm apparent omissions against the selected ranges before making another cut.
+
+## 115 · Render from an edit without manually translating the frame numbers
+
+The longer take that extends the runway starts with 114 frames a returning editor need not render again. The new [source command](../docs/ALTERNATES.md#ask-blender-for-the-frames-that-survive-the-edit) resolves both main shots and pickups back to one-based Blender frames. Test it against the 1,080-frame cut, then exercise two trimmed pickups on a cold 216 × 384 CPU pass. It rendered Brooklyn 7, 25 and 44 and the chart return 1, 26 and 52. Repeating it reused all six. A changed indexed plate in a later shot blocks the batch before the first write.

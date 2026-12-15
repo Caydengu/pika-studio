@@ -128,3 +128,46 @@ The last picture shows a pipe on a lake bed. On repeat, that pipe cuts straight 
 Two independent model listeners heard the joins in the orders T3, H8, W7, P1 and P1, W7, H8, T3. Both preferred H8 when asked to listen to the ending alone. One preferred T3 for the replay, hearing a reason for the abrupt change in light. Both found the last line intelligible. Neither reported a click. The level column describes the decoded PCM master before AAC delivery. It cannot establish which version a viewer prefers.
 
 **Decision.** Let the story finish underwater. Retain T3 for the repeat experiment. The first and last samples of the effect return to zero, so it can also start and stop on its own. The [remix procedure](../docs/VOICE.md#audition-a-return-to-the-opening) reproduced the T3 trial's full 50-second WAV byte for byte. Applying that effect to another reading creates a new experiment. Check the timing again against its last syllable.
+
+## Let the audience ask how far Britain got
+
+The first three versions with the revised cause and effect ran 53.71, 55.08 and 55.67 seconds. An independent picture editor, listener and story reader all preferred the longest one, Pine. A silent phone-size review preferred the shortest, Cove. The issue was the photograph. Immediately after a proposed carrier, a small archival ship could be mistaken for evidence that the carrier existed. The next versions identify it in two places. The upper label is “1942 convoy photo” and the main caption names the convoy straight away. This is the [source decision](../episodes/habakkuk/source/NOTES.md#the-convoy-print).
+
+Pine became North in a second blind comparison. It asks “How far did Britain get?” and reveals the little roof partway through “What actually floated?” The other versions let the miniature arrive with the answer. That meant an extra piece of flight over the original ocean and a continuation of the particles at the end of the dive. The versions also differed in performance, script, labels and pauses. These are editorial comparisons. They cannot isolate a causal effect on audience behaviour.
+
+| Cut | Frames at 24 fps | Key distinction |
+|---|---:|---|
+| North | 1,336 | Previous favourite. The model uses “ordinary lake ice.” |
+| South | 1,381 | The Atlantic sentence uses “land-based planes.” A long emphasis on “two thousand feet” precedes a direct question. |
+| East | 1,375 | A conversational question about how far Britain got “with” the carrier. Ends on the lake bed. |
+| West | 1,391 | Opens with “building” the carrier. The last words echo the cooling pipes. |
+
+Four independent GPT-6.3 Astra reviewers evaluated anonymous 540 × 960 screenings. The directions rotated the first selection. The journalism pass sampled video at two-second intervals and used full audio. Its description of a direct photograph-to-map cut in South missed the intervening moving ship. The source edit confirms that all four have the ship. This is a reason to cross-check sampled viewing against the frame list.
+
+| Review | Viewing order | Preference, first to last |
+|---|---|---|
+| Speech and sound | South, East, North, West | West, East, South, North |
+| Story and pace | West, North, East, South | East, South, West, North |
+| Clarity of the reporting | East, West, South, North | South, West, East, North |
+| Small-screen cutting | North, South, West, East | West, South, East, North |
+
+All four preferred the newer versions over North. The speech and graphics reviews picked West for its pause over the lake and the direct cooling-pipe callback. The pace review picked East for the pause before “made of ice?” and the scale change. Both listeners flagged East's compressed Atlantic explanation. The journalism review preferred South but wanted a second mention of pykrete to distinguish the lake test from the proposed material. In the next pass, keep “instead,” compare the shorter explanation and check the first appearance of the ice against its caption.
+
+[Cambridge](https://dictionary.cambridge.org/us/pronunciation/english/habakkuk) gives first-syllable stress and the vowel in “hat” for Habakkuk. The spelling in the display copy is protected independently of the phonetic prompt. Perform a listening check in context. A successful transcript check does not settle the vowels.
+
+<details><summary>Screening file identities</summary>
+
+These local review copies have stripped container metadata. Files with `-mix` contain sound. The others are silent. Later music, timing, caption and resolution changes produce different digests.
+
+```
+93b8c93198fe20961f31162a8e7c8e0e3ec6d127bd85367b4c76aeb4f4a025e9  North-mix.mp4
+33e6d2c1590cda62f502fe3e2c89f98de32e97ab1001e5ce216a5a6a926909e5  North.mp4
+7a7a4a4bfb753d4c4fb81f93d54c43fda175ad58bfbafddfef224c2b05fd874b  South-mix.mp4
+1ddf2a02bd2999c02be74b777bf4d4fad6ce3f7b61d52bd7d7ddc2a8771f3519  South.mp4
+3295c0c733166d319c8a45318d1c9de45f87ea3c9c3896ab68d610efbeadba83  East-mix.mp4
+067b9b6e580749a4089f8e645631bec03fad7bd3bd0a43083a3f20f8c2cba697  East.mp4
+41eaf0df33d8daf3ef248ec1522fe980cecef9123d5e02e76666be2eb6069957  West-mix.mp4
+89e7d34fa247deb912a999d08726c1a07718312c490df334a044e0697870ba6f  West.mp4
+```
+
+</details>

@@ -10,7 +10,7 @@ An independent production kit for short 3D documentaries. The pilot follows **Pr
 
 To start your own film, [turn a sourced brief into an episode](docs/START.md). The worked example follows a lighthouse on its way to meet the keeper’s house.
 
-The [45-second edition](docs/ALTERNATES.md#the-45-second-edition) and the 57-second source cut share all fifteen Blender shots. Each has its own narration, captions and mix. The [listening and picture notes](review/TEMPO.md) explain the cuts.
+The [45-second edition](docs/ALTERNATES.md#the-45-second-edition) and the 57-second source cut share all fifteen Blender shots. Each has its own narration, captions and mix. The [listening and picture notes](review/TEMPO.md) explain the cuts. Use [the trim-aware render command](docs/ALTERNATES.md#ask-blender-for-the-frames-that-survive-the-edit) to produce just one edition.
 
 ## Inspect a story before rendering it
 

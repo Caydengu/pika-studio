@@ -46,6 +46,21 @@ The original `all` selection excludes pickups. Name one explicitly when renderin
 
 For an artist handoff, use `studio.archive --native --pickups` after saving the native scenes. Record and package an ocean pickup by name in the same way as the primary ocean shots.
 
+### Ask Blender for the frames that survive the edit
+
+Use `studio.takes` to follow the trim list back to the source scenes. Add `--render` to run it. A clean checkout can begin with an alternate edit.
+
+```sh
+python -m studio.takes --episode habakkuk@short --scale 50 --samples 24
+python -m studio.takes --episode habakkuk@short --scale 50 --samples 24 --bookends --render
+python -m studio.takes --episode habakkuk@short --scale 50 --samples 24 --render --device optix
+python -m studio.capacity --episode habakkuk@short --scale 50 --samples 24 --check
+```
+
+The first command lists the Blender intervals. The second renders up to three retained frames in each shot. The third fills the gaps using the original scene length so the lens, shutter and animation stay in sync. For a different machine, select an available device or omit `--device`. Add `--blend` to save packed versions. The last command compares indexed bytes and reports missing or unindexed frames. A changed indexed image interrupts the render before any shot starts. Recheck the source after an interruption, then repeat the command.
+
+The edit is the selection. The shared plates remain under the parent episode, where another version can use them. Keep the original `studio render` command for artist work outside an edit, including a pickup that does not yet appear in any version.
+
 ### Place sound and graphics
 
 Events, captions, guards, level rides, editorial labels, context rules, label clearances and measurements belong to the new clock. Author them explicitly. Review the parent's picture evidence and carry over the disclosures applicable to the selected images. The evidence index includes only selected shots.
