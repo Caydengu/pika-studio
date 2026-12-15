@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:">
+<title>Voice test · Pika Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#12171c;--panel:#1a2129;--ink:#faf5ea;--soft:#b3c2cd;--accent:#ffca70;--line:#404c57;--green:#a1ddc8}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;font:17px/1.48 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:auto;padding:28px 26px 36px}
+header,.tools,.foot,.top,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.foot,.top{justify-content:space-between}
+header{padding-bottom:19px;border-bottom:1px solid var(--line)}
+.brand,.index{font-size:13px;line-height:1.35;font-weight:600;text-transform:uppercase;letter-spacing:.145em}
+.brand{display:inline-flex;gap:11px;align-items:center}
+.brand svg{color:var(--accent)}
+.index{color:var(--accent);font-feature-settings:"tnum"}
+h1{margin:4px 0 14px;font-size:clamp(43px,7.6vw,76px);font-weight:500;font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.07;overflow-wrap:anywhere}
+.top{margin-top:30px}
+p{margin:0 0 20px;color:var(--soft)}
+button,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,textarea{background:transparent;border:1px solid var(--line);border-radius:6px}
+button,select{padding:10px 15px;min-height:44px;font-size:15px}
+button{font-weight:550}
+button:hover,select:hover,button[aria-current=true]{border-color:var(--accent);color:var(--accent)}
+nav button{min-width:44px;font-size:21px;line-height:1;padding:8px 12px}
+select{background:var(--panel);padding-left:10px}
+select[data-rated=true]{color:var(--green)}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#save{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#save:hover{background:var(--accent)}
+#list{display:grid;gap:11px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px 16px}
+.card.active{border-color:var(--accent)}
+.row{flex-wrap:nowrap;gap:16px}
+.id{font:500 29px Georgia,serif;min-width:24px;text-align:center}
+.play{width:46px;height:46px;padding:0;background:var(--accent);color:var(--bg);border-radius:50%;display:grid;place-items:center;flex:none;border:none}
+.play:hover{color:var(--bg);background:var(--ink)}
+.play svg{width:22px;height:22px}
+.sweep{height:51px;flex:1;position:relative;min-width:0;overflow:hidden;border-radius:3px}
+.sweep svg{width:100%;height:100%;display:block}
+.bar{position:absolute;top:0;bottom:0;width:2px;background:white;left:0;opacity:0}
+.active .bar{opacity:1}
+.line{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.time{font:14px/1.2 ui-monospace,monospace;color:var(--soft)}
+.card label{display:flex;align-items:center;gap:12px}
+textarea{width:100%;min-height:42px;font-size:16px;resize:vertical;line-height:1.35;display:block;margin-top:10px;padding:9px 12px}
+textarea::placeholder{color:var(--soft)}
+.detail{color:var(--green);margin:11px 0 0;font-size:15px;overflow-wrap:anywhere}
+.foot{margin-top:18px}
+#progress{font-size:15px;color:var(--soft)}
+#status{margin:18px 0 6px;color:var(--green)}
+#help{border-top:1px solid var(--line);margin-top:23px;padding-top:18px;font-size:15px}
+#help p{margin:0 0 10px}
+@media(max-width:580px){
+ main{padding:16px 14px 24px}
+ header{gap:12px;padding-bottom:13px}
+ .brand{font-size:12px}.tools{gap:8px}
+ button,select{font-size:14px;padding:9px 12px}
+ .top{margin-top:16px}.top nav{gap:6px}
+ .card{padding:10px 10px 12px}.row{flex-wrap:wrap;gap:8px}
+ .id{font-size:24px;min-width:20px}.play{width:44px;height:44px}
+ .time{font-size:13px}.sweep{height:43px}.card label{width:100%}
+ .card select{flex:1;width:100%;min-height:40px}
+ textarea{margin-top:8px}
+ p{font-size:16px;margin-bottom:14px}.foot{gap:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="31" height="24" viewBox="0 0 31 24" aria-hidden="true">
+<path d="M2 9v6m5-11v16m5-18v20m5-16v12m5-15v18m5-12v6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+</svg>Pika Studio &nbsp;/&nbsp; Voice test</div>
+<div class="tools"><button id="reveal" aria-pressed="false">Reveal takes</button><button id="save">Save notes</button></div>
+</header>
+<div class="top">
+<div class="index" id="which"></div><nav aria-label="Focus word"><button id="prev" aria-label="Previous word">←</button><button id="next" aria-label="Next word">→</button></nav>
+</div>
+<h1 id="word" aria-live="polite"></h1>
+<p>Listen for the word in gold. Write down what you hear before revealing the takes.</p>
+<div id="list"></div>
+<div class="foot">
+<span id="progress"></span>
+<button id="advance">Next word →</button>
+</div>
+<p id="status" role="status"></p>
+<div id="help">
+<p id="keys"></p>
+<p>Each excerpt has up to one second of context on either side. Level matching uses the full dry recording. Listen to the complete performance and the final mix before choosing a voice.</p>
+<p>This page works offline. Notes last until you close or reload it. Saving a copy includes the take names and source hashes.</p>
+</div>
+</main>
+<script type="application/json" id="test"><!--RECORDINGS--></script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const test = JSON.parse(el("test").textContent);
+const terms = test.terms, takes = test.takes;
+const letters = "ABCD".slice(0,takes.length);
+let focusWord = 0, visible = false, active = null, rafToken = 0;
+const notes = takes.map(take => ({
+    name: take.name, files: take.files, gain_db: take.gain_db, lufs: take.lufs,
+    clips: take.clips.map(({wave, wav, ...meta}) => ({
+        ...meta, rating: "", note: "", completed_plays: 0
+    }))
+}));
+const buttonArt = playing => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' +
+    (playing ? 'M6 6h12v12H6Z' : 'M6 4l14 8-14 8Z') + '"/></svg>';
+const sec = n => n.toFixed(2) + " s";
+const text = (q,msg) => { el(q).textContent = msg; };
+const box = (tag,cls) => {
+    const n = document.createElement(tag);
+    if(cls) n.className = cls;
+    return n;
+};
+function waveform(clip) {
+    const [low, high] = clip.clip_samples, width = high - low;
+    const [from,to] = clip.focus_samples.map(x => 120*(x-low)/width);
+    const wave = box("div","sweep");
+    wave.setAttribute("aria-hidden","true");
+    const cap = Math.max(1,...clip.wave);
+    const bars = clip.wave.map((value,k) => {
+        const height = 2 + Math.sqrt(value/cap) * 42;
+        const color = k+.5 >= from && k+.5 < to ? "#ffca70" : "#8a9cab";
+        return '<rect x="'+k+'" width=".63" rx=".2" y="'+(24-height/2)+'" height="'+height+'" fill="'+color+'"/>';
+    });
+    wave.innerHTML = '<svg viewBox="0 0 120 48" preserveAspectRatio="none"><rect fill="#ffca7014" x="'+
+        from+'" width="'+(to-from)+'" height="48"/>'+bars.join("")+'</svg><div class="bar"></div>';
+    return wave;
+}
+function halt(){
+    if(!active) return;
+    const {sound,card} = active;
+    active = null;
+    cancelAnimationFrame(rafToken);
+    sound.pause();
+    card.classList.remove("active");
+    card.querySelector(".play").innerHTML = buttonArt(false);
+    card.querySelector(".play").setAttribute("aria-pressed","false");
+}
+function run(i,card) {
+    const stopping = active && active.card === card;
+    halt();
+    if(stopping) return;
+    text("status","");
+    const clip = takes[i].clips[focusWord], record = notes[i].clips[focusWord];
+    const sound = new Audio(clip.wav), btn = card.querySelector(".play");
+    const bar = card.querySelector(".bar");
+    active = {sound,card};
+    btn.innerHTML = buttonArt(true);
+    btn.setAttribute("aria-pressed","true");
+    card.classList.add("active");
+    bar.style.left = "0%";
+    function sweep(){
+        if(active?.sound !== sound) return;
+        if(sound.duration > 0) bar.style.left = (sound.currentTime/sound.duration)*100 + "%";
+        rafToken = requestAnimationFrame(sweep);
+    }
+    function fail(){
+        if(active?.sound !== sound) return;
+        halt();
+        text("status","Playback failed. Open this file in a browser with audio enabled.");
+    }
+    sound.onended = () => {
+        if(active?.sound !== sound) return;
+        record.completed_plays++;
+        halt();
+        progress();
+    };
+    sound.onerror = fail;
+    sound.play().catch(fail);
+    sweep();
+}
+function progress(){
+    const decisions = notes.flatMap(t => t.clips);
+    text("progress",decisions.filter(c => c.completed_plays).length + " heard · " +
+        decisions.filter(c => c.rating).length + " of " + decisions.length + " rated");
+}
+function render(){
+    halt();
+    const term = terms[focusWord];
+    text("which","Word " + (focusWord+1) + " of " + terms.length +
+        (term.occurrence > 1 ? " · Use " + term.occurrence : ""));
+    text("word",term.title);
+    const showNav = terms.length > 1;
+    document.querySelector("nav").style.display = showNav ? "" : "none";
+    el("advance").hidden = !showNav;
+    text("advance",focusWord===terms.length-1 ? "First word ↺" : "Next word →");
+    text("reveal",visible ? "Hide names" : "Reveal takes");
+    el("reveal").setAttribute("aria-pressed",visible);
+    el("list").replaceChildren();
+    takes.forEach((take,i) => {
+        const clip = take.clips[focusWord];
+        const note = notes[i].clips[focusWord], code = letters[i];
+        const card = box("div","card"), row = box("div","row");
+        const id = box("span","id"), play = box("button","play");
+        id.textContent=code;
+        play.innerHTML=buttonArt(false);
+        play.setAttribute("aria-label","Play or stop take "+code);
+        play.setAttribute("aria-pressed","false");
+        play.onclick = () => run(i,card);
+        const timing = box("span","time");
+        timing.textContent = sec((clip.clip_samples[1]-clip.clip_samples[0])/clip.rate);
+        const label = box("label"), rate = box("select");
+        rate.setAttribute("aria-label","Pronunciation on take "+code);
+        for(const name of ["","Clear","Listen again","Reject"]) rate.add(new Option(name || "Rate take",name));
+        rate.value=note.rating;
+        rate.dataset.rated=!!note.rating;
+        rate.onchange=() => {
+            note.rating=rate.value;
+            rate.dataset.rated=!!note.rating;
+            progress();
+        };
+        label.append(rate);
+        row.append(id,play,waveform(clip),timing,label);
+        const field = box("textarea");
+        field.rows=1;
+        field.maxLength=1000;
+        field.placeholder="What did you hear?";
+        field.setAttribute("aria-label","Note for take "+code);
+        field.value = note.note;
+        field.oninput = () => { note.note=field.value; };
+        card.append(row,field);
+        if(visible){
+            const detail=box("p","detail");
+            detail.textContent = take.name+" · dry word "+clip.word_index+" at "+
+                sec(clip.focus_samples[0]/clip.rate)+" · "+take.lufs.toFixed(1)+" LUFS";
+            card.append(detail);
+        }
+        el("list").append(card);
+    });
+    progress();
+}
+function move(by){
+    focusWord=(focusWord+terms.length+by)%terms.length;
+    text("status","");
+    render();
+}
+el("prev").onclick=()=>move(-1);
+el("advance").onclick=el("next").onclick=()=>move(1);
+el("reveal").onclick=()=>{visible=!visible;render();};
+el("save").onclick=()=>{
+    const result={
+        schema:"pika-listening-notes-1",test:test.key,terms,takes:notes.map((take,i)=>({code:letters[i],...take}))
+    };
+    const data = new Blob([JSON.stringify(result,null,2)+"\n"],{type:"application/json"});
+    const url = URL.createObjectURL(data), link=box("a");
+    link.href=url;
+    link.download="voice-test-"+test.key.slice(0,10)+".json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    text("status","Notes prepared. Check the JSON in your downloads.");
+};
+document.addEventListener("keydown",event=>{
+    if(event.repeat||event.altKey||event.metaKey||event.ctrlKey||
+       event.target.matches("input,textarea,select")||event.isComposing) return;
+    const i=letters.indexOf(event.key.toUpperCase());
+    if(i!==-1 && event.key.length===1) el("list").children[i].querySelector(".play").click();
+    else if(event.key==="ArrowLeft" || event.key==="ArrowRight") move(event.key==="ArrowLeft"?-1:1);
+    else if(event.key==="Escape") halt();
+    else return;
+    event.preventDefault();
+});
+text("keys","Listen with "+letters.split("").join(", ")+". Esc stops playback."+
+     (terms.length>1 ? " Left and right change the word." : ""));
+render();
+</script>
+</body></html>

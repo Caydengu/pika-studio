@@ -14,6 +14,23 @@ No external provider audio was generated or heard for this comparison. The optio
 
 [Direct a new voice locally](LOCAL_VOICE.md) with the same pinned model and a different written script. The optional program checks the model and tokenizer before loading them and keeps each new audition outside the source folder.
 
+## Compare a few words without seeing the provider
+
+In the Habakkuk trials, an alternate voice pronounced “divers” like “diverse.” The aligner matched all the words in its prompt. Check everyday words near a story's payoff along with names, numbers and specialist terms.
+
+```sh
+python -m studio.listening \
+  --take Original episodes/habakkuk/voice \
+  --word divers --word pykrete --word "Habakkuk=Habakuk,Habakuk's" --word Patricia \
+  --draw lake --out build/listen.html
+```
+
+Add another `--take Other path/to/voice` before running to compare recordings. Each directory needs `take.flac`, `timings.json` and `take.json` with the performance text, sample rate and duration. The tool checks these against one another. If a transcript receipt exists, it also checks all three file hashes. The page takes up to four performances and twelve words. Use `--word 'ice#2'` for the second occurrence. Aliases affect the search only. Each named word has to be present in every take.
+
+Open the HTML offline. The letter for a take stays the same between words. Use A through D to listen, Escape to stop and the arrow keys to move between words. The gold waveform marks the selected word. Record what you heard, then reveal the names. **Save notes before leaving.** The download includes the source hashes, exact excerpts in sample coordinates, ratings, number of complete plays and notes. It contains no sound. Treat the HTML as audio when sharing it. The take names are present in the file even while hidden in the interface.
+
+The tool listens in mono with up to a second of context on either side. One fixed gain per take matches the integrated loudness of the full dry recordings. All takes use the same target, at most −18 LUFS, reduced together to leave at least 1.5 dB of true-peak headroom by the studio’s four-times oversampled estimate. A five-millisecond edge fade stays outside the word. No time stretch or compression is applied. The neighboring words may be truncated by the excerpt. Always listen through the full delivery in context, especially the breaths on either side of a splice.
+
 ## Place a fresh take on an existing cut
 
 In the [pilot's anchors](../episodes/habakkuk/voice/anchors.json), each row has a one-based word number, the exact dry token with its punctuation, and its desired start in seconds on the film clock. Count every row in the alignment, including any standalone punctuation. Choose a spoken word for the anchor. “Sixty-foot” has its own single entry. Use the same script review as the mixer before asking for a plan.

@@ -363,3 +363,7 @@ A previous flyover ZIP could still pass all its own checksums after a change to 
 ## 81 · Decide where the people need close-up detail
 
 The two workers read at phone size. At print size a folded rim, distinct curled fingers and seams materially changed their silhouettes. Three independent modelling studies became one [optional print pass and camera preset](DECK.md#two-figures-at-print-size). Both preserve the original animation. The moving package now rejects earlier costume writers at export, and a Blender check tests the two free hands against the body parts and carried bag at every whole frame.
+
+## 82 · Listen to a word before trusting the alignment
+
+The alternate reading numbered 51 put the wrong stress on “divers.” It sounded like “diverse” even though its time marks and script agreed. The [listening test](../docs/VOICE.md#compare-a-few-words-without-seeing-the-provider) compares matched-level excerpts from up to four takes. A first level adjustment capped peaks separately and left a 0.74 LU difference. The common target now follows the most restrictive peak. Browser playback, input, switching and the downloaded notes passed in an offline Chrome test.
