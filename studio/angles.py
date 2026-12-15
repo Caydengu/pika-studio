@@ -154,7 +154,11 @@ def writers(plan):
     paths = [WORKER, ROOT / "studio" / "scene_delivery.py"]
     if plan["preset"] == "wet_deck":
         base = ROOT / "episodes" / "habakkuk"
-        paths += [base / "art" / "wet_deck.py", base / "scenes" / "scenic.py"]
+        paths += [base / "scenes" / "scenic.py"]
+        paths += [
+            base / "art" / (name + ".py")
+            for name in ("wet_deck", "portraits", "head_finish", "glove_finish", "costume_finish")
+        ]
     return {p.name: digest(p) for p in paths}
 
 

@@ -142,7 +142,7 @@ The camera, materials and lighting are editable. The water has been recorded in 
 
 def views(ep, source):
     """Share the verified lenses, Blender scene and cache as a single unit."""
-    from .angles import verify
+    from .angles import verify, writers
 
     ep.require_source()
     source = Path(source)
@@ -153,6 +153,7 @@ def views(ep, source):
     need(
         name == shot.id
         and record.get("recipe") == fingerprint(recipe(ep, shot, 200))
+        and record.get("writers") == writers(plan)
         and ep.fps == plan["fps"]
         and shot.count == plan["frames"],
         "Rebuild these cameras from the selected episode and recording",

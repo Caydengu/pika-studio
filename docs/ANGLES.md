@@ -32,14 +32,25 @@ The default render covers first, middle and last. Use `--frames 1,6,10,54` to re
 
 Preparation checks the original recording, installs camera actions in a fresh file, reopens it, measures each keyed lens and pose and compares every copied cache file with the source. A separate verification repeats the structural inspection after copying or relocating the package. Test the opening and closing pictures with a render as well. File integrity cannot tell you whether the fill light was visible in an unwanted reflection.
 
+## Check the free hands
+
+The pilot’s `wet_deck` preset gives the two people under the wing [extra detail](../review/DECK.md#two-figures-at-print-size). Check the free hand against the rest of its owner and the tool bag for every frame of the action after changing a pose.
+
+```sh
+"$BLENDER" -b --factory-startup --disable-autoexec "$unit/Views.blend" \
+  --python-exit-code 11 -P episodes/habakkuk/art/check_gloves.py
+```
+
+This test compares the rigid mesh triangles at integer frames. It excludes the grip on the bag and the hand held to the head. Check those poses by eye. Also watch the rendered exposure for any visible problems between frames.
+
 ## Send a copy to another artist
 
 ```sh
 python -m studio.archive --views build/habakkuk/wide/Views --out build/Views.zip
-python -m studio.archive --check build/Views.zip
+python -m studio.archive --check build/Views.zip --current
 ```
 
-The export reopens the scene, matches the recording and its clock to the selected episode and writes the scene, cache, manifest, credits and a camera list. Keep the ZIP outside the directory being checked. Verify the archive digest against the copy you received, extract the whole ZIP to an empty location and run `python -m studio.angles verify /absolute/path/to/Views` on the copy. A checksum confirms the bytes. A successful reopen also checks Blender’s view of the recordings and animated cameras.
+The export reopens the scene, matches the recording, its clock and the camera scripts to the current production sources and writes the scene, cache, manifest, credits and a camera list. Keep the ZIP outside the directory being checked. Verify the archive digest against the copy you received, extract the whole ZIP to an empty location and run `python -m studio.angles verify /absolute/path/to/Views` on the copy. A checksum confirms the bytes. A successful reopen also checks Blender’s view of the recordings and animated cameras.
 
 ## A lighting check
 

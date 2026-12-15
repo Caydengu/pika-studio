@@ -359,3 +359,7 @@ A handoff review found the previous 59.68-second voice in the dry recording tabl
 ## 80 · Catch a valid package from the wrong cut
 
 A previous flyover ZIP could still pass all its own checksums after a change to the sea. The handoff now compares a whole archive with the active episode using `studio.archive --check … --current`. The first pass matched 3,227 entries across ten new archives for two films. Tests change individual stems, scenes, cache files, lens plans, receipts and credits while preserving a valid internal list. The separate shot playback check still matters.
+
+## 81 · Decide where the people need close-up detail
+
+The two workers read at phone size. At print size a folded rim, distinct curled fingers and seams materially changed their silhouettes. Three independent modelling studies became one [optional print pass and camera preset](DECK.md#two-figures-at-print-size). Both preserve the original animation. The moving package now rejects earlier costume writers at export, and a Blender check tests the two free hands against the body parts and carried bag at every whole frame.

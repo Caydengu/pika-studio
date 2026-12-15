@@ -23,6 +23,7 @@ def unit(tmp_path, plan):
         folder / "manifest.json",
         dict(
             schema=a.SCHEMA,
+            writers=a.writers(plan),
             plan=plan,
             files=a._files(folder),
             links=[dict(directory="//cache/0000", name="Sea", bake_id=193)],
@@ -184,6 +185,10 @@ def test_archive_uses_verified_unit_and_all_its_cameras(unit, monkeypatch, tmp_p
     members = archive.inspect_archive(archive_file)
     assert "Views/cache/0000/193/ocean" in members
     assert "Credits/ocean.md" in members
+    with monkeypatch.context() as m:
+        m.setattr(a, "writers", lambda plan: {"portraits.py": "older source"})
+        with pytest.raises(ValueError, match="Rebuild these cameras"):
+            archive.views(ep, unit)
     monkeypatch.setattr(archive, "recipe", lambda *args: {"test": "changed"})
     with pytest.raises(ValueError, match="Rebuild these cameras"):
         archive.views(ep, unit)

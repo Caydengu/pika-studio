@@ -140,7 +140,17 @@ def _switch(scene):
         v.region_3d.view_camera_offset = (0, 0)
 
 
-def _create(path, config, destination):
+def _crew(sc, action):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "episodes" / "habakkuk" / "art"))
+    try:
+        import portraits
+
+        return portraits.record(sc) if action == "inspect" else portraits.refine(sc)
+    finally:
+        sys.path.pop(0)
+
+
+def _create(path, config, destination, close_crew=False):
     _check(not destination.exists() and destination.suffix.lower() == ".blend", "Choose a new .blend")
     scene = bpy.context.scene
     original = _verify_structure(scene)
@@ -148,6 +158,9 @@ def _create(path, config, destination):
     validate(config, original["shot"])
     scene.name = "90 · Film camera"
     report = dict(views=config, source_sha256=_digest(path), document="Pika Studio print cameras v1")
+    if close_crew:
+        _check(original["shot"] == "threshold", "The optional crew pass requires the approach scene")
+        report["crew"] = _crew(scene, "apply")
     views = []
     for i, row in enumerate(config["views"], 1):
         sc = _shoot(scene, i, row)
@@ -170,6 +183,10 @@ def _create(path, config, destination):
         "Lights, materials and the set are shared. Cameras and output dimensions are independent.\n"
         "Use the film camera scene for the original animation settings.\n\n"
     )
+    if close_crew:
+        guide.write(
+            "These cameras share two close-up crew models. Their expressions and gloves are fixed.\n\n"
+        )
     guide.write(before)
     _switch(views[0])
     _paths()
@@ -217,6 +234,8 @@ def _inspect():
     _verify_structure(scene)
     source = bpy.data.scenes["90 · Film camera"]
     validate(info["views"], json.loads(source[_METADATA])["shot"])
+    if "crew" in info:
+        _check(info["crew"]["parts"] == _crew(source, "inspect"), "Changed portrait geometry")
     for i, row in enumerate(rows, 1):
         sc = bpy.data.scenes[_scene_name(i, row)]
         cam = sc.camera
@@ -255,17 +274,21 @@ def main(argv):
     action.add_argument("--render", metavar="VIEW")
     action.add_argument("--inspect", action="store_true")
     p.add_argument("--output", type=Path)
+    p.add_argument(
+        "--close-crew", action="store_true", help="Add portrait detail to the Habakkuk approach set"
+    )
     p.add_argument("--device", default="auto")
     p.add_argument("--scale", type=int, default=100)
     p.add_argument("--samples", type=int)
     a = p.parse_args(argv)
+    _check(not a.close_crew or a.build, "--close-crew is only for --build")
     path = a.scene.resolve(strict=True)
     dest = a.output.absolute() if a.output else None
     if a.build or a.render:
         _check(dest and not dest.exists() and not dest.is_symlink(), "Supply an unused --output path")
     bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=True, use_scripts=False)
     if a.build:
-        _create(path, json.loads(a.build.read_text(encoding="utf-8")), dest)
+        _create(path, json.loads(a.build.read_text(encoding="utf-8")), dest, a.close_crew)
         return
     info = _inspect()
     if a.inspect:

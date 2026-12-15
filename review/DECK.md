@@ -73,3 +73,21 @@ An early attempt to save the spray failed. The new mist had a separate callback 
 The previous relocated approach archive passed 870 exact integer field checks. The side view passed 639. Five half-frame probes per scene measured a maximum absolute difference of 0.0000611 or less. Those are comparisons of stored motion fields. The [separate image check](../docs/MESH_BAKE.md) and the phone edit answer different questions. A silhouette that looks posed in the render can still reproduce perfectly.
 
 The study used Blender 4.2.9, Linux, Cycles and the spectral ocean. See [print cameras](../docs/STILLS.md) for the full scene and [opening studies](APPROACH.md) for the earlier camera comparison.
+
+## Two figures at print size
+
+In the vertical film the deck crew sets the scale of an enormous runway. Move to a camera near the wheels and you can see the square ends of a glove and the plastic ridges around a cap. For [the extra lenses](../docs/ANGLES.md) and [the prints](../docs/STILLS.md) two people get their own [portrait pass](../episodes/habakkuk/art/portraits.py). Each pair below shows the earlier test on the left. The crops isolate individual changes made with the original light, before combining them.
+
+![The two cap profiles before and after changing the knit and anatomy](plates/knit.png)
+
+The first ear separated from the jaw in low sun. The [revised profile](../episodes/habakkuk/art/head_finish.py) moves the ear into the jawline, tapers the hair, softens the mouth and pinches the cap away from the light. The narrow raised ribs became a turned hem. At this size most of the individual fibres disappear. The difference to look for is the broken silhouette.
+
+![Two pairs of glove tests enlarged to show the tips and thumb](plates/hands.png)
+
+The [glove pattern](../episodes/habakkuk/art/glove_finish.py) has a different resting curl for each free hand. The thumb separates clearly in silhouette. The poses belong to those two particular gestures. The fingers hold their shape as the arms move.
+
+![Matching lighting and stride with altered pocket, cuffs and boot heels](plates/oils.png)
+
+The [last layer](../episodes/habakkuk/art/costume_finish.py) adds seams, a pocket flap, turn-ups and leather at the heel. Stronger mottling looked like spots on the coat. The chosen version lets the low light describe the seams. These clothes follow the moving body parts without a separate cloth simulation.
+
+The [intersection check](../episodes/habakkuk/art/check_gloves.py) reopened the combined camera file. At each of 54 positions it tested 1,552 vertices’ worth of glove surfaces against 11 other parts on the signaler and 12 on the walker, including the bag. No mesh crossings were found for the two free hands in those samples. They are fictional figures, and the choreography is imagined.
