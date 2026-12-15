@@ -1,0 +1,64 @@
+{
+  "title": "Two splashes at Sutro Baths",
+  "years": [
+    1897
+  ],
+  "pronunciations": {},
+  "references": {
+    "record": {
+      "title": "Sutro Baths, no. 1 · Library of Congress",
+      "url": "https://www.loc.gov/item/00694313/",
+      "locator": "Paper Print Collection. Transfer 00045665, first pool picture at 13.042 seconds. Watch the splash beside the slide around 15.5 seconds."
+    }
+  },
+  "claims": {
+    "splash": {
+      "basis": "The recorded pool shows a separate burst of water beside the supports while another person is still on the slide.",
+      "sources": [
+        "record"
+      ]
+    }
+  },
+  "narration": [
+    {
+      "id": "look",
+      "text": "Watch the bottom of the slide. Now look to its left. The water rises in two different places.",
+      "claims": [
+        "splash"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "baths",
+      "frames": 404,
+      "kind": "archive",
+      "purpose": "Distinguish the splash at the support from the water at the exit.",
+      "claims": [
+        "splash"
+      ],
+      "interpretation": "The whole frame distinguishes two areas of activity. The preserved transfer cannot establish the real speed of the descent."
+    }
+  ],
+  "archives": {
+    "baths": {
+      "file": "assets/references-raw/00045665.mp4",
+      "sha256": "20eee244c168159b2fcf30ef6c5789993be13aa054266f16cfa8bfa061c9ef4f",
+      "media": "film",
+      "reference": "record",
+      "copy": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045665/00045665.mp4",
+      "identifier": "Sutro Baths, no. 1 · 1897",
+      "credit": "Edison Manufacturing Co. · Frederick Blechynden, camera · James H. White, production · Paper Print Collection, Library of Congress, 00694313",
+      "date": "22 August 1897, according to the Library of Congress",
+      "subject": "San Francisco. Watch the base of the slide on the right. With a centred crop the exit falls out of view, but a splash beside the support stays in frame.",
+      "basis": "Internal framing study from the Library’s downloadable 1897 film. The catalogue gives a general collection notice. Review the specific transfer and intended use before publishing.",
+      "terms": "https://www.loc.gov/item/00694313/",
+      "use": "film_only",
+      "treatment": "Pool section of this digital copy at its supplied playback rate. Use the full frame for context. No added sound. Crop positions are review guides only.",
+      "interval": [
+        13042,
+        29875
+      ]
+    }
+  }
+}

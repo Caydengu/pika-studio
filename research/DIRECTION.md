@@ -34,6 +34,8 @@ At the opening, sea spray and a slate coastal mass break up a line of industrial
 
 Our lens test has three distances. A finger-width foreground detail needs thickness, wear, an occluded seam and a reason to be there. The middle distance needs a moving physical event and a familiar size. Far objects need a loss of contrast and their own pace. A matte surface should still pick up a streak at a grazing angle. Make variations follow water, weight or traffic. Stop any repeated motif from running uninterrupted to the horizon. If the shot could be convincing only with the caption covering the join, fix the geometry.
 
+A second viewing used [the surviving 1897 footage and a phone-crop test](SUTRO.md). It shows why two adjacent splashes need room to remain separate in a reconstruction.
+
 ## Search beyond the article
 
 I scrolled the [supplied X search](https://x.com/search?q=astra%20short%20video&src=typed_query&f=top) and a [more specific film and Blender query](https://x.com/search?q=%22Astra%22%20%22Blender%22%20%22film%22%20min_faves%3A20&f=top), then checked individual leads. These are ranked, changeable discovery feeds. [The film notes](channels/astra-films.md) cover five moving examples and their sound where accessible. [The showcase study](channels/astra-youtube.md) inspects four more and separates publishers from people commenting on the tools.
