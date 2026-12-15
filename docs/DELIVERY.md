@@ -77,6 +77,10 @@ The command keeps a prefix of that movie, starting on the first frame. Count fra
 
 The program checks the source receipt and active mix, trims from the corresponding sample of the original WAV, applies a short end fade, and encodes new AAC. It rejects cuts and fades through aligned words. It copies the picture packets, then verifies the decoded image sequence, timestamps and both stream lengths. The new `.excerpt.json` contains the source identity, chosen frame count, audio range and decoded picture digest. The excerpt is a review file. Watch both boundaries to catch a partial caption, room tone, or an abrupt change of thought. A complete film still needs its own release checks.
 
+## Edit a delivered film
+
+Make an [editable Blender timeline](TIMELINE.md) from the HD captioned and graphics-only releases. The project includes shot markers, printed overlays, editable text, the typeface and separate sound stems. Use the original 3D files for camera and lighting changes.
+
 ## What a release check establishes
 
 A passing check establishes the media properties and, with `--release`, the connection from those bytes to the specified edit. It cannot tell a narrated story from a level tone or decide whether a reference supports a statement. The JSON always reports `editorial_review` as `separate`. Keep the dated editorial record alongside it.
