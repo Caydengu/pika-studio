@@ -9,7 +9,7 @@ from PIL import Image
 import pytest
 import soundfile as sf
 
-from studio import compare_edits as compare, finish, frame_manifest, project, renderer, sound
+from studio import compare_edits as compare, finish, frame_manifest, project, renderer, retention, sound
 from studio.project import Episode, digest, fingerprint, read, write
 from studio.verify import verify
 
@@ -223,3 +223,51 @@ def test_receipt_checksum_still_checked_when_report_rebound(pair):
     write(checks, read(checks) | dict(cut_receipt_sha256=digest(receipt)))
     with pytest.raises(ValueError, match="Damaged cut"):
         compare.comparison(a, b)
+
+
+def test_retention_export_and_release_drift(releases, tmp_path, monkeypatch):
+    root = next(p.parent for p in releases[0].parents if p.name == "build")
+    monkeypatch.setattr(project, "ROOT", root)
+    a, b = releases
+    row = retention.snapshot(a)
+    assert row["intervals"][0]["picture"] == "sea"
+    assert row["intervals"][0]["local"] == 1
+    page = tmp_path / "cut.html"
+    got = retention.export(b, page)
+    assert got["movie_sha256"] == digest(b)
+    assert got["preview_sha256"] == digest(page)
+    html = page.read_text()
+    assert "Private title </script>" not in html
+    payload = json.loads(html.split('id="cut">')[1].split("</script>", 1)[0])
+    assert payload["title"] == "Private title </script>"
+    assert len(payload["strip"]) == got["stills"] == 36
+    assert len(payload["intervals"]) == 100
+    assert payload["intervals"][0]["picture"] == "sky"
+    assert payload["intervals"][0]["local"] == 5
+    assert payload["intervals"][-1]["local"] == 20
+    assert payload["intervals"][-1]["cards"] == ["Sea"]
+    with pytest.raises(ValueError, match="new HTML"):
+        retention.export(a, page)
+    sheet = root / "episodes/demo/edits/short/edit/captions.json"
+    saved = sheet.read_bytes()
+    try:
+        sheet.write_bytes(saved + b"\n")
+        with pytest.raises(ValueError, match="caption sheet"):
+            retention.snapshot(b)
+    finally:
+        sheet.write_bytes(saved)
+
+
+def test_retention_rechecks_after_extraction(releases, tmp_path, monkeypatch):
+    root = next(p.parent for p in releases[0].parents if p.name == "build")
+    monkeypatch.setattr(project, "ROOT", root)
+
+    def change(_movie, _rows):
+        monkeypatch.setattr(retention, "snapshot", lambda m: {})
+        return {}
+
+    monkeypatch.setattr(retention, "pictures", change)
+    out = tmp_path / "draft.html"
+    with pytest.raises(ValueError, match="changed during extraction"):
+        retention.export(releases[0], out)
+    assert not out.exists()

@@ -387,3 +387,7 @@ Increasing roughness broadened the white patch by the wheel. A separate [linked 
 ## 87 · Finish the cost sentence on the plans
 
 In one timing trial, the last words about refrigeration remained over the plane. A viewer reading without sound could attach the expense to the aircraft. The revised trial delays that cut nine frames. “Would be expensive” has a single allowed shot, and at the start of the next sentence the audience can see the plane. Preserve the first underwater frame when making up the difference.
+
+## 88 · Show the whole interval when reviewing a drop
+
+A still from the middle of a YouTube retention interval can conceal a cut. Join every overlapping shot and caption on an integer clock and anchor the still to its original frame. The [retention page](../docs/RETENTION.md) checks the master and release report, starts with viewing data empty, and retains the video ID, period, traffic filter and movie hash when saving a linked report. In an offline Chrome exercise on Greenwich, a mismatched saved report was rejected. Its error initially disappeared when the confirmation box changed. Keep file errors visible until the user selects another report. Recheck at 320 through 1440 pixels, with the keyboard and with invalid, missing and repeated intervals. Synthetic rows were used only for tests. No episode has measured retention here.

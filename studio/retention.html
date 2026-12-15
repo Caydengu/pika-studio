@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Pika Studio · Audience retention</title>
+<style>
+:root {
+  color-scheme:dark;
+  --paper:#141619; --deep:#0e1012; --ink:#eeefeb; --dim:#a9afb6;
+  --light:#f8b884; --line:#35383e; --cool:#b9dfe7;
+  --mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  background:var(--paper); color:var(--ink);
+}
+* { box-sizing:border-box; min-width:0 }
+[hidden] { display:none!important }
+body { max-width:1230px; margin:0 auto; padding:0 clamp(14px,3vw,48px) 30px }
+main { display:grid; grid-template-columns:clamp(240px, min(39dvh,31vw),392px) minmax(0,1fr); gap:clamp(24px,4vw,62px) }
+header, .row, nav, .changes { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header, .row { justify-content:space-between }
+header { height:72px; border-bottom:1px solid var(--line); margin-bottom:32px }
+.row, .changes { padding:10px 0 }
+h1,h2,p,figure,dl,dd { margin:0 }
+h1 { font:400 clamp(26px,3vw,43px)/1.12 Georgia,serif; letter-spacing:-.025em; text-wrap:balance }
+h2 { font:400 28px/1.2 Georgia,serif }
+dt,small,.dim,.meta { color:var(--dim) }
+dt,.meta,.label { font:500 12px/1.6 var(--mono); text-transform:uppercase; letter-spacing:.07em }
+.brand { font-weight:600; letter-spacing:.01em; display:inline-flex; align-items:center; gap:10px }
+.brand::before { content:""; width:12px; aspect-ratio:1; background:var(--light); border-radius:50% }
+#picture { display:block; width:100%; height:auto; background:black }
+figure { align-self:start }
+figcaption { font:13px/1.7 var(--mono); padding:13px 0; color:var(--dim) }
+button,select,input { font:inherit; color:inherit; border-radius:5px; border:1px solid #50555c; padding:8px 13px; background:var(--deep) }
+button { cursor:pointer; font-size:14px; background:transparent }
+button:hover:enabled { color:var(--light); border-color:var(--light) }
+button:disabled { opacity:.4; cursor:default }
+button.action { background:var(--light); color:#1d1511; border-color:var(--light); font-weight:600 }
+button.action:hover { background:#ffd4b0; color:#19130b }
+button:focus-visible,:focus-visible { outline:2px solid var(--cool); outline-offset:3px }
+.detail { display:grid; grid-template-columns:minmax(92px,20%) minmax(0,1fr); row-gap:11px; padding-top:19px; border-top:1px solid var(--line) }
+dd { line-height:1.35; overflow-wrap:anywhere }
+#captions { font-size:clamp(17px,1.7vw,22px); text-wrap:pretty; min-height:2.6em }
+#captions span { display:block; white-space:pre-line; margin-bottom:5px }
+#counter,#range,#value,#change,.axis,.stamp { font-variant-numeric:tabular-nums; font-family:var(--mono) }
+#counter { font-size:14px; min-width:55px; text-align:center; color:var(--light) }
+#range { font-size:clamp(15px,1.65vw,22px); letter-spacing:-.04em }
+#value { color:var(--cool); font-size:22px }
+#change { font-size:14px }
+.plot { cursor:crosshair; position:relative; background:var(--deep); touch-action:pan-y }
+#graph { width:100%; height:136px; display:block }
+#graphbox { position:relative }
+#guide { position:absolute; font:12px var(--mono); pointer-events:none; color:#d8dee4; background:#141619cf; left:6px; padding:1px 3px; transform:translateY(-50%) }
+#empty { padding:6px 0 14px; font-size:14px; color:var(--dim) }
+#marks { width:100%; height:33px; display:block }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--dim); margin:8px 0 }
+.legend span { display:flex; align-items:center; gap:6px }
+.legend span:before { content:""; display:inline-block; background:var(--cool); height:7px; width:16px }
+.legend #cue-key:before { background:#dcc6a4; height:10px; width:3px }
+#strip { display:flex; height:50px; overflow:hidden }
+#strip div { background-size:cover; background-position:50% 43%; opacity:.78; box-shadow:inset 1px 0 #151618 }
+#cursor { position:absolute; top:0; bottom:0; width:2px; pointer-events:none; background:var(--light); transform:translateX(-50%) }
+#cursor:before { content:""; position:absolute; top:0; left:-5px; border:6px solid transparent; border-top-color:var(--light) }
+.axis { display:flex; justify-content:space-between; color:var(--dim); font-size:12px; margin:5px 0 }
+#seek { display:block; width:100%; accent-color:var(--light); padding:0; margin:0 0 5px; cursor:ew-resize; height:24px }
+.toolbar { margin:6px 0 10px }
+#report { margin-top:18px; border-top:1px solid var(--line); padding-top:14px; font-size:14px }
+.note,.help { font-size:14px; color:var(--dim); margin-top:12px }
+footer { margin-top:26px; border-top:1px solid var(--line); padding-top:16px; overflow-wrap:anywhere; font-size:13px; color:var(--dim) }
+details { margin-top:8px }
+summary { cursor:pointer; width:fit-content }
+dialog { color:inherit; width:min(550px,96vw); max-height:94dvh; padding:26px; background:#1b1d21; border:1px solid var(--line); border-radius:8px }
+dialog::backdrop { background:#030507c9 }
+form { display:grid; gap:14px }
+label { font-size:14px }
+label:not(.confirm) { display:grid; gap:4px; flex:1 }
+.confirm { display:flex; gap:9px; align-items:start }
+input[type=checkbox] { accent-color:var(--light); width:18px; height:18px; flex:none }
+input[type=file] { width:100%; padding:10px }
+#error { color:#ffb08d; font-size:14px }
+#details { overflow-wrap:anywhere }
+@media(max-width:720px) {
+ main { display:flex; flex-direction:column; gap:10px }
+ header { margin-bottom:16px; height:60px }
+ header .meta { display:none }
+ figure { display:grid; grid-template-columns:minmax(100px,min(30vw,17dvh)) 1fr; gap:18px; align-items:center; width:100% }
+ figcaption { line-height:2 }
+ h1 { font-size:25px }
+ #graph { height:95px }
+ #strip { height:36px }
+ .toolbar { margin:0; gap:4px }
+ .row, .changes { flex-wrap:wrap; padding:9px 0 }
+ #range { font-size:15px }
+ nav { gap:6px }
+ nav button { padding:8px 12px }
+ #counter { min-width:0; font-size:13px }
+ .detail { grid-template-columns:84px 1fr }
+ .meta,dt,.label { font-size:11px }
+ dialog .row { display:grid; grid-template-columns:1fr 1fr; padding:0 }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Pika Studio</div>
+  <span class="meta">Audience retention</span>
+  <button id="load">Import report</button>
+</header>
+<main>
+  <figure>
+    <img id="picture" width="360" height="640" alt="">
+    <figcaption><span id="frame"></span><br><span id="source"></span></figcaption>
+  </figure>
+  <section>
+    <h1 id="title"></h1>
+    <div class="row">
+      <span class="meta" id="edition"></span>
+      <span id="reading" hidden><strong id="value"></strong> <span id="change"></span></span>
+    </div>
+    <div id="empty">Explore the edit or import a report to see viewing data.</div>
+    <div id="plot" class="plot" aria-hidden="true">
+      <div id="graphbox" hidden>
+        <svg id="graph" preserveAspectRatio="none" viewBox="0 0 1000 160"></svg>
+        <span id="guide">100%</span>
+      </div>
+      <div id="strip"></div>
+      <svg id="marks" preserveAspectRatio="none" viewBox="0 0 1000 33"></svg>
+      <div id="cursor"></div>
+    </div>
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="legend"><span id="cap-key">Captions</span><span id="cue-key">Events</span></div>
+    <input type="range" id="seek" min="1" max="100" step="1" value="1" aria-label="Video interval">
+    <div class="row toolbar">
+      <span id="range"></span>
+      <nav aria-label="Step through intervals">
+        <button id="back" aria-label="Previous interval">←</button>
+        <span id="counter"></span>
+        <button id="next" aria-label="Next interval">→</button>
+      </nav>
+    </div>
+    <dl class="detail" aria-live="polite">
+      <dt>Shots</dt><dd id="shots"></dd>
+      <dt>Captions</dt><dd id="captions"></dd>
+      <dt>Events</dt><dd id="beats"></dd>
+    </dl>
+    <div id="report" hidden>
+      <strong>Audience watch ratio</strong>
+      <p id="details" class="dim"></p>
+      <div id="swings" class="changes"></div>
+      <p class="dim">Views of each interval divided by total views. Replays can take this above 100%. Changes are in percentage points from the previous interval. A spike may mean people needed another look.</p>
+      <div class="changes"><button id="save">Save linked report</button><button id="clear">Clear data</button></div>
+    </div>
+    <p class="note">The picture shows the midpoint. The list includes every shot and caption in the interval. Use the arrow keys to step through the film.</p>
+  </section>
+</main>
+<footer>
+  <p id="binding"></p>
+  <details><summary>Movie identity and privacy</summary>
+    <p class="stamp" id="hash"></p>
+    <p>This page works offline. Data stays in this tab until you save a linked report. Closing or reloading the page clears the session.</p>
+  </details>
+</footer>
+<dialog id="importer" aria-labelledby="form-title">
+  <form id="form" novalidate>
+    <h2 id="form-title">Import viewing data</h2>
+    <p class="help">Open one YouTube Analytics retention response or a saved report for this exact movie. A saved report carries its own video ID, dates and audience.</p>
+    <label>JSON report<input type="file" id="file" accept=".json,application/json"></label>
+    <label>YouTube video ID<input type="text" id="video" placeholder="11 characters" maxlength="11" autocomplete="off"></label>
+    <div class="row">
+      <label>From<input type="date" id="from"></label>
+      <label>Through<input type="date" id="to"></label>
+    </div>
+    <label>Audience
+      <select id="audience">
+        <option value="ALL">All traffic</option>
+        <option value="ORGANIC">Organic</option>
+        <option value="AD_INSTREAM">In-stream ads</option>
+        <option value="AD_INDISPLAY">In-display ads</option>
+      </select>
+    </label>
+    <label class="confirm"><input type="checkbox" id="confirm">I checked that the upload matches this cut and the report covers the selected video, dates and audience.</label>
+    <p id="error" role="alert"></p>
+    <div class="row"><button id="cancel" type="button">Cancel</button><button type="submit" class="action">Apply report</button></div>
+  </form>
+</dialog>
+<!-- cut-data -->
+<script id="math">
+"use strict";
+
+function validDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === value;
+}
+
+function checkedReport(raw, identity, origin) {
+  const require = (ok, message) => { if (!ok) throw Error(message) };
+  const schema = "pika-retention-v1";
+  require(raw && typeof raw === "object", "Choose a report in JSON format.");
+  let series;
+  if ("schema" in raw) {
+    require(raw.schema === schema, "Unknown saved report format.");
+    require(raw.movie === identity, "This report belongs to a different movie.");
+    origin = raw.origin;
+    series = raw.series;
+  } else {
+    require(Array.isArray(raw.columnHeaders) && Array.isArray(raw.rows),
+            "Choose the original Analytics response with columnHeaders and rows.");
+    const names = raw.columnHeaders.map(column => column?.name);
+    require(names.every(n => typeof n === "string" && n) && new Set(names).size === names.length,
+            "Each column needs a unique name.");
+    const x = names.indexOf("elapsedVideoTimeRatio"), y = names.indexOf("audienceWatchRatio");
+    require(x >= 0 && y >= 0, "Request elapsedVideoTimeRatio and audienceWatchRatio together.");
+    require(raw.rows.length === 100, "This review needs all 100 intervals from one video.");
+    series = Array(100).fill(null);
+    for (const row of raw.rows) {
+      require(Array.isArray(row) && row.length === names.length, "Check the number of columns in every row.");
+      require(Number.isFinite(row[x]), "Each interval end must be a number.");
+      const slot = Math.round(row[x] * 100);
+      require(slot >= 1 && slot <= 100 && Math.abs(row[x]-slot/100)<1e-9,
+              "Expected interval ends from 0.01 to 1.00 in hundredths.");
+      require(series[slot-1] === null, "The report contains a repeated interval.");
+      series[slot-1] = row[y];
+    }
+  }
+  require(Array.isArray(series) && series.length === 100 &&
+          series.every(n => Number.isFinite(n) && n >= 0 && Number.isFinite(n*100)),
+          "Each watch ratio must be a finite, nonnegative number.");
+  require(typeof origin?.video === "string" && /^[a-zA-Z0-9_\-]{11}$/.test(origin.video),
+          "Enter the 11-character YouTube video ID.");
+  const { video, from, to, audience } = origin;
+  require(validDate(from) && validDate(to) && from <= to, "Check the report dates and their order.");
+  require(["ALL","ORGANIC","AD_INSTREAM","AD_INDISPLAY"].includes(audience), "Check the traffic filter.");
+  return { schema, movie:identity, origin:{ video, from, to, audience }, series };
+}
+
+function extremes(series) {
+  let down, up;
+  for (let n=1; n<series.length; n++) {
+    const delta = series[n]-series[n-1];
+    if (delta < (down?.delta ?? 0)) down = { n, delta };
+    if (delta > (up?.delta ?? 0)) up = { n, delta };
+  }
+  return [down,up];
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const write = (id,value) => { $(id).textContent = value };
+const el = tag => document.createElement(tag);
+const cut = JSON.parse($("cut").textContent);
+const seconds = cut.frames / cut.fps;
+let slot = 0, report, generation = 0, chosen;
+const keys = ["video","from","to","audience"];
+function unlock() {
+  chosen = undefined;
+  for (const k of keys) $(k).disabled = false;
+  $("confirm").checked = false;
+}
+
+function stamp(k, digits=3) {
+  return (k*seconds/100).toFixed(digits);
+}
+
+function deltaText(d) {
+  const sign = Math.abs(d) < 0.0005 ? "" : d > 0 ? "+" : "−";
+  return sign+Math.abs(d*100).toFixed(1)+" pp";
+}
+
+function select(n) {
+  slot = Math.max(0, Math.min(99, Math.floor(n)));
+  const row = cut.intervals[slot], current = slot+1;
+  $("picture").src = "data:image/jpeg;base64,"+cut.strip[row.frame];
+  $("picture").alt = "Midpoint still from "+row.picture+", source frame "+row.local;
+  $("seek").value = current;
+  $("seek").setAttribute("aria-valuetext", "Interval "+current+" of 100 from "+stamp(slot)+" to "+stamp(current)+" seconds");
+  $("cursor").style.left = (slot+0.5)+"%";
+  $("back").disabled = slot === 0;
+  $("next").disabled = slot === 99;
+  write("counter",current+" / 100");
+  write("frame","Edit frame "+(row.frame+1));
+  write("source",row.picture+" · "+row.local);
+  write("range",stamp(slot)+"–"+stamp(current)+" s");
+  write("shots",row.shots.join("  →  "));
+  write("beats",row.beats.join("  ·  ") || "—");
+  $("captions").replaceChildren();
+  for (const text of row.cards.length ? row.cards : ["—"]) {
+    const line = el("span");
+    line.textContent = text;
+    $("captions").append(line);
+  }
+  const v = report?.series;
+  write("value",v ? (100*v[slot]).toFixed(1)+"%" : "");
+  write("change",v && slot>0 ? deltaText(v[slot]-v[slot-1]) : "");
+}
+
+function draw() {
+  let svg = $("marks");
+  svg.replaceChildren();
+  function paint(tag,attributes) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+    svg.append(node);
+    return node;
+  }
+  $("cap-key").hidden = !cut.card_spans.length;
+  $("cue-key").hidden = !cut.cue_frames.length;
+  svg.style.display = cut.card_spans.length || cut.cue_frames.length ? "block" : "none";
+  for (const [a,b] of cut.card_spans) {
+    paint("rect",{x:a*1000/cut.frames,y:5,width:(b-a)*1000/cut.frames,height:9,fill:"#b9dfe7",stroke:"#0e1012","vector-effect":"non-scaling-stroke"});
+  }
+  for (const f of cut.cue_frames) {
+    const x = 1000*f/cut.frames;
+    paint("line",{x1:x,x2:x,y1:18,y2:29,stroke:"#dcc6a4","stroke-width":2,"vector-effect":"non-scaling-stroke"});
+  }
+  svg = $("graph");
+  svg.replaceChildren();
+  $("graphbox").hidden = !report;
+  for (const s of cut.shots) {
+    const x = s.start*1000/cut.frames;
+    paint("line",{x1:x,x2:x,y1:0,y2:160,stroke:"#2c3036","stroke-width":1.6});
+  }
+  $("reading").hidden = $("report").hidden = !report;
+  $("empty").hidden = !!report;
+  $("swings").replaceChildren();
+  write("details","");
+  if (report) {
+    const v = report.series, top = Math.max(1,...v);
+    const y = n => 148-120*(n/top);
+    // Each horizontal segment spans the whole interval, with no interpolation.
+    const d = v.map((r,i) => "V"+y(r)+"H"+(i+1)*10).join("");
+    paint("path",{d:"M0 148"+d+"V148Z",fill:"#afdfe820"});
+    for (const level of [0,1]) {
+      paint("line",{x1:0,x2:1000,y1:y(level),y2:y(level),stroke:"#68747c","stroke-dasharray":"6 4"});
+    }
+    paint("path",{d:"M0 "+y(v[0])+d,fill:"none",stroke:"#b9dfe7","stroke-width":2.4,"vector-effect":"non-scaling-stroke"});
+    $("guide").style.top = (100*y(1)/160)+"%";
+    const {video,from,to,audience} = report.origin;
+    const option = Array.from($("audience").options).find(o=>o.value===audience);
+    write("details",video+" · "+from+" to "+to+" · "+option.textContent);
+    for (const point of extremes(v)) {
+      if (!point) continue;
+      const jump = el("button");
+      jump.textContent = (point.delta<0 ? "Largest drop" : "Largest rise")+"  "+deltaText(point.delta)+" · "+stamp(point.n,2)+" s";
+      jump.addEventListener("click",()=>select(point.n));
+      $("swings").append(jump);
+    }
+  }
+  select(slot);
+}
+
+function point(e) {
+  const box = $("plot").getBoundingClientRect();
+  select((e.clientX-box.left)/box.width*100);
+}
+$("plot").addEventListener("pointerdown",e=>{
+  if (e.button !== 0) return;
+  $("plot").setPointerCapture(e.pointerId);
+  point(e);
+});
+$("plot").addEventListener("pointermove",e=>{
+  if ($("plot").hasPointerCapture(e.pointerId)) point(e);
+});
+$("back").onclick = () => select(slot-1);
+$("next").onclick = () => select(slot+1);
+$("seek").oninput = e => select(Number(e.target.value)-1);
+document.addEventListener("keydown",e=>{
+  if ($("importer").open || e.target === $("seek") || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  e.preventDefault();
+  select(slot + (e.key==="ArrowLeft" ? -1 : 1));
+});
+$("load").onclick = () => {
+  unlock();
+  $("form").reset();
+  write("error","");
+  $("importer").showModal();
+};
+$("cancel").onclick = () => $("importer").close();
+$("importer").addEventListener("close",()=>{ generation++; unlock(); $("form").reset() });
+$("form").addEventListener("input",e=>{
+  if (e.target!==$("confirm")) $("confirm").checked = false;
+  if (chosen && e.target!==$("file")) write("error","");
+});
+$("file").addEventListener("change",async()=>{
+  const id = ++generation;
+  write("error","");
+  if (chosen?.origin) for (const k of keys) $(k).value=k==="audience"?"ALL":"";
+  unlock();
+  try {
+    const file = $("file").files[0];
+    if (!file || file.size > 1000000) throw Error("Choose a JSON report under 1 MB.");
+    const obj = JSON.parse(await file.text());
+    if (generation !== id || !$("importer").open) return;
+    const raw = obj && typeof obj==="object" && "schema" in obj ? checkedReport(obj,cut.sha256) : obj;
+    if (raw?.schema) {
+      for (const k of keys) {
+        $(k).value = raw.origin[k];
+        $(k).disabled = true;
+      }
+    }
+    chosen={file,raw,origin:raw?.schema && raw.origin};
+  } catch(err) {
+    if (generation===id) write("error",err instanceof SyntaxError ? "The file is not valid JSON." : err.message);
+  }
+});
+$("form").onsubmit = e => {
+  e.preventDefault();
+  try {
+    if (!chosen || chosen.file !== $("file").files[0]) throw Error($("error").textContent || "Choose a JSON report first.");
+    if (!$("confirm").checked) throw Error("Confirm the upload and filters before applying the report.");
+    const selection=Object.fromEntries(keys.map(k=>[k,$(k).value]));
+    report=checkedReport(chosen.raw,cut.sha256,selection);
+    $("importer").close();
+    draw();
+  } catch (err) {
+    write("error",err.message);
+  }
+};
+$("save").onclick = () => {
+  if (!report) return;
+  const file = new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"});
+  const link = el("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "retention-"+report.origin.video+"-"+cut.sha256.slice(0,12)+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$("clear").onclick = () => {
+  report = undefined;
+  draw();
+  $("load").focus();
+};
+
+document.title = cut.title+" · Audience retention";
+write("title",cut.title);
+write("edition",cut.episode+"  /  "+seconds.toFixed(2)+" s");
+write("binding",cut.mode+"  ·  "+cut.size.join(" × ")+"  ·  "+cut.fps+" fps  ·  "+cut.frames.toLocaleString("en-US")+" frames  ·  "+stamp(1)+" s per interval");
+write("hash","SHA-256  "+cut.sha256);
+for (const pct of [0,25,50,75,100]) {
+  const mark = el("span");
+  mark.textContent = stamp(pct,2)+"s";
+  $("axis").append(mark);
+}
+for (const shot of cut.shots) {
+  const block = el("div");
+  const k = Math.min(99,Math.floor(50*(shot.start+shot.end)/cut.frames));
+  block.style.flex = String(shot.end-shot.start);
+  block.style.backgroundImage = "url(data:image/jpeg;base64,"+cut.strip[cut.intervals[k].frame]+")";
+  $("strip").append(block);
+}
+draw();
+</script>
+</body>
+</html>
