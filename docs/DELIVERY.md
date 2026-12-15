@@ -11,6 +11,41 @@ python -m studio verify build/habakkuk/habakkuk.mp4 --release captioned --check-
 
 For a handoff, copy the **MP4, matching `.cut.json` and `.checks.json` together**. Include the SRT, the source revision, and `audio/master.wav` with `audio/master.json` for rechecking. The SRT comes from the caption export. The release check covers the burned captions when enabled. Check any separately delivered SRT against a fresh export.
 
+## Assemble the film and its review files
+
+When all selected source frames have [approval records](FRAME_APPROVAL.md) and the house mix is current, one command builds the delivery. For an example with no external Blender assets, finish the four [Greenwich scenes](../episodes/greenwich/README.md), then run
+
+```sh
+python -m studio.masters Greenwich --episode greenwich
+cd build/greenwich/masters/Greenwich
+sha256sum -c SHA256SUMS
+```
+
+The name selects a fresh folder and the filename prefix. The command checks the approved source range and the audio receipt before encoding. It then decodes each movie, verifies the source images, compares the burned captions against the matching graphics export on every frame and generates the editorial reports. Any parity failure or review flag stops the handoff. See [caption comparison](CAPTION_CHECK.md) for the diagnostic command. Type and picture judgments still require screening.
+
+For the 45-second film, render the source episode at double size, approve the frames and mix the short edition. From the repository root, the following commands use those same 2160 × 3840 images to make two independent sets. The first scales to HD before grading. The second keeps the original dimensions.
+
+```sh
+python -m studio --episode habakkuk@short mix
+python -m studio.masters Habakkuk-45 --episode habakkuk@short --scale 200 --crf 14 --clean
+python -m studio.masters Habakkuk-45-4K --episode habakkuk@short --scale 200 --native --crf 14
+```
+
+Find these under `build/habakkuk/edits/short/masters/`. Keep the editions in different folders. Here is what the editor receives.
+
+| Item | Purpose |
+|---|---|
+| Main MP4, `-graphics.mp4` and optional `-clean.mp4` | Captioned, graphics without captions and a clean plate with sound. All carry the same mix. |
+| `.cut.json` and `.checks.json` for each | Reproduce the exact selection and check its delivery properties. |
+| SRT and `-sources.md` | Add subtitles to the graphics version. Read the timed source index while watching. |
+| `-type.html`, `-parity.json` and `-retention.html` | Check the weakest type holds, inspect the comparisons and [relate audience data to the edit](RETENTION.md). |
+| `-review.zip` | All reports, the subtitle file and a checklist of the exact MP4s to download separately. |
+| `plan.json` and `SHA256SUMS` | Identify the production inputs and check the complete local set. |
+
+If a job stops **between encodes**, run the same command with `--resume`. The hidden working directory is a checkpoint. Matching movie and cut-receipt pairs are reverified against source frames. A changed setting, orphaned MP4, partial write or foreign file requires inspection. Preserve any material under investigation and choose a new name to start over. A completed set is never updated in place. If the picture or audio changes, start a new edition.
+
+For a download, extract the review ZIP alongside its MP4s in a fresh folder. Run `sha256sum -c SHA256SUMS` for the reports and `sha256sum -c MOVIES.sha256` for the videos. On macOS replace `sha256sum` with `shasum -a 256`. Inspect a ZIP alone using `python -m studio.archive --check FILE.zip`. Keep the [sound delivery](#pack-the-edit-sources) for the master WAV and its receipt.
+
 ## What a release check establishes
 
 A passing check establishes the media properties and, with `--release`, the connection from those bytes to the specified edit. It cannot tell a narrated story from a level tone or decide whether a reference supports a statement. The JSON always reports `editorial_review` as `separate`. Keep the dated editorial record alongside it.

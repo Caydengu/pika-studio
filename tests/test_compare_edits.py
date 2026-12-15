@@ -9,7 +9,17 @@ from PIL import Image
 import pytest
 import soundfile as sf
 
-from studio import compare_edits as compare, finish, frame_manifest, project, renderer, retention, sound
+from studio import (
+    compare_edits as compare,
+    finish,
+    frame_manifest,
+    project,
+    renderer,
+    retention,
+    sound,
+    masters,
+    titles,
+)
 from studio.project import Episode, digest, fingerprint, read, write
 from studio.verify import verify
 
@@ -271,3 +281,84 @@ def test_retention_rechecks_after_extraction(releases, tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="changed during extraction"):
         retention.export(releases[0], out)
     assert not out.exists()
+
+
+@pytest.fixture
+def active_edit(releases, monkeypatch):
+    root = next(p.parent for p in releases[0].parents if p.name == "build")
+    monkeypatch.setattr(project, "ROOT", root)
+    monkeypatch.setattr(renderer, "ROOT", root)
+    monkeypatch.setattr(renderer, "DRIVER", root / "episodes/demo/scenes/plate.py")
+    return Episode("demo@short")
+
+
+def test_full_master_recovers_after_first_encode(active_edit, monkeypatch):
+
+    ep = active_edit
+    label = "River"
+    target = ep.path("masters", label)
+    working = target.with_name(".River.working")
+    cut = finish.cut
+    encoded = []
+
+    def stop(*args, **opts):
+        if opts["graphics_only"]:
+            raise RuntimeError("Interrupted on purpose")
+        encoded.append(opts["output"].name)
+        return cut(*args, **opts)
+
+    monkeypatch.setattr(finish, "cut", stop)
+    with pytest.raises(RuntimeError, match="on purpose"):
+        masters.build(ep, label, clean=True)
+    assert encoded == ["River.mp4"]
+    assert not target.exists() and (working / "River.checks.json").is_file()
+    with pytest.raises(ValueError, match="Settings or inputs"):
+        masters.build(ep, label, clean=True, resume=True, crf=12)
+
+    def recover(*args, **opts):
+        encoded.append(opts["output"].name)
+        return cut(*args, **opts)
+
+    monkeypatch.setattr(finish, "cut", recover)
+    folder = masters.build(ep, label, clean=True, resume=True)
+    assert encoded == ["River.mp4", "River-graphics.mp4", "River-clean.mp4"]
+    assert not working.exists() and folder == target
+    assert read(folder / "River-parity.json")["status"] == "pass"
+    from zipfile import ZipFile
+    from studio.archive import inspect_archive
+
+    reports = folder / "River-review.zip"
+    entries = inspect_archive(reports)
+    assert not any(name.endswith(".mp4") for name in entries)
+    assert entries["River.srt"] == digest(folder / "River.srt")
+    with ZipFile(reports) as z:
+        rows = z.read("MOVIES.sha256").decode().splitlines()
+        assert sorted(rows) == sorted(f"{digest(m)}  {m.name}" for m in folder.glob("*.mp4"))
+    assert (folder / "River.srt").read_bytes() == titles.export(ep).read_bytes()
+    table = {x[66:]: x[:64] for x in (folder / "SHA256SUMS").read_text().splitlines()}
+    assert table == {f.name: digest(f) for f in folder.iterdir() if f.name != "SHA256SUMS"}
+    with pytest.raises(ValueError, match="unused"):
+        masters.build(ep, label)
+
+
+@pytest.mark.parametrize("value", ["../oops", "-C", "", "a a", "a.txt", "x" * 128])
+def test_master_stem_is_a_name(active_edit, value):
+
+    with pytest.raises(ValueError, match="filename"):
+        masters.build(active_edit, value)
+
+
+def test_master_resumption_does_not_adopt_foreign_files(active_edit, tmp_path):
+
+    target = active_edit.path("masters", "Other")
+    with pytest.raises(ValueError, match="No direct"):
+        masters.build(active_edit, "Other", resume=True)
+    working = target.with_name(".Other.working")
+    working.mkdir(parents=True)
+    untouched = tmp_path / "keep"
+    untouched.write_text("do not touch")
+    (working / "plan.json").symlink_to(untouched)
+    with pytest.raises(ValueError, match="Inspect leftover"):
+        masters.build(active_edit, "Other", resume=True)
+    assert untouched.read_text() == "do not touch"
+    assert not target.exists()
