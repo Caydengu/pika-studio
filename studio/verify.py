@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 import pyloudnorm as pyln
 
+from .brightness import BrightnessAudit
 from .project import digest, executable, ff, need, write
 from .sound import true_peak
 
@@ -20,11 +21,13 @@ def measure_picture(movie, ep):
     levels, mad, still = [], [], []
     n = 0
     cv2.setNumThreads(2)
+    light = BrightnessAudit(ep.fps, cuts=[s.start for s in ep.shots[1:]])
     while True:
         ok, frame = capture.read()
         if not ok:
             break
         need(frame.shape[:2] == (ep.height, ep.width), f"Bad dimensions at {n}")
+        light.push(frame)
         small = cv2.resize(frame, (126, 224), interpolation=cv2.INTER_AREA)
         y = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
         levels.append(float(y.mean()))
@@ -41,6 +44,7 @@ def measure_picture(movie, ep):
     need(min(levels) > 1.0 and max(levels) < 254.0, "A black or blank frame needs review")
     return dict(
         decoded_frames=n,
+        brightness=light.summary(),
         luma_means=[round(min(levels), 2), round(max(levels), 2)],
         near_static=still,
         cut_differences=cuts,

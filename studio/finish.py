@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 
 import cv2
+import numpy as np
 from PIL import Image, ImageDraw
 
 from .project import executable, need
@@ -124,8 +125,8 @@ def cut(ep, shots, scale, samples, output=None, clean=False, silent=False, crf=1
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as output_stream:
         try:
             for n, path in enumerate(paths, start):
-                frame = cv2.imread(str(path), cv2.IMREAD_COLOR)
-                need(frame is not None, f"Unreadable frame {path}")
+                with Image.open(path) as src:
+                    frame = cv2.cvtColor(np.asarray(src.convert("RGB")), cv2.COLOR_RGB2BGR)
                 if frame.shape[1::-1] != size:
                     frame = cv2.resize(frame, size, interpolation=cv2.INTER_AREA)
                 if n in slot:

@@ -11,6 +11,7 @@ Start with the [director’s notebook](DIRECTION.md) for the launch-film study, 
 | How do archival stories move through a room? | [BobbyBroccoli and Spectacles](channels/history.md) |
 | How do you give a reconstruction a point of view? | [Cipher, Yarnhub and Simplicissimus](channels/reenactments.md) |
 | What do the Astra demonstrations actually show? | [Four creator films and YouTube leads](channels/astra-youtube.md) |
+| How do light, water, hair and sound give a scene weight? | [Kevin Ngo’s breakdown](CRAFT.md) |
 | What makes an independent example worth revisiting? | [Five more short films from X](channels/astra-films.md) |
 
 Rankings, views and dates belong to the cited snapshots. A single popular long film cannot predict retention for a vertical Short. Treat the suggestions as competing experiments. Assess the first six seconds blind, rewatch with the speakers off and ask a fresh viewer what happened. After publication compare the stayed-to-watch fraction, the first dip, average view duration and replays against films of comparable length in the same feed. Log the audience, time window and traffic source before drawing conclusions.

@@ -1,0 +1,59 @@
+# Voice and effects auditions
+
+**Keep the local take for this edit.** The production source is [a locked, original synthetic performance](../episodes/habakkuk/voice/README.md). Its exact audio, phonetic script and edit timings already travel together. A fresh generation would need another pronunciation review, word alignment, caption pass and mix. The film can be rebuilt offline without any provider credentials.
+
+The following observations come from listening to the [dry recording](../episodes/habakkuk/voice/take.flac). Times refer to the source, before editing silence.
+
+| Source window | What to check against a challenger |
+|---|---|
+| 0–7 s | The reader gives the material reveal its own short phrase, with an audible intake of breath before it. Judge whether the pause earns its time on a phone. |
+| 14–22 s | The voice separates the explanation of wood pulp from the name of the material. Listen closely to the stresses in “pykrete” and “Habakkuk.” Compare with the pronunciation references in the recording notes. |
+| 37–44.32 s | A short statement about melting gives way to a quieter account of the divers’ discovery. Preserve that change in pace and leave room to hear the transition underwater. |
+
+No external provider audio was generated or heard for this comparison. The optional code was verified against simulated responses only. The contrasts below are proposed tests based on published capabilities. All narrator directions describe a fictional adult. The effects are creative reconstructions. No historical speaker or archival sound recording is being presented.
+
+## Which experiment is worth running?
+
+1. **First test the hardest phrase.** Use the same names passage with an original, authorized adult ElevenLabs voice and the local take. The [speech quickstart](https://elevenlabs.io/docs/eleven-api/guides/cookbooks/text-to-speech) demonstrates `eleven_v4` with the [speech conversion API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert). The [model catalog](https://elevenlabs.io/docs/overview/models/) describes its expressive control. The audition sends only the phrase and the model ID. It uses the selected voice's default delivery. Review the actual account's access before spending.
+2. **Test individual effects only if the mix needs them.** Compare the existing synthesized ice crack, timber lap or submerged creak against a single generated effect. The [sound-generation endpoint](https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert) can default to v2. The [sound effects guide](https://elevenlabs.io/docs/overview/capabilities/sound-effects) lists v2 as deprecated with removal scheduled for March 1, 2027. The command explicitly chooses `eleven_text_to_sound_v3`, with no looping. Listen for an inappropriate musical tail, a late transient or an implausible change of space. Keep the original frame markers when comparing. Align the actual onset of the replacement sound to the picture.
+3. **Treat the OpenAI speech example as time-limited.** The [Speech API reference](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) and [speech guide](https://developers.openai.com/api/docs/guides/text-to-speech) document `gpt-4o-mini-tts`, built-in voices `marin` and `cedar`, and delivery instructions. The [deprecation schedule](https://developers.openai.com/api/docs/deprecations) lists January 6, 2027 for shutdown. This command blocks submissions starting on that date in UTC. OpenAI recommends `gpt-realtime-2.1-mini` through the Realtime API, which requires a different integration. This tool makes no automatic substitution. For a recurring channel, prioritize a voice with a stable, reproducible production path.
+
+For a fair comparison, match perceived loudness, hide the provider name and play each take against the same music and picture. Ask a first-time listener what was proposed, what actually floated and what remained. Mark mispronunciations, distracting breaths and any line that forces the cut to wait. Keep the local version if the alternative offers no clear improvement. For the chosen full-length reading, record a continuous performance, [realign the words](align.md), review the timing manually, then update captions and sound cues together.
+
+## Preview the exact requests offline
+
+Run from the project root. Each command prints a single planned POST with fixed nonpersonal copy and a placeholder for any private voice ID. It does not look up credentials, write files or contact a service.
+
+```bash
+python -m studio.audition openai hook --voice marin
+python -m studio.audition openai ending --voice cedar
+python -m studio.audition eleven names
+python -m studio.audition sfx crack
+python -m studio.audition sfx roof
+python -m studio.audition sfx dive
+```
+
+Speech accepts `hook`, `names` or `ending`. The text matches excerpts from the locked phonetic script. The three effects request 1.6, 3.0 and 3.5 seconds respectively. OpenAI requests WAV. ElevenLabs requests MP3 at 44.1 kHz and 128 kbps. Treat these as auditions. Re-encoding MP3 as WAV cannot restore lost quality.
+
+## Explicit submission only
+
+A real request may incur charges or consume credits. Check the current provider account, model access, rights, retention terms and budget first. Use the provider’s secret manager or a protected shell environment. Never paste credentials into command arguments, transcripts, receipts or source files.
+
+| Target | Environment needed for a live request |
+|---|---|
+| `openai` | `OPENAI_API_KEY` |
+| `eleven` | `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` for an authorized original synthetic voice |
+| `sfx` | `ELEVENLABS_API_KEY` |
+
+Only the operator who has authorized the cost should append both `--submit` and `--out PATH` to one reviewed command. PATH must be a **new directory** inside an existing private parent outside the film assets. The command sends one HTTPS request to the fixed provider host. Credentials are passed in headers. The ElevenLabs speech voice ID goes in the URL path. No voice samples, documents, source files, personal biographies or microphone audio are accepted. The software cannot verify a voice's provenance from its ID. Use a voice whose rights and origin you can document. Do not use cloned or impersonated speakers.
+
+Redirects, retries and cross-provider fallback are disabled. A successful audition saves a separate preview and a receipt containing the public request, audio properties, UTC timestamp and SHA-256. The receipt omits secrets and the actual voice ID. Keep the approved voice identity and license evidence separately in private production records. On failure the destination may exist without a complete preview and receipt. A timeout or failed local validation can occur after a provider has processed a request. Check usage before trying again. Never use the same destination twice.
+
+## Public-channel release check
+
+Provider guidance checked December 14, 2026. Recheck on publication and whenever the generation plan changes.
+
+- Give viewers a clear disclosure such as **“AI-generated narration. Visuals and sound effects are reconstructions.”** The [OpenAI speech guide](https://developers.openai.com/api/docs/guides/text-to-speech) requires clear disclosure for its TTS voices. Present it where a viewer will encounter it with the film.
+- For OpenAI API output, check the applicable [Services Agreement](https://openai.com/policies/services-agreement/) and [Service Terms](https://openai.com/policies/service-terms/). The agreement addresses output ownership between the parties to the extent permitted by law. ChatGPT Voice Output has separate restrictions. Use the appropriate API rights for a public production and retain provenance.
+- For ElevenLabs, verify the plan **at generation time** and confirm the specific voice and feature are cleared for your use. [Publishing guidance](https://help.elevenlabs.io/hc/en-us/articles/13313564601361-Can-I-publish-the-content-I-generate-on-the-platform), [terms](https://elevenlabs.io/terms-of-use) and [service-specific conditions](https://elevenlabs.io/service-specific-terms) distinguish noncommercial free-plan content from eligible paid-plan content. The guidance excludes beta services from commercial use and production, and describes attribution requirements for noncommercial sharing. For a monetized or sponsored channel, retain evidence of eligibility before choosing a take.
+- Review the script, model, voice and effects separately. A provider's terms alone do not establish historical accuracy or clear unrelated third-party rights. A receipt confirms what came back from an audition. Editorial approval and publication clearance are separate decisions.
