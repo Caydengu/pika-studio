@@ -58,6 +58,21 @@ python -m studio.prints build/Shore.blend waterline build/Alongside.png
 
 This pass leaves all geometry in place. It measures the field again after reopening the copy. The supplied **Habakkuk-carrier.blend** already includes the pass. For the moving ocean use [the recording workflow](ANGLES.md#revise-the-exterior-while-keeping-the-deck).
 
+## Try a portrait lens on the completed set
+
+For the cover, use the [alternate camera list](../episodes/habakkuk/art/cover-cameras.json) against **Habakkuk-carrier.blend** or the matching `Shore.blend` built above. Changing the eye, target and field of view together can make the slab legible while preserving the horizon. At phone size, a steep view can hide most of the exposed ice.
+
+```sh
+python -m studio.prints build/Shore.blend north build/cover-proof.png \
+  --lenses episodes/habakkuk/art/cover-cameras.json --scale 25 --samples 16
+python -m studio.prints build/Shore.blend north build/cover.png \
+  --lenses episodes/habakkuk/art/cover-cameras.json
+```
+
+The command checks the linked set first. It stages the selected camera in a fresh scene in memory, renders once, then exits. It never saves the new scene over the set. The JSON receipt records the complete pose, the camera list hash, the output size, the sample count and the unchanged Blender file hash. A list for another source shot fails validation.
+
+Use `turn` and `channel` to compare the two high angles that survived the first small-screen review. The `north` view splits the difference between them. `spray` gives a closer look at the edge, where a viewer can lose the outline of the runway. For a new story, copy the JSON and use your own shot name and camera coordinates.
+
 ## Prepare the print for sharing
 
 The [print command](../studio/prints.py) checks the renderer’s output before handing off a picture. It catches Cycles shader failures even when Blender saves a valid PNG. The log and a JSON receipt sit next to the exported image. The receipt identifies the packed scene, camera, scale, renderer, samples, actual image dimensions and pixel data. Keep the log private. A rejected render can leave a log and a quarantine folder for diagnosis. Choose a new output name after investigating the failure.

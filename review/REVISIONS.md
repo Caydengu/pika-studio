@@ -447,3 +447,7 @@ A side-by-side preference cannot recover the first impression. [First look](../d
 ## 102 · Let the lake bed go quiet
 
 Two listeners preferred an ending that settles in the water. One preferred a swell into the opening on repeat. Kept the rest in the picture and made the swell an [optional mix layer](../docs/VOICE.md#audition-a-return-to-the-opening). Reproduced the original 50-second trial WAV byte for byte with the new command. Tested silent sample edges, mono energy, local duration, independent copied inputs, refusal of an existing edit name and retention of the approved transcript.
+
+## 103 · Make the outline and the proposal legible together
+
+A close view of the ice could be read as the side of a lake. A high view hid the ice itself. Tried 29 portrait positions on the same set. Two reviewers preferred nearby whole-hull views. Two fresh reviewers pointed out the ambiguity in “built on ice” and preferred “A carrier made of ice?” under “Britain’s proposal.” [Check the crop test](COVER.md) for the 71-pixel correction. Added separate camera lists to the print command, verified on a relocated Blender set and kept the original file unchanged.

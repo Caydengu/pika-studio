@@ -1,0 +1,207 @@
+{
+  "title": "The ice ship · Portrait camera tests",
+  "shot": "threshold",
+  "notes": "Show the open water around the proposed runway. Keep the ice face and aircraft large enough to read in a small frame. The full-size carrier was never built.",
+  "views": [
+    {
+      "id": "north",
+      "title": "The proposal",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        84,
+        -518,
+        82.5
+      ],
+      "target": [
+        0,
+        -172,
+        11
+      ],
+      "lens": 35.8,
+      "shift": [
+        -0.048,
+        -0.135
+      ],
+      "fstop": 7.1,
+      "samples": 320
+    },
+    {
+      "id": "slab",
+      "title": "Closer to the ice",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        72,
+        -495,
+        76
+      ],
+      "target": [
+        0,
+        -172,
+        11
+      ],
+      "lens": 35,
+      "shift": [
+        -0.053,
+        -0.151
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "reach",
+      "title": "Look along the runway",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        96,
+        -524,
+        95
+      ],
+      "target": [
+        0,
+        -172,
+        11
+      ],
+      "lens": 36,
+      "shift": [
+        -0.05,
+        -0.138
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "approach",
+      "title": "Complete deck",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        79,
+        -551,
+        163
+      ],
+      "target": [
+        0,
+        -171,
+        16
+      ],
+      "lens": 39,
+      "shift": [
+        -0.022,
+        -0.13
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "turn",
+      "title": "Open sea, low",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        77,
+        -521,
+        78
+      ],
+      "target": [
+        0,
+        -172,
+        11
+      ],
+      "lens": 36,
+      "shift": [
+        -0.047,
+        -0.13
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "channel",
+      "title": "Open sea, high",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        94,
+        -514,
+        90
+      ],
+      "target": [
+        0,
+        -172,
+        11
+      ],
+      "lens": 35,
+      "shift": [
+        -0.052,
+        -0.145
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "firn",
+      "title": "Wing above the ledge",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        103,
+        -270,
+        21.9
+      ],
+      "target": [
+        14,
+        -228,
+        9.25
+      ],
+      "lens": 52,
+      "shift": [
+        0.015,
+        -0.112
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "spray",
+      "title": "Ice beside the apron",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        125,
+        -284,
+        23.1
+      ],
+      "target": [
+        14,
+        -228,
+        9.25
+      ],
+      "lens": 63,
+      "shift": [
+        0.025,
+        -0.071
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    }
+  ]
+}

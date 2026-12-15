@@ -56,3 +56,46 @@ def test_bad_print_arguments(tmp_path, file, name, percent, samples):
     scene.touch()
     with pytest.raises(ValueError):
         prints.render(scene, name, tmp_path / file, scale=percent, samples=samples)
+
+
+@pytest.mark.parametrize("fault", ["list", "pose", "size", "samples", "selected", "omitted"])
+def test_lens_list_is_bound_to_one_view(tmp_path, monkeypatch, fault):
+    scene = tmp_path / "book.blend"
+    scene.write_bytes(b"Scene")
+    dest = tmp_path / "portrait.png"
+    lenses = tmp_path / "camera.json"
+    row = dict(id="portrait", size=[2160, 3840], samples=126, lens=36)
+    lenses.write_text(json.dumps(dict(views=[row])))
+    monkeypatch.setattr(prints, "executable", lambda _: "blender")
+
+    def wrong(command, env, log, affected):
+        assert command[command.index("--lenses") + 1] == str(lenses)
+        data = dict(
+            camera="portrait",
+            size=[540, 960],
+            scale=25,
+            samples=126,
+            backend="CPU",
+            lenses_sha256=prints.digest(lenses),
+            pose=row.copy(),
+        )
+        if fault == "list":
+            lenses.write_text(json.dumps(dict(views=[row | dict(lens=37)])))
+        elif fault == "pose":
+            data["pose"]["lens"] = 50
+        elif fault == "size":
+            data["size"] = [2160, 3840]
+        elif fault == "samples":
+            data["samples"] = 12
+        elif fault == "omitted":
+            data.pop("pose")
+        else:
+            raise AssertionError("The unknown camera should be rejected before Blender")
+        Path(log).write_text("PIKA PRINT " + json.dumps(data) + "\n")
+
+    monkeypatch.setattr(prints, "run_blender", wrong)
+    with pytest.raises(ValueError, match="camera"):
+        prints.render(
+            scene, "other" if fault == "selected" else "portrait", dest, "cpu", 25, lenses=lenses
+        )
+    assert not dest.exists() and not dest.with_suffix(".json").exists()

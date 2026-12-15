@@ -11,7 +11,7 @@ from .project import NAME, digest, executable, need, write
 from .renderer import run_blender
 
 
-def render(scene, view, dest, device="auto", scale=100, samples=None):
+def render(scene, view, dest, device="auto", scale=100, samples=None, *, lenses=None):
     scene, dest = Path(scene).resolve(strict=True), Path(dest).absolute()
     need(scene.is_file() and scene.suffix.lower() == ".blend", "Choose a packed .blend")
     need(type(view) is str and NAME.fullmatch(view) and len(view) <= 27, "Choose a print camera")
@@ -26,6 +26,18 @@ def render(scene, view, dest, device="auto", scale=100, samples=None):
     dest.parent.mkdir(exist_ok=True, parents=True)
     before = digest(scene)
     worker = Path(__file__).with_name("still_cameras.py")
+    engine = digest(worker)
+    if lenses is not None:
+        lenses = Path(lenses).resolve(strict=True)
+        need(lenses.is_file(), "Supply a lens list")
+        catalog = digest(lenses)
+        plan = json.loads(lenses.read_text(encoding="utf-8"))
+        need(
+            isinstance(plan, dict) and isinstance(plan.get("views"), list), "Supply a print camera list"
+        )
+        selected = [row for row in plan["views"] if isinstance(row, dict) and row.get("id") == view]
+        need(len(selected) == 1, "Choose a single camera from the list")
+        requested = selected[0]
     with tempfile.TemporaryDirectory(prefix="plate-", dir=dest.parent) as d:
         raw = Path(d) / "source.png"
         cmd = [
@@ -50,6 +62,8 @@ def render(scene, view, dest, device="auto", scale=100, samples=None):
             "--scale",
             str(scale),
         ]
+        if lenses is not None:
+            cmd.extend(["--lenses", str(lenses)])
         if samples is not None:
             cmd.extend(["--samples", str(samples)])
         run_blender(cmd, dict(os.environ), log, [raw])
@@ -68,7 +82,16 @@ def render(scene, view, dest, device="auto", scale=100, samples=None):
             and (device == "auto" or info.get("backend") == device.upper()),
             "Check camera and render settings",
         )
+        if lenses is not None:
+            need(
+                info.get("lenses_sha256") == catalog == digest(lenses)
+                and info.get("pose") == requested
+                and info["size"] == [n * scale // 100 for n in requested["size"]]
+                and info["samples"] == (samples or requested["samples"]),
+                "Lens list or selected camera changed during rendering",
+            )
         need(digest(scene) == before, "Set changed during rendering")
+        need(digest(worker) == engine, "Print script changed during rendering")
         safe = Path(d) / "public" / dest.name
         image = export(raw, safe)
         need(
@@ -78,7 +101,7 @@ def render(scene, view, dest, device="auto", scale=100, samples=None):
         result = dict(
             schema="pika-print-v1",
             scene_sha256=before,
-            worker_sha256=digest(worker),
+            worker_sha256=engine,
             view=info,
             print=image,
         )
@@ -92,12 +115,18 @@ def main():
     p.add_argument("scene", type=Path)
     p.add_argument("camera")
     p.add_argument("output", type=Path)
+    p.add_argument("--lenses", type=Path, help="New camera list for the same shot, applied in memory")
     p.add_argument("--device", default="auto")
     p.add_argument("--scale", type=int, default=100)
     p.add_argument("--samples", type=int)
     a = p.parse_args()
     try:
-        print(json.dumps(render(a.scene, a.camera, a.output, a.device, a.scale, a.samples), indent=2))
+        print(
+            json.dumps(
+                render(a.scene, a.camera, a.output, a.device, a.scale, a.samples, lenses=a.lenses),
+                indent=2,
+            )
+        )
     except (OSError, ValueError, RuntimeError) as exc:
         p.error(str(exc))
 

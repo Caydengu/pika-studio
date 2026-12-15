@@ -213,3 +213,14 @@ def test_angular_coverage_survives_a_move(tmp_path):
     assert settings["print"]["bits"] == 16 and list(settings["print"]["size"]) == [50, 33]
     with pytest.raises(ValueError, match="unused"):
         render(book, "wide", out, "cpu")
+    lenses = tmp_path / "additional.json"
+    row = dict(alternate, id="extra", title="Moving closer", eye=[1.7, -1, 1.4], size=[54, 96])
+    lenses.write_text(json.dumps(dict(config, views=[row])))
+    extra_out = tmp_path / "extra.png"
+    other = render(book, "extra", extra_out, "cpu", lenses=lenses)
+    assert other["view"]["pose"] == row and other["view"]["size"] == [54, 96]
+    assert other["view"]["lenses_sha256"] == digest(lenses)
+    assert other["scene_sha256"] == digest(book) == settings["scene_sha256"]
+    assert extra_out.read_bytes()[24] == 16
+    with pytest.raises(ValueError, match="single camera"):
+        render(book, "wide", tmp_path / "wrong.png", "cpu", lenses=lenses)

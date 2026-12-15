@@ -301,12 +301,14 @@ def main(argv):
         action="store_true",
         help="Add short waves, wet facets and suspended droplets to the approach set",
     )
+    p.add_argument("--lenses", type=Path, help="Try a separate print view without saving the set")
     p.add_argument("--device", default="auto")
     p.add_argument("--scale", type=int, default=100)
     p.add_argument("--samples", type=int)
     a = p.parse_args(argv)
     _check(not a.close_crew or a.build, "--close-crew is only for --build")
     _check(not a.waterline or a.build, "--waterline is only for --build")
+    _check(not a.lenses or a.render, "Use --lenses with --render")
     path = a.scene.resolve(strict=True)
     dest = a.output.absolute() if a.output else None
     if a.build or a.render:
@@ -321,8 +323,17 @@ def main(argv):
         return
     _check(dest.suffix.lower() == ".png", "Choose PNG output")
     _check(1 <= a.scale <= 100 and (a.samples is None or a.samples >= 1), "Check scale and samples")
-    sc = next((s for s in bpy.data.scenes if s.get("print_camera") == a.render), None)
-    _check(sc, "Unknown camera")
+    if a.lenses:
+        # Build an in-memory scene after checking the packed print set. Only the
+        # camera is new. Retain the finished geometry, sea, light and compositor.
+        options = json.loads(a.lenses.read_text(encoding="utf-8"))
+        validate(options, info["views"]["shot"])
+        selected = next((row for row in options["views"] if row["id"] == a.render), None)
+        _check(selected, "Unknown camera in the external list")
+        sc = _shoot(bpy.data.scenes["90 · Film camera"], 91, selected)
+    else:
+        sc = next((s for s in bpy.data.scenes if s.get("print_camera") == a.render), None)
+        _check(sc, "Unknown camera")
     _switch(sc)
     backend = graphics(sc, a.device)
     sc.render.resolution_percentage = a.scale
@@ -340,6 +351,9 @@ def main(argv):
         backend=backend,
         version=bpy.app.version_string,
     )
+    if a.lenses:
+        picture["lenses_sha256"] = _digest(a.lenses)
+        picture["pose"] = selected
     print("PIKA PRINT " + json.dumps(picture, sort_keys=True), flush=True)
 
 
