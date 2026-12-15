@@ -9,7 +9,7 @@ from itertools import zip_longest
 
 import soundfile as sf
 
-from .align import spoken
+from .align import number, spoken
 from .project import digest, fingerprint, need, read, write
 
 
@@ -28,6 +28,18 @@ def _aliases(raw):
     return aliases
 
 
+def _years(values):
+    """Specify year readings per episode. A quantity can still be read in full."""
+    need(isinstance(values, list), "years must be an array")
+    result = {}
+    for year in values:
+        need(type(year) is int and 1000 <= year <= 9999, "Use four-digit years")
+        high, low = divmod(year, 100)
+        suffix = ("OH " if low < 10 else "") + number(low) if low else "HUNDRED"
+        result[str(year)] = number(high) + " " + suffix
+    return result
+
+
 def _number(value):
     return type(value) in (int, float) and math.isfinite(value)
 
@@ -41,13 +53,14 @@ def _inputs(ep, reviewing=False):
     folder = ep.home / "voice"
     profile = ep.data.get("transcript", {})
     need(
-        isinstance(profile, dict) and profile.keys() <= {"required", "pronunciations"},
+        isinstance(profile, dict) and profile.keys() <= {"required", "pronunciations", "years"},
         "Invalid transcript configuration",
     )
     required = profile.get("required", False)
     need(type(required) is bool, "transcript.required must be boolean")
     strict = required or reviewing or (folder / "transcript.json").exists()
     aliases = _aliases(profile.get("pronunciations", {}))
+    years = _years(profile.get("years", []))
     meta, timing = folder / "take.json", folder / "timings.json"
     if not strict and not (meta.is_file() and timing.is_file()):
         return None
@@ -65,8 +78,9 @@ def _inputs(ep, reviewing=False):
     for line in ep.lines:
         need(isinstance(line.get("text"), str) and line["text"].strip(), "Missing display text")
         for token in line["text"].split():
+            year = years.get(token.strip(".,!?:;()[]“”‘’"))
             form = spoken(token)
-            display.extend(aliases.get(form, form).split())
+            display.extend((year or aliases.get(form, form)).split())
     need(display, "Empty English script")
     prompt = [spoken(token) for token in take["text"].split()]
     _compare(display, " ".join(prompt).split(), "Display vs take")

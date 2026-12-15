@@ -1,0 +1,15 @@
+{
+  "name": "river",
+  "seed": 472034,
+  "text": "Ruth Belville sold time. Every week she checked a pocket watch at Greenwich, then took it to her London customers. In nineteen thirty-six, London got a speaking clock by phone. Ruth kept making her rounds until nineteen forty.",
+  "instruct": "A thoughtful young British male features reporter at a microphone, warm baritone with very natural British English, quietly intrigued, almost a smile. Speaking quickly and easily in long phrases with variety in pitch. Give special weight to the tiny model and trail into wonder on the last line. No performance voice. Crisp double-walled studio sound, very low breath noise.",
+  "language": "English",
+  "max_new_tokens": 400,
+  "temperature": 0.84,
+  "subtalker_temperature": 0.88,
+  "seconds": 15.44,
+  "sample_rate": 24000,
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+}

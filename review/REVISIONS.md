@@ -189,3 +189,7 @@ The first wet apron study was attractive at ankle height. From above the large d
 ## 38 · Look between the foam and the ship
 
 A fresh reviewer spotted daylight between a band of churn and the side of the leading merchant ship. In close view the contact itself was an unbroken line. A fine sheet now follows the displaced sea and rises against the moving paint. The first attempt produced regularly spaced teeth. The second varies their phase with the passing water and sheds short groups of droplets. The new layer is keyed natively in the low view. The higher flight uses its own treatment for old foam. Compare the two sides of the bow in the early trough and the rising swell near the end.
+
+## 39 · Keep a direction that survives a second story
+
+The pilot mixed from a checked-in take, but a new script still depended on the original workstation's voice experiment. The [local voice tool](../docs/LOCAL_VOICE.md) verifies the tokenizer and model, accepts a fresh performance direction and writes a separate reading. A second film also exposed a date error. In a script, 1940 can be a year or a count. The editor now marks the years meant to be spoken as pairs. I regenerated the two original performances and compared all 1,432,320 and 370,560 dry samples. Both FLAC checksums matched on this machine. Save a chosen recording and listen again after every script change.

@@ -1,0 +1,103 @@
+{
+  "references": {
+    "rooney": {
+      "title": "David Rooney, Science Museum, 2015",
+      "url": "https://blog.sciencemuseum.org.uk/ruth-belville-the-greenwich-time-lady/",
+      "locator": "Ruth’s 48 years with the same watch, the 1936 telephone service and her retirement in 1940."
+    },
+    "rounds": {
+      "title": "The Royal Observatory Greenwich archive, Distribution of time by the Belvilles",
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1245",
+      "locator": "Passage on the 1908 interview after the two portraits. Monday checks at the Observatory and at least fortnightly customer visits."
+    },
+    "arnold": {
+      "title": "Science Museum Group, L2015-3341",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8557880/spring-detent-watch-by-john-arnold-used-by-ruth-bellville-and-family-to-distribute-gmt-c-1834-1940-watch-detent",
+      "locator": "Catalogue description and dimensions of the Arnold watch used by the family."
+    },
+    "gpo": {
+      "title": "Science Museum Group, 1985-689",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co32788",
+      "locator": "Images, description of lettering and overall measurements of a black English 200 series telephone."
+    },
+    "plain": {
+      "title": "British Telephones, Telephone No. 162",
+      "url": "https://www.britishtelephones.com/t162.htm",
+      "locator": "Introduction in 1929, photographs of early plain base and the later drawer."
+    },
+    "bt": {
+      "title": "BT News, At the third stroke, 2016",
+      "url": "https://www.mynewsdesk.com/uk/bt/pressreleases/at-the-third-stroke-dot-dot-dot-bts-speaking-clock-will-be-80-years-old-1487393",
+      "locator": "Anniversary release. The first service was available to the London directory area from 24 July 1936."
+    }
+  },
+  "claims": {
+    "trade": {
+      "basis": "The family charged subscribers for visits carrying accurate Greenwich time. Ruth took over from her mother in 1892.",
+      "sources": [
+        "rooney",
+        "rounds"
+      ]
+    },
+    "visits": {
+      "basis": "Ruth described checking the watch on Mondays before carrying time to customers. Individual clients could be seen on different weeks.",
+      "sources": [
+        "rounds",
+        "rooney"
+      ]
+    },
+    "speaking": {
+      "basis": "The telephone speaking clock was introduced in the London directory area in July 1936.",
+      "sources": [
+        "rooney",
+        "bt"
+      ]
+    },
+    "retirement": {
+      "basis": "Belville retired in 1940, four years after the telephone service arrived.",
+      "sources": [
+        "rooney",
+        "arnold"
+      ]
+    },
+    "exterior": {
+      "basis": "The family’s pocket chronometer was made by John Arnold and passed down to Ruth.",
+      "sources": [
+        "arnold"
+      ]
+    },
+    "instrument": {
+      "basis": "The illustrated telephone is based on a contemporary black dial set with a plain base.",
+      "sources": [
+        "gpo",
+        "plain"
+      ]
+    }
+  },
+  "pictures": {
+    "seconds": {
+      "claims": [
+        "exterior"
+      ],
+      "interpretation": "The hands move continuously to illustrate elapsed time. The shot does not reproduce the watch’s escapement."
+    },
+    "rounds": {
+      "claims": [
+        "exterior"
+      ],
+      "interpretation": "The exterior takes its scale from the surviving watch. The desk, lighting and arrangement are invented."
+    },
+    "dial": {
+      "claims": [
+        "instrument"
+      ],
+      "interpretation": "This is an illustrative London telephone. There is no claim that Ruth owned this instrument or called the service."
+    },
+    "noon": {
+      "claims": [
+        "exterior"
+      ],
+      "interpretation": "The hands reach noon on the final words for dramatic timing. The scene does not illustrate a documented moment."
+    }
+  }
+}

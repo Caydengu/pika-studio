@@ -1,0 +1,144 @@
+{
+  "title": "The Woman Who Sold Time",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "frames": 384,
+  "audio_rate": 48000,
+  "events": {
+    "enamel": 0,
+    "watch": 56,
+    "phone": 181,
+    "return_to_watch": 291,
+    "noon": 361
+  },
+  "shots": [
+    {
+      "id": "seconds",
+      "module": "desk",
+      "start": 0,
+      "end": 56,
+      "purpose": "Move across a separate seconds dial as the hand approaches the top.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/telephone.py",
+        "scenes/timepiece.py"
+      ],
+      "samples": 64,
+      "sync": [
+        "enamel"
+      ]
+    },
+    {
+      "id": "rounds",
+      "module": "desk",
+      "start": 56,
+      "end": 181,
+      "purpose": "Show the small size and silver case of the timepiece.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/telephone.py",
+        "scenes/timepiece.py"
+      ],
+      "samples": 64,
+      "sync": [
+        "watch"
+      ]
+    },
+    {
+      "id": "dial",
+      "module": "desk",
+      "start": 181,
+      "end": 291,
+      "purpose": "Find a second circle on the desk and reveal the telephone.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/telephone.py",
+        "scenes/timepiece.py"
+      ],
+      "samples": 64,
+      "sync": [
+        "phone"
+      ]
+    },
+    {
+      "id": "noon",
+      "module": "desk",
+      "start": 291,
+      "end": 384,
+      "purpose": "Return to the chronometer as its three hands arrive together.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/telephone.py",
+        "scenes/timepiece.py"
+      ],
+      "samples": 64,
+      "sync": [
+        "return_to_watch",
+        "noon"
+      ]
+    }
+  ],
+  "narration": [
+    {
+      "id": "time",
+      "text": "Ruth Belville sold time.",
+      "claims": [
+        "trade"
+      ]
+    },
+    {
+      "id": "rounds",
+      "text": "Every week she checked a pocket watch at Greenwich, then took it to her London customers.",
+      "claims": [
+        "visits",
+        "trade"
+      ]
+    },
+    {
+      "id": "rival",
+      "text": "In 1936, London got a speaking clock by phone.",
+      "claims": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "retirement",
+      "text": "Ruth kept making her rounds until 1940.",
+      "claims": [
+        "retirement"
+      ]
+    }
+  ],
+  "transcript": {
+    "required": true,
+    "years": [
+      1936,
+      1940
+    ]
+  },
+  "mix": {
+    "foley": [
+      -29.5,
+      4.75
+    ]
+  },
+  "caption_guards": {
+    "Ruth Belville": "seconds",
+    "pocket watch": "rounds",
+    "speaking clock": "dial",
+    "until 1940": "noon"
+  },
+  "look": {
+    "base": {
+      "strength": 0.28,
+      "falloff": 0.05,
+      "grain": 0.74,
+      "crisp": 0.04,
+      "bloom": 0.26,
+      "chroma": 0.966
+    }
+  }
+}

@@ -4,6 +4,8 @@ An independent production kit for short 3D documentaries. The pilot follows **Pr
 
 [Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Review player](review/README.md) · [Revision log](review/REVISIONS.md)
 
+**For a first build, try [The Woman Who Sold Time](episodes/greenwich/README.md).** This 16-second exercise uses one desk, two period objects and a separate narrator. You can reframe the four cameras, listen for the moment the ticking changes and reuse the edit with a new story. It needs no ocean simulation or asset downloads after setup.
+
 ## Inspect a story before rendering it
 
 Use Python 3.11 or 3.12. The locked setup uses uv. The pilot includes its dry fictional narration, word times, pause edits, original music and sound code. No API key is needed.
@@ -48,7 +50,7 @@ A proof is half resolution. Use the same flags throughout. A repeat render resum
 | Job | Read |
 |---|---|
 | Plan the next episode | [Six pitches](research/NEXT_FILMS.md) and [production workflow](research/WORKFLOWS.md) |
-| Audit the script or change the performance | [Source guide](docs/EVIDENCE.md), [voice](docs/VOICE.md) and [alignment](docs/align.md) |
+| Audit the script or change the performance | [Source guide](docs/EVIDENCE.md), [voice](docs/VOICE.md), [local auditions](docs/LOCAL_VOICE.md) and [alignment](docs/align.md) |
 | Set type and draw a length | [House style](assets/styles/documentary.json), [caption timing](docs/CUES.md) and [projected graphics](docs/MEASUREMENT.md) |
 | Review actual encoded frames | [Finishing](docs/FINISH.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md) and [caption parity](docs/CAPTION_CHECK.md) |
 | Prepare a master | [Delivery checks](docs/DELIVERY.md) and [Blender motion](docs/MESH_BAKE.md) |

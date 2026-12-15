@@ -10,7 +10,9 @@ The following observations come from listening to the [dry recording](../episode
 | 21–30 s | The voice separates the explanation of wood pulp from the name of the material. Listen closely to the stresses in “pykrete” and “Habakkuk.” Compare with the pronunciation references in the recording notes. |
 | 52–59.68 s | A short statement about melting gives way to a quieter account of the divers’ discovery. Preserve that change in pace and leave room to hear the transition underwater. |
 
-No external provider audio was generated or heard for this comparison. The optional code was verified against simulated responses only. The contrasts below are proposed tests based on published capabilities. All narrator directions describe a fictional adult. The effects are creative reconstructions. No historical speaker or archival sound recording is being presented.
+No external provider audio was generated or heard for this comparison. The optional OpenAI and ElevenLabs clients were tested with simulated responses only. The contrasts below are proposed tests based on published capabilities. All narrator directions describe a fictional adult. The effects are creative reconstructions. No historical speaker or archival sound recording is being presented.
+
+[Direct a new voice locally](LOCAL_VOICE.md) with the same pinned model and a different written script. The optional program checks the model and tokenizer before loading them and keeps each new audition outside the source folder.
 
 ## Place a fresh take on an existing cut
 
@@ -89,6 +91,6 @@ python -m studio transcript --record
 python -m studio mix
 ```
 
-The review receipt links the English display script and claim IDs, the performance prompt, its pronunciation exceptions, the dry FLAC and the alignment. The checker expands written numbers and compares every word in order. A single spoken name can have a phonetic spelling in the episode’s `transcript.pronunciations`. Timing rows refer to the prompt. The receipt detects later changes. It cannot tell who listened or prove the recording says what was intended.
+The review receipt links the English display script and claim IDs, the performance prompt, its pronunciation exceptions, the dry FLAC and the alignment. The checker expands written numbers and compares every word in order. A single spoken name can have a phonetic spelling in the episode’s `transcript.pronunciations`. Timing rows refer to the prompt. For years read as a pair of numbers, use a list such as `"transcript": {"required": true, "years": [1936, 1940]}`. This allows “nineteen thirty-six” in the dry prompt while the caption says “1936”. A grouped quantity like “2,000” keeps its normal expansion. The aligner already knows the pilot’s 1942 and 1943 spellings. The receipt detects later changes. It cannot tell who listened or prove the recording says what was intended.
 
 The `mix` map names each score or effect generator and sets its working level and ducking depth. Use `level_rides` for local changes. A row contains an event name or zero, a signed offset in seconds and a gain adjustment in decibels. The first and last values hold at the edges. Between them the fader moves linearly in decibels. Check how the master and the mono fold sound after moving a cut.

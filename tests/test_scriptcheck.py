@@ -169,3 +169,23 @@ def test_reordered_cuts(ep):
     write(ep.home / "voice/edits.json", [[0.38, 1, 0], [0, 0.38, 0.62]])
     with pytest.raises(ValueError, match="order"):
         lock(ep)
+
+
+def test_author_can_name_calendar_readings_without_changing_quantities(ep):
+    ep.lines[0]["text"] = "In 1936, there were 2,000."
+    ep.data["transcript"]["years"] = [1936, 2000]
+    text = "In nineteen thirty-six there were two thousand."
+    folder = ep.home / "voice"
+    write(folder / "take.json", dict(language="English", text=text, seconds=1, sample_rate=8000))
+    write(
+        folder / "timings.json",
+        [dict(word=w, start=i / 10, end=i / 10 + 0.05) for i, w in enumerate(text.split())],
+    )
+    record_transcript(ep)
+    check_transcript(ep)
+    ep.lines[0]["text"] = "In 1937, there were 2,000."
+    with pytest.raises(ValueError, match="Display vs take"):
+        record_transcript(ep)
+    ep.data["transcript"]["years"] = [True]
+    with pytest.raises(ValueError, match="four-digit"):
+        record_transcript(ep)
