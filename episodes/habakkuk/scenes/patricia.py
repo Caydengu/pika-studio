@@ -1,4 +1,7 @@
-"""Patricia Lake in summer, interpreted from JYMA 84.32.251.
+"""Patricia Lake. The summer view draws on JYMA 84.32.251.
+The later view imagines an undated, partially submerged stage after removal
+of the equipment. No exact resting angle or interval is known. See Susan
+Langley (1986), pp. 126–129, https://doi.org/10.7202/800233ar .
 All distances are scenic.  External assets are a CC0 sky and public-domain SRTM3 relief (see assets/patricia).
 """
 
@@ -258,7 +261,7 @@ def light(name, typ, loc, energy, color, direction=None, size=1):
     return ob
 
 
-def sky(sc):
+def sky(sc, late=False):
     g = Graph("Cloudbreak • CC0 Poly Haven", world=True)
     tex = g.node("TexEnvironment")
     tex.image = bpy.data.images.load(str(ASSETS / "kloppenheim_06_puresky_4k.hdr"), check_existing=True)
@@ -266,21 +269,33 @@ def sky(sc):
     rot = g.node("VectorRotate")
     rot.rotation_type = "Z_AXIS"
     g.feed(rot, "Vector", pos)
-    g.feed(rot, "Angle", -1.96)
+    g.feed(rot, "Angle", 1.27 if late else -1.96)
     g.feed(tex, "Vector", rot.outputs[0])
     bg = g.node("Background")
     hue = g.node("HueSaturation")
     g.feed(hue, "Color", tex.outputs[0])
-    g.feed(hue, "Saturation", 1.19)
-    g.feed(bg, "Color", hue.outputs[0])
+    g.feed(hue, "Saturation", 0.303 if late else 1.19)
+    if late:
+        # Under a low bank of cloud, reflections go steel blue.
+        grey = g.mix(hue.outputs[0], (0.499, 0.722, 0.87), 1, "MULTIPLY")
+        low = g.mix(grey, (0.382, 0.529, 0.549), 0.145)
+        g.feed(bg, "Color", low)
+    else:
+        g.feed(bg, "Color", hue.outputs[0])
     g.feed(bg, "Strength", 0.35)
     g.feed(g.out, "Surface", bg.outputs[0])
     sc.world = g.finish()
+    if late:
+        light(
+            "Break in rain", "SUN", (0, 0, 150), 1.856, (0.971, 0.909, 0.811), (-0.694, -0.531, -0.457), 0.307
+        )
+        light("Skylight in the gable", "AREA", (-4, -16, 11), 1620, (0.78, 0.866, 1), (2.5, 6, -7), 16)
+        return
     light("Last sun through the pass", "SUN", (0, 0, 150), 4.0, (1, 0.71, 0.485), (-0.89, 0.32, -0.38), 0.037)
     light("Lake fill", "AREA", (3, -15, 11), 890, (0.60, 0.79, 1), (-3, 10, -10), 12)
 
 
-def timber(name, base, axis=0):
+def timber(name, base, axis=0, late=False):
     g = Graph(name)
     p = g.node("TexCoord").outputs["Object"]
     z = g.xyz(g.node("NewGeometry").outputs["Position"])[2]
@@ -311,13 +326,22 @@ def timber(name, base, axis=0):
     stain = g.mix(stain, (0.29, 0.234, 0.148), g.math("MULTIPLY", mineral, 0.36))
     wet = g.range(g.math("ADD", z, g.range(age, 0.23, 0.71, -0.047, 0.046)), 0.037, 0.18, 1, 0)
     stain = g.mix(stain, (0.012, 0.016, 0.012), g.math("MULTIPLY", wet, 0.73))
+    if late:
+        # The surface is dark at the new, higher waterline.
+        tide = g.math("ADD", z, g.range(pockets, 0.264, 0.711, -0.146, 0.189))
+        dry = g.range(tide, 0.086, 0.484, 0.172, 1)
+        wet = g.range(tide, 0.024, 0.283, 1, 0.016)
+        stain = g.mix(stain, (0.092, 0.071, 0.054), g.range(age, 0.242, 0.714, 0.132, 0.612))
+        seam = g.math("MULTIPLY", g.range(tide, 0.103, 0.161), g.range(tide, 0.161, 0.198, 1, 0))
+        stain = g.mix(stain, (0.158, 0.129, 0.076), g.math("MULTIPLY", seam, 0.41))
+        stain = g.mix(stain, dry, 1, "MULTIPLY")
     g.feed(g.bs, "Base Color", stain)
     g.feed(g.bs, "Roughness", g.mix(g.range(dry, 0.23, 1, 0.31, 0.814), (0.146, 0.146, 0.146), wet))
     g.bump(gouge, 0.019, 0.57)
     return g.finish()
 
 
-def tin(level):
+def tin(level, late=False):
     g = Graph("Pressed zinc • " + str(level), rough=0.55, metal=0.43)
     p = g.node("TexCoord").outputs["Object"]
     v = g.vec("MULTIPLY", p, (0.45, 7.11, 0.43))
@@ -337,14 +361,39 @@ def tin(level):
     sheet = g.mix(coat, (0.128, 0.064, 0.033), g.range(rust, 1.008, 1.29, 0, 0.93))
     condition = g.noise(p, 0.56, 4, 0.588, 0.53)
     sheet = g.mix(sheet, (0.101, 0.078, 0.062), g.range(condition, 0.53, 0.757, 0, 0.741))
+    if late:
+        scale = g.noise(g.vec("MULTIPLY", p, (0.266, 2.214, 0.284)), 1.038, 5, 0.624, 0.468)
+        oxide = g.range(g.math("ADD", scale, g.math("MULTIPLY", oxidation, 0.62)), 0.821, 1.095, 0, 0.946)
+        sheet = g.mix(sheet, (0.158, 0.055, 0.018), oxide)
+        sheet = g.mix(sheet, (0.049, 0.051, 0.045), g.range(threads, 0.47, 0.678, 0, 0.566))
+        z = g.xyz(g.node("NewGeometry").outputs["Position"])[2]
+        edge = g.math("ADD", z, g.range(threads, 0.319, 0.621, -0.084, 0.122))
+        damp = g.range(edge, 0.012, 0.237, 0.175, 1)
+        run = g.noise(g.vec("MULTIPLY", p, (0.24, 2.137, 0.39)), 0.751, 5, 0.645, 0.333)
+        oxide = g.range(g.math("ADD", run, g.math("MULTIPLY", threads, 0.55)), 0.819, 1.012, 0, 0.183)
+        sheet = g.mix(sheet, (0.162, 0.054, 0.016), oxide)
+        patch = g.noise(g.vec("MULTIPLY", p, (0.56, 0.73, 0.308)), 0.867, 5, 0.581, 0.31)
+        old = g.math("ADD", g.math("MULTIPLY", patch, 0.751), g.math("MULTIPLY", threads, 0.589))
+        sheet = g.mix(sheet, (0.157, 0.054, 0.026), g.range(old, 0.788, 0.922, 0, 0.72))
+        sheet = g.mix(sheet, damp, 1, "MULTIPLY")
+        g.feed(g.bs, "Coat Weight", g.range(oxidation, 0.29, 0.662, 0.484, 0.037))
+        g.feed(g.bs, "Coat Roughness", 0.252)
     g.feed(g.bs, "Base Color", sheet)
-    g.feed(g.bs, "Metallic", g.range(rust, 0.85, 1.29, 0.49, 0.068))
-    g.feed(g.bs, "Roughness", g.range(oxidation, 0.29, 0.72, 0.296, 0.838))
+    g.feed(
+        g.bs,
+        "Metallic",
+        g.range(rust, 0.74, 1.26, 0.381, 0.042) if late else g.range(rust, 0.85, 1.29, 0.49, 0.068),
+    )
+    g.feed(
+        g.bs,
+        "Roughness",
+        g.range(edge, 0.01, 0.185, 0.108, 0.428) if late else g.range(oxidation, 0.29, 0.72, 0.296, 0.838),
+    )
     g.bump(g.math("ADD", g.math("MULTIPLY", oxidation, 0.75), threads), 0.007, 0.33)
     return g.finish()
 
 
-def pressed_roof(side, angle, roof, small, b, coats, iron, trim, boards):
+def pressed_roof(side, angle, roof, small, b, coats, iron, trim, boards, late=False):
     # Slightly bowed zinc sheets over straight battens. The folds, overlap and
     # lifted lower lip are formed in the sheet itself, including at the silhouette.
     rnd = Random(9936 + side)
@@ -378,6 +427,12 @@ def pressed_roof(side, angle, roof, small, b, coats, iron, trim, boards):
                 lift = high + bow * sin(pi * u) * sin(6 * t + phase)
                 lift += corrugation * sin(21 * t + phase) * sin(pi * u)
                 lift += 0.005 * sin(13 * y + 4 * t) + 0.0034 * sin(6.1 * y + 5 * t)
+                if late:
+                    # Rain makes the bends in the old metal visible against the sky.
+                    lift += 0.007 * sin(7.56 * t + phase) * sin(u * pi)
+                    if i in (5, 6, 24, 31, 32, 46):
+                        lift += 0.058 * max(0.0, 1 - 6.1 * t) * (0.61 + 0.39 * sin(u * pi))
+                    lift += 0.0093 * sin(5.56 * y + 3.53 * t) * sin(t * 4.1 + 0.126 * y)
                 if col < 2:
                     lift += seam[i] * (1 - 0.1 * col)
                 if col >= 8:
@@ -420,25 +475,69 @@ def pressed_roof(side, angle, roof, small, b, coats, iron, trim, boards):
         )
 
 
-def boathouse(sc):
+def weathered_joins(b, small, xwood, iron, rope):
+    # Bare gable with the shadow of the old work platform and the remains of a tie.
+    r = Random(1519)
+    for x in (-3.74, -2.46, -1.947, -1.056, -0.531, 0.487, 1.923, 2.684):
+        for i in range(16):
+            z = 1.705 + i * 0.169 + 0.009 * r.random()
+            if z > 4.133 - 0.584 * abs(x):
+                continue
+            small.rod((x, -9.039, z), (x, -9.064, z), 0.0122, iron)
+    for x in (-0.423, 0.431):
+        b.box((x, -8.942, 2.742), (0.085, 0.217, 2.068), xwood[0])
+    for z in (2.06, 3.46):
+        small.box((-0.36, -9.106, z), (0.21, 0.043, 0.062), iron, (0, 0.055, 0))
+        small.rod((-0.412, -9.14, z - 0.091), (-0.412, -9.14, z + 0.091), 0.019, iron)
+    small.line(
+        [
+            (-2.191, -9.419, 2.941),
+            (-2.222, -9.404, 2.691),
+            (-2.286, -9.554, 2.018),
+            (-2.242, -9.601, 1.718),
+            (-2.216, -9.589, 1.051),
+        ],
+        0.018,
+        rope,
+    )
+    for j in range(4):
+        small.line(
+            [
+                (-2.179, -9.399, 2.889 + j * 0.029),
+                (-2.221, -9.475, 2.896 + j * 0.026),
+                (-2.291, -9.429, 2.915 + j * 0.026),
+            ],
+            0.013,
+            rope,
+        )
+
+
+def sag(pt):
+    x, y, z = pt
+    dip = (0.124 + 0.027 * sin(0.854 * y + 0.219 * x) + 0.014 * cos(1.914 * y)) * max(0, 1 - (y * 0.106) ** 2)
+    return x, y, z - dip
+
+
+def boathouse(sc, late=False):
     rnd = Random(1943)
 
     def pal(prefix, axis):
         return [
-            timber(prefix + " " + str(i), tuple(s * k for k in (0.339, 0.223, 0.134)), axis)
+            timber(prefix + " " + str(i), tuple(s * k for k in (0.339, 0.223, 0.134)), axis, late)
             for i, s in enumerate((0.54, 0.82, 1.0, 1.15))
         ]
 
     xwood = pal("Spruce • transverse", 0)
     ywood = pal("Spruce • longitudinal", 1)
-    trim = timber("Rough cut framing", (0.246, 0.145, 0.069), 2)
-    frame = timber("Waterlogged timber", (0.077, 0.048, 0.034), 0)
-    zinc = [tin(i) for i in range(5)]
+    trim = timber("Rough cut framing", (0.246, 0.145, 0.069), 2, late)
+    frame = timber("Waterlogged timber", (0.077, 0.048, 0.034), 0, late)
+    zinc = [tin(i, late) for i in range(5)]
     edge = basic("Raised seams", (0.176, 0.185, 0.189), 0.51, 0.71)
     iron = basic("Black iron", (0.046, 0.035, 0.029), 0.48, 0.51)
     rope = basic("Hemp", (0.164, 0.113, 0.057))
     inside = basic("Unlit recess", (0.009, 0.006, 0.004))
-    glow = basic("Lamp mantle", (1, 0.28, 0.053), glow=4.2)
+    if not late:
+        glow = basic("Lamp mantle", (1, 0.28, 0.053), glow=4.2)
     boat = link("The test model", None)
     boat.rotation_euler[2] = -0.423
     # Individual timber courses, exposed joints and occasional staggered butt joints.
@@ -505,7 +604,8 @@ def boathouse(sc):
             top = 4.264 - abs(x) * 0.565
             b.box((x, side * 8.9, (top + 1.58) / 2), (0.103, 0.105, top - 1.58), trim)
     b.box((0, 0, 1.569), (8.86, 17.95, 0.07), frame)
-    b.add([(-4.47, -7.28, 1.56), (4.47, -7.28, 1.56), (0, -7.28, 4.125)], [(0, 1, 2)], inside)
+    if not late:
+        b.add([(-4.47, -7.28, 1.56), (4.47, -7.28, 1.56), (0, -7.28, 4.125)], [(0, 1, 2)], inside)
     for x, w, low, high in [
         (0, 0.82, 1.598, 3.816),
         (-1.45, 0.548, 1.968, 3.13),
@@ -517,12 +617,67 @@ def boathouse(sc):
             )
         for z in (low, high):
             b.box((x, -9.066, z), (w + 0.178, 0.135, 0.084), xwood[1])
-    # One shutter in place. Other opening stays dark.
-    for i in range(4):
-        b.box((1.2 + 0.143 * i, -9.068, 2.54), (0.134, 0.053, 1.156), trim)
-    for z in (2.09, 2.979):
-        b.box((1.41, -9.11, z), (0.586, 0.057, 0.079), xwood[2])
-        b.box((1.657, -9.145, z), (0.263, 0.024, 0.044), iron)
+    if not late:
+        # One shutter in place. Other opening stays dark.
+        for i in range(4):
+            b.box((1.2 + 0.143 * i, -9.068, 2.54), (0.134, 0.053, 1.156), trim)
+        for z in (2.09, 2.979):
+            b.box((1.41, -9.11, z), (0.586, 0.057, 0.079), xwood[2])
+            b.box((1.657, -9.145, z), (0.263, 0.024, 0.044), iron)
+    if late:
+        # The fittings have gone. The open door now catches a very faint
+        # blue reflection from the lake and reveals the empty timber bay.
+        shade = light(
+            "Light reflected from the lake",
+            "AREA",
+            (-0.784, -8.681, 2.234),
+            21,
+            (0.406, 0.681, 0.906),
+            (0.166, 1, 0.222),
+            1.72,
+        )
+        shade.parent = boat
+        shade.visible_glossy = False
+        # This glancing light reaches the empty recess but stays hidden from camera.
+        reflected = light(
+            "Reflection on the framing",
+            "AREA",
+            (0.954, -6.501, 2.783),
+            10.29,
+            (0.498, 0.725, 0.926),
+            (-0.691, -0.642, -0.201),
+            1.07,
+        )
+        reflected.parent = boat
+        reflected.visible_glossy = False
+        b.box((0.498, -7.621, 2.803), (0.112, 0.156, 2.198), trim)
+        b.box((1.97, -6.611, 2.215), (0.082, 0.141, 1.433), trim)
+        for i in range(11):
+            z = 1.688 + i * 0.18
+            w = (4.138 - z) / 0.579
+            b.box((0, -4.373, z), (w * 2, 0.052, 0.175), xwood[(i + 2) % 3])
+        for x in (-1.43, -0.606, 0.166, 1.159, 1.988):
+            top = 4.127 - 0.581 * abs(x)
+            b.box((x, -6.472, (1.576 + top) * 0.5), (0.119, 0.128, top - 1.576), trim)
+        b.box((-1.34, -7.645, 2.881), (1.739, 0.082, 0.133), frame, (0, -0.483, 0.01))
+        b.box((-1.713, -7.153, 2.702), (0.092, 0.143, 1.395), trim)
+        b.box((-0.128, -7.821, 3.364), (0.972, 0.139, 0.138), xwood[0], (0, -0.508, 0))
+        # The narrow shutter over the right opening hangs ajar, exposing
+        # silvered end grain and the iron of the hinge.
+        angle = 2.207
+
+        def at(u, v, z):
+            return (1.735 - u * cos(angle) + v * sin(angle), -9.114 - u * sin(angle) - v * cos(angle), z)
+
+        for i in range(4):
+            b.box(at(i * 0.143 + 0.0715, 0, 2.538), (0.136, 0.048, 1.134), trim, (0, 0.018, angle))
+        for z in (2.051, 2.937):
+            b.box(at(0.29, 0.043, z), (0.611, 0.049, 0.089), xwood[1], (0, 0.016, angle))
+            small.box(at(0.129, 0.074, z), (0.304, 0.026, 0.066), iron, (0, 0.052, angle))
+            small.rod(at(0, 0.012, z - 0.067), at(0, 0.012, z + 0.076), 0.021, iron)
+        for x in (-1.743, -1.193, -0.423, 0.431, 1.129, 1.733):
+            for z in (2.068, 2.951):
+                small.rod((x, -9.087, z), (x, -9.125, z), 0.0164, iron)
     # Slim projecting sill, knees and two stays as in the summer photograph.
     for j in range(5):
         b.box((-0.053, -9.17 - 0.13 * j, 1.658), (4.2, 0.125, 0.095), xwood[(j + 1) % 4])
@@ -532,40 +687,45 @@ def boathouse(sc):
         small.rod((x, -9.92, 1.52), (x, -9.952, 1.52), 0.041, iron)
     for x in (-0.44, 0.42):
         small.rod((x, -9.125, 1.56), (x, -9.125, 3.772), 0.018, iron)
-    # Cast-iron hooks and loosely gathered mooring line over the front brace.
-    small.rod((1.466, -9.605, 1.593), (1.468, -9.773, 1.741), 0.023, iron)
-    for k in range(6):
-        pts = []
-        for a in np.linspace(0, TAU, 26):
-            pts.append(
-                (
-                    1.469 + (0.107 + k * 0.008) * cos(a) + 0.076 * sin(a),
-                    -9.81 - 0.021 * k + 0.045 * sin(a) + 0.014 * cos(a),
-                    1.405 + 0.063 * sin(k * 4) + (0.274 + 0.006 * k) * sin(a),
+    if not late:
+        # Cast-iron hooks and loosely gathered mooring line over the front brace.
+        small.rod((1.466, -9.605, 1.593), (1.468, -9.773, 1.741), 0.023, iron)
+        for k in range(6):
+            pts = []
+            for a in np.linspace(0, TAU, 26):
+                pts.append(
+                    (
+                        1.469 + (0.107 + k * 0.008) * cos(a) + 0.076 * sin(a),
+                        -9.81 - 0.021 * k + 0.045 * sin(a) + 0.014 * cos(a),
+                        1.405 + 0.063 * sin(k * 4) + (0.274 + 0.006 * k) * sin(a),
+                    )
                 )
-            )
-        small.line(pts, 0.012, rope)
-    small.line(
-        [(1.56, -9.798, 1.651), (1.613, -9.851, 1.121), (1.579, -9.828, 0.94), (1.602, -9.778, 0.769)],
-        0.011,
-        rope,
-    )
-    # Small glint in shadow. No modern fixtures.
-    small.rod((0.144, -8.74, 3.82), (0.144, -8.74, 3.084), 0.009, iron)
-    small.rod((0.144, -8.74, 3.095), (0.144, -8.74, 3.004), 0.039, iron, 0.164)
-    small.ball((0.145, -8.756, 2.951), (0.042, 0.042, 0.066), glow)
-    lamp = light(
-        "Warm interior practical", "POINT", (0.143, -8.753, 2.915), 61, (1, 0.381, 0.092), size=0.092
-    )
-    lamp.parent = boat
+            small.line(pts, 0.012, rope)
+        small.line(
+            [(1.56, -9.798, 1.651), (1.613, -9.851, 1.121), (1.579, -9.828, 0.94), (1.602, -9.778, 0.769)],
+            0.011,
+            rope,
+        )
+        # Small glint in shadow. No modern fixtures.
+        small.rod((0.144, -8.74, 3.82), (0.144, -8.74, 3.084), 0.009, iron)
+        small.rod((0.144, -8.74, 3.095), (0.144, -8.74, 3.004), 0.039, iron, 0.164)
+        small.ball((0.145, -8.756, 2.951), (0.042, 0.042, 0.066), glow)
+        lamp = light(
+            "Warm interior practical", "POINT", (0.143, -8.753, 2.915), 61, (1, 0.381, 0.092), size=0.092
+        )
+        lamp.parent = boat
     # Low metal roof, narrow raised ribs and wood fascia.
     angle = 0.518
     for side in (-1, 1):
         rot = (0, side * angle, 0)
         slope = 5.04 / cos(angle)
         h = 4.388 - 2.52 * sin(angle) / cos(angle)
-        roof.box((side * 2.52, 0, h - 0.082), (slope, 18.79, 0.132), frame, rot)
-        pressed_roof(side, angle, roof, small, b, zinc, iron, trim, ywood)
+        if late:
+            for a, c in pairwise(np.linspace(-9.395, 9.395, 41)):
+                roof.box((side * 2.52, (a + c) / 2, h - 0.082), (slope, c - a, 0.132), frame, rot)
+        else:
+            roof.box((side * 2.52, 0, h - 0.082), (slope, 18.79, 0.132), frame, rot)
+        pressed_roof(side, angle, roof, small, b, zinc, iron, trim, ywood, late)
         for end in (-1, 1):
             b.box((side * 2.5, end * 9.394, h - 0.073), (slope, 0.082, 0.164), xwood[2], rot)
             small.box((side * 2.53, end * 9.451, h + 0.005), (slope, 0.056, 0.042), edge, rot)
@@ -617,15 +777,42 @@ def boathouse(sc):
         b.box((4.577, y, 0.898), (0.043, 0.102, 1.286), trim)
         for z in (0.32, 0.589, 1.125):
             small.rod((4.599, y, z), (4.621, y, z), 0.019, iron)
-    roof.rod((0, -9.48, 4.409), (0, 9.48, 4.409), 0.076, edge, n=12)
+    if late:
+        roof.line(
+            [(0, y, 4.409 + 0.017 * sin(y * 2.103)) for y in np.linspace(-9.48, 9.48, 61)], 0.076, edge, n=12
+        )
+        weathered_joins(b, small, xwood, iron, rope)
+        roof.verts = [sag(p) for p in roof.verts]
+    else:
+        roof.rod((0, -9.48, 4.409), (0, 9.48, 4.409), 0.076, edge, n=12)
     for mesh, name, r in [
         (roof, "Rolled sheets", 0.006),
         (b, "Summer shiplap", 0.005),
-        (small, "Bolts • shutter • lamp", 0),
+        (small, "Bolts • exposed fittings" if late else "Bolts • shutter • lamp", 0),
     ]:
         ob = mesh.obj(name, r)
         ob.parent = boat
     # Relative movement is deliberately small on a sheltered lake.
+    if late:
+        # A second observation after the equipment is gone. This is already
+        # the settled position. There is no accelerated sinking within the shot.
+        phase = [i * (sc.frame_end - 1) * sc.render.fps_base / sc.render.fps for i in np.linspace(0, 1, 16)]
+        keys(
+            boat,
+            "location",
+            [(0.008 * sin(1.31 * t), 0, -1.53 + 0.021 * sin(t * 1.78)) for t in phase],
+            sc.frame_end,
+        )
+        keys(
+            boat,
+            "rotation_euler",
+            [
+                (0.029 + 0.002 * sin(2.09 * t), 0.141 + 0.00273 * cos(1.69 * t), -0.39 + 0.00086 * t)
+                for t in phase
+            ],
+            sc.frame_end,
+        )
+        return
     phase = [i * (sc.frame_end - 1) / 24 for i in np.linspace(0, 1, 12)]
     keys(boat, "location", [(0, 0, -0.037 + 0.012 * sin(t * 2.37)) for t in phase], sc.frame_end)
     keys(
@@ -651,7 +838,73 @@ def boathouse(sc):
     structure.obj("Lines to shore").parent = boat
 
 
-def lake(sc):
+def drops(g, p, t, bump):
+    # Short, irregular trains of ripples over the existing moving normals.
+    op = g.math
+    intensity = 0.0
+    y = g.xyz(p)[1]
+    for i, scale in enumerate((0.947, 1.793)):
+        cell = g.node("TexVoronoi")
+        cell.voronoi_dimensions = "2D"
+        q = g.vec("ADD", p, (i * 47.14, i * 25.63, 0))
+        g.feed(cell, "Vector", q)
+        g.feed(cell, "Scale", scale)
+        d = op("MULTIPLY", cell.outputs["Distance"], 1 / scale)
+        seed, rand, frequency = g.xyz(cell.outputs["Color"])
+        time = op(
+            "ADD",
+            op("MULTIPLY", seed, 4.51),
+            op("MULTIPLY", t, g.range(frequency, 0, 1, 0.62 + i * 0.096, 0.921 + i * 0.155)),
+        )
+        age = op("FRACT", time)
+        radius = op("MULTIPLY", age, 0.44 - 0.18 * i)
+        delta = op("SUBTRACT", d, radius)
+        phase = op("SINE", op("MULTIPLY", delta, 123 + i * 32))
+        envelope = op("MULTIPLY", g.range(delta, -0.142, -0.014), g.range(delta, 0.003, 0.041, 1, 0))
+        live = op("MULTIPLY", g.range(age, 0.012, 0.182), g.range(age, 0.27, 0.843, 1, 0))
+        height = op(
+            "MULTIPLY", op("MULTIPLY", live, phase), op("MULTIPLY", envelope, g.range(rand, 0.412, 0.67))
+        )
+        intensity = op("ADD", intensity, height)
+    # At a grazing angle sub-pixel rings merge into the broader breeze.
+    near = g.range(y, -12, -31)
+    ring = g.bump(op("MULTIPLY", near, intensity), 0.00229, 0.674)
+    g.feed(ring, "Normal", bump.outputs[0])
+
+
+def floodwater(sc, m):
+    # Low moving wave geometry changes the actual intersection of water with
+    # the eave and threshold. Each sine/cosine pair describes one traveling swell.
+    x, y = np.meshgrid(
+        np.r_[-900, np.linspace(-15, 15, 341), 900].astype("f"),
+        np.r_[-200, np.linspace(-18, 18, 389), 1200].astype("f"),
+    )
+    mask = np.clip((14.91 - abs(x)) * 0.294, 0, 1) * np.clip((17.89 - abs(y)) * 0.257, 0, 1)
+    z = np.zeros_like(x)
+    ob = grid("Water past the threshold", x, y, z, m)
+    ob.shape_key_add(name="Mean water level")
+    flow = noise2(x * 0.593, y * 0.42, 32)
+    for i, (angle, wavelength, amplitude, omega) in enumerate(
+        [(0.411, 3.177, 0.028, 3.53), (-0.835, 1.587, 0.0093, 5.21), (0.11, 0.734, 0.0047, 8.252)]
+    ):
+        phase = (cos(angle) * y + sin(angle) * x) * TAU / wavelength + 0.78 * flow + i * 0.91
+        for j in range(2):
+            wave = ob.shape_key_add(
+                name="Wash {} • {}".format(i + 1, "crest" if j else "trough"), from_mix=False
+            )
+            wave.slider_min = -1
+            h = mask * amplitude * np.sin(phase + j * pi * 0.5)
+            wave.data.foreach_set(
+                "co", np.column_stack([x.ravel(), y.ravel(), h.ravel()]).astype("f").ravel()
+            )
+            for frame in range(1, sc.frame_end + 1):
+                u = (frame - 1) * sc.render.fps_base / sc.render.fps
+                wave.value = cos(omega * u - j * pi * 0.5)
+                wave.keyframe_insert("value", frame=frame)
+    linear(ob.data.shape_keys)
+
+
+def lake(sc, late=False):
     g = Graph("Patricia • capillary waves", (0.002, 0.021, 0.024), 0.026)
     g.feed(g.bs, "IOR", 1.334)
     p = g.node("NewGeometry").outputs["Position"]
@@ -671,11 +924,19 @@ def lake(sc):
         g.noise(move((0.18, 0.336, 0.05), (0.115, 0.195, 0.111)), 1, 2, 0.6), 0.32, 0.65, 0.38, 1.39
     )
     ripple = g.math("ADD", g.math("MULTIPLY", c, 1.22), g.math("ADD", a, g.math("MULTIPLY", b, 0.117)))
-    bump = g.bump(ripple, 0.022, 1)
+    bump = g.bump(ripple, 0.029 if late else 0.022, 1)
     g.feed(bump, "Strength", g.math("MULTIPLY", breeze, 0.77))
     g.feed(g.bs, "Emission Color", (0.002, 0.013, 0.016))
     g.feed(g.bs, "Emission Strength", 0.75)
+    if late:
+        g.feed(g.bs, "Base Color", (0.002, 0.014, 0.015))
+        g.feed(g.bs, "Emission Color", (0.001, 0.017, 0.018))
+        g.feed(g.bs, "Roughness", 0.039)
+        drops(g, p, t, bump)
     m = g.finish()
+    if late:
+        floodwater(sc, m)
+        return
     water = Batch()
     water.add([(-900, -200, 0), (900, -200, 0), (900, 1200, 0), (-900, 1200, 0)], [(0, 1, 2, 3)], m)
     water.obj("Patricia Lake • ripples")
@@ -685,7 +946,7 @@ def camera(sc, end):
     cam = bpy.data.cameras.new("Lakeside lens")
     cam.sensor_fit = "VERTICAL"
     cam.sensor_height = 36
-    cam.lens = 42 if not end else 40
+    cam.lens = 42 if not end else 53
     cam.clip_end = 12000
     cam.clip_start = 0.07
     cam.dof.use_dof = True
@@ -701,8 +962,8 @@ def camera(sc, end):
             p = V((2.37 - 4.95 * t, -45 + 3.6 * t, 1.64 + 0.68 * t))
             aim = V((-1.18 + 0.27 * t, 0, 3.0 - 0.68 * t))
         else:
-            p = V((8 - 13 * t, -81 - 62 * t, 14 + 22 * t))
-            aim = V((-0.21, 0, 5.22 + 8.65 * t))
+            p = V((2.851 - 2.84 * t, -56 + 4.93 * t, 3.21 - 2.06 * t))
+            aim = V((-1.13 + 0.05 * t, 0, 1.27 - 1.8 * t))
         positions.append(p)
         angles.append((aim - p).to_track_quat("-Z", "Y").to_euler())
         distance.append((p - V((-1, -5, 1.98))).length)
@@ -1276,6 +1537,15 @@ def ground_fog(sc, end):
     Weighted transmittance plus scattered sky light avoids Monte Carlo flicker.
     """
     sheets = [(156, 4.5, 0.048), (201, 7.3, 0.086), (245, 8.7, 0.122), (528, 25.2, 0.09)]
+    if end:
+        sheets = [
+            (62, 6.74, 0.113),
+            (129, 8.3, 0.152),
+            (214, 23.45, 0.274),
+            (332, 75.2, 0.393),
+            (642, 312, 0.293),
+            (1600, 1061, 0.837),
+        ]
     for k, (distance, height, level) in enumerate(sheets):
         g = Graph("Suspended mist • " + str(k))
         g.mat.cycles.emission_sampling = "NONE"
@@ -1291,13 +1561,13 @@ def ground_fog(sc, end):
         dew = m("ADD", g.xyz(p)[2], g.range(fine, 0.28, 0.72, -0.38 * height, 0.35 * height))
         falloff = g.range(dew, 0.019 * height, 0.99 * height, 1, 0)
         amount = m("MULTIPLY", falloff, g.range(billow, 0.249, 0.71, level * 0.38, level * 1.49))
-        foot = g.range(g.xyz(p)[2], -0.02, height * (0.34 if end else 0.14), 0, 1)
+        foot = g.range(g.xyz(p)[2], -0.02, height * (0.062 if end else 0.14), 0, 1)
         roll = g.range(fine, 0.282, 0.648, 0.48, 1.26)
         amount = m("MULTIPLY", amount, m("MULTIPLY", foot, roll))
         transparency = g.node("BsdfTransparent")
         g.feed(transparency, "Color", m("SUBTRACT", 1.0, amount))
         glow = g.node("Emission")
-        g.feed(glow, "Color", (0.518, 0.674, 0.77))
+        g.feed(glow, "Color", (0.206, 0.295, 0.344) if end else (0.518, 0.674, 0.77))
         g.feed(glow, "Strength", amount)
         mix = g.node("AddShader")
         g.feed(mix, 0, glow.outputs[0])
@@ -1305,7 +1575,8 @@ def ground_fog(sc, end):
         g.feed(g.out, "Surface", mix.outputs[0])
         mat = g.finish()
         b = Batch()
-        for i in range(-100, 100):
+        span = 200 if end else 100
+        for i in range(-span, span):
             x = i * 5
             x2 = x + 5
             y = distance + 11 * sin(0.032 * x + k * 3.3) + 6 * sin(0.074 * x + k)
@@ -1327,9 +1598,9 @@ def build(shot):
         raise ValueError("Expected lake or lake_end")
     sc = bpy.context.scene
     end = shot == "lake_end"
-    sky(sc)
-    boathouse(sc)
-    lake(sc)
+    sky(sc, end)
+    boathouse(sc, end)
+    lake(sc, end)
     camera(sc, end)
     mountain()
     ground_fog(sc, end)

@@ -1,255 +1,492 @@
 """Original procedural atmosphere and effects for Patricia Lake.
 All events are synthesized, with no recorded archival or third-party sounds.
 """
-import json
-from pathlib import Path
+
+from studio.surf import render as opening
 
 import numpy as np
 from scipy import signal
 
 
-def render(sr=48000):
-    """45 s × sample rate, stereo float32. Output is intentionally unmastered."""
-    episode = json.loads((Path(__file__).resolve().parents[1] / "episode.json").read_text(encoding="utf-8"))
-    # Global, zero-based frame events. Keep fractional seconds until sample placement.
-    at = {name: frame / episode["fps"] for name, frame in episode["events"].items()}
+def render(sr, n, at):
+    """Return the stereo cue. The editor supplies the event times in seconds."""
     crack, pulp, runway, roof = (at[name] for name in ("ice_break", "pulp_reveal", "runway", "roof"))
     ledger, aircraft, lake, dive = (at[name] for name in ("ledger", "aircraft", "lake_return", "dive"))
+    plan, chart, turn, sail, touch, cooling, steel = (
+        at[name] for name in ("roof_top", "chart", "turn", "sailing", "touch", "cooling", "steel")
+    )
+    ice, convoy = at["ice"], at["convoy"]
     rng = np.random.default_rng(20643)
-    n = round(sr*episode["frames"]/episode["fps"])
     out = np.zeros((n, 2))
-    tau = 2*np.pi
+    tau = 2 * np.pi
 
     def clock(length):
-        return np.arange(round(sr*length))/sr
+        return np.arange(round(sr * length)) / sr
 
     def shape(t, points):
         return np.interp(t, *zip(*points))
 
     def noise(t, lo, hi, order=2):
-        sos = signal.butter(order, [lo,min(hi,.46*sr)], btype='bandpass', fs=sr, output='sos')
+        sos = signal.butter(order, [lo, min(hi, 0.46 * sr)], btype="bandpass", fs=sr, output="sos")
         y = signal.sosfilt(sos, rng.standard_normal(t.size))
-        return y/(np.sqrt(np.mean(y*y))+1e-9)
+        return y / (np.sqrt(np.mean(y * y)) + 1e-9)
 
     def gust(t, hz):
         # Small variation of a slow random contour. Each layer moves independently.
-        u = np.arange(0, t[-1]+2/hz, 1/hz)
+        u = np.arange(0, t[-1] + 2 / hz, 1 / hz)
         return np.interp(t, u, rng.random(len(u)))
 
-    def add(start, y, pan=0., fade=.012):
-        i = round(start*sr)
-        count = min(len(y),n-i)
+    def add(start, y, pan=0.0, fade=0.012):
+        i = round(start * sr)
+        count = min(len(y), n - i)
         if count < 2:
             return
         v = y[:count].copy()
-        p = np.clip(pan,-.995,.995)
+        p = np.clip(pan, -0.995, 0.995)
         if np.ndim(p):
             p = p[:count]
-        m = min(count//2, max(1,round(fade*sr)))
-        edge = np.sin(np.linspace(0,np.pi*.5,m))**2
+        m = min(count // 2, max(1, round(fade * sr)))
+        edge = np.sin(np.linspace(0, np.pi * 0.5, m)) ** 2
         v[:m] *= edge
         v[-m:] *= edge[::-1]
-        out[i:i+count,0] += v*np.sqrt(1-p)
-        out[i:i+count,1] += v*np.sqrt(1+p)
+        out[i : i + count, 0] += v * np.sqrt(1 - p)
+        out[i : i + count, 1] += v * np.sqrt(1 + p)
 
-    def knock(start, freq, amp, decay, pan, sharp=1.):
+    def knock(start, freq, amp, decay, pan, sharp=1.0):
         # Tensioned wood and brittle ice share a short excitation but have
         # different damping and partial spacing.
-        t = clock(5*decay)
+        t = clock(5 * decay)
         y = np.zeros_like(t)
-        for ratio,gain in [(1,1),(1.64,.42),(2.73,.32),(4.42,.24),(6.04,.15)]:
-            f = freq*ratio*rng.uniform(.985,1.015)
-            if f < sr*.43:
-                y += gain*np.sin(tau*f*t)*np.exp(-(ratio**.53)*t/decay)
-        y += sharp*noise(t,420,8200)*np.exp(-t/.0023)
-        add(start, y*amp, pan, .00026)
+        for ratio, gain in [(1, 1), (1.64, 0.42), (2.73, 0.32), (4.42, 0.24), (6.04, 0.15)]:
+            f = freq * ratio * rng.uniform(0.985, 1.015)
+            if f < sr * 0.43:
+                y += gain * np.sin(tau * f * t) * np.exp(-(ratio**0.53) * t / decay)
+        y += sharp * noise(t, 420, 8200) * np.exp(-t / 0.0023)
+        add(start, y * amp, pan, 0.00026)
 
-    def air(start, length, curve, base=1.):
+    def air(start, length, curve, base=1.0):
         t = clock(length)
-        env = shape(t,curve)*base
-        for pan in [-.88,.88,0]:
-            rumble = noise(t,57,234)*(.36+.7*gust(t,2.2))
-            breath = noise(t,186,942)*(.23+.5*gust(t,1.55))
-            high = noise(t,1100,4300)*(.08+.13*gust(t,3.7))
-            add(start, env*(rumble+breath+high)*(.41+.45*gust(t,.87)), pan, .12)
+        env = shape(t, curve) * base
+        for pan in [-0.88, 0.88, 0]:
+            rumble = noise(t, 57, 234) * (0.36 + 0.7 * gust(t, 2.2))
+            breath = noise(t, 186, 942) * (0.23 + 0.5 * gust(t, 1.55))
+            high = noise(t, 1100, 4300) * (0.08 + 0.13 * gust(t, 3.7))
+            add(start, env * (rumble + breath + high) * (0.41 + 0.45 * gust(t, 0.87)), pan, 0.12)
         # Broad, shifting hollow resonance from wind crossing a distant edge.
-        add(start,noise(t,452,526,3)*env*gust(t,1.3)*.22,-.28,.15)
+        add(start, noise(t, 452, 526, 3) * env * gust(t, 1.3) * 0.22, -0.28, 0.15)
 
     def spray(start, length, gain, pan, lake=False):
         t = clock(length)
-        for offset in (0.,.044):
-            field = np.clip(pan + ( .37 if offset else -.37),-.98,.98)
-            surge = shape(t/length,[(0,0),(.18,.63),(.29,1),(.5,.54),(.8,.16),(1,0)])
-            rush = shape(t/length,[(0,0),(.2,.1),(.31,1),(.58,.74),(.79,.44),(1,0)])
-            low = noise(t,99 if lake else 41,314 if lake else 183)
-            wash = noise(t,275,1090)*(.32+.7*gust(t,10))
-            foam = noise(t,1220,5850)*(.37+.7*gust(t,21))
+        for offset in (0.0, 0.044):
+            field = np.clip(pan + (0.37 if offset else -0.37), -0.98, 0.98)
+            surge = shape(
+                t / length, [(0, 0), (0.18, 0.63), (0.29, 1), (0.5, 0.54), (0.8, 0.16), (1, 0)]
+            )
+            rush = shape(t / length, [(0, 0), (0.2, 0.1), (0.31, 1), (0.58, 0.74), (0.79, 0.44), (1, 0)])
+            low = noise(t, 99 if lake else 41, 314 if lake else 183)
+            wash = noise(t, 275, 1090) * (0.32 + 0.7 * gust(t, 10))
+            foam = noise(t, 1220, 5850) * (0.37 + 0.7 * gust(t, 21))
             if lake:
                 # The boathouse is close enough for the slap of a single lap.
-                wash *= .42
-                foam *= .41
-                low *= .51
-                surge *= .42 + .9*gust(t,8)**2
-            add(start+offset, gain*(low*surge*.67+wash*rush*.84+foam*rush*.39), field)
+                wash *= 0.42
+                foam *= 0.41
+                low *= 0.51
+                surge *= 0.42 + 0.9 * gust(t, 8) ** 2
+            add(
+                start + offset,
+                gain * (low * surge * 0.67 + wash * rush * 0.84 + foam * rush * 0.39),
+                field,
+            )
         # Short-lived bubbles rise in pitch as their radius decreases.
-        for _ in range(int(length*(165 if lake else 76))):
-            u = rng.triangular(.19,.36,.96)
-            f = np.exp(rng.uniform(np.log(265 if lake else 470),np.log(3900)))
-            d = rng.uniform(.004,.017)*(840/f)**.6
+        for _ in range(int(length * (165 if lake else 76))):
+            u = rng.triangular(0.19, 0.36, 0.96)
+            f = np.exp(rng.uniform(np.log(265 if lake else 470), np.log(3900)))
+            d = rng.uniform(0.004, 0.017) * (840 / f) ** 0.6
             if lake:
-                d *= .52
-            b = clock(d*5)
-            y = np.sin(tau*f*b*(1+.037*b/d))*np.exp(-b/d)
-            add(start+length*u, y*gain*rng.uniform(.1,.96)*(1-u)*(1.31 if lake else 1.24),pan+rng.uniform(-.55,.55),.0008)
+                d *= 0.52
+            b = clock(d * 5)
+            y = np.sin(tau * f * b * (1 + 0.037 * b / d)) * np.exp(-b / d)
+            add(
+                start + length * u,
+                y * gain * rng.uniform(0.1, 0.96) * (1 - u) * (1.31 if lake else 1.24),
+                pan + rng.uniform(-0.55, 0.55),
+                0.0008,
+            )
 
     def flyby(start, duration, gain, speed, direction):
         t = clock(duration)
-        u = t/duration
-        distance = np.sqrt(1+((u-.54)*5)**2)
-        env = np.sin(np.pi*u)**1.12/distance
-        for motor in [-1,1]:
+        u = t / duration
+        distance = np.sqrt(1 + ((u - 0.54) * 5) ** 2)
+        env = np.sin(np.pi * u) ** 1.12 / distance
+        for motor in [-1, 1]:
             # Shared pass with two slightly drifting fundamentals and harmonics.
-            hz = speed*(1+.011*motor+.005*gust(t,4)-.085*np.tanh((u-.54)*6))
-            phase = np.cumsum(tau*hz/sr)
+            hz = speed * (1 + 0.011 * motor + 0.005 * gust(t, 4) - 0.085 * np.tanh((u - 0.54) * 6))
+            phase = np.cumsum(tau * hz / sr)
             y = np.zeros_like(t)
-            for h,k in [(1,.33),(2,.53),(3,.86),(4,.34),(6,.53),(8,.19),(9,.27),(12,.22),(15,.067),(18,.039)]:
-                y += k*np.sin(phase*h+rng.uniform(-3,3))
-            y += noise(t,82,490)*(.37+.29*np.sin(phase*3))
-            y += noise(t,420,1600)*(.13+.09*np.sin(phase*6))
-            add(start, y*env*gain, direction*(1.54*u-.76)+motor*.12, .17)
+            for h, k in [
+                (1, 0.33),
+                (2, 0.53),
+                (3, 0.86),
+                (4, 0.34),
+                (6, 0.53),
+                (8, 0.19),
+                (9, 0.27),
+                (12, 0.22),
+                (15, 0.067),
+                (18, 0.039),
+            ]:
+                y += k * np.sin(phase * h + rng.uniform(-3, 3))
+            y += noise(t, 82, 490) * (0.37 + 0.29 * np.sin(phase * 3))
+            y += noise(t, 420, 1600) * (0.13 + 0.09 * np.sin(phase * 6))
+            add(start, y * env * gain, direction * (1.54 * u - 0.76) + motor * 0.12, 0.17)
 
-    # Low North Atlantic perspective and the airy gap.
-    air(0,12.4,[(0,.47),(2,.44),(5,.68),(6.2,.42),(8.3,.32),(11.3,.5),(12.35,0)])
-    for args in [(0,2.42,.62,-.22),(.95,4.7,.66,.38),(3.75,3.38,.44,-.35),
-                 (6.5,5.4,.21,.2),(runway-1.08,4.6,.42,-.45),(runway+1.2,4.78,.57,.35),
-                 (aircraft-.55,4.22,.32,-.24),(lake-2.4,4.6,.41,.49)]:
-        spray(*args)
-    # Low hull strain at the opening, with one short sympathetic return.
-    knock(.22,72,.81,.32,-.15,.045)
-    knock(.37,119,.31,.14,.45,.1)
-    flyby(4.14,7.4,.34,33.5,-1)
-
-    # A hairline fracture branches away from its point of origin.
-    air(11.8,7.45,[(0,.03),(1.2,.1),(5.2,.07),(7.4,.025)])
-    for dt,f,g,d,p in [(0,155,1.02,.106,-.23),(.008,648,.75,.027,-.24),
-                       (.044,1060,.5,.019,-.05),(.064,430,.78,.054,.1),
-                       (.11,2106,.29,.025,.47),(.188,784,.53,.04,.68),
-                       (.32,356,.29,.06,.72),(.626,1194,.12,.011,.4),
-                       (1.19,650,.16,.014,-.34)]:
-        knock(crack+dt,f,g*.87,d*.48,p,1.4)
-    t = clock(1.65)
-    x = noise(t,170,2200)*np.exp(-t/.15)*(.18+gust(t,141)**2)
-    add(crack, x*1.31,-.14,.001)
-    # A flexural, dispersive tail under the bright granular attacks.
-    y = np.sin(tau*(167*t+68*(1-np.exp(-t/.23))))*np.exp(-t/.23)
-    add(crack+.037,y*.19,.15,.012)
-    for _ in range(155):
-        dt = rng.exponential(.36)
-        knock(crack+dt,rng.uniform(870,4780),rng.uniform(.05,.34)*np.exp(-dt),
-              rng.uniform(.002,.009),rng.uniform(-.6,.6),1.7)
-
-    # Fibrous movement and damp pulp on a work surface.
-    for start,duration,pan in [(pulp+.08,.47,-.33),(pulp+.43,1.24,.24),(pulp+1.61,.38,-.16),(pulp+2.37,.98,.19)]:
+    def following(start, duration, gain, speed, arc=0.0, wind=0.0):
+        """A pair of imperfectly matched engines, heard from a chase camera."""
         t = clock(duration)
-        env = np.sin(np.pi*t/duration)**1.3*(.19+gust(t,65)**2)
-        y = noise(t,510,1700)*.37 + noise(t,1920,6450)*.27
-        add(start,env*y*.64,pan)
-        for _ in range(56):
-            u = rng.triangular(.05,.43,.91)
-            knock(start+u*duration,rng.uniform(260,2700),rng.uniform(.026,.14),
-                  rng.uniform(.002,.008),pan+rng.uniform(-.33,.33))
-    air(runway-.78,7.15,[(0,0),(.92,.47),(2.4,.52),(5.6,.61),(7.08,0)])
-    flyby(runway-.23,6.75,.5,36.45,1)
+        u = t / duration
+        gate = shape(
+            u, [(0, 0), (0.13, 0.70), (0.25, 0.97), (0.64, 0.88), (0.78, 0.97), (0.91, 0.49), (1, 0)]
+        )
+        middle = (gust(t, 2.3) - 0.5) * 0.013 - arc * 0.022 * np.tanh(5 * (u - 0.53))
+        for side in (-1, 1):
+            hz = speed * (
+                1.0
+                + middle
+                + 0.0068 * side
+                + 0.0035 * gust(t, 5)
+                + 0.0032 * np.sin(4.1 * t + side * 0.6)
+            )
+            phase = np.cumsum(tau * hz / sr)
+            # The camera sees the same airframe for the whole move. Keep the
+            # slight throbbing from the two banks without a crossing Doppler.
+            wave = np.zeros_like(t)
+            for harm, density in [
+                (1, 0.30),
+                (2, 0.55),
+                (3, 0.72),
+                (4, 0.21),
+                (6, 0.42),
+                (8, 0.15),
+                (9, 0.23),
+                (12, 0.11),
+                (15, 0.034),
+                (18, 0.027),
+            ]:
+                wave += (
+                    density
+                    * np.sin(phase * harm + rng.uniform(-np.pi, np.pi))
+                    * (0.67 + 0.48 * gust(t, 3.6))
+                )
+            wave += noise(t, 86, 732) * (0.36 + 0.23 * np.sin(phase * 3))
+            wave += noise(t, 512, 1898) * (0.069 + 0.046 * np.sin(phase * 6))
+            pan = 0.22 * side + arc * (0.46 * u - 0.23)
+            add(start, wave * gate * gain, pan, 0.09)
+        if wind:
+            for side in [-1, 1]:
+                add(
+                    start,
+                    gate * noise(t, 85, 980) * (0.54 + gust(t, 3.4) ** 2) * wind,
+                    0.81 * side,
+                    0.21,
+                )
 
-    # Drop the wide ocean and engines to a distant tail across the roof
-    # match. New lake detail is laid down separately below, in close perspective.
-    k = round(roof*sr)
-    m = round(.075*sr)
-    out[k-m:k] *= np.cos(np.linspace(0,1.37,m))[:,None]
-    out[k:round(ledger*sr)] *= np.cos(1.37)
+    # Come down to the busy sea lanes. A low pulse under the foam carries
+    # us through the change of scale into the paper chart.
+    air(
+        convoy - 0.19,
+        chart - convoy + 1.04,
+        [
+            (0, 0.22),
+            (0.87, 0.40),
+            (2.2, 0.39),
+            (chart - convoy + 0.25, 0.22),
+            (chart - convoy + 0.97, 0),
+        ],
+    )
+    for args in [
+        (convoy - 0.27, 2.13, 0.39, -0.24),
+        (convoy + 1.06, 2.26, 0.31, 0.36),
+        (chart - 0.55, 1.76, 0.14, -0.31),
+    ]:
+        spray(*args)
+    t = clock(chart - convoy + 0.62)
+    chug = 0.25 + 0.64 * gust(t, 0.78) + 0.07 * np.sin(2 * np.pi * 4 * t)
+    spin = tau * np.cumsum(26.21 + 0.41 * gust(t, 3.4)) / sr
+    add(
+        convoy,
+        0.14 * chug * (np.sin(2 * spin) + np.sin(4 * spin) * 0.67 + noise(t, 86, 230) * 0.58),
+        -0.39,
+        0.31,
+    )
+    knock(chart - 0.095, 128, 0.51, 0.06, 0.08, 0.31)
 
-    # The Canadian lake. Shorter laps, less energy down low, close timber creak.
-    air(roof-.2,6.8,[(0,.02),(.8,.27),(2.4,.22),(5.6,.15),(6.75,0)])
-    for item in [(roof-.1,1.73,.32,-.44),(roof+1.2,2.4,.31,.26),(roof+3.25,1.33,.28,-.29),
-                 (roof+4.15,1.88,.26,.49),(lake+.36,1.98,.32,-.52)]:
-        spray(*item,lake=True)
+    # A desk and real, small objects. The ivory tokens have skitter and weight.
+    # Let the direction of the planes change while one small hull continues.
+    def slide(pos, duration, pan, amp, pace=3.0):
+        t = clock(duration)
+        v = t / duration
+        weight = np.sin(np.pi * v) ** 1.34 * (0.31 + gust(t, pace) ** 1.38)
+        hair = noise(t, 505, 2030) * (0.16 + 0.22 * gust(t, 36) ** 2) + noise(t, 123, 485) * 0.54
+        add(pos, hair * amp * weight, pan, 0.063)
+        for offset in np.arange(0.07, 0.93, 0.035):
+            p = pan if np.ndim(pan) == 0 else pan[round(offset * (len(t) - 1))]
+            knock(
+                pos + duration * offset,
+                rng.uniform(155, 355),
+                amp * rng.uniform(0.061, 0.37),
+                rng.uniform(0.006, 0.017),
+                p,
+                rng.uniform(0.025, 0.22),
+            )
+
+    air(
+        chart - 0.3,
+        ice - chart + 0.5,
+        [(0, 0), (0.4, 0.10), (ice - chart - 0.34, 0.088), (ice - chart + 0.44, 0)],
+    )
+    slide(chart - 0.03, 2.43, -0.26, 0.33)
+    slide(turn - 0.42, 1.64, np.interp(clock(1.64), [0, 0.85, 1.64], [0.32, 0.14, -0.34]), 0.69, 6.7)
+    slide(turn - 0.19, 1.83, 0.41, 0.34)
+    knock(turn + 0.14, 328, 0.36, 0.032, -0.22, 0.40)
+    knock(turn + 0.20, 230, 0.31, 0.041, -0.08, 0.26)
+    slide(sail - 0.22, 2.01, 0.09, 0.55, 2.67)
+    knock(sail + 0.51, 167, 0.25, 0.033, 0.16, 0.14)
+    t = clock(0.77)
+    add(
+        touch - 0.72,
+        noise(t, 51, 327) * 0.41 * shape(t, [(0, 0), (0.36, 0.29), (0.67, 1), (0.77, 0)]),
+        -0.12,
+    )
+    knock(touch, 117, 0.97, 0.075, 0.07, 0.43)
+    knock(touch + 0.011, 409, 0.46, 0.027, -0.15, 0.28)
+    knock(touch + 0.082, 183, 0.36, 0.042, 0.20, 0.28)
+
+    # Let the sound floor recede to a cold, close hum before the crack.
+    air(
+        ice - 0.16,
+        runway - ice + 0.38,
+        [(0, 0), (0.37, 0.085), (1.35, 0.055), (3.5, 0.10), (6, 0.087), (runway - ice + 0.3, 0.01)],
+    )
+    t = clock(1.12)
+    frost = noise(t, 165, 617) * 0.14 + noise(t, 1550, 3100) * 0.018
+    add(crack - 1.1, frost * np.sin(t / 1.12 * np.pi) ** 1.5, 0.21)
+    for dt, f, g, d, p in [
+        (0, 155, 1.02, 0.106, -0.23),
+        (0.008, 648, 0.75, 0.027, -0.24),
+        (0.044, 1060, 0.5, 0.019, -0.05),
+        (0.064, 430, 0.78, 0.054, 0.1),
+        (0.11, 2106, 0.29, 0.025, 0.47),
+        (0.188, 784, 0.53, 0.04, 0.68),
+        (0.32, 356, 0.29, 0.06, 0.72),
+        (0.514, 411, 0.076, 0.008, 0.4),
+    ]:
+        knock(crack + dt, f, g * 0.87, d * 0.48, p, 1.4)
+    t = clock(1.65)
+    x = noise(t, 170, 2200) * np.exp(-t / 0.15) * (0.18 + gust(t, 141) ** 2)
+    add(crack, x * 1.31, -0.14, 0.001)
+    # A flexural, dispersive tail under the bright granular attacks.
+    y = np.sin(tau * (167 * t + 68 * (1 - np.exp(-t / 0.23)))) * np.exp(-t / 0.23)
+    add(crack + 0.037, y * 0.112, 0.15, 0.012)
+    for _ in range(155):
+        dt = min(rng.exponential(0.18), 0.84)
+        knock(
+            crack + dt,
+            rng.uniform(870, 4780),
+            rng.uniform(0.05, 0.34) * np.exp(-dt),
+            rng.uniform(0.002, 0.009),
+            rng.uniform(-0.6, 0.6),
+            1.7,
+        )
+
+    # Damp fibres: a small shift of water and soft suspended particles.
+    # The plank-like scratch sound in the first test confused pulp and paper.
+    t = clock(runway - pulp + 0.3)
+    for pan in [-0.71, 0.71]:
+        drift = shape(t, [(0, 0), (0.82, 0.36), (1.62, 0.25), (2.44, 0.5), (3.58, 0.23), (t[-1], 0)])
+        add(pulp, noise(t, 110, 472) * drift * (0.35 + 0.28 * gust(t, 7.2)), pan)
+    for a, g in [(pulp + 0.47, 0.12), (at["macro"] - 0.53, 0.18), (at["macro"] + 0.16, 0.06)]:
+        for j in range(66):
+            b = clock(0.108)
+            u = rng.triangular(0, 0.16, 0.81)
+            f = rng.uniform(228, 685)
+            grain = np.sin(tau * f * b * (1 + 0.86 * b)) * np.exp(-b / 0.018)
+            add(a + u, grain * g * rng.random(), rng.uniform(-0.42, 0.42), 0.001)
+
+    # An aircraft clears the top of the frame before the line draws.
+    air(
+        runway - 0.75,
+        plan - runway + 1.25,
+        [(0, 0), (0.83, 0.41), (2.03, 0.5), (plan - runway + 0.63, 0.43), (plan - runway + 1.24, 0)],
+    )
+    spray(runway - 0.60, 2.91, 0.26, -0.32)
+    spray(runway + 1.27, 3.25, 0.24, 0.29)
+    flyby(runway - 0.65, 2.72, 0.48, 34.25, -1)
+    # A soft drag and a single landing, not a synthetic UI chime.
+    slide(at["draw"] - 0.03, at["span"] - at["draw"] + 0.06, -0.14, 0.20, 4.6)
+    knock(at["span"], 236, 0.21, 0.041, -0.12, 0.18)
+    k = round(plan * sr)
+    m = round(0.069 * sr)
+    out[k - m : k] *= np.cos(np.linspace(0, 1.43, m))[:, None]
+    out[k : round(ledger * sr)] *= np.cos(1.43)
+
+    # Cold lake. First a small motion on the skiff, then discrete close laps.
+    air(
+        plan - 0.05,
+        cooling - plan + 0.25,
+        [
+            (0, 0.015),
+            (0.62, 0.14),
+            (2.5, 0.22),
+            (cooling - plan - 0.07, 0.13),
+            (cooling - plan + 0.23, 0),
+        ],
+    )
+    for item in [
+        (plan + 0.26, 1.27, 0.17, -0.2),
+        (roof - 0.1, 1.73, 0.32, -0.44),
+        (roof + 1.2, 2.4, 0.31, 0.26),
+        (roof + 3.12, 1.21, 0.27, -0.28),
+        (lake - 0.20, 1.67, 0.36, 0.39),
+        (lake + 0.83, 1.3, 0.36, -0.39),
+    ]:
+        spray(*item, lake=True)
 
     def creak(start, duration, freq, pan):
         t = clock(duration)
-        u = t/duration
-        phase = np.cumsum(tau*freq*(1+.19*np.sin(np.pi*u)+.03*gust(t,29))/sr)
-        gate = np.sin(np.pi*u)**1.6*(.16+gust(t,41)**2)
-        tone = .42*np.sin(phase)+.24*np.sin(phase*2.03)+.13*np.sin(phase*3)
-        add(start, gate*(tone+.24*noise(t,180,790))*1.63,pan)
-        for k in np.arange(.19,.86,.036):
-            knock(start+k*duration, freq*rng.uniform(.8,1.3),rng.uniform(.06,.21),.008,pan,.46)
-    creak(roof+1.33,.92,227,-.47)
-    creak(roof+4.18,.58,179,.32)
-    knock(ledger-.13,181,.52,.077,.1,.35)
+        u = t / duration
+        phase = np.cumsum(tau * freq * (1 + 0.19 * np.sin(np.pi * u) + 0.03 * gust(t, 29)) / sr)
+        gate = np.sin(np.pi * u) ** 1.6 * (0.16 + gust(t, 41) ** 2)
+        tone = 0.42 * np.sin(phase) + 0.24 * np.sin(phase * 2.03) + 0.13 * np.sin(phase * 3)
+        add(start, gate * (tone + 0.24 * noise(t, 180, 790)) * 1.63, pan)
+        for k in np.arange(0.19, 0.86, 0.036):
+            knock(
+                start + k * duration,
+                freq * rng.uniform(0.8, 1.3),
+                rng.uniform(0.06, 0.21),
+                0.008,
+                pan,
+                0.46,
+            )
 
-    # Enclosed, warm workshop. A compressor, shifted papers and wood contact.
-    t = clock(4.55)
-    hum = .18*np.sin(tau*59.94*t)+.11*np.sin(tau*119.88*t)+.068*np.sin(tau*180.2*t)
-    add(ledger-.23,(hum+noise(t,89,645)*.13)*(.71+.3*gust(t,1.55)),.07,.28)
-    for pos,duration in [(ledger+.49,.36),(ledger+1.46,.84),(ledger+2.71,.26)]:
+    creak(plan + 0.54, 0.53, 189, -0.34)
+    creak(roof + 1.16, 0.96, 216, -0.39)
+    creak(roof + 3.55, 0.55, 161, 0.28)
+
+    # Duct air. Keep a steady mechanical pulse well below the reader.
+    t = clock(ledger - cooling + 0.31)
+    rotation = tau * np.cumsum(29.97 + 0.078 * gust(t, 4.25)) / sr
+    fan = 0.097 * np.sin(2 * rotation) + 0.11 * np.sin(4 * rotation) + 0.056 * np.sin(6 * rotation)
+    wind = noise(t, 89, 671) * 0.19 + noise(t, 370, 1780) * 0.063
+    ducts = noise(t, 286, 367) * (0.096 + 0.07 * np.sin(2 * rotation))
+    add(cooling - 0.105, (fan + wind + ducts) * (0.68 + 0.31 * gust(t, 1.8)), 0.107, 0.14)
+    knock(cooling + 1.26, 145, 0.39, 0.086, -0.21, 0.23)
+    knock(cooling + 1.33, 312, 0.13, 0.043, -0.16, 0.15)
+    knock(ledger - 0.09, 176, 0.33, 0.048, 0.11, 0.21)
+
+    # Shift the paper as we see the estimate. Dry, close room after the fan.
+    t = clock(aircraft - ledger + 0.45)
+    add(ledger - 0.15, (noise(t, 148, 910) * 0.065) * (0.71 + 0.3 * gust(t, 1.55)), 0.07, 0.28)
+    for pos, duration in [(ledger + 0.29, 0.46), (ledger + 0.78, 0.62), (steel - 0.24, 0.21)]:
         t = clock(duration)
-        add(pos,(noise(t,439,1430)*.32+noise(t,1600,5420)*.18)*
-            np.sin(np.pi*t/duration)**1.5*(.24+gust(t,22))*.56,.23)
-    knock(ledger+1.28,150,.62,.063,-.22,.27)
-    knock(ledger+1.36,284,.31,.028,.13,.41)
-    knock(aircraft-.60,116,.56,.11,.38,.24)
-    air(aircraft-.54,10.54,[(0,0),(.82,.47),(3.4,.51),(5.7,.29),(7.2,.19),(9.95,.13),(10.54,0)])
-    flyby(aircraft-.67,6.84,.58,31.6,-1)
+        add(
+            pos,
+            (noise(t, 439, 1430) * 0.34 + noise(t, 1600, 5420) * 0.15)
+            * np.sin(np.pi * t / duration) ** 1.5
+            * (0.24 + gust(t, 22))
+            * 0.53,
+            0.23,
+        )
+    knock(steel - 0.04, 167, 0.63, 0.055, -0.24, 0.25)
+    knock(steel + 0.042, 284, 0.24, 0.023, 0.11, 0.24)
+    following(aircraft - 0.37, lake - aircraft + 0.58, 0.281, 32.7, arc=-0.34, wind=0.09)
+    air(
+        aircraft - 0.33,
+        lake - aircraft + 0.67,
+        [
+            (0, 0),
+            (0.58, 0.36),
+            (2.36, 0.39),
+            (lake - aircraft + 0.31, 0.29),
+            (lake - aircraft + 0.67, 0),
+        ],
+    )
+    air(lake - 0.08, dive - lake + 0.15, [(0, 0), (0.3, 0.19), (1.6, 0.14), (dive - lake + 0.15, 0)])
+    creak(lake + 0.17, 0.89, 149, 0.16)
     # At the submerged wreck, replace air and slap with distant underwater
     # turbulence, a handful of small bubbles and a low bending timber.
     # The 9 ms fade ends right at the picture cut, without a sample step.
-    k = round(dive*sr)
-    m = round(.009*sr)
-    out[k-m:k] *= np.cos(np.linspace(0,np.pi/2,m))[:,None]
-    out[k:] = 0.
-    t = np.arange(n-k)/sr
-    if len(t) < sr//10:
+    k = round(dive * sr)
+    m = round(0.009 * sr)
+    out[k - m : k] *= np.cos(np.linspace(0, np.pi / 2, m))[:, None]
+    out[k:] = 0.0
+    t = np.arange(n - k) / sr
+    if len(t) < sr // 10:
         raise ValueError("The dive cue needs at least 0.1 s before the end.")
-    for pan in (-.71,.71):
-        pressure = noise(t,48,154,3)*.126 + noise(t,150,475,3)*.057
-        motion = .65+.48*gust(t,2.6)+.85*np.exp(-t/.17)
-        add(dive,pressure*motion,pan,.012)
-    add(dive,noise(t,119,1190)*np.exp(-t/.115)*.27,-.12,.004)
-    for delay, count, scale, side in [(0.,38,1.,-.41),(.69,12,.55,.59),(2.04,9,.42,-.24)]:
+    for pan in (-0.71, 0.71):
+        pressure = noise(t, 48, 154, 3) * 0.126 + noise(t, 150, 475, 3) * 0.057
+        motion = 0.65 + 0.48 * gust(t, 2.6) + 0.85 * np.exp(-t / 0.17)
+        add(dive, pressure * motion, pan, 0.012)
+    add(dive, noise(t, 119, 1190) * np.exp(-t / 0.115) * 0.27, -0.12, 0.004)
+    for delay, count, scale, side in [
+        (0.0, 38, 1.0, -0.41),
+        (0.69, 12, 0.55, 0.59),
+        (2.04, 9, 0.42, -0.24),
+    ]:
         for _ in range(count):
-            offset = rng.exponential(.11)
-            f = rng.uniform(230,1080)
-            d = rng.uniform(.006,.021)*(620/f)**.55
-            b = clock(d*6)
-            wave = np.sin(tau*f*b*(1+.021*b/d))*np.exp(-b/d)
-            add(dive+delay+offset, wave*scale*rng.uniform(.08,.33), side+rng.uniform(-.18,.18),.0012)
+            offset = rng.exponential(0.11)
+            f = rng.uniform(230, 1080)
+            d = rng.uniform(0.006, 0.021) * (620 / f) ** 0.55
+            b = clock(d * 6)
+            wave = np.sin(tau * f * b * (1 + 0.021 * b / d)) * np.exp(-b / d)
+            add(
+                dive + delay + offset,
+                wave * scale * rng.uniform(0.08, 0.33),
+                side + rng.uniform(-0.18, 0.18),
+                0.0012,
+            )
     # A single strain at the wreck, with two weak irregular stick-slip
     # contacts. Avoid the rhythmic ratchet of the dry boathouse above.
     b = clock(1.68)
-    tension = shape(b, [(0,0),(.43,.6),(.71,1),(.88,.55),(1.17,.43),(1.68,0)])
-    hz = 96 + 11*tension - 8*b + 2.5*gust(b,8)
-    phase = tau*np.cumsum(hz)/sr
-    timber = (.31*np.sin(phase)+.16*np.sin(phase*2.12)+.095*np.sin(phase*3.23))
-    add(dive+.96, tension*(timber*(.74+.28*gust(b,11))+.081*noise(b,135,455)),.3)
-    knock(dive+1.37,147,.25,.071,.18,.04)
-    knock(dive+1.63,114,.32,.095,.34,.06)
+    tension = shape(b, [(0, 0), (0.43, 0.6), (0.71, 1), (0.88, 0.55), (1.17, 0.43), (1.68, 0)])
+    hz = 96 + 11 * tension - 8 * b + 2.5 * gust(b, 8)
+    phase = tau * np.cumsum(hz) / sr
+    timber = 0.31 * np.sin(phase) + 0.16 * np.sin(phase * 2.12) + 0.095 * np.sin(phase * 3.23)
+    add(dive + 0.96, tension * (timber * (0.74 + 0.28 * gust(b, 11)) + 0.081 * noise(b, 135, 455)), 0.3)
+    knock(dive + 1.37, 147, 0.25, 0.071, 0.18, 0.04)
+    knock(dive + 1.63, 114, 0.32, 0.095, 0.34, 0.06)
     # A short diffuse return from below the surface. The late energy is dark
     # and spatially decorrelated. Keep the direct bubble attack intelligible.
     mono = out[k:].mean(axis=1)
     room_t = clock(1.17)
     for ch in range(2):
-        ir = noise(room_t,120,710)*np.exp(-room_t*4.8)*np.clip((room_t-.025)/.055,0,1)
-        ir *= .092/np.linalg.norm(ir)
-        out[k:,ch] += signal.oaconvolve(mono,ir)[:len(t)]
-    out[k:] = signal.sosfilt(signal.butter(3,1230,fs=sr,output='sos'),out[k:],axis=0)
+        ir = noise(room_t, 120, 710) * np.exp(-room_t * 4.8) * np.clip((room_t - 0.025) / 0.055, 0, 1)
+        ir *= 0.092 / np.linalg.norm(ir)
+        out[k:, ch] += signal.oaconvolve(mono, ir)[: len(t)]
+    out[k:] = signal.sosfilt(signal.butter(3, 1230, fs=sr, output="sos"), out[k:], axis=0)
 
-    out = signal.sosfilt(signal.butter(2,39,btype='highpass',fs=sr,output='sos'),out,axis=0)
+    out = signal.sosfilt(signal.butter(2, 39, btype="highpass", fs=sr, output="sos"), out, axis=0)
     # Broad, low-level returns add space without placing the lake in a room.
-    for ms, gain in [(77,.053),(131,.034),(228,.022)]:
-        d = round(sr*ms*.001)
+    for ms, gain in [(77, 0.053), (131, 0.034), (228, 0.022)]:
+        d = round(sr * ms * 0.001)
         # The surface echo stops at the dive. Keep the underwater response separate.
-        out[d:k] += gain*out[:k-d,::-1]
-    out[k-m:k] *= np.cos(np.linspace(0,np.pi/2,m))[:,None]
-    out[-sr:] *= np.linspace(1,0,sr)[:,None]
-    out *= min(.043/np.sqrt(np.mean(out*out)),.81/np.max(abs(out)))
+        out[d:k] += gain * out[: k - d, ::-1]
+    out[k - m : k] *= np.cos(np.linspace(0, np.pi / 2, m))[:, None]
+    out[-sr:] *= np.linspace(1, 0, sr)[:, None]
+    out *= min(0.043 / np.sqrt(np.mean(out * out)), 0.81 / np.max(abs(out)))
+    # The opening is mixed at the long track's post-trim level. Let the
+    # convoy fade across both layers without breaking the stereo image.
+    head = opening(
+        sr,
+        deck=at["deck"],
+        ice=at["deck"] + 0.90,
+        crest=at["crest"],
+        convoy=convoy,
+        prop=1.26,
+        strain=0.75,
+        water=1.07,
+    )
+    k = round(convoy * sr)
+    out[:k] = 0
+    out[k : len(head)] *= np.sin(np.linspace(0, np.pi / 2, len(head) - k))[:, None]
+    out[: len(head)] += head
     return out.astype(np.float32)

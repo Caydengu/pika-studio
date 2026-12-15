@@ -101,14 +101,16 @@ def equipment(p, z):
     obj.location.z = z
 
 
-def figures(z):
+def figures(z, clock):
     marks = [
         # x, y, heading, pose, wardrobe
         (-19.0, -207.0, -131, "signal", 0),
         (-19.9, -210.4, -93, "stand", 2),
-        (20.0, -218.0, 89, "walk", 3),
-        (22.0, -218.63, 88, "walk", 5),
-        (18.5, -225.0, 60, "stand", 1),
+        # Keep the wingtip visible. One blue-coated signaler beyond the
+        # wing and one oilskin-clad fitter crossing on the camera side.
+        (17.66, -220.14, 68, "guide", 3),
+        (38.1, -132.2, 34, "walk", 5),
+        (18.1, -225.95, -28, "carry", 1),
         (32.1, -197.8, 151, "stand", 0),
         (31.0, -198.0, -70, "stand", 4),
         (37.3, -206.6, -93, "walk", 2),
@@ -125,9 +127,17 @@ def figures(z):
         (-35.3, 133.0, 107, "stand", 4),
         (34.3, 114.0, -15, "walk", 0),
     ]
+    # The close-up is posed at a common time. Walkers on the wide
+    # approach follow the same path continuously across the cut.
+    offset = round((clock - 2.25) * 24)
     rnd = Random(224)
     for i, (x, y, h, pose, variant) in enumerate(marks):
-        person = build_person("Apron worker %02d" % (i + 1), variant, pose, phase=rnd.random())
+        phase = rnd.random()
+        if pose == "carry":
+            phase = 0.485
+        elif pose == "guide":
+            phase = 0.892
+        person = build_person("Apron worker %02d" % (i + 1), variant, pose, phase=phase, offset=offset)
         place(person, x, y, z, h)
 
 
@@ -146,5 +156,5 @@ def populate(p, z, clock=0.0, workers=True):
     turn_props(lead, clock)
     equipment(p, z)
     if workers:
-        figures(z)
+        figures(z, clock)
     return lead

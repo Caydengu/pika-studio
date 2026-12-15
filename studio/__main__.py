@@ -47,7 +47,13 @@ def parser():
             q.add_argument(
                 "--native", action="store_true", help="Keep supersampled source dimensions in the output"
             )
-            q.add_argument("--silent", action="store_true", help="Omit audio for silent reviews")
+            sound = q.add_mutually_exclusive_group()
+            sound.add_argument("--silent", action="store_true", help="Omit audio for silent reviews")
+            sound.add_argument(
+                "--external-mix",
+                type=Path,
+                help="Explicit full-length stereo master on the episode clock",
+            )
             q.add_argument("--crf", type=int, default=16)
     sub.add_parser("mix", help="Mix the locked voice, original music and effects")
     sub.add_parser("captions", help="Check legibility and transcript, export an SRT sidecar")
@@ -135,6 +141,7 @@ def run(a):
                 a.crf,
                 graphics=not a.no_graphics,
                 native=a.native,
+                external_mix=a.external_mix,
             )
         )
     elif a.cmd == "sheet":

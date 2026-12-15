@@ -6,6 +6,9 @@ https://commons.wikimedia.org/wiki/File:Block_of_pykrete.jpg
 https://unsplash.com/photos/close-up-of-ice-with-trapped-air-bubbles-zEGnvch2eeQ
 Window and amber/blue light reference https://x.com/sharifshameem/status/2131470229683548483
 Use build("ice") or build("pulp") in an empty Cycles scene.
+The pulp portrait changes to an extreme close-up halfway through the shot.
+The liquid follows the surface with animated geometry. It is an illustration
+of meltwater and embedded fibres, with no simulated strength measurement.
 """
 
 from itertools import pairwise
@@ -57,7 +60,9 @@ def box(name, pos, dims, m, bevel=0, angle=0):
 
 
 def lathe(name, x, y, profile, m, K=64):
-    verts = [(x + r * cos(TAU * i / K), y + r * sin(TAU * i / K), z) for r, z in profile for i in range(K)]
+    verts = [
+        (x + r * cos(TAU * i / K), y + r * sin(TAU * i / K), z) for r, z in profile for i in range(K)
+    ]
     f = [
         (k + i, k + (i + 1) % K, k + (i + 1) % K + K, k + i + K)
         for k in range(0, len(verts) - K, K)
@@ -74,7 +79,12 @@ class Surface:
         self.b = self.t.nodes.get("Principled BSDF")
         self.out = self.t.nodes.get("Material Output")
         self.b.inputs["Base Color"].default_value = (*color, 1)
-        for k, v in [("Roughness", rough), ("Metallic", metal), ("Transmission Weight", trans), ("IOR", ior)]:
+        for k, v in [
+            ("Roughness", rough),
+            ("Metallic", metal),
+            ("Transmission Weight", trans),
+            ("IOR", ior),
+        ]:
             self.b.inputs[k].default_value = v
         self.coord = self.node("TexCoord").outputs["Object"]
 
@@ -193,7 +203,9 @@ def workshop():
         u = e.random() ** 2 * 0.39 + 0.015
         v = u * e.gauss(0, 0.036 if j < 795 else 0.39)
         k = len(verts)
-        verts.extend([(x - u, y - v, 0.0004), (x, y - w, 0.0004), (x + u, y + v, 0.0004), (x, y + w, 0.0004)])
+        verts.extend(
+            [(x - u, y - v, 0.0004), (x, y - w, 0.0004), (x + u, y + v, 0.0004), (x, y + w, 0.0004)]
+        )
         faces.append((k, k + 1, k + 2, k + 3))
         ids.append(int(e.random() > 0.75))
     geo("Workbench scars", verts, faces, [scratch, sliver], ids)
@@ -311,7 +323,9 @@ A, B, H = 0.66, 0.49, 0.93
 
 
 def specimen(pulp):
-    s = Surface("Wood pulp in ice" if pulp else "Meltwater lens", (0.96, 0.985, 1), 0.11, 0, 0.985, 1.313)
+    s = Surface(
+        "Wood pulp in ice" if pulp else "Meltwater lens", (0.96, 0.985, 1), 0.11, 0, 0.985, 1.313
+    )
     crust = s.node("Attribute")
     crust.attribute_name = "Bloom"
     cloudy = s.tex(8, 5, 0.66, 0.41)
@@ -319,15 +333,31 @@ def specimen(pulp):
     f = s.op("ADD", s.op("MULTIPLY", crust.outputs["Fac"], 0.39), cloudy)
     frost = s.ramp(f, [(0.51, 0), (0.712, 0.157), (0.969, 0.85)])
     s.set(s.b, "Roughness", s.op("ADD", 0.074, s.op("MULTIPLY", frost, 0.69)))
-    s.set(s.b, "Transmission Weight", s.op("SUBTRACT", 0.939 if pulp else 0.992, s.op("MULTIPLY", frost, 0.73)))
-    a = s.bump(s.tex(15, 4, 0.52, 0.22), 0.28, 0.015)
-    s.bump(grain, s.op("ADD", 0.045, s.op("MULTIPLY", frost, 0.81)), 0.006, a)
+    s.set(
+        s.b,
+        "Transmission Weight",
+        s.op("SUBTRACT", 0.986 if pulp else 0.992, s.op("MULTIPLY", frost, 0.73)),
+    )
+    a = s.bump(s.tex(15, 4, 0.52, 0.22), 0.113 if pulp else 0.28, 0.015)
+    s.bump(grain, s.op("ADD", 0.016 if pulp else 0.045, s.op("MULTIPLY", frost, 0.81)), 0.006, a)
 
-    s.set(s.b, "Base Color", (0.988, 0.914, 0.791, 1) if pulp else (0.412, 0.766, 0.913, 1))
+    s.set(s.b, "Base Color", (0.747, 0.895, 0.968, 1) if pulp else (0.412, 0.766, 0.913, 1))
     verts = []
     faces = []
     attr = []
     ids = {}
+    if pulp:
+        # The bead is immersed in the outer film. Where a transmitted ray
+        # hits this face from just outside, don't add a second air interface.
+        light = s.node("LightPath")
+        side = s.node("NewGeometry").outputs["Backfacing"]
+        near = s.op("LESS_THAN", light.outputs["Ray Length"], 0.084)
+        transmitted = s.op("GREATER_THAN", light.outputs["Transmission Depth"], 0.5)
+        wet = s.op("MULTIPLY", s.op("MULTIPLY", near, transmitted), s.op("SUBTRACT", 1, side))
+        blend = s.node("MixShader", Fac=wet)
+        s.set(blend, 1, s.b.outputs[0])
+        s.set(blend, 2, s.node("BsdfTransparent").outputs[0])
+        s.set(s.out, "Surface", blend.outputs[0])
     steps = (66, 49, 47)
     half = V((A, B, H / 2))
 
@@ -376,7 +406,11 @@ def beads(name, spec, m, k=8, rings=5, invert=False):
     verts = []
     faces = []
     ring = [
-        (sin(pi * j / rings) * cos(TAU * i / k), sin(pi * j / rings) * sin(TAU * i / k), -cos(pi * j / rings))
+        (
+            sin(pi * j / rings) * cos(TAU * i / k),
+            sin(pi * j / rings) * sin(TAU * i / k),
+            -cos(pi * j / rings),
+        )
         for j in range(rings + 1)
         for i in range(k)
     ]
@@ -442,12 +476,26 @@ def bubbles(pulp):
         for i in range(r.randint(6, 29)):
             a = 0.00092 + 0.0066 * r.random() ** 5
             specks.append(
-                (x + r.gauss(0, 0.03), y + r.gauss(0, 0.02), z + r.gauss(0, 0.046), a, a, a * r.uniform(1, 2.3))
+                (
+                    x + r.gauss(0, 0.03),
+                    y + r.gauss(0, 0.02),
+                    z + r.gauss(0, 0.046),
+                    a,
+                    a,
+                    a * r.uniform(1, 2.3),
+                )
             )
     for i in range(195):
         a = 0.001 + 0.017 * r.random() ** 5
         specks.append(
-            (r.uniform(-0.56, 0.56), r.uniform(-0.4, 0.4), r.uniform(0.08, 0.85), a, a, a * r.uniform(1, 1.44))
+            (
+                r.uniform(-0.56, 0.56),
+                r.uniform(-0.4, 0.4),
+                r.uniform(0.08, 0.85),
+                a,
+                a,
+                a * r.uniform(1, 1.44),
+            )
         )
     beads("Trapped air", specks, flat("Air boundary", (1, 1, 1), 0.074, 0, 1, 1.31), invert=True)
 
@@ -456,7 +504,7 @@ def fracture(n):
     # Grow the fault by path distance, with daughter branches starting
     # only once the main line reaches their junction. Four exposures are
     # an editorial visualization of the event, not a physical simulation.
-    onset = min(32, max(1, n - 4))
+    onset = min(int(bpy.context.scene.get("beat_ice_break", 32)), max(1, n - 4))
     stages = [[], [], [], []]
     ice_dust = [[], [], [], []]
     dust_rng = Random(8317)
@@ -481,7 +529,7 @@ def fracture(n):
         key.keyframe_insert("default_value", frame=frame)
     line = s.op("SUBTRACT", d, key)
     line = s.op("MULTIPLY", line, line)
-    bright = s.op("DIVIDE", 0.029, s.op("ADD", line, 0.0037))
+    bright = s.op("DIVIDE", 0.019, s.op("ADD", line, 0.0037))
     s.set(s.b, "Emission Color", (1, 0.9, 0.673, 1))
     s.set(s.b, "Emission Strength", s.op("ADD", 0.27, bright))
     verts = []
@@ -528,19 +576,33 @@ def fracture(n):
                 if depth and dust_rng.random() < 0.53:
                     for _ in range(dust_rng.randint(2, 7)):
                         p0 = root + V(
-                            (dust_rng.gauss(0, 0.011), dust_rng.gauss(-0.006, 0.008), dust_rng.gauss(0, 0.013))
+                            (
+                                dust_rng.gauss(0, 0.011),
+                                dust_rng.gauss(-0.006, 0.008),
+                                dust_rng.gauss(0, 0.013),
+                            )
                         )
                         size = 0.0005 + 0.00225 * dust_rng.random() ** 2
-                        ice_dust[stage].append((*p0, size, size * 0.71, size * dust_rng.uniform(0.71, 1.9)))
+                        ice_dust[stage].append(
+                            (*p0, size, size * 0.71, size * dust_rng.uniform(0.71, 1.9))
+                        )
         if depth:
             for count in range(7 if depth == 2 else 3):
                 i = r.randint(3, len(points) - 5)
                 a = points[i]
-                b = a + diff * r.uniform(0.055, 0.198) + cross * r.choice([-1, 1]) * r.uniform(0.025, 0.132)
+                b = (
+                    a
+                    + diff * r.uniform(0.055, 0.198)
+                    + cross * r.choice([-1, 1]) * r.uniform(0.025, 0.132)
+                )
                 b.z = min(H - 0.036, max(0.05, b.z))
                 b.x = max(-0.56, min(0.56, b.x))
                 branch(
-                    a, b, width * r.uniform(0.08, 0.34), depth - 1, offset + diff.length * i / (len(points) - 1)
+                    a,
+                    b,
+                    width * r.uniform(0.08, 0.34),
+                    depth - 1,
+                    offset + diff.length * i / (len(points) - 1),
                 )
         return points
 
@@ -570,6 +632,41 @@ def fracture(n):
                 o.keyframe_insert("hide_viewport", frame=f)
 
 
+def detail(sc, cam, data):
+    """Cut between shutter exposures, using a single camera for scene delivery."""
+    if sc.frame_end < 8:
+        return
+    cut = 1 + sc.frame_end // 2
+    sc.timeline_markers.new("Meltwater close-up", frame=cut)
+    data.dof.aperture_fstop = 0.349
+    data.dof.keyframe_insert("aperture_fstop", frame=1)
+    for t, x, z, d, a, e, focus, ap in [
+        (cut - 1, 0.0, 0.255, 6.25, 0.552, 0.241, 0.477, 0.349),
+        (cut, 0.361, 0.712, 1.58, 0.801, 0.201, -0.008, 1.18),
+        (sc.frame_end, 0.397, 0.436, 1.15, 0.837, 0.062, 0.019, 1.88),
+    ]:
+        target = V((x, -0.01 if t < cut - 0.50 else -0.49, z))
+        cam.location = target + d * V((sin(a) * cos(e), -cos(a) * cos(e), sin(e)))
+        aim(cam, target)
+        data.dof.focus_distance = d - focus
+        data.dof.aperture_fstop = ap
+        cam.keyframe_insert("location", frame=t)
+        cam.keyframe_insert("rotation_euler", frame=t)
+        data.dof.keyframe_insert("focus_distance", frame=t)
+        data.dof.keyframe_insert("aperture_fstop", frame=t)
+    n = cut + round(0.30 * (sc.frame_end - cut))
+    data.dof.focus_distance = 1.58 - 0.43 * (n - cut) / (sc.frame_end - cut) - 0.031
+    data.dof.keyframe_insert("focus_distance", frame=n)
+    # The studio uses a centred shutter of 0.46 frame. Position the jump
+    # entirely in the unexposed gap, avoiding a smeared or blended cut.
+    for ob in (cam, data):
+        for curve in ob.animation_data.action.fcurves:
+            for key in curve.keyframe_points:
+                if key.co.x in (cut - 1, cut):
+                    key.co.x += 0.29 if key.co.x == cut - 1 else -0.29
+            curve.update()
+
+
 def camera(shot, sc):
     # The last pose of ice is exactly the first pose of pulp. Frame each
     # from 1 through frame_end. A hard cut keeps the move continuous.
@@ -582,6 +679,8 @@ def camera(shot, sc):
     data.dof.aperture_blades = 9
     data.dof.aperture_ratio = 1
     for f, u in [(1, 0), (sc.frame_end, 1)]:
+        if shot == "pulp" and u and sc.frame_end >= 8:
+            break
         s = (int(shot == "pulp") + u) / 2
         a = 0.275 + 0.33 * s
         elev = 0.384 - 0.165 * s
@@ -593,6 +692,8 @@ def camera(shot, sc):
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_euler", frame=f)
         data.dof.keyframe_insert("focus_distance", frame=f)
+    if shot == "pulp":
+        detail(sc, cam, data)
     for d in [cam, data]:
         for curve in d.animation_data.action.fcurves:
             for k in curve.keyframe_points:
@@ -618,7 +719,256 @@ def build(shot):
         fracture(sc.frame_end)
     else:
         fibres()
+        glass = bpy.data.materials["Amber apothecary glass"].node_tree.nodes["Principled BSDF"]
+        glass.inputs["Roughness"].default_value = 0.355
+        sc.cycles.sample_clamp_direct = 12
+        panel(
+            "Strip reflected in dew",
+            (-1.79, -1.92, 1.53),
+            (0.3, -0.4, 0.6),
+            (0.098, 1.13),
+            (0.823, 0.904, 1),
+            12,
+        )
+        panel(
+            "Cool window at shoulder",
+            (1.72, 1.71, 1.56),
+            (0.3, -0.4, 0.6),
+            (0.92, 1.73),
+            (0.523, 0.704, 1),
+            45,
+        )
+        if sc.frame_end >= 8:
+            trickle(sc)
+        recipients = bpy.data.collections.new("Meltwater glints")
+        for o in sc.objects:
+            if o.name.startswith(("A bead of meltwater", "Condensed water")):
+                recipients.objects.link(o)
+        for pos, w, h in [((-0.24, -1.82, 1.44), 0.56, 0.73), ((1.59, -0.89, 1.05), 0.34, 1.37)]:
+            glint = panel("Window glints", pos, (0.38, -0.49, 0.64), (w, h), (0.902, 0.967, 1), 398)
+            glint.light_linking.receiver_collection = recipients
+        near_surface_air()
     camera(shot, sc)
+
+
+def near_surface_air():
+    r = Random(113)
+    air = []
+    for i in range(435):
+        x = r.uniform(-0.532, 0.576)
+        z = r.uniform(0.08, 0.85)
+        rad = 0.0011 + 0.0094 * r.random() ** 4
+        if compression(V((x, -B, z))) < 0.04:
+            air.append((x, -B + r.uniform(0.019, 0.047), z, rad, rad, rad * r.uniform(1.05, 2.1)))
+            for j in range(5):
+                a = r.uniform(0.00037, 0.0022)
+                air.append((x + r.gauss(0, 0.009), -B + 0.026, z + r.gauss(0, 0.016), a, a, a * 1.43))
+    beads("Small trapped air pockets", air, bpy.data.materials["Air boundary"], 10, 7, invert=True)
+
+
+def trickle(scene):
+    """A pinned drop stretches and releases along the irregular ice face.
+
+    A shaped meniscus follows the sample via surface queries. These are
+    authored poses of a single bead of water, not a fluid simulation.
+    """
+    from mathutils.bvhtree import BVHTree
+
+    mesh = bpy.data.objects["Sample"].data
+    wall = BVHTree.FromPolygons([v.co for v in mesh.vertices], [p.vertices[:] for p in mesh.polygons])
+
+    def face(x, z):
+        pt = wall.ray_cast(V((x, -0.7, z)), V((0, 1, 0)), 0.4)[0]
+        return pt.y if pt else -B
+
+    def path(z):
+        return 0.386 + 0.009 * sin(36 * z) + 0.002 * cos(52 * z) + 0.002 * sin(61 * z)
+
+    rings = 48
+    seg = 30
+    faces = []
+    for j in range(rings):
+        for i in range(seg):
+            a = j * seg + i
+            b = j * seg + (i + 1) % seg
+            faces.append((a, b, b + seg, a + seg))
+
+    def profile(z, rad, tail):
+        verts = []
+        for j in range(rings + 1):
+            t = j / rings
+            h = -cos(pi * t)
+            # Broad, rounded lower cap with a long taper adhering to the surface.
+            depth = z + h * rad * 1.26 + tail * max(0, h) ** 3.0
+            x = path(z) + min(1, 0.115 + max(0, h) ** 2) * (path(depth) - path(z))
+            w = 1.23 * rad * sin(pi * t) * (1 - 0.07 * h) / (1 + tail * 27 * max(0, h) ** 2)
+            for i in range(seg):
+                a = TAU * i / seg
+                u = x + w * cos(a)
+                y = face(u, depth)
+                verts.append((u, y + w * sin(a) * (0.648 if i > seg / 2 else 0.10) - 0.0007, depth))
+        return verts
+
+    water = Surface("Meltwater", (0.793, 0.901, 0.983), 0.033, 0, 1, 1.333)
+    side = water.node("NewGeometry").outputs["Backfacing"]
+    join = water.node("MixShader", Fac=side)
+    water.set(join, 1, water.b.outputs[0])
+    water.set(join, 2, water.node("BsdfTransparent").outputs[0])
+    water.set(water.out, "Surface", join.outputs[0])
+    material = water.m
+    poses = [
+        (0, 0.813, 0.014, 0.001),
+        (0.48, 0.793, 0.023, 0.004),
+        (0.57, 0.787, 0.024, 0.007),
+        (0.625, 0.758, 0.025, 0.019),
+        (0.68, 0.690, 0.023, 0.048),
+        (0.716, 0.653, 0.0235, 0.064),
+        (0.755, 0.641, 0.026, 0.028),
+        (0.808, 0.631, 0.027, 0.010),
+        (0.84, 0.613, 0.026, 0.024),
+        (0.89, 0.535, 0.024, 0.066),
+        (0.93, 0.477, 0.026, 0.048),
+        (0.975, 0.466, 0.027, 0.010),
+        (1, 0.464, 0.027, 0.005),
+    ]
+    # Re-evaluate the attachment surface through the fast part of each slip.
+    poses = [(1 + round(t * (scene.frame_end - 1)), z, r, tail) for t, z, r, tail in poses]
+    samples = [poses[0]]
+    for i in range(len(poses) - 1):
+        p, q = poses[i : i + 2]
+        a, b = poses[max(0, i - 1)], poses[min(len(poses) - 1, i + 2)]
+        steps = 1 if i == 0 else q[0] - p[0]
+        for j in range(1, steps + 1):
+            u = j / steps
+            h = q[0] - p[0]
+            fields = []
+            for k in range(1, 4):
+                m = (q[k] - a[k]) / (q[0] - a[0]) if (q[k] - p[k]) * (p[k] - a[k]) > 0 else 0
+                n = (b[k] - p[k]) / (b[0] - p[0]) if (b[k] - q[k]) * (q[k] - p[k]) > 0 else 0
+                fields.append(
+                    p[k] + (q[k] - p[k]) * u * u * (3 - 2 * u) + h * u * (1 - u) * ((1 - u) * m - u * n)
+                )
+            samples.append((q[0] if i == 0 else p[0] + j, *fields))
+    poses = samples
+    bead = geo("A bead of meltwater", profile(*poses[0][1:]), faces, material, smooth=True)
+    bead.shape_key_add(name="Basis")
+    for i, (_, z, rad, tail) in enumerate(poses[1:], 1):
+        key = bead.shape_key_add(name=f"Surface {i:02d}", from_mix=False)
+        for p, q in zip(key.data, profile(z, rad, tail)):
+            p.co = q
+        for j in range(i - 1, min(i + 2, len(poses))):
+            key.value = float(j == i)
+            key.keyframe_insert("value", frame=int(poses[j][0]))
+    for curve in bead.data.shape_keys.animation_data.action.fcurves:
+        for k in curve.keyframe_points:
+            k.interpolation = "LINEAR"
+
+    # Two smaller drops coalesce with the descending bead. Leave tiny pearls
+    # pinned where the long tail breaks on the imperfect surface.
+    def time(f):
+        return 1 + f * (scene.frame_end - 1)
+
+    def pearl(z, rad, off, start, end, merge):
+        x = path(z) + off
+        o = beads("Condensed water", [(0, 0, 0, rad, rad * 0.77, rad * 1.10)], material, 24, 14)
+        o.location = (x, face(x, z) + rad * 0.19, z)
+        for t, s in [(start, 1 if merge else 0.001), (end, 0.001 if merge else 1)]:
+            o.scale = (s, s, s)
+            o.keyframe_insert("scale", frame=time(t))
+        o.location.y = face(x, z) + rad * 0.19
+        o.keyframe_insert("location", frame=time(start if merge else end))
+        o.location.y += rad * 0.55
+        o.keyframe_insert("location", frame=time(end if merge else start))
+
+    pearl(0.718, 0.013, -0.002, 0.632, 0.666, True)
+    pearl(0.552, 0.015, 0.006, 0.853, 0.888, True)
+    for z, rad, off, t in [
+        (0.790, 0.0039, 0.0, 0.644),
+        (0.762, 0.0026, -0.002, 0.673),
+        (0.718, 0.0054, 0.002, 0.718),
+        (0.661, 0.0031, 0.001, 0.823),
+        (0.629, 0.0046, -0.001, 0.873),
+        (0.556, 0.0033, -0.001, 0.925),
+    ]:
+        pearl(z, rad, off, t, t + 0.011, False)
+
+
+def compression(p):
+    """Fold the pulp into broad layers, leaving narrow lenses of clearer ice."""
+    x, y, z = p
+    a = noise.noise(V((x * 3.4 + 1.2, y * 3.4, z * 4.6)))
+    h = z + 0.057 * a + 0.045 * sin(8 * x + 3 * y + 5 * z)
+    return noise.noise(V((x * 2.8, y * 3.5, h * 8.3))) + 0.32 * a
+
+
+def pulp_core():
+    """Cast pulp-rich core with an undulating boundary, fully inside the ice."""
+    m = Surface("Frozen cellulose", (0.4, 0.2, 0.08), 0.51)
+    tide = m.tex(3.7, 4, 0.62, 0.46, m.scale(m.coord, (0.86, 1.3, 2.64)))
+    streak = m.tex(13, 3, 0.59, 0.61, m.scale(m.coord, (0.72, 1.4, 3.4)))
+    fines = m.tex(71, 3, 0.54, 0.36, m.scale(m.coord, (0.41, 1.7, 3.3)))
+    mix = m.op("ADD", m.op("MULTIPLY", tide, 0.59), m.op("MULTIPLY", streak, 0.26))
+    mix = m.op("ADD", mix, m.op("MULTIPLY", fines, 0.15))
+    tint = m.ramp(
+        mix,
+        [
+            (0.31, (0.073, 0.032, 0.008)),
+            (0.42, (0.245, 0.107, 0.024)),
+            (0.49, (0.654, 0.389, 0.121)),
+            (0.535, (0.947, 0.725, 0.392)),
+            (0.58, (0.95, 0.874, 0.686)),
+            (0.631, (0.677, 0.838, 0.96)),
+        ],
+    )
+    density = m.node("Attribute")
+    density.attribute_name = "Fibre fraction"
+    absorption = m.ramp(density.outputs["Fac"], [(0.12, 0.96), (0.32, 0.73), (0.475, 0.0), (0.55, 0.0)])
+    ice = m.node("MixRGB")
+    m.set(ice, 0, absorption)
+    m.set(ice, 1, tint)
+    m.set(ice, 2, (0.113, 0.163, 0.177, 1))
+    tint = ice.outputs[0]
+    m.set(m.b, "Base Color", tint)
+    m.set(m.b, "Emission Color", tint)
+    m.set(m.b, "Emission Strength", m.ramp(tide, [(0.31, 0.021), (0.50, 0.119), (0.64, 0.24)]))
+    m.bump(fines, 0.39, 0.009)
+    verts, faces = [], []
+    center = V((0, 0, H / 2 - 0.009))
+    half = V((A, B, H / 2))
+    ids = {}
+    concentrations = []
+    steps = (90, 64, 80)
+
+    def point(key):
+        if key in ids:
+            return ids[key]
+        p = V([(2 * i / n - 1) * h for i, n, h in zip(key, steps, half)])
+        rad = 0.106
+        c = V([max(rad - h, min(h - rad, k)) for k, h in zip(p, half)])
+        normal = (p - c).normalized()
+        f = compression(center + p)
+        d = 0.066 - 0.041 * f + 0.091 * max(0, 0.1 - f) ** 2 + 0.01 * noise.noise(p * 28)
+        q = c + normal * (rad - min(0.16, max(0.032, d)))
+        concentrations.append(max(0, min(1, 0.516 + f * 0.57)))
+        ids[key] = len(verts)
+        verts.append((q + center)[:])
+        return ids[key]
+
+    for ax in range(3):
+        i, j = (ax + 1) % 3, (ax + 2) % 3
+        for side in (0, 1):
+            for a in range(steps[i]):
+                for b in range(steps[j]):
+                    f = []
+                    for da, db in [(0, 0), (1, 0), (1, 1), (0, 1)]:
+                        key = [0, 0, 0]
+                        key[ax] = side * steps[ax]
+                        key[i], key[j] = a + da, b + db
+                        f.append(point(tuple(key)))
+                    faces.append(f if side else f[::-1])
+    o = geo("Matted pulp", verts, faces, m.m, smooth=True)
+    attr = o.data.attributes.new("Fibre fraction", "FLOAT", "POINT")
+    attr.data.foreach_set("value", concentrations)
 
 
 def fibres():
@@ -631,32 +981,14 @@ def fibres():
         (0.881, 0.687, 0.443),
         (0.523, 0.321, 0.172),
         (0.84, 0.61, 0.275),
-        (0.135, 0.065, 0.021),
+        (0.272, 0.123, 0.045),
     ]
-    mats = [flat("Pulp strand", c, 0.66) for c in pigments]
-    core = Surface("Dense pulp", (0.2, 0.08, 0.04), 0.67)
-    wave = core.tex(9, 5, 0.68, 1.2, core.scale(core.coord, (0.95, 1.2, 1.52)))
-    strand = core.tex(71, 3, 0.63, 0.52, core.scale(core.coord, (0.38, 1.7, 3.8)))
-    t = core.op("ADD", core.op("MULTIPLY", wave, 0.47), core.op("MULTIPLY", strand, 0.29))
-    cloud = core.tex(3.71, 4, 0.63, 0.41, core.scale(core.coord, (0.91, 1.22, 1.85)))
-    t = core.op("ADD", t, core.op("MULTIPLY", cloud, 0.24))
-    core.set(
-        core.b,
-        "Base Color",
-        core.ramp(
-            t,
-            [
-                (0.32, (0.11, 0.045, 0.011)),
-                (0.44, (0.354, 0.156, 0.038)),
-                (0.56, (0.811, 0.576, 0.279)),
-                (0.69, (0.96, 0.857, 0.641)),
-            ],
-        ),
-    )
-    core.bump(strand, 0.49, 0.013)
-    core.set(core.b, "Emission Color", (0.863, 0.579, 0.302, 1))
-    core.set(core.b, "Emission Strength", core.ramp(cloud, [(0.25, 0.018), (0.57, 0.055), (0.761, 0.197)]))
-    box("Compressed centre", (0, 0, H / 2), (1.22, 0.874, 0.836), core.m, 0.083)
+    mats = [flat("Pulp strand", c, 0.41) for c in pigments]
+    pulp_core()
+    for m, col in zip(mats, pigments):
+        shader = m.node_tree.nodes["Principled BSDF"]
+        shader.inputs["Emission Color"].default_value = (*col, 1)
+        shader.inputs["Emission Strength"].default_value = 0.078
     verts = []
     faces = []
     idx = []
@@ -682,30 +1014,86 @@ def fibres():
                 faces.append((k - 2, k - 1, k + 1, k))
                 idx.append(tag)
 
-    for i in range(17381):
-        axis = r.choice([0, 1, 1, 1, 2, 2])
+    def strand(p, u, v, length, width, tag):
+        # Flat, slightly cupped strands twist about their long axis. Surface
+        # normals, frayed ends and curved tips break up the dark silhouettes.
+        n = u.cross(v).normalized()
+        side = n.cross(u)
+        tw = r.uniform(-1.35, 1.35)
+        angle = r.uniform(-0.75, 0.75)
+        phase = r.random() * TAU
+        bend = r.uniform(-0.107, 0.107) * length
+        drift = r.uniform(-0.06, 0.06) * length
+        fork = r.random() < 0.23
+        K = 10
+        for i in range(K + 1):
+            t = i / K
+            turn = angle + tw * t + 0.25 * sin(phase + TAU * t)
+            direction = side * cos(turn) + n * sin(turn)
+            up = n * cos(turn) - side * sin(turn)
+            spine = (
+                p
+                + u * ((t - 0.5) * length)
+                + side * (bend * sin(phase + t * pi * 1.41))
+                + n * (drift * sin(t * pi))
+            )
+            spine += side * (0.12 * width * sin(phase + t * 18))
+            span = width * (0.07 + 0.48 * sin(pi * t) ** 0.55) * r.uniform(0.84, 1.13)
+            ridges = 0.23 * span
+            k = len(verts)
+            offset = width * 0.64 * max(0, 3 * t - 2) if fork else 0
+            verts.extend(
+                [
+                    (spine - direction * span)[:],
+                    (spine + up * ridges)[:],
+                    (spine + direction * (span + offset))[:],
+                ]
+            )
+            if i:
+                faces.extend([(k - 3, k - 2, k + 1, k), (k - 2, k - 1, k + 2, k + 1)])
+                idx.extend([tag, tag])
+
+    # Vary concentration and direction together so the fibres collect in
+    # billows rather than filling the face uniformly. A few strands bridge gaps.
+    for i in range(3700):
+        axis = r.choice([0, 0, 1, 1, 1, 1, 1, 2, 2])
         a, b = (axis + 1) % 3, (axis + 2) % 3
-        p = V((0, 0, H / 2))
+        p = V((0, 0, H / 2 - 0.009))
         half = (A, B, H / 2)
-        p[axis] += ([1, -1, 1][axis]) * (half[axis] - r.uniform(0.018, 0.079))
-        p[a] += r.uniform(-1, 1) * (half[a] - 0.058)
-        p[b] += r.uniform(-1, 1) * (half[b] - 0.058)
-        ra = r.gauss(0, 0.48) + 0.39 * sin(6 * p.x + 9 * p.z)
+        p[axis] += ([1, -1, 1][axis]) * (half[axis] - r.uniform(0.023, 0.057))
+        p[a] += r.uniform(-1, 1) * (half[a] - 0.052)
+        p[b] += r.uniform(-1, 1) * (half[b] - 0.052)
+        field = compression(p)
+        if field < -0.14 and i % 5:
+            continue
+        tilt = 0.19 * sin(7 * p.x + 9 * p.z + 4 * p.y) + 0.65 * noise.noise(p * 5)
         if axis == 1:
-            ra += pi * 0.5
-        if i % 5 == 0:
-            ra = r.random() * TAU
-        u = V((0, 0, 0))
-        v = u.copy()
-        u[a] = cos(ra)
-        u[b] = sin(ra)
-        v[a] = -sin(ra)
-        v[b] = cos(ra)
-        v[axis] = r.uniform(-0.34, 0.34)
-        length = 0.007 + (0.073 if i % 5 == 0 else 0.046) * r.random() ** 2
-        centered = p - V((0, 0, H / 2))
-        length = min(length, 1.7 * (half[a] - abs(centered[a])), 1.7 * (half[b] - abs(centered[b])))
-        strip(p, u, v, length, r.uniform(0.00132, 0.0074), r.randrange(7), 0.076 * length)
+            tilt += pi / 2
+        if i % 8 == 0:
+            tilt += r.uniform(-1, 1) * 1.38
+        base = r.choice([1, 2, 3, 3, 3, 4, 5, 5, 5, 6])
+        spread = 0.005 + 0.018 * r.random()
+        for j in range(1 if field < -0.14 else r.randint(3, 8)):
+            angle = tilt + r.gauss(0, 0.233)
+            u = V((0, 0, 0))
+            v = u.copy()
+            u[a], u[b] = cos(angle), sin(angle)
+            v[a], v[b] = -sin(angle), cos(angle)
+            q = p + v * r.gauss(0, spread * 0.44) + u * r.gauss(0, spread * 0.76)
+            q[axis] += r.uniform(-0.005, 0.005)
+            v[axis] = r.uniform(-0.63, 0.63)
+            length = 0.012 + 0.072 * r.random() ** 2
+            centered = q - V((0, 0, H / 2 - 0.009))
+            length = min(
+                length,
+                1.57 * (half[a] - 0.025 - abs(centered[a])),
+                1.57 * (half[b] - 0.025 - abs(centered[b])),
+            )
+            if length < 0.006:
+                continue
+            width = r.uniform(0.00064, 0.00347) if j else r.uniform(0.0038, 0.0078)
+            strand(q, u, v, length, width, r.randrange(7) if j % 3 else base)
+    r = Random(132)
     for center, spread, N in [
         ((-0.71, -0.64), 0.13, 445),
         ((0.77, -0.14), 0.098, 232),

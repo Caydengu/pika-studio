@@ -1,0 +1,95 @@
+from copy import deepcopy
+
+import numpy as np
+import pytest
+import soundfile as sf
+
+from studio.project import Episode, digest, read, write
+from studio.sound import checked_master, levels_for, master_bus, mix, mix_inputs, music, true_peak
+from studio.renderer import recipe
+
+
+def test_retime_keeps_unaffected_renders_and_moves_music(tmp_path):
+    ep = Episode("habakkuk", build_root=tmp_path)
+    wall, chart, ice = ep.select("island,gap,ice")
+    before = [recipe(ep, sh, 50, 24) for sh in (wall, chart, ice)]
+    sounds = deepcopy(mix_inputs(ep))
+    ep.data["events"]["turn"] += 3
+    after = [recipe(ep, sh, 50, 24) for sh in (wall, chart, ice)]
+    assert before[0] == after[0] and before[2] == after[2]
+    assert before[1]["beats"]["turn"] + 3 == after[1]["beats"]["turn"]
+    assert sounds != mix_inputs(ep)
+    ep.data["events"]["turn"] = chart.end
+    with pytest.raises(ValueError, match="outside gap"):
+        ep.validate()
+
+
+@pytest.mark.parametrize(
+    "cfg",
+    [
+        {"master": [-26, 6]},
+        {"x": [-13, -3]},
+        {"../score": [-28, 5]},
+        {"fx": [-18]},
+        {"x": [float("inf"), 0]},
+    ],
+)
+def test_reject_broken_mix(cfg):
+    ep = Episode("habakkuk")
+    ep.data["mix"] = cfg
+    with pytest.raises(ValueError):
+        levels_for(ep)
+
+
+def test_edition_clock_in_player_and_master(tmp_path):
+    ep = Episode("habakkuk", build_root=tmp_path)
+    ep.total = ep.fps
+    gen = tmp_path / "mock.py"
+    gen.write_text("import numpy as np\ndef render(sr,n,at):\n return np.full((n,2),at['turn']/sr)\n")
+    first = music(gen, ep)
+    assert first.shape == (48000, 2)
+    assert first[0, 0] == pytest.approx(265 / 24 / 48000)
+    t = np.arange(ep.mix_samples) / ep.sr
+    d = np.sin(2 * np.pi * 590 * t) * 0.061
+    d[len(d) // 2] = 2
+    stems = {"voice": np.column_stack((d, d)), "score": np.column_stack((0.09 * d, 0.13 * d))}
+    result = master_bus(stems, ep.sr)
+    np.testing.assert_allclose(result, sum(stems.values()), atol=1e-10)
+    assert true_peak(result) <= -1.699
+    for stem in stems.values():
+        assert true_peak(stem) <= -0.349
+
+
+def test_external_mix_duration_and_channel_count(tmp_path):
+    ep = Episode("habakkuk", build_root=tmp_path)
+    ep.total = ep.fps
+    path = tmp_path / "override.wav"
+    for duration, tracks, rate in ((ep.sr, 1, ep.sr), (ep.sr - 1, 2, ep.sr), (ep.sr, 2, 44100)):
+        sf.write(path, np.zeros((duration, tracks)), rate)
+        with pytest.raises(ValueError, match="full-length"):
+            checked_master(ep, path)
+    sf.write(path, np.zeros((ep.sr, 2)), ep.sr)
+    assert checked_master(ep, path) == path
+
+
+def test_source_and_delivery_receipt(tmp_path):
+    ep = Episode("habakkuk", build_root=tmp_path)
+    ep.home = tmp_path / "source"
+    ep.total = ep.fps
+    ep.data["mix"] = {}
+    voice = ep.home / "voice"
+    voice.mkdir(parents=True)
+    t = np.arange(ep.sr) / ep.sr
+    sf.write(voice / "take.flac", 0.1 * np.sin(2 * np.pi * 247 * t), ep.sr)
+    write(voice / "edits.json", [[0, 0.82, 0.02]])
+    dest = mix(ep)
+    assert checked_master(ep) == dest
+    receipt = read(dest.with_suffix(".json"))
+    assert receipt["hashes"]["master.wav"] == digest(dest)
+    write(voice / "edits.json", [[0, 0.82, 0.05]])
+    with pytest.raises(ValueError, match="changed"):
+        checked_master(ep)
+    write(voice / "edits.json", [[0, 0.82, 0.02]])
+    sf.write(dest, np.zeros((ep.sr, 2)), ep.sr)
+    with pytest.raises(ValueError, match="bytes changed"):
+        checked_master(ep)

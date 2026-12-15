@@ -68,6 +68,7 @@ class Shot:
     inputs: list
     samples: int = 48
     locators: dict = field(default_factory=dict)
+    sync: list = field(default_factory=list)
 
     @property
     def count(self):
@@ -146,6 +147,12 @@ class Episode:
             )
             need(type(shot.samples) is int and shot.samples > 0, "Invalid sample budget")
             need(isinstance(shot.locators, dict), "Shot locators must be a dictionary")
+            for mark in shot.sync:
+                index = self.data["events"].get(mark)
+                need(
+                    NAME.fullmatch(mark) and type(index) is int and shot.start <= index < shot.end,
+                    f"Event {mark} outside {shot.id}",
+                )
             for name, point in shot.locators.items():
                 need(
                     NAME.fullmatch(name)

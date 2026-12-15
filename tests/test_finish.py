@@ -40,7 +40,9 @@ def test_decoded_color_clock_and_preview_boundary(tmp_path):
     track = ep.path("audio", "master.wav")
     track.parent.mkdir()
     sf.write(track, np.stack([wave, wave], axis=1), ep.sr)
-    movie = cut(ep, ep.shots, 10, 1, clean=True)
+    with pytest.raises(ValueError, match="receipt"):
+        cut(ep, ep.shots, 10, 1, clean=True)
+    movie = cut(ep, ep.shots, 10, 1, clean=True, external_mix=track)
     with pytest.raises(ValueError, match="Expected 1080"):
         verify(ep, movie)
     result = verify(ep, movie, proof_scale=10)

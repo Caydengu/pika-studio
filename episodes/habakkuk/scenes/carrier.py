@@ -4,16 +4,16 @@ The documentary image exposes frozen material beneath the edge cladding to make
 the premise visible. All details above the water are speculative. See source/NOTES.md.
 """
 
-from math import pi, sin, cos, atan2
-from random import Random
 from itertools import pairwise
+from math import atan2, cos, pi, sin
+from random import Random
 
+from ramp import deck_shader
+import apron
 import bpy
 import numpy as np
 from mathutils import Vector as V
-
-from scenic import Batch, Shader, basic, xyz_mesh, link
-import apron
+from scenic import Batch, Shader, basic, link, xyz_mesh
 
 TOP = 15.80
 W = 45.65
@@ -46,9 +46,13 @@ def rim(inset=0.0, step=2.0):
     for v in np.linspace(1.0, 0.0, max(4, int(65 / step)), endpoint=False):
         points.append((-w + 21 * v * v, 236.0 + v * (d - 246)))
     seg((-w, 236.0), (-w, -293.0))
-    arc(-W + 12, -293.0, 12.0 - inset, pi, 1.5 * pi)
-    seg((-W + 12, -d), (W - 12, -d))
-    arc(W - 12, -293.0, 12.0 - inset, 1.5 * pi, pi * 2.0)
+    # Build two bevels at the prepared stern. The shape should stay clear
+    # in silhouette when the runway markings disappear in low cloud.
+    seg((-w, -293.0), (-w + 2.7, -d + 5.9))
+    seg((-w + 2.7, -d + 5.9), (-w + 13.4, -d))
+    seg((-w + 13.4, -d), (w - 13.4, -d))
+    seg((w - 13.4, -d), (w - 2.7, -d + 5.9))
+    seg((w - 2.7, -d + 5.9), (w, -293.0))
     return np.asarray(points)
 
 
@@ -67,46 +71,110 @@ def slab(name, material, z1, z2, inset, bevel=0.025):
 
 
 def ice_shader():
-    g = Shader("Cold mass | cloudy fragments and submerged blue")
+    """Cloudy crust over narrow bands of blue ice and clear meltwater.
+
+    Air in the fractured layer catches more white light. The horizontal
+    strata still run through broken areas. These are interpretive cues, not
+    a cross section of the proposed insulated structure.
+    """
+    g = Shader("Frozen section | air, frozen pulp, melt channels")
     p = g.pos()
     x, y, z = g.xyz(p)
-    grain = g.noise(g.vec("MULTIPLY", p, (0.68, 0.68, 1.7)), 1.27, 5, 0.64, 0.37)
-    band = g.noise(g.vec("MULTIPLY", p, (0.042, 0.042, 0.83)), 0.93, 3, 0.39, 0.13)
-    stain = g.noise(g.vec("MULTIPLY", p, (0.83, 0.83, 0.31)), 0.22, 5, 0.67, 0.37)
-    structure = g.noise(g.vec("MULTIPLY", p, (0.18, 0.18, 0.49)), 0.45, 4, 0.6)
-    ice = g.mix((0.18, 0.368, 0.442), (0.86, 0.94, 0.95), g.range(stain, 0.16, 0.74))
-    ice = g.mix(
-        ice, (0.91, 0.946, 0.935), g.range(g.add(structure, g.mul(grain, 0.31)), 0.54, 0.83, 0.0, 0.59)
-    )
-    ice = g.mix(ice, (0.24, 0.442, 0.48), g.range(band, 0.52, 0.74, 0.0, 0.32))
-    icy = g.range(g.add(z, g.mul(g.sub(grain, 0.53), 1.4)), 0.46, 5.0, 0.61, 0.0)
-    ice = g.mix(ice, (0.016, 0.169, 0.237), icy)
-    # Crevices carry a denser colour than their surroundings.
+    n = g.noise(g.vec("MULTIPLY", p, (0.51, 0.51, 0.76)), 0.47, 5, 0.56, 0.32)
+    grain = g.noise(g.vec("MULTIPLY", p, (0.67, 0.67, 2.72)), 1.86, 4, 0.66, 0.2)
+    frost = g.noise(p, 17.6, 3, 0.72, 0.35)
+    stain = g.noise(g.vec("MULTIPLY", p, (0.485, 0.485, 0.55)), 0.133, 4.6, 0.71, 0.42)
     seam = g.attribute("clefts")
-    ice = g.mix(ice, (0.026, 0.146, 0.203), g.mul(seam, 0.711))
-    wet = g.range(g.add(z, g.mul(g.sub(stain, 0.47), 3)), 0.42, 3.1)
-    ice = g.mix(ice, (0.013, 0.068, 0.088), g.range(wet, 0.01, 0.95, 0.43, 0.0))
-    wall = g.image("rock_face_03_disp_2k.jpg", g.vec("MULTIPLY", p, (0.118, 0.118, 0.13)), True, True)
-    grain2 = g.image("snow_02_disp_2k.jpg", g.vec("MULTIPLY", p, (0.39, 0.39, 0.39)), True, True)
+    beds = g.attribute("beds")
+    lamina = g.attribute("inclusion")
+    trickle = g.attribute("melt")
+    rise = g.add(g.mul(g.sub(n, 0.47), 0.75), g.add(z, g.mul(g.sub(grain, 0.5), 0.21)))
+    press = g.noise(g.combine(g.mul(x, 0.047), g.mul(y, 0.047), rise), 1.35, 3.3, 0.73, 0.37)
+    powder = g.range(g.add(stain, g.mul(grain, 0.53)), 0.36, 1.18)
+    layers = g.range(press, 0.52, 0.76, 0.0, 0.72)
+    air = g.add(g.mul(g.sub(powder, 0.37), 1.11), g.mul(g.sub(frost, 0.51), 0.227))
+    glass = g.add(g.mul(beds, 0.93), g.add(g.mul(seam, 0.94), g.mul(layers, 0.35)))
+    wet = g.range(
+        g.add(
+            rise,
+            g.add(g.mul(g.sub(stain, 0.57), 3.2), g.mul(g.sub(trickle, 0.48), 2.17)),
+        ),
+        0.63,
+        4.0,
+        1.0,
+        0.0,
+    )
+    blue = g.range(g.add(g.mul(wet, 0.72), glass), 0.28, 1.37)
+    chalk = g.mix((0.128, 0.398, 0.54), (0.802, 0.933, 1.0), g.range(air, -0.48, 0.48))
+    core = g.mix(
+        (0.037, 0.144, 0.237),
+        (0.109, 0.588, 0.715),
+        g.range(g.add(g.mul(trickle, 0.3), powder), 0.28, 1.05),
+    )
+    ice = g.mix(chalk, core, g.mul(blue, 0.58))
+    ice = g.mix(ice, (0.045, 0.29, 0.43), g.range(seam, 0.13, 0.92, 0.0, 0.65))
+    ice = g.mix(
+        ice,
+        (0.57, 0.807, 0.86),
+        g.mul(g.range(press, 0.31, 0.074, 0.0, 0.46), g.sub(1.0, wet)),
+    )
+    # Irregular seams of trapped air follow a few major layers.
+    ice = g.mix(
+        ice,
+        (0.053, 0.347, 0.533),
+        g.mul(lamina, g.range(grain, 0.27, 0.68, 0.21, 0.67)),
+    )
+    # The slushy border has a dark, fluctuating wet line. Only the top
+    # strata are dry enough for loose rime to persist in daylight.
+    bite = g.range(g.add(rise, g.mul(g.sub(n, 0.43), 0.94)), 0.16, 1.95, 0.76, 0)
+    ice = g.mix(ice, (0.018, 0.099, 0.156), bite)
+    dirt = g.noise(g.vec("MULTIPLY", p, (0.706, 0.706, 0.054)), 1.7, 4, 0.64, 0.17)
+    rusty = g.mul(
+        g.range(z, 6.28, 13.42),
+        g.range(g.add(dirt, g.mul(n, 0.31)), 0.83, 1.02, 0.0, 0.52),
+    )
+    ice = g.mix(ice, (0.28, 0.128, 0.072), rusty)
+    wall = g.image(
+        "rock_face_03_disp_2k.jpg",
+        g.vec("MULTIPLY", p, (0.116, 0.116, 0.146)),
+        True,
+        True,
+    )
+    snow = g.image("snow_02_disp_2k.jpg", g.vec("MULTIPLY", p, (0.32, 0.32, 0.32)), True, True)
+    clear = g.range(
+        g.add(g.add(g.mul(trickle, 0.39), g.mul(blue, 0.79)), g.mul(wet, 0.85)),
+        0.23,
+        1.2,
+    )
     g.set("Base Color", ice)
-    g.set("Roughness", g.add(g.range(grain, 0.22, 0.7, 0.14, 0.33), g.mul(wet, 0.21)))
+    g.set(
+        "Roughness",
+        g.range(g.add(clear, g.mul(g.sub(grain, 0.5), 0.57)), 0.0, 1.0, 0.426, 0.183),
+    )
     g.set("IOR", 1.31)
-    # A little volume color under grazing sunlight, with a rough snow crust.
-    g.set("Subsurface Weight", 0.094)
-    g.set("Subsurface Radius", (0.07, 0.18, 0.28))
-    g.set("Subsurface Scale", 0.93)
+    g.set("Subsurface Weight", 0.249)
+    g.set("Subsurface Radius", (0.051, 0.17, 0.246))
+    g.set("Subsurface Scale", 1.17)
+    g.set("Coat Weight", g.range(clear, 0.15, 0.92, 0.05, 0.53))
+    g.set("Coat Roughness", g.range(dirt, 0.3, 0.68, 0.09, 0.28))
+    g.set("Coat IOR", 1.33)
     g.bump(
         g.add(
-            g.add(g.mul(wall, 1.12), g.mul(band, 0.27)), g.add(g.mul(grain2, 0.16), g.mul(grain, 0.77))
+            g.add(g.mul(wall, 0.17), g.mul(press, 0.28)),
+            g.add(g.mul(snow, 0.28), g.add(g.mul(grain, 0.33), g.mul(frost, 0.127))),
         ),
-        0.39,
-        0.71,
+        0.111,
+        0.48,
     )
     return g.finish()
 
 
 def fractured_face():
-    pts = rim(0.68, 0.255)
+    # Preserve sample density where the travelling camera looks over
+    # the rim. Spend fewer subdivisions on the lee face hundreds of metres away.
+    pts = rim(0.62, 0.098)
+    detailed = (pts[:, 1] < -159.0) & (pts[:, 0] > -24.0)
+    pts = pts[detailed | (np.arange(len(pts)) % 3 == 0)]
     m = len(pts)
     # Randomness is spatial, so frost and fracture geometry cannot crawl between frames.
     rng = np.random.default_rng(23777)
@@ -118,9 +186,9 @@ def fractured_face():
     u = np.cumsum(np.linalg.norm(np.roll(pts, -1, axis=0) - pts, axis=1))
     span = u[-1]
     u -= u[0]
-    n = 78
-    t = np.linspace(-4.4, 14.02, n)[:, None] + rng.uniform(-0.063, 0.063, (n, m))
-    tangent = rng.uniform(-0.078, 0.078, (n, m))
+    n = 139
+    t = np.linspace(-4.4, 14.02, n)[:, None] + rng.uniform(-0.042, 0.042, (n, m))
+    tangent = rng.uniform(-0.032, 0.032, (n, m))
     U = np.broadcast_to(u, (n, m)) + tangent
 
     def noise(U, Z, du, dv):
@@ -140,14 +208,21 @@ def fractured_face():
 
     # Long rifts and broad facets. The displaced joints thin out in the lee of a fold.
     # Use the same field at all distances. Noise alone makes a regular dimpled wall.
-    tilt = noise(U, t, 32.0, 34.0)
-    warp = 0.37 * noise(U, t, 5.0, 2.9) + 0.17 * noise(U, t, 1.3, 0.91)
-    rise = t + 0.77 * noise(U, t, 19.0, 8.6) + 0.1 * noise(U, t, 3.4, 1.1)
+    tilt = noise(U, t, 32.0, 34.0) + 0.13 * noise(U, t, 7.8, 5.7)
+    warp = (
+        0.395 * noise(U, t, 5.0, 2.9) + 0.189 * noise(U, t, 1.3, 0.91) + 0.06 * noise(U, t, 0.29, 0.18)
+    )
+    rise = t + 0.49 * noise(U, t, 19.0, 8.6) + 0.1 * noise(U, t, 3.4, 1.1)
     X = U + warp + 0.26 * noise(U, t, 11.0, 7.6)
     cracks = np.zeros_like(U)
     depth = np.zeros_like(U)
     facets = np.zeros_like(U)
-    for interval, amp, lean in [(19.7, 2.12, 0.68), (7.5, 1.04, -0.65), (3.3, 0.54, 0.74)]:
+    for interval, amp, lean in [
+        (17.1, 1.84, 0.49),
+        (6.2, 0.675, -0.63),
+        (2.6, 0.32, 0.66),
+        (1.45, 0.125, -0.46),
+    ]:
         w = round(span / interval)
         locations = (np.arange(w) + rng.uniform(0.07, 0.86, w)) * span / w
         offsets = rng.uniform(-0.43, 0.43, w)
@@ -162,32 +237,153 @@ def fractured_face():
             dist = (under - locations[ix] + span * 0.5) % span - span * 0.5 + offsets[ix] * (rise - 6.0)
             a = amp * (0.22 + 0.783 * heights[ix])
             width = np.where(dist > 0, sides[ix], 1.0 - sides[ix])
-            gate = np.clip(0.52 + orientation[ix] * (rise - stop[ix]) * 0.79, 0.04, 1.0)
-            gap = np.clip(1.0 - np.abs(dist) / (a * width * 2.43 + 0.075), 0.0, 1.0)
+            gate = np.clip(
+                0.56 + orientation[ix] * (rise - stop[ix] + 0.68 * dist) * 0.27,
+                0.003,
+                1.0,
+            )
+            gap = np.clip(1.0 - np.abs(dist) / (a * width * 1.19 + 0.059), 0.0, 1.0)
             spall = np.minimum(1.0, np.maximum(0.0, 1.01 - np.abs(dist) / (a * width * 4.31 + 0.93)))
             bite = np.minimum(np.clip(0.7 + gate * 0.5, 0.0, 1.0), gap) * gate
             depth = np.maximum(depth, bite * a)
-            facets = np.maximum(facets, spall * gate * a * 0.39)
-            cracks = np.maximum(cracks, gap**1.7 * gate * np.minimum(1.0, a * 0.80))
-    ridge = 0.68 * noise(X, rise, 18.8, 15.0) + 0.377 * noise(X, rise, 6.3, 3.9)
+            facets = np.maximum(facets, spall * gate * a * 0.265)
+            cracks = np.maximum(cracks, gap**1.04 * gate * np.minimum(1.0, a * 1.30))
+    # Wind scours ledges across brittle surfaces, at a different scale and
+    # inclination to the deep joints. Expose the translucent core selectively.
+    bed = rise + 0.44 * noise(X, rise, 16.0, 28.0) + 0.036 * noise(X, rise, 0.6, 0.29)
+    slip = 0.14 * np.tanh(4.5 * noise(X, bed, 6.6, 0.86)) + 0.066 * np.tanh(
+        9.5 * noise(X, bed, 5.1, 0.33)
+    )
+    chip = np.clip(0.59 + 0.91 * noise(X, bed, 6.1, 3.4), 0.10, 1.0)
+    stream = np.clip((0.52 - noise(U + 0.11 * warp, t, 0.68, 7.11)) * 0.96, 0, 1)
+    spall = chip * slip + stream * (0.079 * noise(U, bed, 1.21, 0.29) - 0.073)
+    ledges = np.clip(
+        0.50 + 0.55 * noise(U, t, 14.0, 1.5) + 0.42 * noise(X, bed, 10.7, 0.375),
+        0.21,
+        1,
+    )
+    ledges *= np.clip(1.0 - 0.072 * t, 0, 1)
+    ridge = 0.68 * noise(X, rise, 18.8, 15.0) + 0.171 * noise(X, rise, 6.3, 3.9)
     strength = np.clip(0.39 + 0.76 * noise(X, rise, 13.0, 6.2) + facets, 0.12, 1.0)
     scratches = (
-        0.226 * noise(X, rise, 1.7, 1.1)
-        + 0.085 * noise(X, rise, 0.84, 0.56)
+        0.132 * noise(X, rise, 1.7, 1.1)
+        + 0.072 * noise(X, rise, 0.84, 0.56)
         + rng.uniform(-0.021, 0.021, (n, m))
     )
-    undercut = np.exp(-(((rise - 1.67) / 1.11) ** 2)) * (0.32 + 0.42 * noise(X, t, 10.8, 8.4))
-    foot = np.exp(-(((rise - 0.27) / 0.59) ** 2)) * (0.50 + 0.28 * noise(X, t, 12.0, 2.8))
+    undercut = np.exp(-(((rise - 1.48) / 0.98) ** 2)) * (0.47 + 0.45 * noise(X, t, 10.8, 8.4))
+    foot = np.exp(-(((rise - 0.27) / 0.59) ** 2)) * (0.39 + 0.36 * noise(X, t, 12.0, 2.8))
     scuff = 0.19 * noise(X, rise, 4.0, 0.62) * np.clip(1.6 - (rise - 1.5) * 0.55, 0.0, 1.0)
-    amp = (ridge + scratches * strength + scuff + foot - depth - facets - undercut) * np.clip(
-        (14.02 - t) / 0.91, 0.0, 1.0
+    # Bedding survives across neighboring panels. A small fault displaces the
+    # layers on one side of a fissure. The local lip casts real occlusion.
+    stretch = noise(U, t, 41.0, 19.0)
+    mass = np.clip(0.42 + 0.86 * noise(U, t, 22.5, 30.0), 0.04, 1.0)
+    slab = t + 0.29 * stretch + 0.325 * np.tanh(5.58 * tilt) + 0.047 * noise(X, t, 5.32, 0.97)
+    density = np.zeros_like(t)
+    rimlight = np.zeros_like(t)
+    for h, wgt, hw, lean in [
+        (2.1, 0.65, 0.22, -0.3),
+        (4.3, 0.37, 0.075, 0.22),
+        (4.64, 0.32, 0.144, -0.1),
+        (7.02, 0.61, 0.14, 0.28),
+        (9.79, 0.54, 0.21, -0.26),
+        (10.05, 0.39, 0.12, -0.32),
+        (12.51, 0.55, 0.108, 0.06),
+    ]:
+        mark = slab - h + lean * stretch + 0.09 * np.tanh(noise(U, t, 7.2, 3.2))
+        middle = np.clip(0.48 + 0.86 * noise(U, t, 17.1, 39.0), 0.006, 1.0)
+        stripe = wgt * middle * np.exp(-np.square(mark / hw))
+        density += stripe * 1.51
+        rimlight += stripe * np.clip(0.06 + mark * 0.88, -0.12, 0.19)
+    undercut *= 0.32 + 1.07 * mass
+    amplitude = (
+        ridge
+        + scratches * strength
+        + spall * (0.2 + 0.68 * mass)
+        + scuff
+        + foot
+        - depth
+        - facets
+        - undercut
+        - rimlight
     )
+    # Several adjacent bays are the hero section. A few large planar
+    # spalls interrupt a much smoother mass, as with a tabular ice face.
+    # Perimeter arclength makes this stable in world space at every frame.
+    mask = np.clip(np.minimum((U - 13.0) / 8.0, (99.0 - U) / 11.0), 0.0, 1.0)
+    cut = (
+        U
+        + 0.12 * noise(U, t, 1.09, 1.74)
+        + 0.032 * noise(U, t, 0.321, 0.441)
+        + 0.202 * noise(U, t, 11.0, 5.6)
+    )
+    height = t + 0.053 * noise(U, t, 4.7, 1.12) + 0.061 * noise(U, t, 1.46, 0.672)
+    quiet = 0.21 * tilt + 0.09 * noise(U, t, 8.6, 26.0) + 0.026 * noise(U, t, 3.18, 1.66)
+    shade = np.zeros_like(U)
+    removal = np.zeros_like(U)
+    for mid, datum, slant, left, right, up, down, gouge, ramp in (
+        (24.1, 6.0, 0.3, 3.46, 1.84, 10.0, 6.0, 0.93, 0.21),
+        (33.5, 11.0, -0.18, 0.87, 3.94, 4.64, 12.5, 1.28, -0.33),
+        (41.35, 7.9, 0.31, 0.48, 0.21, 5.12, 9.15, 0.7, 0.12),
+        (45.62, 11.1, -0.16, 1.07, 6.57, 4.89, 10.3, 0.96, -0.185),
+        (51.4, 2.2, 0.12, 4.1, 1.1, 3.54, 2.6, 0.91, 0.251),
+        (56.18, 8.0, -0.11, 1.9, 0.36, 8.0, 10.9, 1.46, 0.115),
+        (59.92, 2.8, 0.495, 1.8, 2.8, 4.13, 6.0, 0.62, -0.11),
+        (64.18, 11.22, -0.105, 0.41, 0.42, 7.02, 10.1, 0.91, -0.435),
+        (70.7, 6.1, -0.122, 2.3, 5.7, 10.0, 10.0, 0.97, 0.148),
+        (82, 11.0, 0.05, 3.69, 0.99, 6.45, 6.15, 1.17, 0.229),
+    ):
+        b = height - datum
+        a = cut - mid + slant * b
+        ua = np.minimum((a + left - 0.12 * b) * 1.12, (right - a + 0.024 * b) * 1.31)
+        ub = np.minimum((up - b - a * 0.21) * 0.861, (b + down - a * 0.27) * 0.556)
+        uc = np.minimum((left + 0.21 + a + 0.48 * b) * 0.718, (right + 1.21 - a - 0.673 * b) * 0.614)
+        extent = np.minimum(ua, np.minimum(ub, uc))
+        main = gouge - 0.038 * b + 0.34 * ramp * a
+        slice_a = main - 0.648 * np.maximum(0, -a - 0.17 * b - left * 0.51)
+        slice_b = slice_a - 0.419 * np.maximum(0, a - 0.32 * b - right * 0.37)
+        void = np.maximum(0.0, np.minimum(slice_b, extent))
+        lip = np.clip((extent + 0.37) * 2.86, 0, 1) * (1.0 - np.clip(extent / 0.265, 0, 1))
+        removal = np.maximum(removal, void) - 0.078 * lip
+        shade = np.maximum(shade, np.clip(void**1.17 * 0.558 + 0.32 * lip, 0.0, 1.0))
+    narrow = np.abs(cut - 56.5 - 0.118 * (height - 8.0) + 0.027 * warp)
+    opening = np.clip(1.0 - narrow / (0.235 + 0.094 * noise(U, t, 1.8, 2.9)), 0.0, 1.0)
+    rift = np.maximum(opening, 0.42 * cracks)
+    drainage = (0.22 + 0.47 * noise(U, t, 13.1, 2.31)) * np.exp(-np.square((rise - 1.39) / 1.01))
+    sculpt = quiet - 0.932 * removal - 0.618 * opening + 0.066 * scratches - 0.48 * rimlight
+    sculpt += 0.08 * amplitude + 0.162 * spall + (0.16 + 0.39 * shade) * scratches
+    # Chips where intersecting creases dislodge grains from a weathered lip.
+    chips = np.clip(0.72 + 0.62 * noise(U, t, 4.68, 1.52), 0.0, 1.0)
+    sculpt += (
+        (0.033 + 0.26 * shade) * chips * (noise(U, t, 0.305, 0.238) + 0.53 * noise(U, t, 0.81, 0.19))
+    )
+    lower = np.clip(1.46 - 0.537 * t, 0.0, 1.0)
+    sculpt += 0.19 * foot - 0.78 * undercut * lower - drainage + scuff * 0.38
+    sculpt += 0.076 * np.clip(t - 10.0, 0.0, 3.0) * noise(U, t, 1.3, 4.64)
+    sculpt += 0.052 * noise(U, t, 1.05, 0.29) * np.clip(t - 10.0, 0.0, 2.0)
+    amplitude = amplitude * (1.0 - mask) + sculpt * mask
+    cracks = cracks * (1.0 - mask) + mask * (0.485 * shade + 0.548 * rift)
+    # A stronger colour band crosses more than one face, with its level
+    # interrupted by the split. Finer air lines run roughly parallel to it.
+    reach = np.clip((68.0 - U) * 0.068, 0, 1)
+    row = height - 0.038 * (cut - 46.0) + 0.276 * np.tanh((cut - 56.4 - 0.101 * t) * 4.15)
+    blue_bed = np.exp(-np.square((row - 3.92) / 0.197)) + 0.32 * np.exp(-np.square((row - 3.58) / 0.112))
+    blue_bed += 0.38 * np.exp(-np.square((row - 7.04 - 0.08 * noise(U, t, 5.42, 0.57)) / 0.115))
+    blue_bed *= np.clip(0.682 + 0.346 * noise(U, t, 5.0, 0.82), 0.0, 1.0)
+    blue_bed *= 0.51 + 0.46 * reach
+    density = np.clip(density + mask * blue_bed * 1.67, 0.0, 1.4)
+    amp = amplitude * np.clip((14.02 - t) / 0.91, 0.0, 1.0)
     x = pts[None, :, 0] + amp * nx[None, :] - tangent * ny[None, :]
     y = pts[None, :, 1] + amp * ny[None, :] + tangent * nx[None, :]
     verts = np.stack((x, y, t), axis=-1).astype("f")
     base = np.arange(n * m, dtype="i").reshape(n, m)
     faces = np.stack(
-        [base[:-1], np.roll(base[:-1], -1, axis=1), np.roll(base[1:], -1, axis=1), base[1:]], -1
+        [
+            base[:-1],
+            np.roll(base[:-1], -1, axis=1),
+            np.roll(base[1:], -1, axis=1),
+            base[1:],
+        ],
+        -1,
     )
     name = "Visible frozen material • illustrative section"
     me = bpy.data.meshes.new(name)
@@ -199,76 +395,16 @@ def fractured_face():
     me.polygons.foreach_set("loop_start", np.arange(0, faces.size, 4, dtype="i"))
     me.polygons.foreach_set("use_smooth", np.ones(faces.size // 4, bool))
     me.attributes.new("clefts", "FLOAT", "POINT").data.foreach_set("value", cracks.astype("f").ravel())
+    me.attributes.new("beds", "FLOAT", "POINT").data.foreach_set("value", ledges.astype("f").ravel())
+    me.attributes.new("melt", "FLOAT", "POINT").data.foreach_set("value", stream.astype("f").ravel())
+    me.attributes.new("inclusion", "FLOAT", "POINT").data.foreach_set(
+        "value", density.astype("f").ravel()
+    )
     me.update(calc_edges=True)
     me.materials.append(ice_shader())
-    return link(name, me)
-
-
-def deck_shader():
-    g = Shader("Wet field | worn centreline, drainage, frost")
-    pos = g.pos()
-    x, y, z = g.xyz(pos)
-    X = g.ab(x)
-    Y = g.ab(y)
-
-    def repeat(t, period):
-        return g.ab(g.sub(g.math("FLOORED_MODULO", g.add(t, period * 0.5), period), period * 0.5))
-
-    def below(t, n, s=0.042):
-        return g.range(t, n - s, n + s, 1.0, 0.0)
-
-    grit = g.noise(pos, 4.45, 4, 0.73, 0.11)
-    gravel = g.image("asphalt_02_diff_2k.jpg", g.vec("MULTIPLY", pos, (0.075, 0.075, 0.075)))
-    rough = g.image("asphalt_02_rough_2k.jpg", g.vec("MULTIPLY", pos, (0.075, 0.075, 0.075)), True)
-    erosion = g.noise(g.vec("MULTIPLY", pos, (1.4, 0.22, 1.0)), 0.5, 6, 0.7, 0.32)
-    oil = g.noise(g.vec("MULTIPLY", pos, (0.53, 0.29, 0.35)), 0.13, 6, 0.65, 0.37)
-    wet = g.range(g.add(g.add(oil, g.mul(erosion, 0.41)), g.mul(grit, 0.14)), 0.786, 0.874)
-    base = g.mix((0.034, 0.044, 0.055), (0.153, 0.172, 0.189), g.range(erosion, 0.19, 0.76))
-    base = g.mix(base, gravel, 0.7, "MULTIPLY")
-    base = g.mix(base, (0.012, 0.018, 0.024), g.mul(wet, 0.46))
-    seams = g.mx(below(repeat(x, 4.65), 0.041, 0.027), below(repeat(y, 12.5), 0.057, 0.031))
-    shoulder = g.range(X, 30.0, 30.13)
-    base = g.mix(base, (0.194, 0.168, 0.139), g.mul(shoulder, 0.56))
-    base = g.mix(base, (0.022, 0.028, 0.029), g.mul(seams, 1.0))
-    weather = g.add(g.mul(grit, 0.55), g.mul(erosion, 0.45))
-    # These are broad illustrative paint marks. No false unit IDs, numerals or flags.
-    dash = g.mul(below(X, 0.54), below(repeat(y, 23), 6.4))
-    border = below(g.ab(g.sub(X, 28.1)), 0.325)
-    threshold = below(g.ab(g.sub(Y, 275.0)), 1.05)
-    bar = g.mul(
-        below(g.ab(g.sub(Y, 261.0)), 7.85), g.mul(below(repeat(X, 4.6), 1.12), g.range(X, 2.5, 2.6))
-    )
-    marking = g.mx(g.mx(dash, border), g.mx(threshold, bar))
-    marking = g.mul(marking, g.mul(below(Y, 277.0), below(X, 28.4)))
-    chipped = g.range(weather, 0.29, 0.58, 0.01, 0.895)
-    paint = g.mix((0.44, 0.435, 0.39), (0.83, 0.802, 0.68), weather)
-    base = g.mix(base, paint, g.mul(marking, chipped))
-    # Wheels leave two long asymmetric groups of tracks beside the paint.
-    tracks = g.mul(g.range(g.ab(g.sub(X, 3.86)), 0.2, 3.6, 0.76, 0), g.range(erosion, 0.24, 0.79))
-    base = g.mix(base, (0.011, 0.014, 0.019), tracks)
-    safety = below(g.ab(g.sub(X, 36.84)), 0.165, 0.025)
-    base = g.mix(base, (0.616, 0.337, 0.068), g.mul(safety, chipped))
-    drift = g.add(g.mul(g.sub(oil, 0.55), 18.0), g.mul(g.sub(erosion, 0.5), 5.5))
-    snow = g.range(g.add(g.mx(X, g.sub(Y, 257.5)), drift), 41.85, 43.58)
-    ice_grain = g.image("snow_02_diff_2k.jpg", g.vec("MULTIPLY", pos, (0.08, 0.08, 0.08)))
-    base = g.mix(base, ice_grain, snow)
-    wet_rough = g.range(wet, 0.0, 1.0, 0.456, 0.08)
-    g.set("Base Color", base)
-    g.set("Roughness", g.add(g.add(g.mul(rough, 0.142), wet_rough), g.mul(snow, 0.36)))
-    g.set("Coat Weight", g.mul(wet, 0.29))
-    g.set("Coat Roughness", 0.145)
-    chips = g.image("asphalt_02_nor_gl_2k.jpg", g.vec("MULTIPLY", pos, (0.075, 0.075, 0.075)), True)
-    normals = g.node("NormalMap")
-    normals.space = "OBJECT"
-    g.feed(
-        normals,
-        "Strength",
-        g.mul(g.range(wet, 0.0, 1.0, 0.23, 0.024), g.range(snow, 0.0, 1.0, 1.0, 0.0)),
-    )
-    g.feed(normals, "Color", chips)
-    bump = g.bump(g.sub(g.add(rough, g.mul(grit, 0.18)), g.mul(seams, 0.32)), 0.022, 0.52)
-    g.feed(bump, "Normal", normals.outputs[0])
-    return g.finish()
+    face = link(name, me)
+    face["curve_count"] = m
+    return face
 
 
 def cladding():
@@ -276,10 +412,15 @@ def cladding():
     p = g.pos()
     n = g.noise(g.vec("MULTIPLY", p, (0.76, 0.76, 0.24)), 1.3, 5, 0.62, 0.4)
     patina = g.image(
-        "rusty_painted_metal_diff_1k.jpg", g.vec("MULTIPLY", p, (0.19, 0.19, 0.18)), box=True
+        "rusty_painted_metal_diff_1k.jpg",
+        g.vec("MULTIPLY", p, (0.19, 0.19, 0.18)),
+        box=True,
     )
     rough = g.image(
-        "rusty_painted_metal_rough_1k.jpg", g.vec("MULTIPLY", p, (0.19, 0.19, 0.18)), True, True
+        "rusty_painted_metal_rough_1k.jpg",
+        g.vec("MULTIPLY", p, (0.19, 0.19, 0.18)),
+        True,
+        True,
     )
     surf = g.mix((0.021, 0.034, 0.047), (0.079, 0.106, 0.122), n)
     g.set("Base Color", g.mix(surf, patina, g.range(n, 0.43, 0.76, 0.03, 0.47)))
@@ -329,10 +470,18 @@ def finish():
         q = g.pos()
         n = g.noise(g.vec("MULTIPLY", q, (1.35, 1.35, 0.26)), 1.3, 5, 0.55, 0.29)
         s = g.noise(q, 8.0, 3, 0.73)
-        tin = g.mix(tuple(v * 0.56 for v in base), tuple(v * 1.22 for v in base), g.range(n, 0.29, 0.71))
+        tin = g.mix(
+            tuple(v * 0.56 for v in base),
+            tuple(v * 1.22 for v in base),
+            g.range(n, 0.29, 0.71),
+        )
         g.set(
             "Base Color",
-            g.mix(tin, (0.19, 0.058, 0.021), g.range(g.add(n, g.mul(s, 0.44)), 0.87, 0.98, 0.0, 0.37)),
+            g.mix(
+                tin,
+                (0.19, 0.058, 0.021),
+                g.range(g.add(n, g.mul(s, 0.44)), 0.87, 0.98, 0.0, 0.37),
+            ),
         )
         g.set("Roughness", g.range(g.add(n, g.mul(s, 0.48)), 0.49, 1.0, 0.28, 0.61))
         g.bump(s, 0.016, 0.34)
@@ -423,26 +572,56 @@ def tower(p):
                         else "glass%d" % rnd.randrange(3),
                         height,
                     )
-                    face(0.135, size + 0.21, 0.28, 0.063, "edge", height - 0.5 * window_h - 0.08)
+                    face(
+                        0.135,
+                        size + 0.21,
+                        0.28,
+                        0.063,
+                        "edge",
+                        height - 0.5 * window_h - 0.08,
+                    )
                     face(0.104, 0.036, 0.048, window_h, "iron", height)
                     if glass:
                         face(0.105, size, 0.054, 0.041, "iron", height + 0.33 * window_h)
                     else:
-                        face(0.109, 1.2, 0.36, 0.071, "lead0", height + 0.5 * window_h + 0.12)
+                        face(
+                            0.109,
+                            1.2,
+                            0.36,
+                            0.071,
+                            "lead0",
+                            height + 0.5 * window_h + 0.12,
+                        )
                 if not glass:
                     for ty in (-1, 1):
                         h = ty * (width * 0.5 - 0.19)
                         dep = sign * (along * 0.5 + 0.09)
                         drum(
-                            x + (dep if axis else h), y + (h if axis else dep), z, 0.093, dz, "edge", n=9
+                            x + (dep if axis else h),
+                            y + (h if axis else dep),
+                            z,
+                            0.093,
+                            dz,
+                            "edge",
+                            n=9,
                         )
 
     def balcony(x, y, z, w, d):
         box(x, y, z - 0.10, w, d, 0.20, "panel")
         for j in [-1, 1]:
             box(x + j * w * 0.5, y, z, w * 0.003, d, 0.16, "edge")
-            guard(b, (x + j * w * 0.5, y - d * 0.5, z), (x + j * w * 0.5, y + d * 0.5, z), p)
-            guard(b, (x - w * 0.5, y + j * d * 0.5, z), (x + w * 0.5, y + j * d * 0.5, z), p)
+            guard(
+                b,
+                (x + j * w * 0.5, y - d * 0.5, z),
+                (x + j * w * 0.5, y + d * 0.5, z),
+                p,
+            )
+            guard(
+                b,
+                (x - w * 0.5, y + j * d * 0.5, z),
+                (x + w * 0.5, y + j * d * 0.5, z),
+                p,
+            )
             for dy in np.arange(-d * 0.45, d * 0.46, 3.85):
                 b.rod(
                     (x + j * (w * 0.5 - 1.56), y + dy, z - 1.44),
@@ -524,7 +703,12 @@ def tower(p):
             cable(b, (38.27, 30.0, 31.4), (38.24 + j * w, 30.0, z), 0.24, p, 0.021)
     drum(38.27, 30.0, 28, 0.15, 6.8, "iron", 0.058)
     drum(38.27, 30.0, 34.8, 0.11, 0.21, "redlight")
-    for a in [(31.8, 19.0, 7.53), (45.2, 23.0, 7.53), (40.0, 77.0, 4.11), (37.0, -0.51, 0.2)]:
+    for a in [
+        (31.8, 19.0, 7.53),
+        (45.2, 23.0, 7.53),
+        (40.0, 77.0, 4.11),
+        (37.0, -0.51, 0.2),
+    ]:
         cable(b, (38.27, 30.0, 31.36), a, 1.01, p)
     for x, y, z, h in [
         (36.0, 74.0, 4.2, 12.8),
@@ -559,12 +743,19 @@ def edge_detail(p):
         b.box((x + s * 0.89, -27.0, 14.36), (1.68, 525.6, 0.19), p["iron"])
         b.box((x + s * 1.74, -27.0, 14.52), (0.14, 525.6, 0.34), p["edge"])
         b.box((x + s * 0.12, -27.0, 15.52), (0.28, 525.6, 0.21), p["shade"])
+        b.box((x + s * 0.092, -27.0, 13.354), (0.36, 525.6, 0.263), p["shade"])
+        b.box((x + s * 0.118, -27.0, 12.773), (0.192, 525.6, 0.135), p["iron"])
         for i in range(43):
             y = -285.0 + 12.26 * i
             if i % 5 == 1:
                 a = 2.3 + rnd.random() * 0.69
                 b.box((x + a * s, y, 14.38), (3.1, 9.4, 0.25), p["panel"])
-                guard(b, (x + s * (a + 1.52), y - 4.7, 14.48), (x + s * (a + 1.52), y + 4.7, 14.48), p)
+                guard(
+                    b,
+                    (x + s * (a + 1.52), y - 4.7, 14.48),
+                    (x + s * (a + 1.52), y + 4.7, 14.48),
+                    p,
+                )
                 for q in [-1, 1]:
                     guard(
                         b,
@@ -589,22 +780,72 @@ def edge_detail(p):
                 b.box((x + s * (a + 0.54), y, 16.05), (0.48, 0.6, 0.37), p["iron"])
                 b.box((x + s * (a + 0.81), y, 16.08), (0.067, 0.42, 0.22), p["lit"])
                 for j in range(8):
-                    b.box((x + s * 0.28, y - 1.08, 12.0 + j * 0.29), (0.31, 0.51, 0.061), p["edge"])
+                    b.box(
+                        (x + s * 0.28, y - 1.08, 12.0 + j * 0.29),
+                        (0.31, 0.51, 0.061),
+                        p["edge"],
+                    )
             else:
-                guard(b, (x + s * 1.76, y - 5.91, 14.61), (x + s * 1.76, y + 5.91, 14.61), p, 6, 0.91)
+                guard(
+                    b,
+                    (x + s * 1.76, y - 5.91, 14.61),
+                    (x + s * 1.76, y + 5.91, 14.61),
+                    p,
+                    6,
+                    0.91,
+                )
+            # Each dark diagonal meets a visible hanging steel post, with
+            # a pale gusset under it. An unanchored shadow looks like a broken
+            # railing, especially when the camera drops below the landing.
+            if i % 5 == 1:
+                for q in (-1, 1):
+                    b.box(
+                        (x + s * 0.035, y + q * 4.36, 12.84),
+                        (0.33, 0.52, 2.46),
+                        p["iron"],
+                    )
+                    b.box(
+                        (x + s * 0.11, y + q * 4.36, 11.83),
+                        (0.42, 0.72, 0.61),
+                        p["lead0"],
+                    )
+                for q in (-1, 1):
+                    b.box(
+                        (x + s * 0.218, y - 1.08 + q * 0.22, 13.09),
+                        (0.118, 0.069, 2.9),
+                        p["iron"],
+                    )
             for dy in (-4.6, -1.46, 1.59, 4.6):
                 b.box((x + s * 0.231, y + dy, 14.41), (0.25, 0.18, 2.43), p["iron"])
                 b.box((x + s * 0.984, y + dy, 14.23), (1.88, 0.179, 0.22), p["edge"])
+                b.box((x + s * 0.074, y + dy, 12.98), (0.194, 0.31, 1.58), p["iron"])
+                b.box((x + s * 0.13, y + dy, 12.55), (0.37, 0.53, 0.49), p["lead0"])
                 b.rod(
-                    (x - s * 0.14, y + dy, 12.48), (x + s * 1.71, y + dy, 14.18), 0.121, p["iron"], n=6
+                    (x + s * 0.105, y + dy, 12.55),
+                    (x + s * 1.695, y + dy, 14.225),
+                    0.116,
+                    p["iron"],
+                    n=8,
                 )
+                b.rod(
+                    (x + s * 0.07, y + dy, 12.58),
+                    (x + s * 0.42, y + dy, 12.58),
+                    0.072,
+                    p["edge"],
+                    n=8,
+                )
+                b.box((x + s * 0.013, y + dy, 13.246), (0.30, 0.673, 0.327), p["shade"])
             for dy in [-4, 4]:
                 b.box((x + s * 0.235, y + dy, 15.01), (0.1, 1.21, 0.274), p["shade"])
             b.box((x - s * 1.4, y, TOP + 0.12), (0.49, 0.31, 0.22), p["iron"])
-            b.box((x - s * 1.4, y, TOP + 0.26), (0.29, 0.21, 0.104), p["lit" if i % 4 else "amber"])
+            b.box(
+                (x - s * 1.4, y, TOP + 0.26),
+                (0.29, 0.21, 0.104),
+                p["lit" if i % 4 else "amber"],
+            )
             if i % 3 == 0:
                 b.rod(
-                    (x + s * 0.29, y + 1.1, 13.24),
+                    (x - s * 0.04, y + 1.1, 13.47),
                     (x + 1.07 * s, y + 1.10, 12.89),
                     0.29,
                     p["lead0"],
@@ -637,7 +878,10 @@ def edge_detail(p):
                 )
             if i % 5 == 0:
                 b.box(
-                    mid + outside * 0.14 + V((0, 0, 15.5)), (0.67, 0.51, 0.245), p["steel"], (0, 0, phi)
+                    mid + outside * 0.14 + V((0, 0, 15.5)),
+                    (0.67, 0.51, 0.245),
+                    p["steel"],
+                    (0, 0, phi),
                 )
                 b.box(
                     mid + outside * 0.41 + V((0, 0, 15.53)),
@@ -666,9 +910,123 @@ def edge_detail(p):
     return b.obj("Catwalks | louvres, service bays, safety lights")
 
 
+def weathering(p):
+    """Wear on the walk at the edge of the deck.
+
+    The sheltered underframe stays dark. Exposed edges and a few
+    downpipes hold thin rime left by wind and receding spray.
+    """
+    b = Batch()
+    rnd = Random(39629)
+    rime = Shader("Walkway | rime along the windward lip")
+    coord = rime.pos()
+    air = rime.noise(coord, 9, 3, 0.59, 0.33)
+    rime.set("Base Color", rime.mix((0.154, 0.267, 0.293), (0.801, 0.852, 0.814), air))
+    rime.set("IOR", 1.32)
+    rime.set("Roughness", rime.range(air, 0.24, 0.74, 0.218, 0.512))
+    rime.set("Coat Weight", 0.29)
+    rime.bump(air, 0.055, 0.46)
+    frost = rime.finish()
+    for sign in (-1.0, 1.0):
+
+        def loc(x, y, z):
+            return (sign * (W + x), y, z)
+
+        # Individual stringers with dark seams and thin spots of paint.
+        for k in range(43):
+            y = -285.0 + 12.26 * k
+            local = sign > 0.0 and -283 < y < -184
+            steel = rnd.choice(("lead0", "lead0", "lead2", "iron", "panel"))
+            if k % 5 != 1:
+                b.box(loc(1.818, y, 14.44), (0.044, 12.20, 0.237), p[steel])
+                b.box(loc(1.847, y + 5.785, 14.44), (0.039, 0.206, 0.303), p["iron"])
+                for q in (-1, 1):
+                    if rnd.random() < 0.465:
+                        b.box(loc(1.843, y + q * 5.34, 14.44), (0.03, 0.31, 0.226), p["gold"])
+                if local:
+                    for i in range(27):
+                        b.rod(
+                            loc(1.838, y - 5.4 + 0.412 * i, 14.444),
+                            loc(1.87, y - 5.4 + 0.412 * i, 14.444),
+                            0.033,
+                            p["edge"],
+                            n=5,
+                        )
+                if rnd.random() < 0.44:
+                    # A muted band of old canvas lashed to the lower rail.
+                    x1 = y + rnd.uniform(-4.7, 1.66)
+                    x2 = min(y + 5.65, x1 + rnd.uniform(2.88, 7.24))
+                    b.box(
+                        loc(1.792, (x1 + x2) * 0.5, 14.875),
+                        (0.059, x2 - x1, 0.429),
+                        p[rnd.choice(("can", "lead0", "shade", "lead2"))],
+                    )
+                    for u in np.arange(x1 + 0.084, x2, 0.65):
+                        b.rod(
+                            loc(1.823, u, 14.661), loc(1.823, u + 0.058, 15.102), 0.02, p["cable"], n=5
+                        )
+            if k % 5 != 1 and (k in {2, 3, 4, 7, 10} or rnd.random() < 0.24):
+                # The downward bow and the vibration-free short lash indicate
+                # scale even at a distance. Vary the length across the frame.
+                a = y + rnd.uniform(-5.77, -2.9)
+                c = a + rnd.uniform(4.66, 8.33)
+                scale = rnd.uniform(0.45, 1.12)
+                cable(b, loc(1.69, a, 14.39), loc(1.7, c, 14.4), scale, p, 0.038)
+                if rnd.random() < 0.68:
+                    cable(
+                        b,
+                        loc(1.68, a, 14.38),
+                        loc(1.66, c + 0.2, 14.4),
+                        scale * rnd.uniform(0.74, 0.87),
+                        p,
+                        0.025,
+                    )
+                b.box(loc(1.71, a, 14.26), (0.137, 0.112, 0.281), p["edge"])
+                b.box(loc(1.71, c, 14.26), (0.137, 0.112, 0.281), p["edge"])
+            if not local:
+                continue
+            for _ in range(rnd.randrange(2, 6)):
+                q = y + rnd.uniform(-5.94, 5.24)
+                x = 1.792 if rnd.random() < 0.54 else 1.083
+                floor = 14.355 if x > 1.7 else 14.31
+                w = rnd.uniform(0.38, 3.5)
+                theta = rnd.uniform(-0.016, 0.016)
+                limit = rnd.uniform(0.12, 0.5)
+                for j in range(int(17 * w)):
+                    off = j / 17
+                    am = sin(pi * off / w) * (0.54 + 0.23 * sin(off * 7.4) + rnd.uniform(-0.28, 0.27))
+                    if am < 0.16:
+                        continue
+                    root = loc(
+                        x + rnd.uniform(-0.027, 0.027), q + off, floor + rnd.uniform(-0.045, 0.018)
+                    )
+                    end = loc(
+                        x + 0.024, q + off + theta, root[2] - (0.174 + limit * rnd.random() ** 2) * am
+                    )
+                    rad = rnd.uniform(0.057, 0.115) * am
+                    b.rod(root, end, rad, frost, 0.004, 6)
+                    if x > 1.7:
+                        b.ball(root, (rad * 0.94, rad * 2.15, 0.138 * am), frost, n=6)
+            if k % 3 == 0:
+                x, y0, z = 1.0, y + 1.1, 12.89
+                for j in range(11):
+                    a = 3.47 + j * 0.246
+                    bottom = loc(x + (j % 3) * 0.063, y0 + 0.257 * cos(a), z + 0.254 * sin(a))
+                    b.rod(
+                        bottom,
+                        (bottom[0] + 0.055, bottom[1] + 0.004, bottom[2] - rnd.uniform(0.214, 0.725)),
+                        0.061,
+                        frost,
+                        0.012,
+                        6,
+                    )
+    return b.obj("Walkway | worn panels and ice along the edges")
+
+
 def build(clock=0.0, workers=True):
     build_base()
     p = finish()
     tower(p)
     edge_detail(p)
+    weathering(p)
     return apron.populate(p, TOP, clock, workers)

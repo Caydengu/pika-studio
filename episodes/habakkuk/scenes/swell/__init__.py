@@ -66,6 +66,14 @@ class _Surface:
             raise ValueError("A ship footprint misses the displaced ocean mesh")
         return z
 
+    def prop_sample(self, scene):
+        # A higher rate on a propeller adds shutter evaluations for every
+        # object. Cycles asks for these meshes only at center and both ends.
+        if self.center is None:
+            return False
+        dt = abs(scene.frame_current_final - self.center)
+        return 0.0001 < dt < scene.render.motion_blur_shutter * 0.5 - 0.0001
+
     def sample(self, t):
         self.lib.sea_update(self.handle, t, self.xyz.ctypes.data, self.foam.ctypes.data)
 
@@ -107,6 +115,28 @@ def build_sea(*, size=2400.0, resolution=900, height=1.65, start_time=0.0, wind=
     obj = bpy.data.objects.new("Atlantic • spectral surface", mesh)
     bpy.context.collection.objects.link(obj)
     last = None
+    surface.center = None
+    surface.motion_meshes = [obj]
+
+    def begin(sc, *args):
+        r = sc.render
+        surface.center = None
+        if (
+            update in bpy.app.handlers.frame_change_pre
+            and r.engine == "CYCLES"
+            and r.use_motion_blur
+            and r.motion_blur_position == "CENTER"
+            and r.frame_map_old == r.frame_map_new
+            and all(ob.cycles.motion_steps == 1 for ob in surface.motion_meshes)
+        ):
+            surface.center = sc.frame_current_final
+
+    def end(sc, *args):
+        surface.center = None
+
+    bpy.app.handlers.render_pre.append(begin)
+    bpy.app.handlers.render_post.append(end)
+    bpy.app.handlers.render_cancel.append(end)
 
     def update(scene, depsgraph=None):
         nonlocal last
@@ -116,10 +146,10 @@ def build_sea(*, size=2400.0, resolution=900, height=1.65, start_time=0.0, wind=
             bpy.app.handlers.frame_change_pre.remove(update)
             return
         t = start_time + (scene.frame_current_final - 1) * scene.render.fps_base / scene.render.fps
-        if last == t:
+        if last == t or surface.prop_sample(scene):
             return
         surface.sample(t)
-        data.vertices.foreach_set("co", surface.xyz.ravel())
+        data.attributes["position"].data.foreach_set("vector", surface.xyz.ravel())
         data.attributes["foam"].data.foreach_set("value", surface.foam)
         data.update(calc_edges=last is None)
         last = t

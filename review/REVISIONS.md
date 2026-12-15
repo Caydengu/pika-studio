@@ -67,3 +67,15 @@ The low camera exposed a dark horizontal band where a single blue fog color met 
 ## 12 · Make the unanswered question visible
 
 Two [dialogue and picture boards](TEMPO.md) challenged the fixed runtime. The longer sequence earned its time on the map. The shorter reading lost the distinction between an estimate and a bill. Keep the continuing ship, say what was under the roof and name the pipes twice. Make the cost estimate answer the obvious question about why anyone wanted ice.
+
+## 13 · Measure the proposed runway
+
+Two reviewers chose a warm hairline over clean and ivory versions in two orders. Its end tick extended beyond the painted threshold, which made the length ambiguous. [Track the two points](../docs/MEASUREMENT.md) from the surveyed span in the scene, move the paint to those limits and test the card at phone width. Hold the caption until the stroke has settled. Carry the angle of the runway into the next shot on the ridge of the test model. A skiff makes a useful scale cue there. Check which side can plausibly hide it in the low view.
+
+## 14 · Leave the last pause alone
+
+After a test of eight voices, keep the first long continuous Jules read for the clarity of the proper names and the lift in the map question. Lose some of the breath after ‘carrier’ and give the moment before ‘Decades later’ six more frames. The [conform](../studio/dialogue.py) can now trim the gain of a pause without moving the words. The second cut runs 54 seconds. Its extra time lets the script contrast the promise of cheap ice with the Canadian estimate for a steel equivalent. Say ‘might’.
+
+## 15 · Make a new take travel with its mix
+
+The first 54-second export left the previous mix in the audio folder. The cut now checks the sample count, stereo layout, clock, source hashes, event times and actual master bytes before using the house mix. A separate full-length alternative can be auditioned with `--external-mix`. Applying the limiter to the sum alone also left a floating-point dialogue stem peaking above unity. Apply its gain to the component stems, then check they sum back to the mastered programme. In the second edit this took the isolated voice from +2.44 to −1.58 dBTP while the master stayed at −1.86 dBTP.

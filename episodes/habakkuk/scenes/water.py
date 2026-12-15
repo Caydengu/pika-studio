@@ -1,14 +1,35 @@
 """North Atlantic. Surface geometry, wind, wash and light are separate passes in one 3D set."""
 
-from math import cos, sin, radians, pi, e
-import bpy
-from scenic import ASSETS, Shader, light, linear, xyz_mesh, V
+from math import cos, e, pi, radians, sin
 
+import bpy
+from scenic import ASSETS, Shader, V, light, linear, xyz_mesh
 
 AIR = (0.180, 0.234, 0.299)
 
 
-def horizon(sc, az=118, sky="dusk", altitude=8, strength=2.55, fill=0.37):
+def marine(g, ray, light_direction, brightness=1.0):
+    """A low sun seen through a long path of Atlantic mist.
+
+    In linear light. The outward view ray is in world space, both in
+    the environment and at distant surfaces. Forward scatter warms
+    the water and the sky together without a screen-space horizon.
+    """
+    dot = g.node("VectorMath")
+    dot.operation = "DOT_PRODUCT"
+    g.feed(dot, 0, ray)
+    g.feed(dot, 1, light_direction)
+    cosine = g.mx(dot.outputs["Value"], 0)
+    wide = g.math("POWER", cosine, 3.2)
+    eclat = g.math("POWER", cosine, 23.5)
+    cool = (0.231, 0.295, 0.366)
+    warm = (0.612, 0.529, 0.476)
+    mist = g.mix(cool, warm, wide)
+    mist = g.mix(mist, (0.555, 0.341, 0.197), eclat, "ADD")
+    return g.vec("MULTIPLY", mist, (brightness,) * 3)
+
+
+def horizon(sc, az=118, sky="dusk", altitude=8, strength=2.55, fill=0.37, marine_light=None):
     # Equirectangular source azimuths measured at the strongest 4K pixel.
     filename, u = {
         "rain": ("kloppenheim_01_puresky_4k.hdr", 2450),
@@ -28,18 +49,33 @@ def horizon(sc, az=118, sky="dusk", altitude=8, strength=2.55, fill=0.37):
     # Let the lowest portion of the photographed sky merge into the haze.
     # Clamp the transition at the astronomical horizon, including its dip from above.
     z = g.xyz(sky_vector)[2]
-    extinction = g.math("POWER", e, g.mul(-33.5, g.mx(z, 0)))
+    phi, theta = radians(altitude), radians(az)
+    sun = V((cos(phi) * cos(theta), cos(phi) * sin(theta), sin(phi)))
+    if marine_light is None:
+        extinction = g.math("POWER", e, g.mul(-33.5, g.mx(z, 0)))
+        haze = tuple(v / fill for v in AIR)
+    else:
+        # Roll off to near-zero slope where the curved sea meets the sky.
+        height = g.mx(z, 0)
+        extinction = g.math("POWER", e, g.mul(-778.0, g.mul(height, height)))
+        haze = marine(g, sky_vector, sun, marine_light / fill)
     falloff = g.mul(g.node("LightPath").outputs["Is Camera Ray"], extinction)
-    colour = g.mix(colour, tuple(v / fill for v in AIR), falloff)
+    colour = g.mix(colour, haze, falloff)
     bg = g.node("Background")
     g.feed(bg, "Color", colour)
     g.feed(bg, "Strength", fill)
     g.feed(g.out, "Surface", bg.outputs[0])
     sc.world = g.finish()
-    phi, theta = radians(altitude), radians(az)
-    sun = V((cos(phi) * cos(theta), cos(phi) * sin(theta), sin(phi)))
     if strength > 0:
-        light("Break in the cloud", "SUN", sun * 1500, strength, (1, 0.64, 0.371), -sun, 0.025)
+        light(
+            "Break in the cloud",
+            "SUN",
+            sun * 1500,
+            strength,
+            (1, 0.64, 0.371),
+            -sun,
+            0.025,
+        )
     return sun
 
 
@@ -161,7 +197,11 @@ def waves(ships, ice, distant=False, width=2200.0):
     grain = g.noise(g.vec("MULTIPLY", fragments, (0.68, 1.46, 1)), 1.95, 3.5, 0.63, 0.53)
     bands = g.noise(g.vec("MULTIPLY", p, (0.42, 0.73, 0.18)), 0.029, 3, 0.52)
     chop = g.noise(
-        g.vec("MULTIPLY", g.shift(p, (0.84, 0.64, 0)), (1.38, 0.8, 0.6)), 0.66, 4.6, 0.53, 0.28
+        g.vec("MULTIPLY", g.shift(p, (0.84, 0.64, 0)), (1.38, 0.8, 0.6)),
+        0.66,
+        4.6,
+        0.53,
+        0.28,
     )
     # Short wave roughness fluctuates with wind strength. Preserve narrow reflected light.
     bounce = g.add(g.mul(chop, 0.69), g.mul(grain, 0.31))
@@ -173,12 +213,19 @@ def waves(ships, ice, distant=False, width=2200.0):
     inwind = g.add(g.mul(sx, 0.8575), g.mul(sy, 0.5145))
     across = g.sub(g.mul(sy, 0.8575), g.mul(sx, 0.5145))
     texture = g.noise(
-        g.combine(g.mul(inwind, 1.2), g.mul(across, 0.4), g.mul(z, 0.4)), 0.81, 3, 0.59, 0.61
+        g.combine(g.mul(inwind, 1.2), g.mul(across, 0.4), g.mul(z, 0.4)),
+        0.81,
+        3,
+        0.59,
+        0.61,
     )
     curl = g.noise(g.combine(g.mul(inwind, 0.55), g.mul(across, 0.16), z), 0.67, 3, 0.56, 0.51)
     ripples = g.add(
         ripples,
-        g.mul(g.add(g.mul(texture, 0.74), g.mul(curl, 2.8)), g.range(bands, 0.30, 0.66, 0.48, 1.57)),
+        g.mul(
+            g.add(g.mul(texture, 0.74), g.mul(curl, 2.8)),
+            g.range(bands, 0.30, 0.66, 0.48, 1.57),
+        ),
     )
     foam = g.attribute("foam") if not distant else 0
     base = g.mix((0.0042, 0.014, 0.024), (0.008, 0.038, 0.057), g.range(bands, 0.26, 0.70))
@@ -191,12 +238,30 @@ def waves(ships, ice, distant=False, width=2200.0):
             front = g.range(y, 238.0, 305.0)
             edge = rectangle(g, x, y, g.sub(45.4, g.mul(20.0, g.mul(front, front))), 304.0, 11.0)
             # A broad, submerged shelf pushes the local colour toward glacial green.
-            tide = g.add(edge, g.mul(g.sub(folds, 0.5), 25))
-            bright = g.mul(g.range(tide, 1.0, 31.0, 1.0, 0.0), g.range(bands, 0.20, 0.75, 0.4, 1))
+            tide = g.add(edge, g.mul(g.sub(folds, 0.5), 15.5))
+            bright = g.mul(
+                g.range(tide, 1.0, 19.5, 1.0, 0.0),
+                g.range(bands, 0.32, 0.67, 0.097, 0.858),
+            )
             base = g.mix(base, (0.024, 0.194, 0.189), bright)
-            weight = g.add(g.mul(z, 0.75), g.mul(g.sub(bands, 0.47), 8.0))
-            line = g.range(g.sub(tide, weight), -0.55, 8.1, 1.0, 0.0)
-            foam = g.mx(foam, g.mul(line, 1.1))
+            # Broken ribbons of spent foam. A rising crest leaves fresh
+            # bubbles next to a few recesses while other stretches remain dark.
+            height = g.add(g.mul(z, 1.52), g.mul(g.sub(bands, 0.47), 5.3))
+            line = g.range(g.sub(tide, height), -1.6, 5.6, 1.0, 0.0)
+            remnant = g.add(g.mul(z, 0.125), g.add(g.mul(folds, 0.55), g.mul(curl, 0.45)))
+            pieces = g.range(remnant, 0.23, 0.745, 0.048, 1.07)
+            foam = g.mx(foam, g.mul(line, pieces))
+            # Short crossing ripples break the wall reflection. The finer
+            # field is anisotropic, with a different fetch from the swell.
+            offset = g.shift(p, (-0.417, 0.637, 0.1))
+            ex, ey, ez = g.xyz(offset)
+            v = g.combine(
+                g.add(g.mul(ex, 0.26), g.mul(ey, 0.271)),
+                g.sub(g.mul(ex, 1.6), g.mul(ey, 1.36)),
+                g.mul(ez, 0.24),
+            )
+            cap = g.noise(v, 2.96, 3.42, 0.54, 0.31)
+            ripples = g.add(ripples, g.mul(cap, g.range(bands, 0.27, 0.69, 0.19, 1.31)))
         if ships:
             # One local high-frequency bow wash. Broad, distant wakes ride the mesh.
             foam = g.mx(foam, merchant_wake(g, ships[0], folds, grain))
@@ -244,7 +309,9 @@ def atlantic(ships=(), ice=False, t=0.0, size=2200.0, height=2.0, resolution=980
     elif engine == "native":
         sc = bpy.context.scene
         plane = xyz_mesh(
-            "Atlantic | Blender Ocean", [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)]
+            "Atlantic | Blender Ocean",
+            [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)],
+            [(0, 1, 2, 3)],
         )
         m = plane.modifiers.new("Wind and spray", "OCEAN")
         m.geometry_mode = "GENERATE"
@@ -277,7 +344,7 @@ def atlantic(ships=(), ice=False, t=0.0, size=2200.0, height=2.0, resolution=980
     return plane
 
 
-def surface_haze(sc, depth=6500.0, strength=0.73, colour=AIR):
+def surface_haze(sc, depth=6500.0, strength=0.73, colour=AIR, sun=None, marine_light=1.0):
     """Use camera-path attenuation for scenes containing volumes.
 
     Blender's mist pass treats a semiopaque cloud in front of the sky like a
@@ -306,6 +373,9 @@ def surface_haze(sc, depth=6500.0, strength=0.73, colour=AIR):
     falloff = g.math("POWER", e, g.mul(d, -strength / depth))
     blend = g.mul(g.node("LightPath").outputs["Is Camera Ray"], g.sub(1.0, falloff))
     em = g.node("Emission")
+    if sun is not None:
+        ray = g.vec("MULTIPLY", g.node("NewGeometry").outputs["Incoming"], (-1.0,) * 3)
+        colour = marine(g, ray, sun, marine_light)
     g.feed(em, "Color", colour)
     mix = g.node("MixShader")
     g.feed(mix, 0, blend)
@@ -314,10 +384,18 @@ def surface_haze(sc, depth=6500.0, strength=0.73, colour=AIR):
     g.feed(g.out, 0, mix.outputs[0])
     g.finish()
     for mat in bpy.data.materials:
-        if not mat.use_nodes or not mat.name.startswith(("Atlantic |", "Merchant •", "Hull variation")):
+        if not mat.use_nodes or (
+            sun is None and not mat.name.startswith(("Atlantic |", "Merchant •", "Hull variation"))
+        ):
             continue
         tree = mat.node_tree
-        out = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL")
+        if sun is not None and any(
+            n.type == "BSDF_TRANSPARENT" or n.type == "HOLDOUT" for n in tree.nodes
+        ):
+            continue
+        out = next((n for n in tree.nodes if n.type == "OUTPUT_MATERIAL"), None)
+        if out is None or not out.inputs["Surface"].links:
+            continue
         shader = out.inputs["Surface"].links[0].from_socket
         edge = tree.nodes.new("ShaderNodeGroup")
         edge.node_tree = group
@@ -325,5 +403,16 @@ def surface_haze(sc, depth=6500.0, strength=0.73, colour=AIR):
         out.location.x += 280
         tree.links.new(shader, edge.inputs[0])
         tree.links.new(edge.outputs[0], out.inputs["Surface"])
-        if mat.name.startswith("Atlantic |"):
+        if mat.name.startswith("Atlantic |") or (
+            sun is not None
+            and not any(n.type == "EMISSION" for n in tree.nodes)
+            and not any(
+                n.type == "BSDF_PRINCIPLED"
+                and (
+                    n.inputs["Emission Strength"].is_linked
+                    or n.inputs["Emission Strength"].default_value > 0
+                )
+                for n in tree.nodes
+            )
+        ):
             mat.cycles.emission_sampling = "NONE"

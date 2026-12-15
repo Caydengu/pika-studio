@@ -1,5 +1,6 @@
 """Dialogue-first mix. Preserve quiet moments, short attacks and stereo detail."""
 
+from pathlib import Path
 from importlib.util import spec_from_file_location, module_from_spec
 
 import numpy as np
@@ -7,16 +8,17 @@ import pyloudnorm as pyln
 import soundfile as sf
 from scipy import signal, ndimage
 
-from .project import need, write
+from .project import NAME, ROOT, need, read, write, digest
 
 
-def music(path, sr, length):
+def music(path, ep):
     spec = spec_from_file_location(path.stem, path)
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
-    wav = np.asarray(module.render(sr), dtype=np.float64)
+    at = {name: frame / ep.fps for name, frame in ep.data["events"].items()}
+    wav = np.asarray(module.render(sr=ep.sr, n=ep.mix_samples, at=at), dtype=np.float64)
     need(
-        wav.shape == (length, 2) and np.isfinite(wav).all(),
+        wav.shape == (ep.mix_samples, 2) and np.isfinite(wav).all(),
         f"Invalid {path.name} duration, layout or samples",
     )
     return wav
@@ -40,9 +42,99 @@ def envelope(voice, sr):
     return np.interp(np.arange(len(voice)) / step, np.arange(len(slow)), slow)
 
 
+def mix_inputs(ep):
+    """Capture the edit clock and only the files that can affect these stems."""
+    files = [ep.home / "edit" / f"{stem}.py" for stem in levels_for(ep)]
+    for folder in ("voice", "assets/sound"):
+        files.extend(
+            f
+            for f in (ep.home / folder).rglob("*")
+            if f.is_file() and f.suffix.lower() in {".flac", ".wav", ".json"}
+        )
+    return dict(
+        fps=ep.fps,
+        frames=ep.total,
+        sample_rate=ep.sr,
+        beats=ep.data["events"],
+        lines=ep.lines,
+        mix=levels_for(ep),
+        source={str(p.relative_to(ep.home)): digest(p) for p in sorted(set(files))},
+        engine={p: digest(ROOT / "studio" / p) for p in ("sound.py", "dialogue.py", "surf.py")},
+    )
+
+
+def levels_for(ep):
+    config = ep.data.get("mix", {"score": [-22.5, 6.5], "foley": [-25, 5]})
+    need(isinstance(config, dict), "Mix levels must be a map of stem to level and duck amount")
+    for key, levels in config.items():
+        need(
+            NAME.fullmatch(key) and key not in {"master", "voice", "dialogue"},
+            f"Invalid stem name {key}",
+        )
+        need(
+            isinstance(levels, (tuple, list))
+            and len(levels) == 2
+            and all(type(x) in (float, int) and np.isfinite(x) for x in levels)
+            and levels[1] >= 0,
+            f"Invalid levels for {key}",
+        )
+    return config
+
+
+def checked_master(ep, external=None):
+    """Prevent reuse of a track mixed to yesterday's voice or picture cues."""
+    path = Path(external) if external is not None else ep.path("audio", "master.wav")
+    need(path.is_file(), f"Missing {path.name}. Run mix before conforming sound")
+    meta = sf.info(path)
+    need(
+        (meta.samplerate, meta.channels, meta.frames) == (ep.sr, 2, ep.mix_samples),
+        f"Expected full-length {ep.sr} Hz stereo mix, {ep.mix_samples} sample frames",
+    )
+    if external is None:
+        receipt = path.with_suffix(".json")
+        need(receipt.is_file(), "Missing master receipt. Run mix again")
+        info = read(receipt)
+        need(info.get("inputs") == mix_inputs(ep), "Edit, source or mix engine changed. Run mix again")
+        need(
+            info.get("hashes", {}).get("master.wav") == digest(path),
+            "Master bytes changed. Run mix again",
+        )
+    return path
+
+
+def master_bus(stems, sr, target=-15.4):
+    """Share a gain curve across all stems. They sum to the mastered programme."""
+    meter = pyln.Meter(sr)
+    master = sum(stems.values())
+    loudness = meter.integrated_loudness(master)
+    need(np.isfinite(loudness), "Silent or invalid programme")
+    boost = gain(target - loudness)
+    peaks = ndimage.maximum_filter1d(np.max(np.abs(master * boost), axis=1), int(0.024 * sr))
+    control = np.minimum(1.0, gain(-1.95) / np.maximum(peaks, 1e-9))
+    window = np.hanning(2 * round(sr * 0.009875) + 1)
+    control = signal.fftconvolve(1 - control, window / window.sum(), mode="same")
+    curve = boost * (1 - control[:, None])
+    # One common make-up gain keeps isolated float stems usable at unity in
+    # a new session. Limit their peak only if summation hid a cancellation.
+    for a in stems.values():
+        a *= curve
+    master = sum(stems.values())
+    trim = min(
+        1.0,
+        float(gain(-1.70 - true_peak(master))),
+        float(gain(-0.35 - max(true_peak(v) for v in stems.values()))),
+    )
+    for a in stems.values():
+        a *= trim
+    master *= trim
+    need(np.isfinite(master).all(), "Non-finite mix")
+    return master
+
+
 def mix(ep):
     from .dialogue import lock
 
+    before = mix_inputs(ep)
     voice, rate = sf.read(lock(ep))
     need(
         voice.shape == (ep.mix_samples,) and rate == ep.sr, "Lock mono narration to the edit clock first"
@@ -50,31 +142,36 @@ def mix(ep):
     sr = ep.sr
     meter = pyln.Meter(sr)
     dry = signal.sosfilt(signal.butter(2, 68, fs=sr, btype="highpass", output="sos"), voice)
-    dry *= gain(-18.5 - meter.integrated_loudness(dry))
+    level = meter.integrated_loudness(dry)
+    need(np.isfinite(level), "No measurable dialogue")
+    dry *= gain(-18.5 - level)
     bus = np.column_stack((dry, dry))
     duck = envelope(dry, sr)
-    levels = ep.data.get("mix", {"score": [-22.5, 6.5], "foley": [-25, 5]})
+    levels = levels_for(ep)
     stems = {"dialogue": bus}
     for name, (level, reduction) in levels.items():
-        s = music(ep.home / "edit" / (name + ".py"), sr, ep.mix_samples)
-        s *= gain(level - meter.integrated_loudness(s) - reduction * duck)[:, None]
+        s = music(ep.home / "edit" / (name + ".py"), ep)
+        raw = meter.integrated_loudness(s)
+        need(np.isfinite(raw), f"No measurable energy in {name}")
+        s *= gain(level - raw - reduction * duck)[:, None]
         stems[name] = s
-    master = sum(stems.values())
-    # Gain on the whole programme, then catch only isolated peaks with a smooth
-    # lookahead limiter. Do not add energy to pauses in the narration.
-    master *= gain(-15.4 - meter.integrated_loudness(master))
-    peaks = ndimage.maximum_filter1d(np.max(np.abs(master), axis=1), int(0.024 * sr))
-    control = np.minimum(1.0, gain(-1.95) / np.maximum(peaks, 1e-9))
-    control = signal.fftconvolve(1 - control, np.hanning(949) / 474, mode="same")
-    master *= 1 - control[:, None]
-    master *= min(1.0, float(gain(-1.7 - true_peak(master))))
-    need(np.isfinite(master).all(), "Non-finite mix")
+    master = master_bus(stems, sr)
     directory = ep.path("audio")
     directory.mkdir(exist_ok=True, parents=True)
     report = {}
+    hashes = {}
     for k, x in dict(stems, master=master).items():
-        report[k] = {"LUFS": round(meter.integrated_loudness(x), 2), "dBTP_4x": round(true_peak(x), 2)}
-        sf.write(directory / (k + ".wav"), x, sr, subtype="PCM_24" if k == "master" else "FLOAT")
+        report[k] = {
+            "LUFS": round(float(meter.integrated_loudness(x)), 2),
+            "dBTP_4x": round(true_peak(x), 2),
+        }
+        path = directory / (k + ".wav")
+        tmp = path.with_suffix(".part.wav")
+        sf.write(tmp, x, sr, subtype="PCM_24" if k == "master" else "FLOAT")
+        tmp.replace(path)
+        hashes[path.name] = digest(path)
+    need(before == mix_inputs(ep), "Mix inputs changed during the run. Run mix again")
+    write(directory / "master.json", {"inputs": before, "hashes": hashes})
     write(directory / "mix.json", report)
     print(report)
     return directory / "master.wav"

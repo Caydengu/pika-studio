@@ -1,0 +1,946 @@
+"""Patricia Lake, during construction. Interpretive detail, not a site survey.
+
+The open timber casing, blocks of lake ice, and sheet-metal ducts follow
+Langley (1986), pp. 123–125, and the historical photographs linked in
+assets/coldroom/CREDITS.md. The upturned elbow echoes the wreck shot.
+All geometry, textures, lighting and motion are generated here.
+"""
+
+from math import pi, sin, cos, exp, sqrt
+from random import Random
+import bpy
+from mathutils import Vector as V, Euler, noise
+import numpy as np
+
+TAU = 2 * pi
+
+
+def add(name, data):
+    ob = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+def geom(name, points, faces, mats, smooth=False, bevel=0, ids=None):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(points, [], faces)
+    for m in mats if isinstance(mats, list) else [mats]:
+        me.materials.append(m)
+    if ids is not None:
+        me.polygons.foreach_set("material_index", ids)
+    if smooth:
+        me.polygons.foreach_set("use_smooth", [True] * len(faces))
+    me.update()
+    ob = add(name, me)
+    if bevel:
+        mod = ob.modifiers.new("Worn corners", "BEVEL")
+        mod.width = bevel
+        mod.segments = 3
+        mod.harden_normals = True
+    return ob
+
+
+def box(name, c, size, mat, rot=(0.0, 0.0, 0.0), bevel=0.002):
+    a, b, h = [d * 0.5 for d in size]
+    verts = [(x, y, z) for z in [-h, h] for x, y in [(-a, -b), (a, -b), (a, b), (-a, b)]]
+    faces = [(3, 2, 1, 0), (4, 5, 6, 7)] + [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)]
+    ob = geom(name, verts, faces, mat, bevel=bevel)
+    ob.location = c
+    ob.rotation_euler = rot
+    return ob
+
+
+class Surface:
+    def __init__(self, name, col=(0.3, 0.3, 0.3), rough=0.55, metal=0):
+        self.m = bpy.data.materials.new(name)
+        self.m.use_nodes = True
+        self.t = self.m.node_tree
+        self.t.nodes.clear()
+        self.out = self.node("OutputMaterial")
+        self.bs = self.node("BsdfPrincipled")
+        self.feed(self.bs, "Base Color", col)
+        self.feed(self.bs, "Roughness", rough)
+        self.feed(self.bs, "Metallic", metal)
+        self.feed(self.out, "Surface", self.bs.outputs[0])
+        self.geo = self.node("NewGeometry")
+        self.p = self.geo.outputs["Position"]
+        self.q = self.node("TexCoord").outputs["Object"]
+
+    def node(self, typ):
+        return self.t.nodes.new("ShaderNode" + typ)
+
+    def feed(self, n, k, v):
+        s = n.inputs[k]
+        if hasattr(v, "node"):
+            self.t.links.new(v, s)
+        else:
+            if s.type == "RGBA" and len(v) == 3:
+                v = (*v, 1)
+            s.default_value = v
+
+    def op(self, key, x, y):
+        n = self.node("Math")
+        n.operation = key
+        self.feed(n, 0, x)
+        self.feed(n, 1, y)
+        return n.outputs[0]
+
+    def vec(self, key, x, y):
+        n = self.node("VectorMath")
+        n.operation = key
+        self.feed(n, 0, x)
+        self.feed(n, 1, y)
+        return n.outputs[0]
+
+    def xyz(self, p):
+        n = self.node("SeparateXYZ")
+        self.feed(n, 0, p)
+        return n.outputs
+
+    def scale(self, p, x, y, z):
+        return self.vec("MULTIPLY", p, (x, y, z))
+
+    def noise(self, p, s, d=4, r=0.61, w=0.19):
+        n = self.node("TexNoise")
+        for k, v in [("Vector", p), ("Scale", s), ("Detail", d), ("Roughness", r), ("Distortion", w)]:
+            self.feed(n, k, v)
+        return n.outputs[0]
+
+    def ramp(self, x, a, b, u=0, v=1):
+        n = self.node("MapRange")
+        for i, k in enumerate([x, a, b, u, v]):
+            self.feed(n, i, k)
+        return n.outputs[0]
+
+    def mix(self, a, b, t, kind="MIX"):
+        n = self.node("MixRGB")
+        n.blend_type = kind
+        for i, k in enumerate((t, a, b)):
+            self.feed(n, i, k)
+        return n.outputs[0]
+
+    def bump(self, x, d, s):
+        n = self.node("Bump")
+        self.feed(n, "Distance", d)
+        self.feed(n, "Strength", s)
+        self.feed(n, "Height", x)
+        self.feed(self.bs, "Normal", n.outputs[0])
+        return n
+
+    def finish(self):
+        levels = {}
+
+        def walk(n, level):
+            if levels.get(n, -1) >= level:
+                return
+            levels[n] = level
+            for s in n.inputs:
+                for link in s.links:
+                    walk(link.from_node, level + 1)
+
+        walk(self.out, 0)
+        rows = {}
+        for n, d in levels.items():
+            n.location = (-d * 302, rows.get(d, 0))
+            rows[d] = n.location.y - (680 if n.type.startswith(("TEX", "BSDF")) else 410)
+        for n in list(self.t.nodes):
+            if n not in levels:
+                self.t.nodes.remove(n)
+        return self.m
+
+
+def timber(axis, shade):
+    g = Surface("Unfinished fir")
+    p = g.q
+    grain = [104, 104, 104]
+    grain[axis] = 2.7
+    drift = g.noise(p, 7.5, 2, 0.53, 0.11)
+    bend = g.vec("ADD", p, g.scale(drift, 0.018, 0.027, 0.022))
+    fine = g.noise(g.vec("MULTIPLY", bend, grain), 1, 3, 0.56, 0.17)
+    bands = g.noise(g.vec("MULTIPLY", bend, grain), 0.18, 3, 0.6, 0.18)
+    dry = g.mix((0.052, 0.023, 0.009), (0.574, 0.367, 0.195), g.ramp(fine, 0.27, 0.76))
+    tone = g.mix(dry, (0.082, 0.038, 0.015), g.ramp(bands, 0.41, 0.73, 0, 0.63))
+    knots = g.noise(p, 4.7, 2, 0.57, 0.307)
+    gouge = g.ramp(knots, 0.604, 0.791, 0, 0.827)
+    graincol = g.mix(tone, (0.056, 0.026, 0.01), gouge)
+    damp = g.noise(g.p, 3.48, 5, 0.63, 0.541)
+    age = g.mix(graincol, (0.035, 0.021, 0.011), g.ramp(damp, 0.471, 0.72, 0, 0.716))
+    g.feed(g.bs, "Base Color", g.mix(age, shade, 1, "MULTIPLY"))
+    g.feed(g.bs, "Roughness", g.ramp(damp, 0.331, 0.694, 0.823, 0.396))
+    g.bump(g.op("ADD", fine, gouge), 0.0069, 0.728)
+    return g.finish()
+
+
+def site():
+    r = Random(840)
+    boards = [[timber(a, (k, k, k)) for k in (0.144, 0.219, 0.274, 0.331)] for a in (0, 2)]
+    tar = Surface("Dark insulating board", (0.021, 0.019, 0.015), 0.79).finish()
+    for i in range(11):
+        z = -0.38 + i * 0.172
+        box("Timber casing", (0, 1.91 + r.uniform(-0.005, 0.005), z), (5, 0.058, 0.169), r.choice(boards[0]))
+    box("Insulation", (0, 1.852, 0.09), (5, 0.037, 0.86), tar)
+    for x in (-2.1, -1.67, -1.215, -0.671, -0.302, 0.206, 0.697, 1.164, 1.706, 2.153):
+        box("Vertical member", (x, 1.753, 0.65), (0.088, 0.14, r.uniform(2.61, 2.79)), r.choice(boards[1]))
+    for z in (1.214, 1.692):
+        box("Ledger", (0, 1.655, z), (5.1, 0.076, 0.161), r.choice(boards[0]))
+    for x, angle in [(-0.857, -0.72), (1.306, 0.793)]:
+        box("Temporary stay", (x, 1.561, 1.02), (0.115, 0.079, 1.983), r.choice(boards[1]), (0, angle, 0))
+    for x in (-1.72, 1.72):
+        for i in range(9):
+            box(
+                "Construction boards",
+                (x, 0, i * 0.162 - 0.134),
+                (0.078, 4.065, 0.159),
+                r.choice(boards[0]),
+                (0, 0, 0),
+            )
+        for y in (-1.4, -0.7, 0, 0.7, 1.4):
+            box("Stud", (x * 0.932, y, 0.78), (0.115, 0.094, 2.36), r.choice(boards[1]))
+    box("Lower layer", (0, 0, -0.473), (4.5, 4.8, 0.132), tar)
+    box("Crossing timber", (0.061, -0.979, 0.129), (3.14, 0.244, 0.108), boards[0][0], (0.078, 0.013, -0.339))
+    box("Crossing timber", (0.061, -1.254, 0.116), (3.14, 0.25, 0.079), boards[0][0], (0.043, 0.028, -0.325))
+    # Shadow of the framing across the ice.
+    for i in [0, 1]:
+        o = box(
+            "Overhead brace",
+            (-0.045, -0.893 + i * 0.066, 1.244 + i * 0.188),
+            (4.7, 0.816, 0.067),
+            boards[0][0],
+            (0.01, 0.03, -0.54),
+        )
+        o.visible_camera = False
+    # Cut ends and temporary ledgers echo the sparse historical timber box.
+    b = boards[1][0]
+    for x in (-0.646, 0.855):
+        box(
+            "Timber upright",
+            (x, -1.209, 0.136),
+            (0.072, 0.094, 0.414),
+            b,
+            (0.063, -0.113 if x > 0 else 0.126, 0.091),
+        )
+    area(
+        "Skylight on the siding",
+        (-1.23, 1.082, 1.841),
+        (-0.651, 1.706, 1.112),
+        (0.773, 0.858, 1),
+        14,
+        0.592,
+        0.991,
+    )
+    # Wood chips, worn nail heads and splinters break up the edge of the temporary walkway.
+    r = Random(613)
+    nail = Surface("Nail heads", (0.052, 0.051, 0.052), 0.336, 0.713).finish()
+    for x in [-0.187, 0.247, 0.321]:
+        for t in [-0.075, 0.062]:
+            y = -0.979 - 0.35 * (x - 0.061) + t
+            z = 0.185 - 0.013 * (x - 0.061) + 0.076 * t
+            box(
+                "Dark fastener",
+                (x, y, z),
+                (0.014, 0.014, 0.004),
+                nail,
+                (0.066, 0.012, r.random() * 3.6),
+                0.002,
+            )
+    bundle = Scatter(1318)
+    for x in [-0.228, 0.139, 0.241]:
+        for j in range(32):
+            xx = x + r.gauss(0, 0.084)
+            y = -0.979 - 0.352 * (xx - 0.061) + r.uniform(0.041, 0.109)
+            z = 0.183 - 0.013 * (xx - 0.061) + 0.078 * (y + 0.979 + 0.352 * (xx - 0.061))
+            length = r.uniform(0.0031, 0.04)
+            bundle.flake(
+                V((xx, y, z)),
+                (length, 0.0022, 0.0015),
+                r.choice([0, 1, 2]),
+                4,
+                Euler((0.054, 0.022, -0.34 + r.gauss(0, 0.221))).to_matrix(),
+            )
+    bundle.finish("Loose splinters", boards[0])
+    # Darkened heads at the shadowed joins in the old staging.
+    for x in (-1.215, -0.671, -0.302, 0.206, 0.697):
+        for z in (1.162, 1.254, 1.661):
+            box(
+                "Wrought iron brad",
+                (x + r.uniform(-0.016, 0.016), 1.616, z),
+                (0.024, 0.012, 0.027),
+                nail,
+                (0.11, 0.05, 0.267),
+                0.0044,
+            )
+    box(
+        "Shadow under the catwalk",
+        (0.061, -1.415, 0.041),
+        (3.14, 0.438, 0.074),
+        boards[0][0],
+        (0.043, 0.028, -0.325),
+    )
+    return boards
+
+
+def sky(sc):
+    w = bpy.data.worlds.new("Late winter")
+    sc.world = w
+    w.use_nodes = True
+    n = w.node_tree.nodes["Background"]
+    n.inputs[0].default_value = (0.486, 0.671, 1, 1)
+    n.inputs[1].default_value = 0.084
+
+
+def area(name, p, target, col, power, size, height):
+    d = bpy.data.lights.new(name, "AREA")
+    d.color = col
+    d.energy = power
+    d.shape = "RECTANGLE"
+    d.size = size
+    d.size_y = height
+    o = add(name, d)
+    o.location = p
+    o.rotation_euler = (V(target) - V(p)).to_track_quat("-Z", "Y").to_euler()
+    d.spread = 1.231
+    return o
+
+
+def lighting(sc):
+    sky(sc)
+    area("Light over the wall", (-1.48, 0.714, 1.595), (-0.11, 0, 0.33), (0.609, 0.83, 1), 42, 0.516, 0.913)
+    area("Copper reflection", (1.30, -0.07, 1.64), (0.02, 0.018, 0.53), (1, 0.604, 0.288), 34, 0.097, 1.08)
+    # Soften the reflected light below the lens with a dark overhead edge.
+    # Visible in reflections only, like the flags a photographer would place.
+    dark = Surface("Shade", (0.003, 0.004, 0.005), 0.91).finish()
+    for x in (-1, 1):
+        ob = box(
+            "Framing shadow",
+            (x * 1.094, -0.727, 1.29),
+            (0.763, 1.613, 0.071),
+            dark,
+            (0.128, 0.029, x * -0.427),
+        )
+        ob.visible_camera = False
+    # A narrow fragment of pale sky reflected by the dented edge.
+    area(
+        "Broken reflection",
+        (0.641, -0.962, 1.067),
+        (0.087, 0.041, 0.512),
+        (1, 0.713, 0.478),
+        3.69,
+        0.037,
+        0.638,
+    )
+    area("Diffuse bounce", (-0.286, -1.62, 1.61), (0, 0, 0.43), (0.62, 0.755, 1), 4, 2.75, 1.45)
+
+
+def duct_material():
+    g = Surface("Weathered galvanized sheet")
+    p = g.p
+    zinc = g.node("TexVoronoi")
+    g.feed(zinc, "Vector", p)
+    g.feed(zinc, "Scale", 129)
+    flake = g.xyz(zinc.outputs["Color"])[0]
+    cloud = g.noise(p, 12, 6, 0.69, 0.42)
+    stain = g.noise(g.scale(p, 2.3, 2.3, 0.31), 18.5, 5, 0.586, 0.339)
+    grain = g.noise(p, 683, 3, 0.598, 0.21)
+    shine = g.mix((0.175, 0.194, 0.198), (0.525, 0.531, 0.497), g.ramp(cloud, 0.27, 0.72))
+    sheen = g.mix(shine, g.ramp(flake, 0, 1, 0.791, 1.156), 1, "MULTIPLY")
+    coat = g.mix(sheen, (0.107, 0.089, 0.068), g.ramp(stain, 0.50, 0.732, 0, 0.796))
+    crystals = g.noise(p, 97, 5, 0.62, 0.31)
+    dust = g.op(
+        "ADD",
+        g.op("ADD", g.op("MULTIPLY", cloud, 0.61), g.op("MULTIPLY", crystals, 0.545)),
+        g.op("MULTIPLY", grain, 0.41),
+    )
+    up = g.xyz(g.geo.outputs["Normal"])[2]
+    threshold = g.op("ADD", dust, g.ramp(up, -0.45, 0.948, 0, 0.113))
+    frost = g.ramp(threshold, 0.97, 1.082)
+    # Variations in the brushed pitch follow individual metal joins. The gold
+    # in the edges is mostly light reflected off the timber, with oxidation
+    # confined to intermittent specks at the worn edges of the coating.
+    inside = g.geo.outputs["Backfacing"]
+    wear = g.node("Attribute")
+    wear.attribute_name = "rim"
+    joint = g.node("Attribute")
+    joint.attribute_name = "pitch"
+    drip = g.noise(g.scale(p, 1, 1, 0.136), 104, 3, 0.669, 0.379)
+    rubbed = g.op("ADD", wear.outputs["Fac"], g.ramp(crystals, 0.25, 0.714, -0.39, 0.41))
+    oxide = g.op("ADD", rubbed, g.ramp(drip, 0.377, 0.674, -0.338, 0.477))
+    oxide = g.ramp(oxide, 0.847, 1.286, 0, 0.897)
+    coat = g.mix(coat, (0.156, 0.062, 0.016), oxide)
+    film = g.op("ADD", joint.outputs["Fac"], g.ramp(crystals, 0.295, 0.747, -0.263, 0.223))
+    film = g.op("ADD", film, g.ramp(drip, 0.39, 0.747, -0.067, 0.224))
+    tar = g.ramp(film, 0.464, 0.628)
+    pitch = g.mix((0.009, 0.005, 0.004), (0.049, 0.03, 0.017), g.ramp(grain, 0.27, 0.69))
+    coated = g.mix(coat, pitch, tar)
+    coated = g.mix(coated, (0.039, 0.037, 0.034), g.op("MULTIPLY", inside, 0.666))
+    z = g.xyz(p)[2]
+    wet_foot = g.ramp(g.op("ADD", z, g.ramp(stain, 0.327, 0.711, -0.033, 0.01)), 0.093, 0.157, 0.293, 1.0)
+    coated = g.mix(coated, wet_foot, 1, "MULTIPLY")
+    col = g.mix(coated, (0.788, 0.838, 0.862), frost)
+    g.feed(g.bs, "Base Color", col)
+    metal = g.op("MAXIMUM", frost, g.op("MAXIMUM", g.op("MULTIPLY", oxide, 0.633), tar))
+    g.feed(g.bs, "Metallic", g.ramp(metal, 0, 1, 0.917, 0.017))
+    rough = g.op("ADD", g.ramp(stain, 0.285, 0.761, 0.229, 0.438), g.op("MULTIPLY", frost, 0.263))
+    g.feed(g.bs, "Roughness", g.op("ADD", rough, g.op("MULTIPLY", oxide, 0.118)))
+    scrape = g.noise(g.scale(p, 2.6, 0.071, 1.4), 392, 2, 0.5, 0.036)
+    bump = g.op("ADD", g.op("MULTIPLY", flake, 0.127), g.op("ADD", g.op("MULTIPLY", grain, 0.38), frost))
+    bump = g.op("ADD", bump, g.op("MULTIPLY", tar, 0.693))
+    bump = g.op("ADD", bump, g.op("MULTIPLY", g.ramp(scrape, 0.676, 0.862), 0.224))
+    g.bump(bump, 0.00163, 0.588)
+    return g.finish()
+
+
+def elbow_point(t):
+    # An independent scenic arc with a leaning stem and outward sweep. The broken
+    # remains inspired the silhouette, though the exact bend is speculative.
+    low = V((-0.152, 0.008, -0.21))
+    up = V((0.171, -0.023, 1)).normalized()
+    end = V((0.883, -0.895, 0.368)).normalized()
+    base = low + up * 0.66
+    if t <= 0:
+        return base + up * t, up
+    if t >= 1:
+        return base + up * 0.138 + end * (0.138 + (t - 1) * 0.28), end
+    return base + up * (0.138 * (2 * t - t * t)) + end * (0.138 * t * t), (
+        up * (1 - t) + end * t
+    ).normalized()
+
+
+def pipe():
+    metal = duct_material()
+    axis = V((0.171, -0.023, 1)).cross(V((0.883, -0.895, 0.368))).normalized()
+    r = 0.111
+    pts = []
+    faces = []
+    paint = []
+    rim = []
+    rings = np.r_[
+        np.linspace(-0.63, 0, 258, endpoint=False),
+        np.linspace(0, 1, 92, endpoint=False),
+        np.linspace(1, 2, 166),
+    ]
+    m = 178
+    points = []
+    for j, t in enumerate(rings):
+        c, d = elbow_point(t)
+        b = d.cross(axis)
+        for i in range(m):
+            a = i * TAU / m
+            n = axis * cos(a) + b * sin(a)
+            offset = 3.422 if t < 0.108 else (4.11 if t < 0.934 else 3.596)
+            seam = exp(-(((a - offset + 0.024 * sin(t * 6)) / 0.036) ** 2))
+            collar = t + 0.007 * sin(2 * a + 0.6)
+            dz = t - 0.011 * sin(a) - 0.003 * sin(5 * a)
+            h = r + 0.00127 * sin(a * 3 + t * 0.68) + 0.00257 * seam
+            h += 0.00051 * sin(a * 14 + 9 * t) * exp(-(((t - 0.861) / 0.415) ** 2))
+            h -= 0.00696 * exp(-(((t - 1.454) / 0.134) ** 2) - ((a - 3.88) / 0.224) ** 2)
+            h += 0.00321 * exp(-(((collar - 0.524) / 0.029) ** 2))
+            h += 0.00176 * exp(-(((collar - 0.611) / 0.019) ** 2))
+            h += 0.0032 * exp(-(((t + 0.257) / 0.006) ** 2)) + 0.0054 * exp(-(((t + 0.228) / 0.009) ** 2))
+            h += 0.0047 * exp(-(((collar - 0.104) / 0.025) ** 2)) + 0.00361 * exp(
+                -(((collar - 0.924) / 0.024) ** 2)
+            )
+            h += 0.0048 * exp(-(((dz - 1.685) / 0.03) ** 2)) + 0.007 * exp(-(((dz - 1.803) / 0.034) ** 2))
+            h += 0.0016 * exp(-(((dz - 1.92) / 0.015) ** 2)) + 0.0031 * exp(-(((t - 1.976) / 0.021) ** 2))
+            # High, scraped folds. A few ragged runs of the dark coating.
+            run = (
+                0.036 * exp(-(((a - 3.86) / 0.028) ** 2))
+                + 0.017 * exp(-(((a - 4.36) / 0.052) ** 2))
+                + 0.009 * exp(-(((a - 3.12) / 0.054) ** 2))
+            )
+            dt = t + 0.241 + 0.00229 * sin(a * 11) + 0.0041 * sin(a * 4)
+            lower = max(0.0, 1.24 - abs(dt + 0.5 * run) / (0.026 + run * 0.54))
+            upper = max(0.0, 1.21 - abs(dz - 1.745 + 0.022 * sin(a * 8)) / 0.078)
+            junction = max(0.0, 0.859 - abs(collar - 0.063 + 0.019 * sin(a * 3)) / 0.054)
+            bead = max(upper, lower, junction)
+            paint.append(bead)
+            rim.append(
+                max(
+                    bead,
+                    exp(-(((t - 1.987) / 0.034) ** 2)),
+                    0.799 * seam,
+                    0.738 * exp(-(((collar - 0.58) / 0.037) ** 2)),
+                )
+            )
+            h += 0.00242 * bead + 0.00134 * sin(19 * a + t * 27) * bead
+            q = c + n * h
+            q += n * (0.00228 * noise.noise(q * 12) + 0.00041 * noise.noise(q * 102))
+            if t > 1.92:
+                q += d * (0.0029 * sin(a * 3) + 0.0013 * sin(8 * a)) * ((t - 1.92) / 0.08)
+            pts.append(q)
+            if j:
+                k = (j - 1) * m + i
+                adjacent = (j - 1) * m + (i + 1) % m
+                faces.append((k, adjacent, adjacent + m, k + m))
+            if j % 3 == 0 and t > -0.431:
+                points.append((q, n))
+    ob = geom("Sheet metal • upturned mouth", pts, faces, metal, True)
+    for name, data in (("pitch", paint), ("rim", rim)):
+        attr = ob.data.attributes.new(name, "FLOAT", "POINT")
+        attr.data.foreach_set("value", data)
+    mod = ob.modifiers.new("Sheet", "SOLIDIFY")
+    mod.thickness = 0.00254
+    mod = ob.modifiers.new("Rolled edge", "BEVEL")
+    mod.width = 0.00086
+    mod.segments = 2
+    return points
+
+
+def ice_material():
+    g = Surface("Cut lake ice", (0.396, 0.759, 0.873), 0.163)
+    p = g.p
+    op = g.op
+    cloud = g.noise(p, 5.4, 6, 0.64, 0.246)
+    chips = g.noise(p, 112, 4, 0.614, 0.36)
+    snow = g.noise(g.scale(p, 0.424, 0.463, 6.18), 13, 4, 0.541, 0.131)
+    scratch = g.noise(g.scale(p, 3.64, 3.64, 0.118), 18, 3, 0.62, 0.158)
+    edge = g.node("Attribute")
+    edge.attribute_name = "chipped"
+    cracks = g.node("TexVoronoi")
+    cracks.feature = "DISTANCE_TO_EDGE"
+    vec = g.vec("ADD", p, g.scale(g.noise(p, 15, 3), 0.019, 0.024, 0.011))
+    g.feed(cracks, "Vector", vec)
+    g.feed(cracks, "Scale", 5.5)
+    vein = op(
+        "MULTIPLY", g.ramp(cracks.outputs["Distance"], 0.007, 0.002), g.ramp(cloud, 0.48, 0.652, 0, 0.372)
+    )
+    scuff = op("MULTIPLY", g.ramp(scratch, 0.56, 0.726, 0, 0.43), g.ramp(snow, 0.35, 0.563))
+    haze = op("MULTIPLY", g.ramp(snow, 0.50, 0.75, 0, 0.56), g.ramp(cloud, 0.32, 0.672))
+    z = g.xyz(g.node("TexCoord").outputs["Generated"])[2]
+    band = op("ADD", z, g.ramp(chips, 0.31, 0.691, -0.032, 0.034))
+    dirty = g.ramp(band, 0.911, 0.987, 0, 0.698)
+    layer = g.ramp(snow, 0.476, 0.722, 0, 0.55)
+    cap = op("MULTIPLY", dirty, op("ADD", 0.42, layer))
+    edgefrost = op("MULTIPLY", edge.outputs["Fac"], g.ramp(chips, 0.338, 0.675, 0.067, 0.825))
+    frost = op("ADD", op("ADD", op("ADD", edgefrost, cap), vein), op("ADD", scuff, haze))
+    tint = g.mix((0.124, 0.252, 0.293), (0.666, 0.749, 0.761), g.ramp(cloud, 0.29, 0.711))
+    g.feed(g.bs, "Base Color", g.mix(tint, (0.631, 0.791, 0.821), frost))
+    g.feed(g.bs, "Transmission Weight", g.ramp(frost, 0.02, 1, 0.884, 0.096))
+    g.feed(g.bs, "IOR", 1.309)
+    g.feed(g.bs, "Roughness", g.ramp(frost, 0, 0.969, 0.125, 0.526))
+    g.feed(g.bs, "Emission Color", (0.182, 0.489, 0.639))
+    g.feed(g.bs, "Emission Strength", g.ramp(cloud, 0.33, 0.671, 0.004, 0.074))
+    g.m.cycles.emission_sampling = "NONE"
+    g.bump(
+        op("ADD", op("MULTIPLY", frost, 0.511), op("ADD", op("MULTIPLY", scratch, 0.28), chips)),
+        0.0038,
+        0.458,
+    )
+    return g.finish()
+
+
+def block(loc, size, mat, r, detail):
+    # Saw-cut faces with independent bevels and fractured edge chips.
+    pts = []
+    faces = []
+    chips = []
+    lookup = {}
+    half = V(size) * 0.5
+    steps = [round(x * detail) + 2 for x in size]
+    seed = V((r.uniform(0, 12), r.uniform(0, 12), r.uniform(0, 12)))
+
+    def vertex(ijk):
+        key = tuple(ijk)
+        if key in lookup:
+            return lookup[key]
+        index = len(pts)
+        p = V([(2 * u / v - 1) * w for u, v, w in zip(ijk, steps, half)])
+        n = p + seed
+        coarse = noise.noise(n * 11.9)
+        fine = noise.noise(n * 82.2)
+        width = 0.016 + 0.034 * coarse + 0.022 * fine
+        width = max(0.006, min(0.065, width))
+        near = V([max(-a + width, min(a - width, b)) for a, b in zip(half, p)])
+        axis = (p - near).normalized()
+        edge = sorted([a - abs(b) for a, b in zip(half, p)])[1]
+        chip = max(0, 1 - edge / (width * 1.7))
+        radius = width + 0.0031 * noise.noise(n * 16) + 0.00058 * fine
+        radius += chip * (0.013 * noise.noise(n * 47) + 0.008 * fine - 0.0048)
+        pts.append(near + axis * radius)
+        chips.append(chip)
+        lookup[key] = index
+        return index
+
+    for k in range(3):
+        u = (k + 1) % 3
+        v = (k + 2) % 3
+        for side in (0, 1):
+
+            def ij(i, j):
+                p = [0, 0, 0]
+                p[k] = side * steps[k]
+                p[u] = i
+                p[v] = j
+                return vertex(p)
+
+            for i in range(steps[u]):
+                for j in range(steps[v]):
+                    a, b, c, d = ij(i, j), ij(i + 1, j), ij(i + 1, j + 1), ij(i, j + 1)
+                    faces.append((a, b, c, d) if side else (a, d, c, b))
+    ob = geom("Lake ice • cut face", pts, faces, mat, True)
+    attr = ob.data.attributes.new("chipped", "FLOAT", "POINT")
+    attr.data.foreach_set("value", chips)
+    ob.location = loc
+    ob.rotation_euler = (r.uniform(-0.009, 0.01), r.uniform(-0.012, 0.011), r.uniform(-0.023, 0.028))
+    return ob
+
+
+def masonry():
+    blocks = []
+    mat = ice_material()
+    r = Random(876)
+    for j in range(-2, 4):
+        for i in range(-2, 3):
+            x = 0.541 * i + 0.041 + (0.185 if j % 2 else 0)
+            if abs(x) > 1.37:
+                continue
+            blocks.append(
+                block((x, j * 0.482, -0.181 + r.uniform(-0.003, 0.006)), (0.537, 0.479, 0.37), mat, r, 19)
+            )
+    for x, y, z, dx, dy, h in [
+        (-0.545, -0.053, -0.008, 0.61, 0.593, 0.529),
+        (-1.154, -0.022, 0, 0.6, 0.57, 0.441),
+        (0.55, 0.043, -0.011, 0.603, 0.576, 0.427),
+        (1.221, 0.082, 0, 0.667, 0.45, 0.37),
+        (-0.711, 0.591, 0, 0.801, 0.633, 0.548),
+        (-0.014, 0.603, 0, 0.578, 0.632, 0.297),
+        (0.612, 0.637, 0, 0.654, 0.63, 0.622),
+        (-1.433, 0.591, 0, 0.626, 0.633, 0.54),
+        (-0.472, 1.238, 0, 0.731, 0.627, 0.421),
+        (0.234, 1.274, 0, 0.67, 0.676, 0.495),
+        (-0.913, 0.608, 0.542, 0.632, 0.612, 0.468),
+        (0.912, 1.196, 0, 0.634, 0.458, 0.712),
+    ]:
+        blocks.append(block((x, y, z + h * 0.5), (dx, dy, h), mat, r, 74 if y < 1 else 29))
+    return blocks
+
+
+class Scatter:
+    """Collect small independent surfaces in a single mesh."""
+
+    def __init__(self, seed):
+        self.r = Random(seed)
+        self.v = []
+        self.f = []
+        self.ids = []
+
+    def flake(self, c, s, kind=0, N=5, orientation=None, rough=0.36):
+        r = self.r
+        if orientation is None:
+            orientation = Euler((r.random() * 2.01, r.uniform(-1.25, 1.25), r.random() * TAU)).to_matrix()
+        offset = len(self.v)
+        for zz in (-1, 1):
+            for j in range(N):
+                a = TAU * j / N
+                x, y = cos(a), sin(a)
+                xx = x + r.uniform(-rough, rough)
+                yy = y + r.uniform(-rough, rough)
+                self.v.append(
+                    c + orientation @ V((s[0] * xx, s[1] * yy, s[2] * (zz + r.uniform(-rough, rough))))
+                )
+        self.f.append(tuple(offset + i for i in reversed(range(N))))
+        for i in range(N):
+            j = (i + 1) % N
+            self.f.append((offset + i, offset + j, offset + j + N, offset + i + N))
+        self.f.append(tuple(offset + N + i for i in range(N)))
+        self.ids.extend([kind] * (N + 2))
+
+    def shard(self, c, s, kind):
+        # Angular splinters have broad scuffed facets with short, broken edges.
+        r = self.r
+        n = r.choice([5, 6, 6, 7])
+        rot = Euler((r.uniform(-1.14, 1.14), r.uniform(-1.06, 1.06), r.uniform(0, TAU))).to_matrix()
+        k = len(self.v)
+        for a in [TAU * i / n + r.uniform(-0.23, 0.23) for i in range(n)]:
+            u = r.uniform(0.58, 1.18)
+            self.v.append(c + rot @ V((s * cos(a) * u, s * sin(a) * u * 0.766, s * r.uniform(-0.27, 0.28))))
+        for d in (-1, 1):
+            self.v.append(
+                c
+                + rot
+                @ V(
+                    (
+                        s * r.uniform(-0.366, 0.375),
+                        s * r.uniform(-0.378, 0.382),
+                        s * d * r.uniform(0.382, 0.834),
+                    )
+                )
+            )
+        for i in range(n):
+            j = (i + 1) % n
+            self.f.extend([(k + i, k + j, k + n + 1), (k + j, k + i, k + n)])
+            self.ids.extend((kind, kind))
+
+    def dew(self, c, norm, size, rise=1, N=7):
+        u = norm.cross(V((0, 0.1, 1))).normalized()
+        w = norm.cross(u)
+        base = len(self.v)
+        for j in range(4):
+            a = (j + 0.07) * pi / 6.16
+            for i in range(N):
+                b = TAU * i / N
+                self.v.append(c + size * (sin(a) * norm * 0.81 + cos(a) * (sin(b) * u + cos(b) * w * rise)))
+                if j:
+                    k = base + (j - 1) * N + i
+                    adjacent = base + (j - 1) * N + (i + 1) % N
+                    self.f.append((k, k + N, adjacent + N, adjacent))
+                    self.ids.append(0)
+        self.f.append(tuple(base + 3 * N + i for i in reversed(range(N))))
+        self.ids.append(0)
+
+    def finish(self, name, mats, smooth=False):
+        if self.v:
+            return geom(name, self.v, self.f, mats, smooth, ids=self.ids)
+
+
+def grains():
+    white = Surface("Snow • broken tips", (0.712, 0.761, 0.812), 0.583)
+    blue = Surface("Ice • loose chips", (0.673, 0.789, 0.847), 0.162)
+    blue.feed(blue.bs, "Transmission Weight", 0.527)
+    blue.feed(blue.bs, "IOR", 1.309)
+    blue.feed(blue.bs, "Coat Weight", 0.39)
+    thick = Surface("Crushed ice", (0.686, 0.766, 0.779), 0.427)
+    thick.feed(thick.bs, "Transmission Weight", 0.562)
+    return [white.finish(), blue.finish(), thick.finish()]
+
+
+def hoar(points, mats):
+    flakes = Scatter(138)
+    beads = Scatter(606)
+    r = Random(6192)
+    for p, n in points:
+        q = noise.noise(p * 14.13)
+        mask = q + 0.536 * noise.noise(p * 89) + 0.311 * n.z
+        if 0.081 < p.z < 0.723 and mask > (0.381 if p.z > 0.117 else 0.043):
+            for i in range(r.randint(3, 9)):
+                delta = V((r.gauss(0, 0.0025), r.gauss(0, 0.0024), r.gauss(0, 0.0023)))
+                pos = p + delta - n * n.dot(delta)
+                rad = r.uniform(0.00031, 0.00178)
+                flakes.shard(pos + n * (rad * 0.23), rad, r.choice((0, 0, 0, 1, 2)))
+        elif r.random() < 0.118 and n.y < -0.18 and -0.35 < mask < 0.319 and p.z > 0.129:
+            rad = 0.00058 + 0.00294 * r.random() ** 2.8
+            beads.dew(p - n * (rad * 0.215), n, rad, 1 + r.random() * 0.766)
+    flakes.finish("Hoar around the rims", mats)
+    wet = Surface("Condensation", (0.687, 0.796, 0.86), 0.079)
+    wet.feed(wet.bs, "Transmission Weight", 0.906)
+    wet.feed(wet.bs, "IOR", 1.333)
+    beads.finish("Dew on metal", wet.finish(), True)
+
+
+def pack(mats):
+    r = Random(225)
+    spill = Scatter(78)
+
+    # Granular pack between the adjacent ice faces.
+    def height(x, y):
+        d = sqrt((x + 0.104) ** 2 + y**2)
+        h = 0.015 + 0.077 * exp(-(((d - 0.113) / 0.066) ** 2)) + 0.039 * exp(-(((x - 0.266) / 0.039) ** 2))
+        h += 0.019 * noise.noise(V((x * 13, y * 13, 2.68))) + 0.0096 * noise.noise(V((x * 47, y * 49, 1.08)))
+        h += 0.013 * noise.noise(V((x * 58, y * 87, 1.415))) * exp(-(((d - 0.118) / 0.041) ** 2))
+        if y < -0.168:
+            shoreline = (
+                -0.302
+                + 0.023 * sin(36 * x)
+                + 0.013 * sin(86 * x)
+                + 0.029 * noise.noise(V((x * 29, y * 43, 2.135)))
+            )
+            a = max(0, min(1, (y - shoreline) / 0.111))
+            h = h * a - 0.018 * (1 - a)
+        if x > 0.183 and y < -0.197:
+            h -= 0.039 * min(1, (x - 0.183) / 0.069) * min(1, (-y - 0.197) / 0.045)
+        return max(-0.021, h)
+
+    g = Surface("Slush in the cut", (0.359, 0.595, 0.642), 0.228)
+    p = g.p
+    grain = g.noise(p, 149, 5, 0.721, 0.34)
+    clump = g.noise(p, 12.2, 5, 0.643, 0.31)
+    shade = g.op("ADD", clump, g.op("MULTIPLY", grain, 0.843))
+    # Fine wet contact with metal, stronger shadow where the ice is packed tight.
+    x, y, _ = g.xyz(p)
+    off = g.op("ADD", x, 0.104)
+    r2 = g.op("ADD", g.op("MULTIPLY", off, off), g.op("MULTIPLY", y, y))
+    contact = g.ramp(r2, 0.0123, 0.0201, 0.124, 1.0)
+    colour = g.mix((0.244, 0.435, 0.466), (0.697, 0.809, 0.837), g.ramp(shade, 0.677, 1.11))
+    g.feed(g.bs, "Base Color", g.mix(colour, contact, 1, "MULTIPLY"))
+    g.feed(g.bs, "Transmission Weight", g.ramp(shade, 0.69, 1.102, 0.548, 0.051))
+    g.feed(g.bs, "Emission Color", (0.274, 0.625, 0.736))
+    g.feed(g.bs, "Emission Strength", g.op("MULTIPLY", contact, 0.067))
+    g.m.cycles.emission_sampling = "NONE"
+    g.bump(grain, 0.006, 0.719)
+    pts = []
+    faces = []
+    for j, y in enumerate(np.linspace(-0.348, 0.316, 103)):
+        for i, x in enumerate(np.linspace(-0.26, 0.319, 87)):
+            pts.append((x, y, height(x, y)))
+            k = len(pts) - 1
+            if i and j:
+                faces.append((k - 88, k - 87, k, k - 1))
+    geom("Packed layer", pts, faces, g.finish(), True)
+    for i in range(9831):
+        x = r.uniform(-0.242, 0.289)
+        y = r.uniform(-0.291, 0.306)
+        d = sqrt((x + 0.104) ** 2 + y**2)
+        if d < 0.108:
+            continue
+        z = height(x, y)
+        rad = 0.00198 + 0.0073 * r.random() ** 2.7
+        if r.random() < 0.027:
+            rad *= 1.846
+        spot = noise.noise(V((x * 19, y * 23, 1.14)))
+        if spot + 0.29 * r.random() < 0.01:
+            continue
+        spill.shard(V((x, y, z - 0.168 * rad)), rad, r.choice((0, 1, 1, 1, 2, 2, 2)))
+    for k in range(2610):
+        a = r.uniform(2.8, 5.817)
+        rad = r.uniform(0.105, 0.132)
+        xx = -0.104 + rad * cos(a)
+        yy = rad * sin(a)
+        h = height(xx, yy)
+        if noise.noise(V((xx * 13, yy * 21, 1.318))) > 0.184:
+            continue
+        spill.shard(V((xx, yy, h - 0.00176)), r.uniform(0.0018, 0.0089), r.choice((1, 1, 1, 2)))
+    # Scatter the feathered leading edge onto the nearest two blocks.
+    for cx in (-0.044, 0.174):
+        for j in range(248):
+            x = r.gauss(cx, 0.056)
+            y = r.gauss(-0.291, 0.029)
+            if y > -0.246 or abs(x + 0.044) < 0.011:
+                continue
+            size = r.uniform(0.0024, 0.0077)
+            spill.shard(V((x, y, r.uniform(0.004, 0.006))), size, r.choice([0, 1, 2]))
+    spill.finish("Chopped pack at the foot", mats)
+
+
+def crystals(blocks, mats):
+    from mathutils.bvhtree import BVHTree
+
+    r = Random(6113)
+    crust = Scatter(448)
+    for ob in blocks:
+        c = V(ob.location)
+        dim = ob.dimensions * 0.5
+        if c.y > 1.6 or abs(c.x) > 1.15:
+            continue
+        rotation = ob.rotation_euler.to_matrix()
+        bv = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
+        for _ in range(104):
+            x = r.uniform(-dim.x + 0.013, dim.x - 0.013)
+            y = r.uniform(-dim.y + 0.013, dim.y - 0.013)
+            centre = c + rotation @ V((x, y, dim.z))
+            chance = noise.noise(centre * 9.28)
+            if (chance < 0.104 and r.random() < 0.88) or (c.y < -0.33 and r.random() < 0.89):
+                continue
+            for i in range(r.randint(9, 31)):
+                pos = V((x + r.gauss(0, 0.022), y + r.gauss(0, 0.015), dim.z + 0.077))
+                point, normal, _, _ = bv.ray_cast(pos, V((0, 0, -1)), 0.135)
+                if point is None or normal.z < 0.512:
+                    continue
+                p = c + rotation @ point
+                rad = 0.00071 + 0.0069 * r.random() ** 2
+                if r.random() < 0.047:
+                    rad *= 1.93
+                crust.shard(p, rad, r.choice([0, 0, 1, 1, 2]))
+    crust.finish("Snow left on the sawn blocks", mats)
+
+
+def buried():
+    # Interrupted ribbons and elongated bubble clouds caught below the surface.
+    mat = Surface("Bubbles trapped beneath the cuts", (0.684, 0.867, 0.904), 0.244)
+    mat.feed(mat.bs, "Emission Color", (0.396, 0.687, 0.738))
+    mat.feed(mat.bs, "Emission Strength", 0.296)
+    mat.m.cycles.emission_sampling = "NONE"
+    ob = Scatter(907)
+    r = Random(776)
+    for x, y, z, w, h in [
+        (-0.55, -0.322, 0.02, 0.56, 0.481),
+        (0.505, -0.192, 0.02, 0.536, 0.363),
+        (0.019, 0.306, 0.04, 0.495, 0.341),
+        (0.608, 0.347, 0.074, 0.537, 0.444),
+    ]:
+        for _ in range(42):
+            cx = x + r.uniform(-w * 0.48, w * 0.48)
+            top = z + r.uniform(0.038, h)
+            depth = r.uniform(0.015, 0.087)
+            length = r.uniform(0.024, 0.193)
+            for _ in range(35):
+                t = r.uniform(0, length)
+                p = V((cx + r.gauss(0, 0.006) + 0.126 * t, y + r.gauss(0, 0.005) + depth, top - t))
+                if p.z < 0.024:
+                    continue
+                size = 0.00064 + 0.00145 * r.random() ** 1.5
+                ob.flake(p, (size * 0.69, size * 0.674, size * 1.44), 0, 4)
+    ob.finish("Veins of air", mat.finish(), True)
+
+
+def motes(sc):
+    # Faint airborne ice dust crossing the shaft of light. Each stratum
+    # travels with the breeze while settling at a different rate.
+    r = Random(612)
+    shade = Surface("Flecks in the skylight", (0.645, 0.747, 0.76), 0.419)
+    shade.feed(shade.bs, "Emission Color", (0.675, 0.802, 0.916))
+    shade.feed(shade.bs, "Emission Strength", 0.38)
+    shade.m.cycles.emission_sampling = "NONE"
+    mat = shade.finish()
+    seconds = (sc.frame_end - 1) * sc.render.fps_base / sc.render.fps
+    for k in range(6):
+        sca = Scatter(51 + k)
+        for i in range(34):
+            center = V((r.uniform(-0.922, 0.948), r.uniform(-0.276, 1.32), r.uniform(0.428, 1.867)))
+            scale = 0.00024 + 0.00096 * r.random() ** 2.5
+            sca.flake(center, (scale, scale * 0.62, scale * 0.921), 0, 3)
+        ob = sca.finish("Airborne ice dust", mat)
+        speed = r.uniform(0.024, 0.09)
+        phase = TAU * r.random()
+        for f in np.linspace(1, sc.frame_end, 9):
+            t = (f - 1) * seconds / max(1, sc.frame_end - 1)
+            ob.location = (
+                0.048 * t + 0.022 * sin(phase + 2.06 * t),
+                0.011 * t,
+                -speed * t + 0.015 * sin(phase + t),
+            )
+            ob.keyframe_insert("location", frame=f)
+        for fc in ob.animation_data.action.fcurves:
+            for key in fc.keyframe_points:
+                key.interpolation = "LINEAR"
+
+
+def camera(sc):
+    data = bpy.data.cameras.new("Cut ice • close lens")
+    data.sensor_fit = "VERTICAL"
+    data.sensor_height = 36
+    data.lens = 47
+    data.dof.use_dof = True
+    data.dof.aperture_fstop = 2.22
+    data.dof.aperture_blades = 9
+    cam = add("Float past the timber", data)
+    sc.camera = cam
+    for s in np.linspace(0, 1, 17):
+        p = V((0.503 - 0.598 * s, -2.579 + 0.234 * s, 1.311 - 0.29 * s))
+        q = V((0.049 + 0.037 * s, 0.01, 0.224 - 0.024 * s))
+        f = 1 + (sc.frame_end - 1) * s
+        cam.location = p
+        cam.rotation_euler = (q - p).to_track_quat("-Z", "Y").to_euler()
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+        data.dof.focus_distance = (p - V((0.004, -0.153, 0.535))).length
+        data.dof.keyframe_insert("focus_distance", frame=f)
+    for ob in [cam, data]:
+        for fc in ob.animation_data.action.fcurves:
+            for k in fc.keyframe_points:
+                k.interpolation = "LINEAR"
+
+
+def build(shot):
+    if shot != "pipes":
+        raise ValueError(shot)
+    sc = bpy.context.scene
+    lighting(sc)
+    site()
+    mats = grains()
+    hoar(pipe(), mats)
+    blocks = masonry()
+    bpy.context.view_layer.update()
+    crystals(blocks, mats)
+    pack(mats)
+    buried()
+    motes(sc)
+    camera(sc)

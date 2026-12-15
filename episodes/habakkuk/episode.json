@@ -5,7 +5,7 @@
     1080,
     1920
   ],
-  "frames": 1080,
+  "frames": 1296,
   "audio_rate": 48000,
   "shots": [
     {
@@ -13,7 +13,7 @@
       "module": "ocean",
       "start": 0,
       "end": 54,
-      "purpose": "Let a familiar aircraft establish scale before we see its runway.",
+      "purpose": "Cross the water toward a runway spanning a manufactured ice island.",
       "kind": "proposal",
       "inputs": [
         "scenes/scenic.py",
@@ -23,18 +23,20 @@
         "scenes/apron.py",
         "scenes/crew.py",
         "scenes/portage.py",
-        "scenes/spindrift.py",
         "scenes/swell",
-        "assets/ocean"
+        "assets/ocean",
+        "scenes/camera.py",
+        "scenes/ramp.py",
+        "scenes/veil.py"
       ],
-      "samples": 64
+      "samples": 108
     },
     {
       "id": "island",
       "module": "ocean",
       "start": 54,
-      "end": 144,
-      "purpose": "See the impossible flight deck against the moving sea.",
+      "end": 121,
+      "purpose": "Leave the walking figures and moving propellers and see the sea hit the ice.",
       "kind": "proposal",
       "inputs": [
         "scenes/scenic.py",
@@ -44,18 +46,23 @@
         "scenes/apron.py",
         "scenes/crew.py",
         "scenes/portage.py",
-        "scenes/spindrift.py",
         "scenes/swell",
-        "assets/ocean"
+        "assets/ocean",
+        "scenes/camera.py",
+        "scenes/ramp.py",
+        "scenes/breakers.py"
       ],
-      "samples": 72
+      "samples": 132,
+      "sync": [
+        "crest"
+      ]
     },
     {
       "id": "convoy",
       "module": "ocean",
-      "start": 144,
-      "end": 222,
-      "purpose": "Track a merchant ship as it crosses the North Atlantic.",
+      "start": 121,
+      "end": 196,
+      "purpose": "Stay close to a low ship crossing the open North Atlantic.",
       "kind": "illustration",
       "inputs": [
         "scenes/scenic.py",
@@ -66,52 +73,55 @@
         "scenes/swell",
         "assets/ocean"
       ],
-      "samples": 64
+      "samples": 108
     },
     {
       "id": "gap",
-      "module": "ocean",
-      "start": 222,
-      "end": 288,
-      "purpose": "Start counting ships, then lose them in the empty water.",
+      "module": "chart_coda",
+      "start": 196,
+      "end": 394,
+      "purpose": "Two model planes turn away. The ship keeps moving until someone supplies a runway.",
       "kind": "illustration",
       "inputs": [
-        "scenes/scenic.py",
-        "scenes/water.py",
-        "scenes/passage.py",
-        "scenes/steamer.py",
-        "scenes/wash.py",
-        "scenes/swell",
-        "assets/ocean"
+        "scenes/chart.py",
+        "scenes/chart_art"
       ],
-      "samples": 48
+      "samples": 96,
+      "sync": [
+        "turn",
+        "sailing",
+        "touch"
+      ]
     },
     {
       "id": "ice",
       "module": "fibres",
-      "start": 288,
-      "end": 360,
-      "purpose": "A wandering glint picks out a fracture.",
+      "start": 394,
+      "end": 464,
+      "purpose": "The flaw races through a sample of plain ice.",
       "kind": "illustration",
       "inputs": [],
-      "samples": 88
+      "samples": 132,
+      "sync": [
+        "ice_break"
+      ]
     },
     {
       "id": "pulp",
       "module": "fibres",
-      "start": 360,
-      "end": 456,
-      "purpose": "Hold the geometry. The fibres change what we see.",
+      "start": 464,
+      "end": 584,
+      "purpose": "From a bench sample to individual fibres and a bead of meltwater.",
       "kind": "illustration",
       "inputs": [],
-      "samples": 80
+      "samples": 128
     },
     {
       "id": "long",
       "module": "ocean",
-      "start": 456,
-      "end": 546,
-      "purpose": "The little aeroplane measures the proposed runway.",
+      "start": 584,
+      "end": 685,
+      "purpose": "A passing aircraft clears the frame. Mark the proposed 600 m runway.",
       "kind": "proposal",
       "inputs": [
         "scenes/scenic.py",
@@ -121,63 +131,79 @@
         "scenes/apron.py",
         "scenes/crew.py",
         "scenes/portage.py",
-        "scenes/spindrift.py",
         "scenes/swell",
-        "assets/ocean"
+        "assets/ocean",
+        "scenes/camera.py",
+        "scenes/ramp.py",
+        "scenes/veil.py"
       ],
-      "samples": 64
+      "samples": 104,
+      "locators": {
+        "aft": [
+          -75,
+          -300,
+          15.8
+        ],
+        "fore": [
+          -75,
+          300,
+          15.8
+        ]
+      }
     },
     {
       "id": "match",
-      "module": "ocean",
-      "start": 546,
-      "end": 600,
-      "purpose": "Set the leading corner and horizon for the next shot.",
-      "kind": "proposal",
+      "module": "lakeair",
+      "start": 685,
+      "end": 729,
+      "purpose": "Cut to the same angle on what actually floated, a roof on a lake.",
+      "kind": "reconstruction",
       "inputs": [
-        "scenes/scenic.py",
-        "scenes/water.py",
-        "scenes/airliner.py",
-        "scenes/carrier.py",
-        "scenes/apron.py",
-        "scenes/crew.py",
-        "scenes/portage.py",
-        "scenes/spindrift.py",
-        "scenes/swell",
-        "assets/ocean"
+        "scenes/patricia.py",
+        "assets/patricia"
       ],
-      "samples": 72
+      "samples": 96
     },
     {
       "id": "lake",
       "module": "patricia",
-      "start": 600,
-      "end": 744,
-      "purpose": "Cut to the wooden roof of the test model.",
+      "start": 729,
+      "end": 835,
+      "purpose": "See the 60-foot test structure at water level on Patricia Lake.",
       "kind": "reconstruction",
       "inputs": [
         "assets/patricia"
       ],
-      "samples": 64
+      "samples": 120
+    },
+    {
+      "id": "pipes",
+      "start": 835,
+      "end": 930,
+      "purpose": "Follow cold air between blocks of plain lake ice in the roofed experiment.",
+      "samples": 128,
+      "module": "coldroom",
+      "kind": "reconstruction",
+      "inputs": []
     },
     {
       "id": "cost",
       "module": "ledger",
-      "start": 744,
-      "end": 840,
-      "purpose": "Move from an imagined sketch to the cost of making it real.",
+      "start": 930,
+      "end": 1023,
+      "purpose": "A study on a draughting table as the estimated cost changes the picture.",
       "kind": "illustration",
       "inputs": [
         "assets/ledger"
       ],
-      "samples": 64
+      "samples": 96
     },
     {
       "id": "flight",
       "module": "ocean",
-      "start": 840,
-      "end": 948,
-      "purpose": "Trade the imaginary runway for a long flight through open sky.",
+      "start": 1023,
+      "end": 1135,
+      "purpose": "Climb above the cloud to see the transport and a convoy together.",
       "kind": "illustration",
       "inputs": [
         "scenes/scenic.py",
@@ -187,51 +213,75 @@
         "scenes/crew.py",
         "scenes/portage.py",
         "scenes/cloudbank.py",
-        "assets/ocean"
+        "assets/ocean",
+        "scenes/passage.py",
+        "scenes/steamer.py",
+        "scenes/wash.py",
+        "scenes/swell",
+        "scenes/flight.py"
       ],
-      "samples": 72
+      "samples": 100
     },
     {
       "id": "lake_end",
       "module": "patricia",
-      "start": 948,
-      "end": 996,
-      "purpose": "Pull away from the model and look down.",
+      "start": 1135,
+      "end": 1186,
+      "purpose": "Return to a wet, unlit roof sitting lower on its moorings.",
       "kind": "reconstruction",
       "inputs": [
         "assets/patricia"
       ],
-      "samples": 64
+      "samples": 108
     },
     {
       "id": "wreck",
       "module": "wreck",
-      "start": 996,
-      "end": 1080,
-      "purpose": "Find remnants in the gloom where divers surveyed the site.",
+      "start": 1186,
+      "end": 1296,
+      "purpose": "The elbow we saw under the roof echoes in a tangle of pipes below the lake.",
       "kind": "reconstruction",
       "inputs": [],
-      "samples": 80
+      "samples": 120
     }
   ],
   "variants": {
     "wide": {
       "threshold": {
         "id": "establish",
-        "purpose": "Test an immediate, wide view of the floating runway."
+        "purpose": "Protect the whole outline in an aerial approach."
       },
       "island": {
         "id": "flyover",
-        "purpose": "Find the ice under a familiar aircraft."
+        "purpose": "Hold the deck a little longer before revealing the side."
       }
     }
   },
   "caption_guards": {
-    "an aircraft carrier": ["threshold", "island", "establish", "flyover"],
+    "an aircraft carrier": [
+      "threshold",
+      "island",
+      "establish",
+      "flyover"
+    ],
+    "out of ice": [
+      "island",
+      "flyover"
+    ],
+    "The planes turned back": "gap",
+    "The ships kept going": "gap",
+    "Ice seemed cheap": "ice",
+    "it cracked": "ice",
     "pykrete": "pulp",
-    "what actually floated": "lake",
-    "Canadian lake ice": "lake",
-    "the wreck": "wreck"
+    "Project Habakkuk’s": "long",
+    "nearly 2,000 feet": "long",
+    "What actually floated": "match",
+    "60-foot test model": "lake",
+    "ordinary lake ice": "pipes",
+    "steel might": "cost",
+    "The carrier was never built": "flight",
+    "The ice melted": "lake_end",
+    "the cooling pipes": "wreck"
   },
   "narration": [
     {
@@ -243,71 +293,125 @@
     },
     {
       "id": "gap",
-      "text": "In 1942, Atlantic convoys crossed a stretch of ocean that most patrol planes couldn’t reach.",
+      "text": "In 1942, patrol planes could only follow Atlantic convoys so far. The planes turned back. The ships kept going.",
       "claims": [
         "distance"
       ]
     },
     {
-      "id": "crack",
-      "text": "But ordinary ice cracks.",
+      "id": "question",
+      "text": "What if you put a runway right here?",
       "claims": [
+        "distance",
+        "proposal"
+      ]
+    },
+    {
+      "id": "crack",
+      "text": "Ice seemed cheap. But it cracked.",
+      "claims": [
+        "cheap",
         "material"
       ]
     },
     {
       "id": "fibres",
-      "text": "Freeze wood pulp into it, and you get something much tougher. They called it pykrete.",
+      "text": "Freezing wood pulp into it made it much less brittle. They called it pykrete.",
       "claims": [
         "material"
       ]
     },
     {
       "id": "airfield",
-      "text": "Project Habakkuk would put a runway nearly 2,000 feet long in that gap.",
+      "text": "Project Habakkuk’s runway would stretch nearly 2,000 feet.",
       "claims": [
-        "proposal",
         "runway",
-        "distance"
+        "proposal"
       ]
     },
     {
       "id": "lake",
-      "text": "Here’s what actually floated. A 60-foot test model built from blocks of Canadian lake ice.",
+      "text": "What actually floated? A 60-foot test model on Canada’s Patricia Lake.",
       "claims": [
         "model"
       ]
     },
     {
-      "id": "bill",
-      "text": "The full-size ship proved too expensive to build.",
+      "id": "pipes",
+      "text": "Under that roof, pipes carried cold air to keep ordinary lake ice frozen.",
       "claims": [
+        "cooling",
+        "model"
+      ]
+    },
+    {
+      "id": "bill",
+      "text": "Then came the estimates. Steel might actually be cheaper.",
+      "claims": [
+        "comparison",
         "expense"
       ]
     },
     {
       "id": "range",
-      "text": "And longer-range aircraft were already closing the gap.",
+      "text": "Longer-range planes were closing the gap.",
       "claims": [
         "range"
       ]
     },
     {
-      "id": "end",
-      "text": "The ice melted. Divers found the wreck at the bottom of Patricia Lake.",
+      "id": "decision",
+      "text": "The carrier was never built.",
       "claims": [
-        "wreck"
+        "proposal",
+        "expense"
+      ]
+    },
+    {
+      "id": "end",
+      "text": "The ice melted. Decades later, divers found the cooling pipes on the lake bed.",
+      "claims": [
+        "wreck",
+        "cooling"
       ]
     }
   ],
   "events": {
-    "ice_break": 319,
-    "pulp_reveal": 360,
-    "runway": 456,
-    "roof": 600,
-    "ledger": 744,
-    "aircraft": 840,
-    "lake_return": 948,
-    "dive": 996
-  }
+    "deck": 54,
+    "ice_word": 99,
+    "crest": 99,
+    "convoy": 121,
+    "chart": 196,
+    "turn": 265,
+    "sailing": 304,
+    "touch": 363,
+    "ice": 394,
+    "ice_break": 443,
+    "pulp_reveal": 464,
+    "macro": 524,
+    "runway": 584,
+    "draw": 621,
+    "span": 640,
+    "clear": 682,
+    "roof_top": 685,
+    "roof": 729,
+    "cooling": 835,
+    "ledger": 930,
+    "steel": 972,
+    "aircraft": 1023,
+    "lake_return": 1135,
+    "dive": 1186,
+    "pipe": 1249
+  },
+  "measurements": [
+    {
+      "shot": "long",
+      "a": "aft",
+      "b": "fore",
+      "metres": 600,
+      "start": "draw",
+      "full": "span",
+      "end": "clear"
+    }
+  ]
 }

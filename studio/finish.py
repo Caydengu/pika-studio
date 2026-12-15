@@ -48,10 +48,12 @@ def cut(
     *,
     graphics=True,
     native=False,
+    external_mix=None,
 ):
     need(
         all(a.end == b.start for a, b in pairwise(shots)), "Render a contiguous range in timeline order"
     )
+    need(not silent or external_mix is None, "Choose either silent or an external mix")
     need(0 <= crf <= 40, "CRF out of range")
     paths = sequence(ep, scale, samples, shots)
     start, end = shots[0].start, shots[-1].end
@@ -82,8 +84,9 @@ def cut(
         "pipe:0",
     ]
     if not silent:
-        mix = ep.path("audio", "master.wav")
-        need(mix.exists(), "Run mix before conforming sound")
+        from .sound import checked_master
+
+        mix = checked_master(ep, external_mix)
         cmd += [
             "-ss",
             f"{start / ep.fps:.9f}",

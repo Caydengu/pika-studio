@@ -67,13 +67,18 @@ def _surface(tag, color, metal=0., rough=.4, grain=False, coat=0., glazed=False)
         # Thin tinted glazing. One optical sheet, so a dark cabin can be read
         # without treating a single plane as the face of a deep glass solid.
         clear=nodes.new('ShaderNodeBsdfTransparent')
-        clear.inputs[0].default_value=(.57,.72,.79,1.)
+        clear.inputs[0].default_value=(.675,.788,.815,1.)
+        # Two reflected interfaces share a single thin surface.
+        bsdf.inputs["Metallic"].default_value=1.
+        bsdf.inputs["Base Color"].default_value=(.76,.891,.982,1.)
+        bsdf.inputs["Coat Weight"].default_value=.0
         fres=nodes.new('ShaderNodeFresnel')
         fres.inputs[0].default_value=1.59
         weight=nodes.new('ShaderNodeMath')
         weight.operation='MULTIPLY_ADD'
-        weight.inputs[1].default_value=.72
-        weight.inputs[2].default_value=.22
+        weight.inputs[1].default_value=1.68
+        weight.inputs[2].default_value=.032
+        weight.use_clamp=True
         mix=nodes.new('ShaderNodeMixShader')
         links.new(fres.outputs[0],weight.inputs[0])
         links.new(weight.outputs[0],mix.inputs[0])
@@ -196,7 +201,7 @@ def _sweep_material(tip):
     mat.diffuse_color=(.36,.23,.035,.1) if tip else (.012,.014,.016,.16)
     nodes,links=mat.node_tree.nodes,mat.node_tree.links
     surf=nodes.get('Principled BSDF')
-    surf.inputs['Base Color'].default_value=(.325,.193,.052,1) if tip else (.011,.012,.014,1)
+    surf.inputs['Base Color'].default_value=(.725,.432,.116,1) if tip else (.049,.057,.062,1)
     surf.inputs['Roughness'].default_value=.415
     surf.inputs['Metallic'].default_value=.31
     alpha=nodes.new('ShaderNodeAttribute')
@@ -284,7 +289,13 @@ def build_airliner(name='Transport', flying=False, occupied=False):
            for i,d in enumerate((1.,.62,1.45))]
     upholstery=_surface('Upholstery',(.032,.044,.053),.04,.65)
     dark=_surface('Inside',(.009,.008,.008),.0,.79)
-    cloth=_surface('Window drapes',(.162,.133,.089),.0,.78)
+    cloth=_surface('Window drapes',(.395,.315,.203),.0,.78)
+    cabin=_surface('Cabin wall',(.128,.104,.072),.0,.83)
+    glow=_surface('Cabin bounce',(.49,.331,.19),.0,.9)
+    for mat,level in ((cabin,.075),(cloth,.129),(glow,.42)):
+        lit=mat.node_tree.nodes.get('Principled BSDF')
+        lit.inputs['Emission Color'].default_value=mat.diffuse_color
+        lit.inputs['Emission Strength'].default_value=level
     # Main and tailwheel centres in an unpitched aircraft frame.
     my,mz,mr=3.18,-2.39,.594
     ty,tz,tr=-8.24,-.855,.239
@@ -413,30 +424,44 @@ def build_airliner(name='Transport', flying=False, occupied=False):
             # gathered curtains give the glass a physical depth.
             x=side(s,y,z).x
             def wall(p,q,a,b):
-                trim.poly((p,q,a,b),dark)
+                trim.poly((p,q,a,b),cabin)
             rim=[Vector((x+s*.036,y+u*w*.608,z+v*h*.77)) for u,v in ((1,1),(-1,1),(-1,-1),(1,-1))]
             innerwall=[p-_X*s*.59 for p in rim]
             # Leave the outer reveal just behind the loft, including on taper.
             rim=[side(s,p.y,p.z,-.025) for p in rim]
             for j in range(4):
                 wall(rim[j-1],rim[j],innerwall[j],innerwall[j-1])
-            trim.poly(innerwall,dark)
-            ctr=Vector((x-s*.329,y-.116,z-.2))
+            trim.poly(innerwall,cabin)
+            if 1.1<y<1.3 or -1.2<y<-.75 or 5.2<y<5.3:
+                trim.poly([Vector((x-s*.536, y+u, z+v)) for u,v in ((-.25,.024),(.12,.024),(.12,.16),(-.25,.16))],glow)
+            ctr=Vector((x-s*.329,y-.116,z-.101+.045*sin(y*4.327)))
             trim.lathe(ctr,_Z,[(-.06,.129),(.13,.121),(.197,.097),(.208,.071)],upholstery,10)
-            if y>-.1 or y<-2.5:
+            if y>.95 or y<-1.2:
                 curtain=[]
                 for j in range(5):
-                    curtain.append([side(s,y-w*.49+w*(.18+.054*cos(j*1.33))*i/10,z+(j/4-.5)*h,
+                    curtain.append([side(s,y-w*.49+w*(.42+.25*cos(y*4.281)+.09*cos(j*1.33))*i/10,z+(j/4-.5)*h,
                                          -.073+.009*cos(i*2.77)) for i in range(11)])
                 trim.net(curtain,cloth,False,reverse=s<0)
             # Subdivide the curved glazing. Small changes in glass angle catch
             # the sky independently across the cabin.
-            edge=rows[-1]; mid=side(s,y,z,d+.014)
-            inner=[side(s,(p.y+y)*.5,(p.z+z)*.5,d+.014) for p in edge]
-            trim.net([edge,inner],mat,reverse=s<0)
-            for i,p in enumerate(inner):
-                pts=(p,inner[(i+1)%len(inner)],mid)
-                trim.poly(pts if s>0 else pts[::-1],mat,True)
+            # An even grid follows the skin. Shared normals give the moving
+            # cloud reflections a continuous tangent across the pane.
+            tilt=.023*sin(y*12.781+s*1.23)
+            glazed=[]
+            hw=w*.5-border-.020
+            hh=h*.5-border-.020
+            cr=max(.012,rad-border-.018)
+            for j in range(19):
+                v=hh*(j/9-1)
+                u=hw-cr+sqrt(max(0,cr*cr-max(0,abs(v)-hh+cr)**2))
+                def pane_x(t):
+                    # Slight differences in the angle and camber of the glass.
+                    q=d+.0075+tilt*t+.002*(1.-(t/hw)**2)
+                    return side(s,y+t,z+v,q)
+                glazed.append([pane_x(u*(i/12-1)) for i in range(25)])
+            trim.net(glazed,mat,False,reverse=s<0)
+            for i,pt in enumerate(rows[1]):
+                if i%5==2:trim.dot(pt+_X*s*.0016,_X*s,.0047,seams)
         for i in range(8):
             y=5.27-i*1.036
             aperture(y,.279,.523,.437,.072,glass[(i+(s>0))%3])
@@ -766,7 +791,7 @@ def build_airliner(name='Transport', flying=False, occupied=False):
                     phase=3*(a+.277*s+.086*radius)
                     arc=.087+1.49*((1+cos(phase))*.5)**1.39
                     row.append(hub+Vector((radius*sin(a),.012,radius*cos(a))))
-                    coverage.append(weight*arc)
+                    coverage.append(min(.97,weight*arc*(2.17 if radius>1.5 else 1.47)))
                 rings.append(row)
             prop.net(rings,lambda i,j:swept[i>=7])
         for i in range(0 if flying else 3):
@@ -783,7 +808,7 @@ def build_airliner(name='Transport', flying=False, occupied=False):
                 v=d.cross(u)
                 ctr=hub+d*r+t*(.037*sin(r*2.5)-.012)
                 rows.append([ctr+u*(w*cos(j*pi/6))+v*(w*.152*sin(j*pi/6)) for j in range(12)])
-            prop.net(rows,lambda l,j:gold if l>=6 else rail if j==0 else black,caps=True)
+            prop.net(rows,lambda l,j:gold if l>=6 else silver if j in (0,1,6) else black,caps=True)
         rotor=prop.publish(name+(' • Prop L' if s<0 else ' • Prop R'),root,R,off,hub)
         if flying:
             attr=rotor.data.attributes.new('swept_coverage','FLOAT','POINT')

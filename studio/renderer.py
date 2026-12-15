@@ -61,6 +61,7 @@ def recipe(ep, shot, percent, samples=None):
         )
     return dict(
         shot=asdict(shot),
+        beats={name: ep.data["events"][name] - shot.start + 1 for name in shot.sync},
         size=list(ep.size(percent)),
         samples=samples or shot.samples,
         fps=ep.fps,

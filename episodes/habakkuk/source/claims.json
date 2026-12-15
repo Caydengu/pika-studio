@@ -29,6 +29,26 @@
       "title": "Alberta Underwater Council",
       "url": "https://www.albertaunderwatercouncil.com/single-post/2016/10/10/diving-jaspers-habbakuk-wreck",
       "locator": "Closing site description. The author dates the standing wall observation to 2009."
+    },
+    "nrc": {
+      "title": "National Research Council Canada, Pulp non-fiction",
+      "url": "https://cnrc.canada.ca/en/corporate/history/1916-1945",
+      "locator": "Project Habbakuk. Initial hope of an inexpensive ice airstrip and the cost of refrigeration."
+    },
+    "stacey": {
+      "title": "C. P. Stacey, Arms, Men and Governments (1970)",
+      "url": "https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/official/book-1970-policies-ww2-en.pdf#page=540",
+      "locator": "Printed pp. 510–512. Mackenzie’s report to Howe, especially conclusions 4–5 on cost and the preliminary comparison with steel."
+    },
+    "mcevoy": {
+      "title": "F. J. McEvoy, The Beaver (1994), republished in Canada’s History",
+      "url": "https://www.canadashistory.ca/explore/military-war/operation-habbakuk-professor-pyke-s-secret-weapon",
+      "locator": "Pyke’s proposed cost advantage, Niven on the Patricia Lake model, Mackenzie’s cost report, and the final assessment."
+    },
+    "airhistory": {
+      "title": "W. A. B. Douglas, The Creation of a National Air Force",
+      "url": "https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/popular/creation-national-air-force-4.pdf#page=89",
+      "locator": "Chapter 14, pp. 516–517. The Atlantic air gap in 1942. Its extent varied with conditions."
     }
   },
   "claims": {
@@ -42,6 +62,7 @@
     "distance": {
       "basis": "In 1942, shore-based patrol aircraft could not cover a central stretch of the North Atlantic regularly. The problem had several proposed remedies.",
       "sources": [
+        "airhistory",
         "gap",
         "perutz",
         "museum"
@@ -64,6 +85,7 @@
     "model": {
       "basis": "A Canadian team tested a floating roofed model roughly 60 feet long on Patricia Lake in 1943. Accounts disagree on additives. Local ice blocks are well documented.",
       "sources": [
+        "mcevoy",
         "langley",
         "jasper",
         "museum"
@@ -91,6 +113,28 @@
         "divers",
         "langley",
         "jasper"
+      ]
+    },
+    "cheap": {
+      "basis": "The original idea promised a very large carrier at low cost. The economic advantage was a hope at the start of the investigation.",
+      "sources": [
+        "nrc",
+        "perutz",
+        "mcevoy"
+      ]
+    },
+    "comparison": {
+      "basis": "The initial Canadian comparison suggested a similar structure in steel could probably be built for less than one in pykrete. It was an estimate without a final detailed design.",
+      "sources": [
+        "stacey",
+        "mcevoy"
+      ]
+    },
+    "cooling": {
+      "basis": "The lake experiment used ordinary ice, insulation and cold air circulating in pipes. The underwater survey recorded ductwork. The bent pipe shown in both scenes is a storytelling device.",
+      "sources": [
+        "langley",
+        "mcevoy"
       ]
     }
   }

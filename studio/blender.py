@@ -78,6 +78,8 @@ def prepare(recipe, device):
     scene["presentation"] = sh["kind"]
     scene["purpose"] = sh["purpose"]
     scene["start_in_master"] = sh["start"]
+    for name, local in recipe.get("beats", {}).items():
+        scene["beat_" + name] = local
     scene["timebase"] = f"{recipe['fps']} fps, editorial frame zero equals Blender frame one"
     return scene, graphics(scene, device)
 
