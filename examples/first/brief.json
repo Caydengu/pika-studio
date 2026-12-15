@@ -1,0 +1,41 @@
+{
+  "title": "The house went first",
+  "years": [],
+  "pronunciations": {},
+  "references": {
+    "record": {
+      "title": "National Park Service · Moving the Cape Hatteras Lighthouse",
+      "url": "https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm",
+      "locator": "Opening photograph of the Principal Keeper’s Quarters and the account of the buildings relocated in February through April before the tower followed in June."
+    }
+  },
+  "claims": {
+    "fact": {
+      "basis": "In the 1999 relocation the keeper’s house went to the new site ahead of the tower.",
+      "sources": [
+        "record"
+      ]
+    }
+  },
+  "narration": [
+    {
+      "id": "lead",
+      "text": "They moved the keeper’s house before the lighthouse.",
+      "claims": [
+        "fact"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "first",
+      "frames": 96,
+      "kind": "reconstruction",
+      "purpose": "Let the moving cottage tell us the order of events. Keep the tower still.",
+      "claims": [
+        "fact"
+      ],
+      "interpretation": "A tabletop model reconstructs the sequence. Shapes, spacing, direction, track, colours, speed and light are illustrative. The actual move took months."
+    }
+  ]
+}

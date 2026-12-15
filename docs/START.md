@@ -19,13 +19,44 @@ The written sentence uses 1870. The [recording copy](../examples/hatteras/spoken
 
 This makes a 44-second plan. The seven shots use 1,056 frames at 24 fps. The first two are reconstructions, the third is a distance illustration and the remaining four are reconstructions. Check the two long disclosure labels in `episodes/hatteras/episode.json`. A label can remain across consecutive shots. Keep it readable for at least one second.
 
+## Rehearse four seconds before recording
+
+Try a separate, single-shot exercise from the [same source](https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm). The [brief](../examples/first/brief.json) starts with the blank template below. The documented fact is which building moved first. The miniature reconstructs that sequence in a few seconds. Its rails, spacing, colours and proportions are artistic choices.
+
+To look around first, download [Hatteras-start.zip](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Hatteras-start.zip) and follow the [camera exercise](../examples/first/README.md).
+
+From the project root after setup, with Blender and FFmpeg available, run these lines once for a fresh `newfilm` folder.
+
+```sh
+python -m studio.start create newfilm examples/first/brief.json
+python -m studio --episode newfilm plan
+python -m studio --episode newfilm evidence --story
+cp examples/first/tableau.py episodes/newfilm/scenes/
+python -m studio --episode newfilm doctor
+python -m studio --episode newfilm render --shots first --scale 30 --samples 12 --blend
+python -m studio --episode newfilm cut --shots first --scale 30 --samples 12 --silent --graphics-only --output build/newfilm/motion.mp4
+```
+
+Watch `build/newfilm/motion.mp4` before reading the script. Is the tower still in relation to the board? Does the keeper’s house finish clear of the base? Can you read “Reconstruction” throughout? To adjust the movement, edit the two location keys in `quarters` in [tableau.py](../examples/first/tableau.py) in your episode and repeat only the render and cut. Blender also saves a packed `first.blend` in the render directory printed by the command. Use the Python file to reproduce a change.
+
+Add two example cards to the newly created exercise, then watch the same motion with the words in place.
+
+```sh
+cp examples/first/captions.json episodes/newfilm/edit/
+python -m studio --episode newfilm captions
+python -m studio --episode newfilm cut --shots first --scale 30 --samples 12 --silent --output build/newfilm/words.mp4
+python -m studio --episode newfilm evidence
+```
+
+These are silent timing proofs. When a voice arrives, revisit the card boundaries. The studio keeps proofs separate from checked releases. The film selection defaults to Habakkuk, so keep `--episode newfilm` before the command throughout this exercise.
+
 ## Make a blank brief
 
 ```sh
 python -m studio.start blank build/my_story.json
 ```
 
-Fill out the file using the [worked brief](../examples/hatteras/brief.json) as a model. Each ID for a shot or a line starts with a lowercase letter. Use lowercase letters, digits and underscores. Keep a separate row for every line and shot. They do not have to correspond one to one.
+Choose another episode name in the examples below if you already created `newfilm`. Keep your existing work. Fill out the file using the [worked brief](../examples/hatteras/brief.json) as a model. Each ID for a shot or a line starts with a lowercase letter. Use lowercase letters, digits and underscores. Keep a separate row for every line and shot. They do not have to correspond one to one.
 
 | Field | Decision to make |
 |---|---|
@@ -44,7 +75,7 @@ python -m studio --episode newfilm plan
 python -m studio --episode newfilm evidence --story
 ```
 
-Creation is a one-time conversion. From now on edit `episodes/newfilm/` directly. The clock starts at frame zero and the end of each interval is excluded. Each shot has a matching start event and defaults to the `tableau` scene module. Give a camera its own module or add a branch to `build(shot_id)` in `scenes/tableau.py`. Declare additional inputs on each affected shot. The [Greenwich set](../episodes/greenwich/scenes/desk.py) demonstrates several cameras around the same objects. The empty scene and edit folders invite original work. The story review works before any of these assets exist.
+Creation is a one-time conversion. From now on edit `episodes/newfilm/` directly. The clock starts at frame zero and the end of each interval is excluded. Each shot has a matching start event and defaults to the `tableau` scene module. Give a camera its own module or add a branch to `build(shot_id)` in `scenes/tableau.py`. Declare additional inputs on each affected shot. The [Greenwich set](../episodes/greenwich/scenes/desk.py) demonstrates several cameras around the same objects. The [four-second rehearsal](#rehearse-four-seconds-before-recording) shows how to populate the empty scene and edit folders. Replace the two buildings and the motion with an action specific to your own reporting. The story review works before any of these assets exist.
 
 ## Bring in the first voice
 
@@ -70,7 +101,24 @@ python -m studio --episode newfilm transcript --record
 python -m studio --episode newfilm mix
 ```
 
-The first mix contains narration alone. It requires no anchors or inherited breath decisions. Check `build/newfilm/audio/voice.words.json` before placing [captions](CUES.md) in `episodes/newfilm/edit/captions.json`. Run `python -m studio --episode newfilm evidence` for the timed review. Make the [programme notes](SCREENING.md), media credits and any [sound decisions](VOICE.md) specific to the new production. Finish a [short rehearsal](../README.md#see-five-seconds-in-motion) before booking the full render.
+The first mix contains narration alone. It requires no anchors or inherited breath decisions. Check `build/newfilm/audio/voice.words.json` before setting the boundaries in `episodes/newfilm/edit/captions.json`. Each row holds a start frame, an exclusive end frame and the spoken phrase to display. The [practice cards](../examples/first/captions.json) read as follows.
+
+```json
+[
+  [0, 48, "They moved\nthe keeper’s house"],
+  [48, 96, "before the lighthouse."]
+]
+```
+
+At 24 fps each card needs at least 12 frames. Keep to two lines and 28 characters per second or fewer. Use the display script in order, with the written forms of dates and names. Check the words, width and timing before adding optional [picture rules](CUES.md). Review the timed evidence and make a first cut with the new voice at the same settings used to render.
+
+```sh
+python -m studio --episode newfilm captions
+python -m studio --episode newfilm evidence
+python -m studio --episode newfilm cut --shots first --scale 30 --samples 12 --output build/newfilm/first.mp4
+```
+
+For your own story substitute your first shot ID and its render settings. Make the [programme notes](SCREENING.md), media credits and any [sound decisions](VOICE.md) specific to the new production. Watch that short rehearsal at normal speed before booking the full render.
 
 ## Fit an overlong reading
 

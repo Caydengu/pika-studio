@@ -8,7 +8,7 @@ An independent production kit for short 3D documentaries. The pilot follows **Pr
 
 **For a first build, try [The Woman Who Sold Time](episodes/greenwich/README.md).** This 16-second exercise uses one desk, two period objects and a separate narrator. You can reframe the four cameras, listen for the moment the ticking changes and reuse the edit with a new story. It needs no ocean simulation or asset downloads after setup.
 
-To start your own film, [turn a sourced brief into an episode](docs/START.md). The worked example follows a lighthouse on its way to meet the keeper’s house.
+To start your own film, [turn a sourced brief into an episode](docs/START.md). A [four-second camera exercise](docs/START.md#rehearse-four-seconds-before-recording) lets you move the keeper’s house before the lighthouse and read the captions in silence.
 
 Start with the [58-second documentary](docs/ALTERNATES.md#the-photo-and-the-lake). It combines the 1942 convoy photograph with original scenes of the proposed ship and the much smaller Canadian test. A complete [script and shot list](episodes/habakkuk/edits/feature/episode.json) and the [voice and caption checks](docs/CUES.md#keep-the-answer-behind-the-cut) travel with this edit.
 
@@ -43,6 +43,10 @@ python -m studio cut --shots threshold,island --scale 50 --samples 24 --output b
 ```
 
 Open [review/index.html](review/index.html) locally and drop the MP4 onto it. Press **G** for the phone guides, **P** to pin a note, and **B** to switch between two loaded edits. Export your notes. The player keeps a local history and checks the file’s SHA-256 before restoring feedback.
+
+- An excerpt works in the review player. Copied notes keep elapsed time. For an excerpt starting partway through a film, add its zero-based starting frame to locate a note on the full timeline.
+- Use checked full proofs or releases for the [opening comparison](docs/FIRST_LOOK.md). It makes its own excerpts.
+- Use a checked release for [sending a pin to Blender](docs/PINS.md). Recheck the placement on that exact movie and export its notes.
 
 ## Build the entire proof
 

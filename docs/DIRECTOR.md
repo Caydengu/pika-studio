@@ -66,9 +66,10 @@ For `lake`, start with the gable and waterline. Preserve the bright side of the 
 
 > Inspect [two shots] as a pair. Identify the feature that must stay in place and the one property that must become unmistakably different. Compare the final outgoing and first incoming pictures at the same size. Mark the shared corner and inspect its displacement, focus, horizon and screen direction. Watch half a second on either side at normal speed. State the inference the cut invites and whether it exceeds the evidence. If it fails, alter one variable and return the same comparison.
 
-Start with these stills. A sheet needs only the selected bookends. A movie requires all frames of the selected shots.
+Start with these stills. A sheet needs only the selected bookends. A movie requires all frames of the selected shots and a sound mix in the same build folder.
 
 ```bash
+python -m studio --build-root build/audition01 mix
 python -m studio --build-root build/audition01 render --shots ice,pulp --frames bookends --scale 50 --samples 16
 python -m studio --build-root build/audition01 sheet --shots ice,pulp --scale 50 --samples 16 --output build/audition01/blocks.jpg
 python -m studio --build-root build/audition01 render --shots ice,pulp --scale 50 --samples 16
