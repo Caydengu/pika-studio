@@ -111,3 +111,32 @@ def test_photo_edit_distinguishes_image_sources_and_preserves_pauses(tmp_path):
         assert (
             f"| `{ident}` | {first}–{last} | {ep.local(shot, first)}–{ep.local(shot, last)} |" in notes
         )
+
+
+def test_release_edits_label_every_lifelike_illustration_and_identify_the_archive():
+    from studio.project import label_schedule
+
+    for name in ("habakkuk@feature", "habakkuk@short"):
+        ep = Episode(name)
+        windows = label_schedule(ep)
+        for s in ep.shots:
+            if s.kind == "illustration" and s.id not in {"gap", "reach"}:
+                assert any(
+                    a <= s.start and b >= s.end and label == "3D illustration" for a, b, label in windows
+                ), s.id
+            if s.kind == "archive":
+                assert (s.start, s.end, "1942 convoy photo") in windows
+
+
+def test_upload_copy_goes_with_the_history_in_each_cut():
+    guide = (DOCS / "UPLOAD.md").read_text(encoding="utf8")
+    handout = (ROOT / "episodes/habakkuk/art/upload.txt").read_text(encoding="utf8")
+    text = re.findall(r"```text\n(.*?)\n```", guide, re.S)
+    assert len(text) == 3
+    main, short = handout.split("ALTERNATE FOR A 45-SECOND SLOT")
+    assert text[0] in main and "80-G-2411" in main and "80-G-2411" not in short
+    assert text[1] in short and text[2] in short and "p. 511" in text[2]
+    assert "All other scenes are 3D" in main and "All scenes are 3D" in short
+    for card in (main, short):
+        assert "shape of the bend" in card and "artist’s interpretation" in card
+        assert "synthetic narrator" in card and "Langley" in card

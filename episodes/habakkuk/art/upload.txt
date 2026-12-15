@@ -1,0 +1,72 @@
+PIKA STUDIO     /     PROJECT HABAKKUK
+
+Suggested upload     Habakkuk.mp4    •    58 seconds    •    1080 × 1920
+Cover                Habakkuk-Cover.jpg or frame 104 at 4.33 seconds
+AI use               Yes
+
+TITLE
+
+Britain’s Plan for an Aircraft Carrier Made of Ice
+
+DESCRIPTION
+
+The runway on paper stretched nearly 2,000 feet. What actually floated on a lake in Canada in 1943?
+
+This is the story of Project Habakkuk, also spelled Habbakuk in the Canadian records.
+
+The convoy photograph is from February 1942. Official U.S. Navy photograph 80-G-2411, U.S. National Archives, via Wikimedia Commons. All other scenes are 3D illustrations or reconstructions. Divers documented the cooling pipes. The shape of the bend is an artist’s interpretation.
+
+Pika Studio • AI-assisted animation, original music and a synthetic narrator.
+
+Further reading
+M. F. Perutz, Journal of Glaciology, 1948. DOI 10.3189/S0022143000007796
+Susan Langley, Scientia Canadensis, 1986, pp. 121–129. DOI 10.7202/800233ar
+National Research Council Canada, “Pulp non-fiction”
+
+Source notes and production files
+github.com/Caydengu/pika-studio
+
+
+──────────────────────────────────────────────────
+
+ALTERNATE FOR A 45-SECOND SLOT
+Movie                Habakkuk-45.mp4
+Cover                Same JPEG or frame 84 at 3.50 seconds
+AI use               Yes
+
+TITLE
+
+Britain’s Plan for an Aircraft Carrier Made of Ice
+
+DESCRIPTION
+
+The runway on paper stretched nearly 2,000 feet. What actually floated on a lake in Canada in 1943?
+
+This is the story of Project Habakkuk, also spelled Habbakuk in the Canadian records.
+
+All scenes are 3D illustrations or reconstructions. Divers documented the cooling pipes. The shape of the bend is an artist’s interpretation.
+
+Pika Studio • AI-assisted animation, original music and a synthetic narrator.
+
+Further reading
+M. F. Perutz, Journal of Glaciology, 1948. DOI 10.3189/S0022143000007796
+Susan Langley, Scientia Canadensis, 1986, pp. 121–129. DOI 10.7202/800233ar
+National Research Council Canada, “Pulp non-fiction”
+C. J. Mackenzie’s preliminary comparison with steel, in C. P. Stacey, Arms, Men and Governments, 1970, p. 511, conclusions 4–5
+
+Source notes and production files
+github.com/Caydengu/pika-studio
+
+
+──────────────────────────────────────────────────
+
+EDITOR’S NOTES
+
+• Start with the longer film. It has the photograph and a beat before the roof reveal.
+• The name without a suffix has captions. Select the graphics version with its matching SRT if you prefer selectable captions. Keep the clean picture for editing.
+• Check the labels, captions, final word and loop in a private phone screening before posting.
+• For an accessible source trail, the repository link can also go on the channel profile.
+• No upload has been made to a channel.
+
+Guide      https://github.com/Caydengu/pika-studio/blob/main/docs/UPLOAD.md
+Evidence   https://github.com/Caydengu/pika-studio/blob/main/episodes/habakkuk/source/NOTES.md

@@ -2,6 +2,8 @@
 
 I would open the channel with **Habakkuk.mp4**, the 58-second portrait film. It gives the viewer a moment to wonder what floated, then shows the roof. The plane reaches the same ship we saw crossing the chart. We return to the lake after that problem is solved. The [editorial record](../review/TEMPO.md#put-the-question-the-answer-and-the-evidence-in-order) explains the choice. The shorter cut offers an independent 45-second treatment if a placement requires it.
 
+Copy the [two prepared descriptions](../episodes/habakkuk/art/upload.txt) with their separate source lists. The highlighted bend connects two shots. The [archaeology](https://www.erudit.org/en/journals/scientia/1986-v10-n2-scientia3221/800233ar.pdf#page=10) establishes what the pipes were part of. It cannot identify the individual elbow.
+
 ## Title
 
 Britain’s Plan for an Aircraft Carrier Made of Ice
@@ -13,7 +15,7 @@ The runway on paper stretched nearly 2,000 feet. What actually floated on a lake
 
 This is the story of Project Habakkuk, also spelled Habbakuk in the Canadian records.
 
-The convoy photograph is from February 1942. Official U.S. Navy photograph 80-G-2411, U.S. National Archives, via Wikimedia Commons. The proposed carrier, the test at Patricia Lake and the underwater view are 3D reconstructions.
+The convoy photograph is from February 1942. Official U.S. Navy photograph 80-G-2411, U.S. National Archives, via Wikimedia Commons. All other scenes are 3D illustrations or reconstructions. Divers documented the cooling pipes. The shape of the bend is an artist’s interpretation.
 
 Pika Studio • AI-assisted animation, original music and a synthetic narrator.
 
@@ -29,7 +31,13 @@ github.com/Caydengu/pika-studio
 For **Habakkuk-45.mp4** replace the entire paragraph beginning “The convoy photograph” with the following. Only the longer release includes the print.
 
 ```text
-The proposed carrier, the test at Patricia Lake and the underwater view are 3D reconstructions.
+All scenes are 3D illustrations or reconstructions. Divers documented the cooling pipes. The shape of the bend is an artist’s interpretation.
+```
+
+Add this line under **Further reading** in the shorter version. Mackenzie’s [report to Howe](https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/official/book-1970-policies-ww2-en.pdf#page=540) compares a similar structure in two materials. Langley discusses a separate estimate using a conventional ship as the comparison.
+
+```text
+C. J. Mackenzie’s preliminary comparison with steel, in C. P. Stacey, Arms, Men and Governments, 1970, p. 511, conclusions 4–5
 ```
 
 The title names the impossible-sounding proposal. The first two sentences in the description ask what floated, so a reader who expands the description still has a reason to follow the experiment. The closing image is deliberately left out. Keep the word **plan** even if the rest of the title changes. See [YouTube’s title guidance](https://support.google.com/youtube/answer/12340300?hl=en), [our historical notes](../episodes/habakkuk/source/NOTES.md) and [the print record](../episodes/habakkuk/source/NOTES.md#the-convoy-print).

@@ -227,6 +227,16 @@
       "text": "The proposal"
     },
     {
+      "first": "convoy",
+      "stop": "chart",
+      "text": "3D illustration"
+    },
+    {
+      "first": "ice",
+      "stop": "runway",
+      "text": "3D illustration"
+    },
+    {
       "first": "runway",
       "stop": "roof_top",
       "text": "The proposal"
@@ -245,6 +255,11 @@
       "first": "summer",
       "stop": "ledger",
       "text": "Reconstruction"
+    },
+    {
+      "first": "ledger",
+      "stop": "lake_return",
+      "text": "3D illustration"
     },
     {
       "first": "lake_return",
@@ -287,7 +302,8 @@
   },
   "context_rules": {
     "proposal": "The proposal",
-    "reconstruction": "Reconstruction"
+    "reconstruction": "Reconstruction",
+    "illustration": "3D illustration"
   },
   "label_clearance": {
     "long": {

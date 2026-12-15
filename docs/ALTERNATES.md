@@ -31,6 +31,8 @@ The submerged elbow is a visual rhyme. The reconstruction cannot establish the i
 
 ## The 45-second edition
 
+Keep the picture labels on both distribution cuts. The convoy, block test, drafting desk and flying aircraft carry “3D illustration” throughout. The two chart views already read as graphics. The [upload descriptions](../episodes/habakkuk/art/upload.txt) distinguish the real photograph from the created scenes and qualify the matching pipe bend. The shorter version has a separate Canadian source for the line about steel.
+
 [The short edit](../episodes/habakkuk/edits/short/episode.json) uses all fifteen source shots, a dedicated voice performance and 27 caption cues. It runs for 1,080 frames. A quiet view of the roof separates the decision from the dive. “Decades later” starts on the first underwater frame. For a half-resolution rebuild after the [episode render](../README.md#build-the-entire-proof), run
 
 ```sh
