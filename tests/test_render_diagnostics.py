@@ -50,3 +50,24 @@ def test_render_success_and_failure_modes(tmp_path):
         run_blender(
             [sys.executable, "-c", "raise SystemExit(9)"], os.environ.copy(), tmp_path / "bad.log", []
         )
+
+
+def test_traceback_keeps_the_cause_before_quarantine(tmp_path):
+    log = tmp_path / "scene.log"
+    frame = tmp_path / "0001.png"
+    frame.touch()
+    # Blender can write a valid frame even when a frame change handler dies.
+    # Leave a gap after the header so an immediate terminate loses the cause.
+    script = """
+import time
+print('Traceback (most recent call last):', flush=True)
+time.sleep(.06)
+print('  File "hero.py", line 451, in mesh')
+print('UnboundLocalError: local variable rim was referenced before assignment', flush=True)
+"""
+    with pytest.raises(RuntimeError, match="UnboundLocalError"):
+        run_blender([sys.executable, "-c", script], os.environ.copy(), log, [frame])
+    message = next(tmp_path.glob("rejected-*/error.txt")).read_text()
+    assert "hero.py" in message and "variable rim" in message
+    assert not frame.exists()
+    assert "UnboundLocalError" in log.read_text()

@@ -7,6 +7,7 @@ import os
 import struct
 import subprocess
 import tempfile
+from threading import Timer
 
 from .backends import ocean_backend, preflight_swell, swell_cache
 from .project import ROOT, digest, executable, fingerprint, read, write, need
@@ -123,6 +124,8 @@ def fatal_render_message(line):
 def run_blender(cmd, env, log, affected):
     """Stop on fatal diagnostics and quarantine suspect files, even on a zero exit."""
     fault = None
+    grace = None
+    trace = []
     with (
         log.open("wb") as sink,
         subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc,
@@ -136,9 +139,22 @@ def run_blender(cmd, env, log, affected):
                 sink.flush()
             if fault is None and fatal_render_message(line):
                 fault = line.strip().decode(errors="replace")
-                proc.terminate()
+                if "traceback (most recent call last):" in fault.lower():
+                    # Allow a split traceback to reach the log. A callback that
+                    # returns to a long render must still stop promptly.
+                    grace = Timer(0.75, proc.terminate)
+                    grace.daemon = True
+                    grace.start()
+                else:
+                    proc.terminate()
+            elif grace and len(trace) < 72:
+                trace.append(line[:768].rstrip().decode(errors="replace"))
         code = proc.wait()
+        if grace:
+            grace.cancel()
     if fault:
+        if trace:
+            fault = "\n".join([fault, *trace])
         rejected = Path(tempfile.mkdtemp(prefix="rejected-", dir=log.parent))
         for file in affected:
             if file.is_file():

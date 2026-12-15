@@ -143,6 +143,12 @@ def _check_cache(folder, row):
             _require(attr.get("domain") == "POINT" and attr["type"] == kind, f"Missing {key}: {path}")
             blob = attr["data"]
             _require(
+                isinstance(blob.get("name"), str)
+                and blob["name"].endswith(".blob")
+                and not any(x in blob["name"] for x in ["/", "\\", ":"]),
+                f"Invalid cache filename: {path}",
+            )
+            _require(
                 blob["size"] == row["vertices"] * (4 if kind == "FLOAT" else 12),
                 f"Wrong {key} size: {path}",
             )

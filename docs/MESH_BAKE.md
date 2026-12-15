@@ -4,6 +4,24 @@ Keep the entire `cache/` folder beside the shot's `.blend`. Open the scene with 
 
 Keep a copy before editing the cache or node group. Deleting a bake removes its animation. To change wave timing, rebuild from the original simulation and create a new delivery. A cache can reference earlier frames for topology and unchanged arrays, so individual blobs cannot be trimmed safely.
 
+## Record a shot from the episode
+
+Use the same Linux build, Blender 4.2 installation and C++ ocean backend as the film. The first command scans the animated meshes and estimates the dynamic cache. The actual package also needs mesh topology and the packed project. Leave enough space for both the recording and its archive.
+
+```bash
+python -m studio.package_motion --shot island --inspect
+python -m studio.package_motion --shot island --output build/edit/island --reserve 10
+python -m studio.package_motion --verify build/edit/island
+```
+
+Open `build/edit/island/island.blend` from an extracted copy of the whole directory. Each shot has its own `cache/`. Keep them separate. The writer refuses to overwrite an existing destination. A failed attempt stays in its temporary directory for inspection. `--reserve` is an additional free-space check in GiB at recording time.
+
+The recorder discovers registered surfaces, scans for other changing meshes and samples the original deformation. It then moves the entire recording and opens it in a fresh Blender process with automatic script execution disabled. The replay checks the unmodified mesh fields before any presentation modifiers. Whole frames, including handles, must match their reference hashes. At five half frames the reader compares up to 64 evenly spaced components of each field with the midpoint between its neighbours. The film uses the continuous solver for subframes. Shutter blur on a breaking wave can differ when rendering from a recording.
+
+`motion.json` records the field samples and object links. `verified.json` reports the replay checks. `manifest.json` contains the SHA-256 of those files, the scene and each cache file, alongside the recipe and writer hashes. The manifest detects changes inside a trusted download. Verify the archive checksum separately before opening it.
+
+Use `python -m studio render --shots island --frames none --blend --scale 200` for a much smaller workshop snapshot. Its ocean is a single sample. The ordinary packed delivery is also the normal choice for native animations such as the model on the lake, where there are no ocean callbacks.
+
 ## Build contract
 
 Call the writer inside a fresh Blender 4.2 background process after constructing the scene, preparing the artist workspace and packing other assets. Blender's bundled Python can import the module directly from `studio/`.
