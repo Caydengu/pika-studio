@@ -51,7 +51,7 @@ def _indices(numbers):
     return runs
 
 
-def _scan(ep, cut, scale, samples, check):
+def _scan(ep, cut, scale, samples, check, *, numbers=None):
     src, skip = ep.take(cut)
     spec = renderer.recipe(ep, cut, scale, samples)
     uid = fingerprint(spec)
@@ -68,7 +68,8 @@ def _scan(ep, cut, scale, samples, check):
     dimensions = tuple(spec["size"])
     missing, unindexed, changed = [], [], []
     times, sizes, timed = [], [], []
-    for n in range(skip + 1, skip + cut.count + 1):
+    selected = range(skip + 1, skip + cut.count + 1) if numbers is None else numbers
+    for n in selected:
         file = stage / f"{n:04d}.png"
         side = file.with_suffix(".projection.json")
         need(not file.is_symlink() and not side.is_symlink(), "Use direct frame files")
@@ -101,9 +102,9 @@ def _scan(ep, cut, scale, samples, check):
         shot=src.id,
         recipe_sha256=uid,
         samples=spec["samples"],
-        wanted=cut.count,
-        first=skip + 1,
-        last=skip + cut.count,
+        wanted=len(selected),
+        first=selected[0],
+        last=selected[-1],
         available=len(sizes),
         png_bytes=sum(sizes),
         unindexed=_indices(unindexed),
@@ -228,9 +229,129 @@ def summary(result):
     return "\n".join(lines)
 
 
+def editions(episodes, *, scale=100, samples=None, check=False):
+    """Cost an ordered set of complete cuts. Count every distinct picture only once."""
+    need(
+        len(episodes) >= 2 and len({ep.name for ep in episodes}) == len(episodes),
+        "Select two or more distinct edits",
+    )
+    need(
+        type(scale) is int and (samples is None or type(samples) is int and samples > 0),
+        "Check scale and samples",
+    )
+    first = episodes[0].parent or episodes[0]
+    plans = []
+    seen = {}
+    recipes = {}
+    # A single source and recipe per shot makes the shared cache unambiguous.
+    for ep in episodes:
+        base = ep.parent or ep
+        need(
+            ep.variant is None
+            and (base.name, base.home, base.build_root) == (first.name, first.home, first.build_root),
+            "Use the same source episode, folder and settings",
+        )
+        need(ep.shots and len({s.id for s in ep.shots}) == len(ep.shots), "List each shot exactly once")
+        rows = []
+        for cut in ep.shots:
+            src, skip = ep.take(cut)
+            recipe = fingerprint(renderer.recipe(ep, cut, scale, samples))
+            need(recipes.setdefault(src.id, recipe) == recipe, "The source changed between edits")
+            known = seen.setdefault(src.id, set())
+            kept = range(skip + 1, skip + cut.count + 1)
+            extra = [n for n in kept if n not in known]
+            if not extra:
+                continue
+            row = _scan(ep, cut, scale, samples, check, numbers=extra)
+            need(row["recipe_sha256"] == recipe, "The source changed during the survey")
+            rows.append(
+                {
+                    k: row[k]
+                    for k in (
+                        "shot",
+                        "recipe_sha256",
+                        "samples",
+                        "available",
+                        "png_bytes",
+                        "timed",
+                        "unindexed",
+                        "mismatched",
+                        "missing",
+                        "untimed",
+                        "bad_log_rows",
+                        "measured_seconds",
+                    )
+                }
+                | {"ranges": _indices(extra), "new": len(extra)}
+            )
+            known.update(extra)
+        item = _totals(rows)
+        plans.append(
+            dict(episode=ep.name, frames=ep.total, shared=ep.total - item["new"], shots=rows, **item)
+        )
+    union = _totals([row for step in plans for row in step["shots"]])
+    total = sum(ep.total for ep in episodes)
+    return dict(
+        schema="pika-editions-v1",
+        source=first.name,
+        size=list(first.size(scale)),
+        scale=scale,
+        samples=samples,
+        checked_indexed_files=check,
+        editions=plans,
+        totals=dict(frames=total, shared=total - union["new"], **union),
+        scope="The first edit to use a source frame carries its cost. Shared means requested by an earlier cut, even if missing. Seconds cover render calls and PNG writes with matching timing records. Overlapping work, retakes, audio and editing need separate accounting.",
+    )
+
+
+def _totals(rows):
+    data = {k: _combine(rows, k) for k in ("new", "timed", "available", "png_bytes", "measured_seconds")}
+    for k in ("missing", "mismatched", "unindexed"):
+        data[k] = sum(b - a + 1 for r in rows for a, b in r[k])
+    data["all_indexed"] = data["new"] == data["available"] and data["unindexed"] == 0
+    data["all_timed"] = data["new"] == data["timed"]
+    return data
+
+
+def edition_table(report):
+    def line(name, item):
+        return (
+            f"{name:23} {item['frames']:6} {item['shared']:6} {item['new']:6} "
+            f"{item['available']:6} {item['timed']:6} {item['measured_seconds']:10.2f} {item['png_bytes'] / 2**20:9.1f}"
+        )
+
+    lines = ["Edit                    Frames Shared    New  Found  Timed   Logged s   PNG MiB"]
+    lines.extend(line(x["episode"], x) for x in report["editions"])
+    t = report["totals"]
+    lines += [line("All edits", t), ""]
+    for e in report["editions"][1:]:
+        for s in e["shots"]:
+            text = ", ".join(f"{a}–{b}" if b > a else str(a) for a, b in s["ranges"])
+            lines.append(f"{e['episode']} · {s['shot']} · {text}")
+    lines += [
+        "",
+        f"{t['missing']} missing, {t['unindexed']} without index entries. "
+        + (
+            f"{t['mismatched']} indexed files failed."
+            if report["checked_indexed_files"]
+            else "Indexed file hashes were not checked."
+        ),
+    ]
+    if not t["all_timed"]:
+        lines.append("Only a subset has measurements. Do not assign zero cost to the other frames.")
+    lines.append(report["scope"])
+    return "\n".join(lines)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--episode", default="habakkuk")
+    cli.add_argument(
+        "--also",
+        action="append",
+        default=[],
+        help="Add another full cut of this episode. Repeat in production order.",
+    )
     cli.add_argument("--variant")
     cli.add_argument("--build-root", type=Path)
     cli.add_argument("--shots", default="all")
@@ -240,16 +361,18 @@ def main():
     cli.add_argument("--json", action="store_true")
     a = cli.parse_args()
     try:
-        survey = estimate(
-            Episode(a.episode, a.variant, a.build_root),
-            a.shots,
-            scale=a.scale,
-            samples=a.samples,
-            check=a.check,
-        )
+        options = dict(scale=a.scale, samples=a.samples, check=a.check)
+        if a.also:
+            need(a.shots == "all" and a.variant is None, "Use --also with full cuts and no variant")
+            survey = editions(
+                [Episode(key, build_root=a.build_root) for key in [a.episode, *a.also]], **options
+            )
+        else:
+            survey = estimate(Episode(a.episode, a.variant, a.build_root), a.shots, **options)
     except (OSError, ValueError) as e:
         cli.error(str(e))
-    print(json.dumps(survey, indent=2, allow_nan=False) if a.json else summary(survey))
+    display = edition_table if a.also else summary
+    print(json.dumps(survey, indent=2, allow_nan=False) if a.json else display(survey))
 
 
 if __name__ == "__main__":

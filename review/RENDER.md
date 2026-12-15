@@ -1,0 +1,36 @@
+# How much work does a second cut add?
+
+A few extra seconds of storytelling can cost more than a large change in length. In the Habakkuk film, the long pass above the proposed runway ran out of picture before the question “So what actually floated?” had room to land. Continuing that camera move took 40 new frames. The entire 45-second version uses just **23** pictures outside the 58-second version.
+
+## Three edits, one set of sources
+
+The [measured preview survey](benchmarks/portrait-preview.json) covers the frames shown in the three edits at 540 × 960 and 24 samples. Each row counts only images still needed after the rows above it. The order is an editorial comparison. During production the source film and its revisions came first.
+
+| Cut | Timeline frames | Already used | Additional | Render calls and PNG writes | Additional PNGs |
+|---|---:|---:|---:|---:|---:|
+| Photo and lake, 58.04 s | 1,393 | 0 | 1,393 | 53 min 19.74 s | 871.5 MiB |
+| Short, 45.00 s | 1,080 | 1,057 | 23 | 15.33 s | 14.2 MiB |
+| Source, 57.00 s | 1,368 | 1,278 | 90 | 28.54 s | 55.3 MiB |
+| **All three** | **3,841** | **2,335** | **1,506** | **54 min 3.60 s** | **941.0 MiB** |
+
+The [capacity command](../docs/CAPACITY.md#price-a-second-length) also ran with the shortest film first and with the source film first. The combined picture count, bytes and time were identical in all three surveys. The counts shift between editions.
+
+- **Feature first.** The six extra ship frames and seventeen chart frames give the short version its own pace. About 98% of the short cut’s pictures already exist.
+- **Short first.** The longer story adds 336 frames including a convoy photograph, the continuation of the overflight, a return to the chart and a longer view underwater.
+- **Source first.** The short version can use the existing pictures. The feature needs 138 more. This is a useful order when the recording is still changing and the time to record alternate versions is available.
+
+We found 618 previews that had been made before the frame index was in place. SHA-256 comparisons against the saved cuts matched 610 in the photo edit, six more in the short edition and two more in the original source timeline. Both selected editions also matched their runway measurement tracks. After the [approval pass](../docs/FRAME_APPROVAL.md), all 1,506 preview images passed the combined file check with a timing record.
+
+## What the clock includes
+
+The timing lines come from Blender 4.2.9 LTS on Linux with an RTX 4090 and an i9-13900K. The main 15-shot design used Cycles with OptiX for most of the rehearsals. Several additional scenes, including the continuation of the runway and the sinking model, used the CPU while the GPU worked on full-resolution pictures. Adding those render durations gives a measure of work. Simultaneous jobs overlap in real time. The log matches a frame number and byte count to a render duration. It does not prove which processor handled each individual frame.
+
+No time in the table covers research, modelling, scene compilation, recording, revisions, repeated takes, sound, encoding, delivery or the widescreen study. PNG size excludes ocean caches, packed scenes, audio stems and editing copies. The [Greenwich example](../docs/CAPACITY.md#a-small-example) shows why duration alone is a poor predictor. A short film of desktop objects and a camera moving through cloud cost very different amounts per second.
+
+## What to repeat
+
+1. Block the opening and the final discovery together. Check the item that a viewer should recognize at the end. For this story it was a bend in the cooling pipe.
+2. Record the read before spending time on dense cloud and translucent water. Mark the last stressed word, the picture that answers it and the first frame of the next question. Compare them with the [hold checks](../docs/CUES.md#keep-the-answer-behind-the-cut).
+3. Let a fast review render expose missing frames. If one shot runs out of time, continue its motion or change the edit. Do not slow all the footage to fit.
+4. Use the [ordered survey](../docs/CAPACITY.md#price-a-second-length) after choosing the story. A new voice, caption position or grade often leaves every expensive camera frame untouched. A revised camera path changes the rendering work. Check a shot's start, middle and end at full size before booking the rest.
+5. Judge the second version at speed. Budget separately for a redrafted script, recorded read, timed captions, effects, music, finished outputs and a phone screening. A count of reused PNGs alone says nothing about retention.

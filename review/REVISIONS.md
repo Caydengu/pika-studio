@@ -527,3 +527,7 @@ The two narratives share the aircraft and ice reveal. One contains a real convoy
 ## 121 · Deliver the cut before the entire production folder
 
 The director’s folder held more than a hundred working files. A viewer needs one title and a play button. [The collection](../docs/COLLECTION.md) opens on the selected film, then offers the short slot, the deck study and the second episode. A first tablet preview cropped the near corner of the carrier. Widening the plate and placing the 45-second thumbnail higher kept both the aircraft and the ice. Checked eight viewport widths from 322 to 1920, local playback, missing media, separate whole-file and split-piece hashes and the two pieces of the long overflight against the draft release. Run the selection again on the actual masters before publishing.
+
+## 122 · Price the extra frames in each cut
+
+Quoting a whole second render for an alternate length hid 1,057 reused pictures in a 1,080-frame edit. Count the exact parent-frame ranges across an ordered list of cuts. Show missing and unindexed files separately, retain measured seconds for the matching timings only and keep overlapping CPU and GPU jobs distinct from elapsed time. Twenty-three extra frames account for 243.564 seconds of 4K render work when the longer film comes first. See [the three-way experiment](RENDER.md).

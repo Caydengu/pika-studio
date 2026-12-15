@@ -31,3 +31,22 @@ For a quick read the survey checks dimensions and the end of each image as well 
 ## A small example
 
 In one Linux run of [The Woman Who Sold Time](../episodes/greenwich/README.md) on an RTX 4090, the 384 selected 1080 × 1920 frames required 8.35 minutes inside render calls and approximately 872 MiB of PNG storage. The median cost in the opening close-up of the seconds hand was 1.72 seconds per frame. The telephone shot needed 1.03. Check the same four scenes after building with `python -m studio.capacity --episode greenwich --check`. A sea surface, floating spray and wide cast shadows have very different costs. Sample those in their own scene before allocating time.
+
+## Price a second length
+
+A 45-second cut made after a longer film rarely needs another 45 seconds of rendering. Compare all the complete timelines in the order you would make them.
+
+```sh
+python -m studio.capacity --episode habakkuk@feature --also habakkuk@short \
+  --also habakkuk --scale 200 --check
+python -m studio.capacity --episode habakkuk@feature --also habakkuk@short \
+  --also habakkuk --scale 50 --samples 24 --check --json > build/portrait-preview.json
+```
+
+Use the same build root and source episode for all edits. Each **New** picture is assigned to the first edition that requests it. **Shared** counts later uses of the same local frame, even if the picture has yet to be made. A changed source recipe needs a fresh survey. **Found** and **Timed** show how many of the new pictures have usable files and timing records. The table gives only measured time for those pictures. For an estimate of unfinished work, run the single-edition survey.
+
+Under the table, look for the additional local frame ranges. These numbers are one-based with both ends included. For the two main Habakkuk cuts the second length adds `convoy` frames 2 to 6 and 53, plus `gap` frames 209 to 225. A [trim-aware render](ALTERNATES.md#ask-blender-for-the-frames-that-survive-the-edit) after the first cut can reuse the other pictures. Running a render on the alternate edit still needs the parent scene directory. Keep its existing frame cache.
+
+The JSON includes the full scene recipe hash per addition and the time and storage of the pictures found. An entry without an index cannot be rehashed against a saved record. Read `checked_indexed_files`, `all_indexed` and `all_timed` together. Do not add the durations of whole cuts to estimate a combined job.
+
+Read [the pilot figures](../review/RENDER.md) for an example of when to reuse a camera move, when to reshoot it and where this approach stops saving time.

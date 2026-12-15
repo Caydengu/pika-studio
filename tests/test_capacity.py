@@ -5,7 +5,7 @@ import json
 import pytest
 from PIL import Image
 
-from studio.capacity import estimate, summary
+from studio.capacity import estimate, summary, editions, edition_table
 from studio.frame_manifest import NAME
 from studio.project import write
 from studio.renderer import folder
@@ -123,3 +123,93 @@ def test_reject_stale_marker_alias_and_duplicate_shots(ep):
     (d / "recipe.json").write_text("{}")
     with pytest.raises(ValueError, match="Wrong recipe"):
         estimate(ep)
+
+
+def _driver():
+    from studio import renderer
+
+    renderer.DRIVER.parent.mkdir(exist_ok=True)
+    renderer.DRIVER.write_text("# synthetic renderer")
+
+
+def test_count_each_take_frame_once(edit):
+    _driver()
+    result = editions([edit, edit.parent], check=True)
+    first, last = result["editions"]
+    assert (first["frames"], first["new"], first["shared"]) == (48, 48, 0)
+    assert (last["frames"], last["new"], last["shared"]) == (90, 42, 48)
+    assert (result["totals"]["new"], result["totals"]["missing"]) == (90, 90)
+    assert not result["totals"]["all_timed"] and not result["totals"]["all_indexed"]
+    assert [s["ranges"] for s in last["shots"]] == [[[1, 2], [27, 30]], [[1, 30]], [[1, 4], [29, 30]]]
+    text = edition_table(result)
+    assert "a · 1–2, 27–30" in text and "Only a subset" in text
+    reverse = editions([edit.parent, edit])
+    assert reverse["totals"] == result["totals"]
+    assert reverse["editions"][-1]["new"] == 0 and reverse["editions"][-1]["shots"] == []
+
+
+def test_incremental_cost_and_byte_matching(edit):
+    from studio import renderer
+
+    _driver()
+    source = edit.parent
+    shot = source.shots[0]
+    d = folder(source, shot, 100)
+    d.mkdir(parents=True)
+    write(d / "recipe.json", renderer.recipe(source, shot, 100))
+    for i in (2, 3, 15, 26, 27, 28):
+        Image.new("RGB", edit.size(100), (i, 17, 39)).save(d / f"{i:04}.png")
+    (d / "timing.jsonl").write_text(
+        "".join(sample(d, i, i) for i in (2, 3, 15, 26, 27)) + sample(d, 28, 28, size=1)
+    )
+    result = editions([edit, source], check=True)
+    first, last = result["editions"]
+    assert first["timed"] == 3 and first["measured_seconds"] == 44
+    assert last["timed"] == 2 and last["measured_seconds"] == 29
+    assert last["unindexed"] == 3 and last["available"] == 3
+    assert last["shots"][0]["missing"] == [[1, 1], [29, 30]]
+    assert result["totals"]["measured_seconds"] == 73
+    assert result["totals"]["unindexed"] == 6
+    assert result["totals"]["png_bytes"] == sum(p.stat().st_size for p in d.glob("*.png"))
+
+
+def test_reject_unrelated_editions(edit, tmp_path):
+    from studio.project import Episode
+
+    _driver()
+    with pytest.raises(ValueError, match="distinct edits"):
+        editions([edit, edit])
+    with pytest.raises(ValueError, match="same source"):
+        editions([edit, Episode("demo", build_root=tmp_path / "other")])
+    with pytest.raises(ValueError, match="scale and samples"):
+        editions([edit, edit.parent], samples=True)
+
+
+def test_editions_json_command(edit, monkeypatch, capsys):
+    from studio import capacity
+
+    _driver()
+    monkeypatch.setattr(
+        "sys.argv", ["cap", "--episode", edit.name, "--also", edit.parent.name, "--json"]
+    )
+    capacity.main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["totals"]["new"] == 90 and result["editions"][1]["shared"] == 48
+    monkeypatch.setattr(
+        "sys.argv", ["cap", "--episode", edit.name, "--also", edit.parent.name, "--shots", "a"]
+    )
+    with pytest.raises(SystemExit):
+        capacity.main()
+
+
+def test_real_three_way_split():
+    from studio.project import Episode
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as tmp:
+        eps = [Episode(k, build_root=tmp) for k in ["habakkuk@feature", "habakkuk@short", "habakkuk"]]
+        report = editions(eps, scale=200)
+    assert report["size"] == [2160, 3840]
+    assert [(e["new"], e["shared"]) for e in report["editions"]] == [(1393, 0), (23, 1057), (90, 1278)]
+    assert report["totals"]["new"] == 1506
+    assert report["editions"][1]["shots"][0]["ranges"] == [[2, 6], [53, 53]]
