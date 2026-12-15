@@ -1,6 +1,6 @@
 """Long range. A civilian transport clears a layer of scud above a merchant crossing.
 
-For the 112-frame tracking shot.
+The wind moves in world space across the track.
 Placement and weather are illustrative. Distances are metres.
 """
 
@@ -27,7 +27,7 @@ def _track(sc):
     freq = 1.2 * pi
 
     def drift(u):
-        return accel * (-0.088 * u * u + 0.28 * (u / freq - sin(freq * u) / freq**2))
+        return accel * (-0.068 * u * u + 0.216 * (u / freq - sin(freq * u) / freq**2))
 
     initial = -drift(1.0)
     for i in range(sc.frame_end):
@@ -39,12 +39,12 @@ def _track(sc):
                 435 + 5 * u + 0.73 * sin(pi * u),
             )
         )
-        dx = initial + accel * (-0.176 * u + 0.28 * (1 - cos(freq * u)) / freq)
+        dx = initial + accel * (-0.136 * u + 0.216 * (1 - cos(freq * u)) / freq)
         loc.append(p)
         rot.append(
             (
                 0.024 + 0.009 * cos(2 * pi * u),
-                -0.176 + 0.28 * sin(freq * u),
+                -0.136 + 0.216 * sin(freq * u),
                 -atan2(dx, 321),
             )
         )
@@ -108,7 +108,7 @@ def _aerial(fleet):
     cross = g.noise(g.vec("MULTIPLY", waves, (1.6, 0.72, 1)), 0.045, 3.4, 0.6, 0.55)
     rip = g.range(g.add(cross, g.mul(0.53, bands)), 0.666, 0.90, 0.05, 1.0)
     lane = 0
-    for ship, length, peak in zip(fleet, (132, 225, 140, 190), (0.70, 0.78, 0.73, 0.91)):
+    for ship, length, peak in zip(fleet, (195, 225, 140, 136), (0.96, 0.74, 0.68, 0.51)):
         tc = g.node("TexCoord")
         tc.object = ship
         x, y, _ = g.xyz(tc.outputs["Object"])
@@ -121,7 +121,11 @@ def _aerial(fleet):
     patch = g.mul(g.range(bands, 0.36, 0.67, 0.30, 0.78), g.add(0.16, rip))
     foam = g.mul(seafoam, g.add(patch, g.mul(lane, g.sub(0.99, patch))))
     bubbles = g.add(g.mul(chop, 0.50), g.mul(lace, 0.50))
-    foam = g.mul(foam, g.range(bubbles, 0.29, 0.69, 0.10, 1.16))
+    # Intermittent, drifting ribbons survive even at a distance. Damp the
+    # second wake so the two long streaks never resolve as a matched pair.
+    rill = g.noise(g.vec("MULTIPLY", waves, (0.36, 0.155, 1)), 0.335, 3, 0.57, 0.418)
+    thin = g.range(g.add(g.mul(0.45, cross), rill), 0.58, 0.842, 0.38, 1.10)
+    foam = g.mul(foam, g.mul(thin, g.range(bubbles, 0.28, 0.67, 0.10, 1.16)))
     foam = g.range(foam, 0.056, 0.74)
     dark = g.mix((0.0042, 0.014, 0.024), (0.008, 0.038, 0.057), upwind)
     g.set("Base Color", g.mix(dark, (0.76, 0.86, 0.88), foam))
@@ -258,7 +262,8 @@ def _weather(sc):
         ("Shelf", (-520, 1140, 260), (690, 540, 278), 0.013, 1.31),
         ("Passage", (176, -35, 371), (147, 113, 67), 0.026, 2.91),
         ("Astern", (318, 243, 324), (77, 116, 74), 0.023, 4.99),
-        ("Gust", (295, -94, 442), (76, 38, 36), 0.044, 2.39),
+        ("Gust", (296, -88, 439), (74, 42, 43), 0.059, 2.39),
+        ("Whorl", (284, -83, 454), (42, 31, 31), 0.062, 4.52),
         # Up-sun of the aircraft. Its shadow crosses the wings in the
         # middle of the climb, opening back into warm light by the cut.
         ("Fray", (70, 256, 481), (95, 61, 50), 0.066, None),

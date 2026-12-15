@@ -155,3 +155,9 @@ At water level a straight seam appeared diagonally through the spray as it drain
 A first-time viewer asked why a story about pykrete led to a roof full of lake ice. [Langley, p. 121](https://www.erudit.org/fr/revues/scientia/1986-v10-n2-scientia3221/800233ar.pdf#page=4) identifies the tests of ice and refrigeration. Record “They tested a cooling system on ordinary lake ice.” The fifth reading in the edit runs 59.68 seconds before pause changes. A blind listener preferred its clarity and connected explanation of cost and aircraft range, and wanted more room after “closing the gap.” Give the decision a 424 ms beat. Keep the acoustic tail across the roof cut and ease the two loud accents near the flight.
 
 Save the word anchors, cut suggestions and their [review method](../docs/VOICE.md). Keep the map question together. End “never built” on the frame before the partly submerged roof, and guard that association for the next edit. Check 34 cards and all four context transitions. A four-way label comparison over six backgrounds favored the smaller, lower shadow on bright sky.
+
+## 32 · Let the aircraft pass through cloud
+
+The tracking view held the whole aeroplane in sharp relief while every ship below it crossed mist. Compare twelve matched frames of the same trajectory with a second wisp crossing the near wing. Make the bank a little gentler and vary the strength and length of the turbulent water. At local frames 24–33 part of the fuselage goes soft in the cloud and clears again. At 84 and 98 the two ships leave noticeably different wakes. Rebuild the recorded Blender motion and check it again.
+
+For any layer intended to pass between subject and camera, compare the image just before, inside and after it. Check the actual moving render as well, especially on the first bright metal reflection after the layer clears.
