@@ -226,6 +226,13 @@
       }
     }
   },
+  "caption_guards": {
+    "an aircraft carrier": ["threshold", "island", "establish", "flyover"],
+    "pykrete": "pulp",
+    "what actually floated": "lake",
+    "Canadian lake ice": "lake",
+    "the wreck": "wreck"
+  },
   "narration": [
     {
       "id": "hook",

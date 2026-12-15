@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .project import ROOT, read, need
+from .cuecheck import check_guards
 
 FACE = ROOT / "assets/fonts/SourceSans3.ttf"
 
@@ -49,6 +50,7 @@ def load(ep):
         normalized(" ".join(c.text for c in cues)) == normalized(spoken),
         "Caption words differ from the approved display script",
     )
+    check_guards(ep, cues)
     return cues
 
 

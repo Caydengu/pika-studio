@@ -55,3 +55,7 @@ The [independent opening screen](OPENING.md) favored the wide geography four tim
 ## 09 · The rule that a cut can change a fact
 
 The [first full screening](ROUGH_CUT.md) caught a five-frame factual error. “What actually floated” came in on the giant ship, just before the switch to the model. Hold claims inside the shot that proves them, including any caption lead or tail. Introduce the model's cooling pipes before the underwater discovery. Check scale, shape and meaning before deciding which motion graphic to keep. The [reviewer](README.md) now saves a pin as well as a time, so an artist can find a specific defect on a different-sized screen. The new [opening sound layer](../studio/surf.py) separates close machinery, structure, crest and tail. Test the crest against the picture at sound-sample and video-frame resolution.
+
+## 10 · Time the meaning, too
+
+Going back through the first cut frame by frame exposed three more problems. The lake-ice wording still played over the desk for three frames. The name of the material stayed up for fifteen frames of the proposed carrier. The wreck entered in type five frames before the water. Trim those ranges in the first edit. Give each [sensitive phrase a permitted shot range](../docs/CUES.md), check neighboring cues together and repeat the test for every camera variant. The editor can now lengthen the piece for a better telling without quietly invalidating the cut.
