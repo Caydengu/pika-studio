@@ -123,7 +123,10 @@ def launch(q):
 
 
 def jet_strength(q):
-    return impact_strength(q) * aeration(q) * (1 + 0.79 * secondary(q))
+    # The incoming face strikes squarely at the centre. Its shoulders
+    # peel sideways and lose lift, leaving a smaller late splash.
+    energy = 0.72 + 0.77 * bell((q - 1.06) / 2.61) + 0.43 * secondary(q)
+    return impact_strength(q) * aeration(q) * energy
 
 
 def displacement(q, d, dt):
@@ -157,6 +160,11 @@ def displacement(q, d, dt):
     foam = np.clip(reach * pockets * (0.46 * broken + 0.52 * boil), 0, 1)
     # Keep the arriving lip intact. Only the return flow opens up.
     foam *= 1 - (1 - aeration(q - 0.57 * eta - 0.18 * d)) * ease(eta / 0.37)
+    # Carry a bank of water up under the thrown sheet before it drains.
+    # Draw down its seaward side as the reflected wave moves clear.
+    push = ease(eta / 0.37) * ease((1.06 - eta) / 0.68)
+    toe = d - 0.29 - 0.9 * eta - 0.23 * np.sin(q * 1.19 - eta * 3.7)
+    crest += push * jet_strength(q) * (0.65 * bell(toe / 1.44) - 0.2 * bell((toe - 2.6) / 2.42))
     # Churn and short, reflected wavelets after impact.
     ripple = 0.13 * np.sin(d * 2.9 - q * 0.8 - 4.0 * eta + 0.41 * np.sin(q * 1.3)) + 0.086 * np.sin(
         d * 1.75 + q * 2.24 - 5.61 * eta
@@ -168,9 +176,9 @@ def displacement(q, d, dt):
 def jet_material():
     g = Shader("Cold breaker | aerated face")
     p = g.pos()
-    drift = g.shift(p, (0.14, 1.3, 1.65))
-    coarse = g.noise(drift, 0.87, 4, 0.61, 0.46)
-    cells = g.noise(g.vec("MULTIPLY", drift, (1, 1, 0.52)), 5.2, 3.7, 0.64, 0.29)
+    drift = g.shift(p, (0.82, 1.53, 0.95))
+    coarse = g.noise(drift, 0.99, 4, 0.59, 0.46)
+    cells = g.noise(g.vec("MULTIPLY", drift, (0.89, 1, 0.91)), 4.7, 3.7, 0.64, 0.29)
     grain = g.noise(p, 25, 3, 0.55, 0.42)
     # Short-lived capillary webs travel upward, breaking around clear holes.
     _, along, high = g.xyz(drift)
@@ -188,7 +196,7 @@ def jet_material():
     g.feed(cell, "Scale", 5.18)
     g.feed(cell, "Vector", bent)
     web = g.range(cell.outputs["Distance"], 0.023, 0.172, 1, 0)
-    lace = g.add(g.mul(coarse, 0.49), g.add(g.mul(cells, 0.40), g.mul(web, 0.14)))
+    lace = g.add(g.mul(coarse, 0.57), g.add(g.mul(cells, 0.38), g.mul(web, 0.055)))
     bubbles = g.attribute("froth")
     foam = g.range(g.add(g.mul(g.sub(lace, 0.5), 2.65), bubbles), 0.08, 1.04)
     color = g.mix((0.023, 0.102, 0.13), (0.64, 0.79, 0.82), foam)
@@ -196,15 +204,15 @@ def jet_material():
     g.set("Roughness", g.add(0.107, g.mul(foam, 0.39)))
     g.set("IOR", 1.337)
     g.set("Emission Color", (0.41, 0.51, 0.53))
-    g.set("Emission Strength", g.add(0.285, g.mul(web, 0.138)))
+    g.set("Emission Strength", g.add(0.094, g.mul(foam, 0.225)))
     porous(
         g,
         g.mul(
             g.range(g.attribute("veil"), 0, 0.18),
-            g.range(g.add(g.attribute("veil"), g.mul(g.sub(lace, 0.53), 2.7)), 0.04, 0.95),
+            g.range(g.add(g.attribute("veil"), g.mul(g.sub(lace, 0.53), 2.04)), 0.04, 0.95),
         ),
     )
-    g.bump(g.add(g.mul(coarse, 2.8), g.add(cells, g.mul(grain, 0.29))), 0.154, 0.94)
+    g.bump(g.add(g.mul(coarse, 2.1), g.add(cells, g.mul(grain, 0.42))), 0.086, 0.71)
     mat = g.finish()
     mat.cycles.emission_sampling = "NONE"
     return mat
@@ -274,7 +282,7 @@ class Blowoff:
         p = g.shift(g.pos(), (1.85, 1.63, 2.21))
         billow = g.noise(g.vec("MULTIPLY", p, (0.71, 1.18, 0.81)), 1.38, 4.3, 0.59, 0.42)
         fine = g.noise(g.vec("MULTIPLY", p, (1.28, 1.72, 0.88)), 6.9, 3.1, 0.62, 0.53)
-        # Stretched foamy threads caught in the rising sheet, broken up
+        # Entrained droplets in the rising fan, broken up
         # successively by the larger eddies and the finest capillary spray.
         # Disturb the streaks with a broader curl before the finer breakup.
         eddy = g.node("TexNoise")
@@ -284,16 +292,16 @@ class Blowoff:
         g.feed(eddy, "Roughness", 0.54)
         g.feed(eddy, "Distortion", 0.48)
         bend = g.vec("MULTIPLY", eddy.outputs["Color"], (0.82, 0.58, 1.26))
-        bundle = g.vec("MULTIPLY", g.vec("ADD", p, bend), (0.43, 1.79, 0.42))
-        tangled = g.noise(bundle, 2.8, 4.6, 0.61, 0.93)
+        bundle = g.vec("MULTIPLY", g.vec("ADD", p, bend), (0.78, 1.24, 0.82))
+        tangled = g.noise(bundle, 2.36, 3.8, 0.56, 0.53)
         lace = g.add(g.mul(tangled, 0.58), g.mul(fine, 0.42))
         rag = g.range(g.add(g.mul(billow, 0.63), g.mul(lace, 0.37)), 0.35, 0.74)
-        threads = g.range(lace, 0.45, 0.62, 0.11, 1.28)
+        threads = g.range(lace, 0.39, 0.65, 0.25, 1.18)
         # Cycles treats the name "density" as a volume channel. It would
         # suppress the mesh mask despite valid data on the animated points.
         mass = g.mul(g.attribute("mist_coat"), g.mul(rag, threads))
         # Integrate extinction and in-scatter on the same camera ray.
-        transmit = g.math("POWER", 2.7182818, g.mul(-0.78, mass))
+        transmit = g.math("POWER", 2.7182818, g.mul(-1.24, mass))
         clear = g.node("BsdfTransparent")
         g.feed(clear, "Color", g.combine(transmit, transmit, transmit))
         fog = g.node("Emission")
@@ -332,19 +340,19 @@ class Blowoff:
         # Keep the sampling surface open even where the rising mist tears.
         # Encode plume height in optical coverage. Driving the patch tips
         # directly with each tendril could fold one column across its neighbour.
-        h = 6.9 * self.v
+        h = 8.1 * self.v
         z = water - 0.84 + h
         curl = 0.63 * np.sin(1.36 * q - 1.64 * age + 0.56 * h)
         curl += 0.37 * np.cos(q * 2.53 + 0.74 * h - 1.5 * age)
-        lift = (6.64 + 1.54 * curl) * np.sqrt(self.reach) * age - 3.91 * age**2
+        lift = (6.51 + 1.07 * curl) * np.sqrt(self.reach) * age - 3.91 * age**2
         height = np.maximum(0.2, 1.14 + self.z - water + lift)
         u = np.clip(h / height, 0, 1)
         x = self.x + 0.62 + age * (1.13 + 0.17 * h + 0.07 * curl) + 0.58 * age**2
-        y = self.y + age * (0.53 + 0.29 * h + 0.05 * curl)
-        density = ease((dt + 0.03) / 0.33) * ease((1.37 - dt) / 0.72) * self.reach
+        y = self.y + age * (0.53 + 0.42 * h + 0.1 * curl)
+        density = ease((dt + 0.02) / 0.41) * ease((1.31 - dt) / 0.78) * self.reach
         envelope = ease((1 - u) / 0.61) * ease(u / 0.33) * ease((1 - self.v) / 0.16)
         gust = np.sin(3.28 * q + 0.92 * u - 2.12 * age) * np.cos(2.68 * q + 6.22 * u)
-        mass = density * envelope * (1.22 + 0.73 * curl + 0.45 * gust)
+        mass = density * envelope * (1.22 + 0.88 * curl + 0.34 * gust)
         set_mesh(self.obj, np.stack((x, y, z), axis=-1), init, mist_coat=mass)
 
 
@@ -362,7 +370,7 @@ class Spray:
         q = np.clip(spread + rng.normal(0, 0.184, n), -19, 20)
         q[-fog:] = np.clip(q[-fog:] + rng.normal(0, 0.28, fog), -19, 20)
         q = np.clip(q, packet.q.min(), packet.q.max())
-        gate = np.clip(jet_strength(q), 0.02, 1.18)
+        gate = np.clip(jet_strength(q), 0.02, 1.64)
         self.start = launch(q) + rng.normal(0.023, 0.062, jets)[finger] + rng.normal(0, 0.098, n)
 
         def profile(v):
@@ -390,12 +398,12 @@ class Spray:
         self.wind[-fog:] += rng.uniform(0.4, 1.0, fog)
         self.vel[-fog:, 1] += rng.normal(0.92, 0.5, fog)
         self.vel[-fog:, 2] += rng.normal(0.31, 0.52, fog)
-        self.fingers = rng.uniform(0.41, 4.63, n)
+        self.fingers = rng.uniform(0.34, 1.78, n)
         self.fingers[-fog:] = rng.uniform(0.42, 1.11, fog)
         # Leave only a few coherent, fast fingers aloft. The rest
         # disintegrate into the optically integrated plume above.
         clumps = rng.beta(1.13, 2.15, jets)[finger]
-        self.r *= (0.17 + 0.56 * clumps) * rng.uniform(0.54, 1.15, n)
+        self.r *= (0.23 + 0.68 * clumps) * rng.uniform(0.54, 1.15, n)
         self.tearing = rng.uniform(0.08, 0.26, n) + 0.11 * clumps
         # Fragments with more inertia stay low and land sooner. The finest
         # spume can detach and drift, only in sparse fingers that clear the lip.
@@ -421,7 +429,7 @@ class Spray:
             self.r * ease(dt / 0.062) * ease((self.duration - dt) / 0.3) * (1 - 0.3 * dt / self.duration)
         )
         size *= np.exp(-(np.maximum(0, dt - self.vel[:, 2] / 9.81 - 0.045) ** 1.8) / 0.242)
-        size *= 1 - 0.87 * ease((dt - self.tearing) / 0.22)
+        size *= 1 - 0.72 * ease((dt - self.tearing) / 0.29)
         # Tear the aerated fingers along their own instantaneous motion.
         # Velocity becomes continuous through the apex and points down in the fall.
         axis = self.vel.copy()
@@ -539,7 +547,7 @@ def foam_shader(obj):
     g.feed(turbulence, "Detail", 4.0)
     g.feed(turbulence, "Roughness", 0.56)
     g.feed(turbulence, "Distortion", 0.42)
-    st = g.vec("ADD", uv, g.vec("MULTIPLY", turbulence.outputs["Color"], (3.06, 2.49, 0)))
+    st = g.vec("ADD", uv, g.vec("MULTIPLY", turbulence.outputs["Color"], (1.95, 1.51, 0)))
     cells = g.node("TexVoronoi")
     cells.voronoi_dimensions = "2D"
     cells.feature = "DISTANCE_TO_EDGE"
@@ -552,12 +560,12 @@ def foam_shader(obj):
         g.mul(turbulence.outputs["Fac"], 0.45),
         g.add(g.mul(whirl, 0.36), g.mul(granules, 0.19)),
     )
-    pockets = g.add(g.mul(g.sub(lace, 0.5), 2.6), g.mul(edge, 0.29))
-    opacity = g.mul(g.range(g.add(pockets, coat), 0.37, 0.92), g.range(coat, 0.015, 0.36, 0.0, 0.97))
+    pockets = g.add(g.mul(g.sub(lace, 0.5), 2.37), g.mul(edge, 0.107))
+    opacity = g.mul(g.range(g.add(pockets, coat), 0.261, 0.92), g.range(coat, 0.015, 0.36, 0.0, 0.97))
     white = g.mix(
         (0.21, 0.43, 0.49),
         (0.81, 0.89, 0.91),
-        g.range(g.add(lace, g.mul(edge, 0.17)), 0.26, 0.69),
+        g.range(g.add(lace, g.mul(edge, 0.12)), 0.26, 0.69),
     )
     g.set("Emission Color", g.mix((0, 0, 0), (0.59, 0.76, 0.78), opacity))
     g.set("Emission Strength", 0.166)
@@ -703,17 +711,17 @@ class Packet:
         dt = t - launch(q)
         v = self.v
         speed = (
-            5.03
+            5.15
             * np.sqrt(jet_strength(q))
-            * (1.0 + 0.21 * np.sin(q * 2.42) + 0.093 * np.sin(q * 4.41 + 0.28))
+            * (1.0 + 0.07 * np.sin(q * 1.33) + 0.072 * np.sin(q * 3.18 + 0.4))
         )
         time = np.maximum(dt, 0)
         run = speed * time - 5.49 * time * time
         activate = ease((dt + 0.12) / 0.22) * ease((self.reach - 0.08) / 0.25)
         want = np.maximum(run + 0.44 * (self.z0 - base), 0) * activate
-        height = np.maximum(0, want + 0.125 * np.sin(q * 13.2 + dt * 4) * activate)
+        height = np.maximum(0, want + 0.084 * np.sin(q * 13.2 + dt * 4) * activate)
         z = base - 0.95 + v * (height + 1.02)
-        z += 0.066 * np.sin(11.3 * q + v * 2.3 - 3.7 * dt) * activate * v
+        z += 0.043 * np.sin(11.3 * q + v * 2.3 - 3.7 * dt) * activate * v
         contour = self.wall.x(z)
         # The rising film bridges narrow cracks instead of stretching
         # across every jagged recess as it separates from the wall.
@@ -721,29 +729,46 @@ class Packet:
         bridged = (
             padded[:, :-4] + 4 * padded[:, 1:-3] + 6 * contour + 4 * padded[:, 3:-1] + padded[:, 4:]
         ) / 16
+        # Once detached, the spray no longer inherits the fine ridges
+        # of the ice. Average across half a metre of the rolling lip.
+        spread = bell(np.arange(-12, 13) / 5.8)
+        envelope = np.apply_along_axis(np.convolve, 1, bridged, spread / spread.sum(), "same")
         contour += (bridged - contour) * ease(v / 0.54)
-        surf = np.minimum(1.0, height / 0.87)
+        contour += (envelope - contour) * ease((v - 0.16) / 0.58) * ease((24 - abs(q)) / 2)
+        surf = ease(height / 1.01)
         fold = 0.21 * np.sin(1.72 * q + 2.4 * v + 0.4 * dt) + 0.15 * np.cos(
             3.35 * q - 3.8 * v + 3.4 * dt
         )
         fold += 0.088 * np.sin(10 * q - 7.4 * v + 8.6 * dt) + 0.029 * np.cos(
             q * 22.4 + 18.2 * v - 13.3 * dt
         )
-        thick = 2.13 * np.square(1 - v) + 0.29 + 0.17 * bell((v - 0.73) / 0.24) + 0.82 * fold
-        curl = ease((v - 0.47) / 0.53) * surf
+        thick = 2.13 * np.square(1 - v) + 0.29 + 0.17 * bell((v - 0.73) / 0.24) + 0.55 * fold
+        curl = ease((v - 0.3) / 0.68) * surf
         shear = np.sin(q * 3.77 + v * 8.5 - dt * 4.73) * np.cos(q * 2.31 - v * 10.1)
-        x = contour + surf * (thick + 0.22 * shear) + curl * (0.77 + 0.41 * np.sin(q * 2.87 + dt * 4.42))
-        x -= 1.05 * (1 - ease(height / 0.34))
-        y = self.y + 0.083 * np.sin(q * 8.4 + v * 7 - 4.97 * dt) * surf + curl * 0.21
+        x = contour + surf * (thick + 0.18 * shear) + curl * (1.07 + 0.22 * np.sin(q * 2.11 + dt * 3.31))
+        x -= 0.76 * (1 - ease(height / 0.51))
+        # The thrown edge slips along the wall. The foot remains pinned.
+        fan = 1.15 + 0.71 * np.tanh((q - 1.32) / 1.55)
+        drift = ease(time / 0.93) * (fan + 0.28 * np.sin(q * 0.86 + v * 2.8 - 1.9 * time))
+        y = self.y + 0.052 * np.sin(q * 8.4 + v * 7 - 4.97 * dt) * surf + curl * drift
+        # The lobes roll out as their ascent slows and open up as
+        # they fall back through the foam. Let the foot die last.
+        turn = ease((time - speed / 10.98 + 0.16) / 0.57)
+        x += curl * turn * (1.03 + 0.32 * np.sin(1.69 * q - 4.3 * time))
         # Let thinner stretched portions break apart. Feather the foot
         # where an outgoing trough might expose the submerged edge.
         slope = np.gradient(x, q, axis=1)
-        film = ease(v / 0.26) / np.sqrt(1 + 0.12 * slope**2)
+        film = ease(v / 0.28) / np.sqrt(1 + 0.082 * slope**2)
+        # Thin the lobes that lead the roll. Spray carried beyond
+        # these lobes separates from a denser foot in the trough.
+        tear = 0.52 + 0.24 * np.cos(q * 3.08 - 1.7 * dt + v * 6.7)
+        tear += 0.22 * np.sin(q * 6.23 + 2.9 * dt - 8.4 * v)
+        film *= 1 - 0.57 * tear * ease((v - 0.38) / 0.43)
         coverage = (
-            0.72
-            + 0.25 * ease((v - 0.38) / 0.53)
+            0.53
+            + 0.43 * ease((v - 0.29) / 0.51)
             + fold * 0.4
-            + 0.16 * np.sin(q * 1.4 - v * 8 + dt * 3.1)
+            + 0.13 * np.sin(q * 1.4 - v * 8 + dt * 3.1)
         )
         set_mesh(
             self.jet,
@@ -751,9 +776,10 @@ class Packet:
             init,
             froth=coverage,
             veil=film
-            * (1.0 - ease((v - 0.41) / 0.58))
-            * ease(height / 0.69)
-            * (0.79 + 0.53 * fold + 0.33 * shear),
+            * (1 - 0.68 * turn * v)
+            * (1.0 - ease((v - 0.56) / 0.44))
+            * ease(height / 0.84)
+            * (1.07 + 0.46 * fold + 0.23 * shear),
         )
 
     def update(self, scene, depsgraph=None):
@@ -787,6 +813,10 @@ def ice(sea, *, y=-244.0, frame=46, seed=47):
     )
     if source is None:
         raise ValueError("Build the spectral ocean in this process before attaching a breaker")
+    if scene.name == "island":
+        import glaze
+
+        glaze.shore()
     root = link("Breaker | oblique crest", None)
     fx = Packet(root, source, y, frame, seed)
     root["impact_frame"] = float(frame)

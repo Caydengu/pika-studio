@@ -50,7 +50,7 @@
     },
     {
       "id": "island",
-      "module": "deck_life",
+      "module": "edge_weather",
       "start": 54,
       "end": 121,
       "purpose": "Leave the walking figures and moving propellers and see the sea hit the ice.",
@@ -79,7 +79,8 @@
         "scenes/wardrobe.py",
         "scenes/surface_wear.py",
         "scenes/directed_pose.py",
-        "scenes/wave_sampling.py"
+        "scenes/wave_sampling.py",
+        "scenes/deck_life.py"
       ],
       "samples": 132,
       "sync": [

@@ -34,8 +34,9 @@ class Attributes(dict):
         self.size = size
 
     def new(self, key, kind, domain):
-        assert (kind, domain) == ("FLOAT", "POINT")
-        self[key] = Data(np.zeros(self.size))
+        assert domain == "POINT" and kind in ("FLOAT", "FLOAT_COLOR")
+        shape = self.size if kind == "FLOAT" else (self.size, 4)
+        self[key] = Data(np.zeros(shape))
         return self[key]
 
 
@@ -127,3 +128,75 @@ def test_impact_decays_between_waves_and_replays_out_of_order(run):
     np.testing.assert_array_equal(read(0.7), middle)
     read(2.1)
     np.testing.assert_array_equal(read(0.7 + 0.5 / 24), between)
+
+
+@pytest.fixture
+def worn(monkeypatch):
+    label = "Visible frozen material • illustrative section"
+    objects = {}
+    monkeypatch.setitem(sys.modules, "bpy", Box(context=Box(scene=Box(objects=objects))))
+    spec = util.spec_from_file_location("glaze", SCENES / "glaze.py")
+    surface = util.module_from_spec(spec)
+    spec.loader.exec_module(surface)
+
+    def make():
+        wall = Wall("ice")
+        attrs = Attributes(len(wall.data.vertices))
+        attrs.update(wall.data.attributes)
+        for name in ("clefts", "chasm"):
+            attrs.new(name, "FLOAT", "POINT").values[:] = 0.39
+        wall.data.attributes = attrs
+        objects[label] = wall
+        return wall
+
+    return surface.shore, make
+
+
+def test_scallops_do_not_shift_deck_water_contact_or_back_face(worn):
+    apply, make = worn
+    wall = make()
+    x, y, z = wall.grid.transpose(2, 0, 1)
+    fixed = (z <= 0.46) | (z >= 13.75) | (y <= -285) | (y >= -185) | (x <= 43)
+    apply()
+    actual = wall.data.vertices.values
+    np.testing.assert_array_equal(actual[..., 1:], wall.grid[..., 1:])
+    np.testing.assert_array_equal(actual[fixed], wall.grid[fixed])
+    assert np.isfinite(actual).all()
+    delta = actual[..., 0] - x
+    assert -3.5 < delta.min() < -0.48 and delta.max() < 0.5
+    tint = wall.data.attributes["Worn surface"].values.reshape(x.shape + (4,))
+    assert np.isfinite(tint).all() and 0 <= tint.min() < tint.max() <= 1
+    assert not tint[fixed].any()
+    assert (np.ptp(tint, axis=(0, 1)) > 0.25).all()
+    for field in ("clefts", "chasm"):
+        marks = wall.data.attributes[field].values.reshape(x.shape)
+        assert (marks[fixed] == np.float32(0.39)).all()
+        assert 0 <= marks.min() < 0.25
+
+
+def test_shader_and_contact_stage_see_one_identical_profile(worn):
+    apply, make = worn
+
+    def snapshot(item):
+        return [
+            item.data.vertices.values.copy(),
+            *[a.values.copy() for a in item.data.attributes.values()],
+        ]
+
+    wall = make()
+    apply()
+    initial = snapshot(wall)
+    apply()
+    second = make()
+    apply()
+    for old, twice, new in zip(initial, snapshot(wall), snapshot(second), strict=True):
+        np.testing.assert_array_equal(old, twice)
+        np.testing.assert_array_equal(old, new)
+
+
+def test_scallops_require_an_exposed_side(worn):
+    apply, make = worn
+    wall = make()
+    wall.data.vertices.values[..., 0] = -44
+    with pytest.raises(ValueError, match="exposed side"):
+        apply()

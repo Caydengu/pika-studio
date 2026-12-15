@@ -331,3 +331,15 @@ The first drop was lost against wet highlights. A 12.3 cm lateral move separated
 ## 73 · Keep a bounce light local to its subject
 
 From the tyre the extra light looked natural. From above it painted a conspicuous white patch under the wing. The [paired images](plates/local-light.jpg) match the two camera poses, size and sample count. The lower row links the light only to the rubber. Inspect light receivers in the reloaded scene as well as the camera keys.
+
+## 74 · Let the wall break into planes
+
+The full-size side looked like scored plaster. Two reviewers ranked six versions. They agreed on their second choice and disagreed on the winner. [The side study](DECK.md#the-side-view-at-full-size) keeps broad, interrupted planes, a few deep joints and patches of rime along the toe. The new geometry is shared by the collision profile and the material and leaves the lowest contact band alone.
+
+## 75 · Look below the lights
+
+The deck rims read as a string of identical bright pixels over black brackets. [Paired crops](plates/lenses.jpg) show the new retaining lips, spray residue and reflected light under the walkway. Compare the peaks in fixed lamp windows at equal samples. Inspect a whole-frame match too, in case the change alters where the eye goes.
+
+## 76 · Give each hit a different shape and time
+
+The exposed spray had three equally spaced fingers. [Four crops](plates/three-waves.jpg) show a taller central plume, a shoulder losing lift and a lower last splash. Inspect the turn through a full second at speed. The revised side view needs its own motion package because the wave geometry changed. The other fourteen shot recipes stay the same.

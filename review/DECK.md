@@ -48,6 +48,24 @@ The middle pair isolates a second defect. A wave hit the wall but the image went
 
 The low side view had the opposite problem. A continuous white bank sat under the individual waves. The local [breaker material](../episodes/habakkuk/scenes/breakers.py) now reduces the general edge wash in troughs, keeping the separate impact spray and spectral foam. At frame 48 the fraction above a luma threshold of 103 in a fixed strip fell from 45.8% to 19.1%. At frame 67 it went from 27.1% to 15.8%. The comparison used 376 × 668, 13 CPU samples. The two runs gave matching camera transforms, focus, topology and 675 motion field digests at 69 integer and six fractional times. This is a visual continuity test of those two shots. The percentages are diagnostic measurements for those particular crops.
 
+## The side view at full size
+
+Viewed at 4K, a second regular pattern appeared. The bright waterline traced an almost continuous glassy joint under a wall scored in vertical stripes. We looked at [the Greenland Sea photograph in Lu et al., figure 2a](https://arxiv.org/pdf/2608.09965#page=4) for the broken overhang, recesses and broad surfaces just above a wave-cut notch. The photograph is of natural ice. An engineered hull with insulation could have looked quite different. Exposing the ice here lets a viewer see the premise of the film.
+
+![Three directions for the side profile at the same three instants](plates/shore.jpg)
+
+From top to bottom these are **H2**, **Z7** and **M1** from a six-way comparison. The columns show frames 67, 46 and 55, rendered 422 pixels wide at 16 samples each. The film reviewer put H2 first. The reference reviewer preferred M1. Both chose Z7 second. The [final geometry](../episodes/habakkuk/scenes/glaze.py) combines broad, quieter planes with some of the original narrow grooves and patches of salt-white rime at the foot. The profile is applied once, before the motion of the breaking water is evaluated. The shader uses the same mesh. Its new colour channels store wet pockets, rime, softened joints and the blend weight.
+
+The [coast tests](../tests/test_coast.py) deliberately run the two steps against the same surface. On a fresh copy the vertices and the colour and fracture attributes must repeat exactly. The new relief can move the exposed side in depth only. It leaves the top, the reverse side and the lowest contact band through 46 cm above the mean surface in place. This correction belongs only to this particular view.
+
+![The same two moments before and after a change in the inspection walk finish](plates/lenses.jpg)
+
+The dark strip along the edge looked like identical, clean boxes with bright white dots on top. The revised [walkway finish](../episodes/habakkuk/scenes/edge_weather.py) softens the glass, varies residue on the retaining ring and approximates a little of the ice reflection under the brackets. The bottom row shows the revised pass at 32 samples. The top row comes from larger comparison renders, so use these for the appearance of the metal. For a like-for-like check we used seven fixed 14 × 12 pixel boxes at frame 46 and two 540 × 960 renders at 24 samples. The peaks went from 212–239 to 177–227 on a 0–255 luma scale. They are still among the brightest parts of this shot.
+
+![Breaking water at the early and late impacts. Top row before the timing change, bottom row after.](plates/three-waves.jpg)
+
+A final change separates the spray into a near shoulder, main impact and shorter last splash. In the component test, the three groups had peak integrated weights at local frames 49.25, 56.75 and 64.0. The first crest still reaches the edge near frame 46. Check the speed at normal playback and allow dark water between the groups. Denoising and sample counts differ between the two image rows. The comparison illustrates timing and shape. The contact sheet alone cannot establish continuity or verify fluid physics.
+
 ## Reopen in a clean scene
 
 An early attempt to save the spray failed. The new mist had a separate callback outside the portable writer’s supported effects. [Spindrift](../episodes/habakkuk/scenes/spindrift.py) now registers both meshes with one simulation clock. This keeps a transparent sheet in the cache even when it happens to be invisible during discovery.
