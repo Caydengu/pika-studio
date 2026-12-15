@@ -94,8 +94,8 @@ def test_photo_edit_distinguishes_image_sources_and_preserves_pauses(tmp_path):
     cues = titles.load(ep)
     assert len(cues) == 33
     report = holds.assess(ep, read(ep.home / "edit/holds.json"), read(timing), cues)
-    assert [row["frame"] for row in report] == [668, 948, 1393]
-    assert [round(row["hold_frames"], 2) for row in report] == [10.48, 32.76, 18.44]
+    assert [row["frame"] for row in report] == [514, 668, 948, 1393]
+    assert [round(row["hold_frames"], 2) for row in report] == [3.56, 10.48, 32.76, 18.44]
     labels = label_schedule(ep)
     assert (118, 161, "1942 convoy photo") in labels
     assert (161, 207, "3D illustration") in labels

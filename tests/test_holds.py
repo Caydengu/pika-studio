@@ -99,3 +99,25 @@ def test_unreviewed_timing_changes(scene, change, error):
         rules.append(rules[-1])
     with pytest.raises(ValueError, match="(?i)" + error):
         assess(*scene)
+
+
+def test_photograph_edition_waits_for_the_spoken_question(tmp_path):
+    from studio import dialogue, titles
+    from studio.project import Episode, read
+
+    ep = Episode("habakkuk@feature", build_root=tmp_path)
+    rules = read(ep.home / "edit/holds.json")
+    path = dialogue.lock(ep)
+    words = read(path.with_suffix(".words.json"))
+    captions = titles.load(ep)
+    checks = assess(ep, rules, words, captions)
+    assert len(checks) == 4
+    reveal = checks[0]
+    assert reveal["frame"] == reveal["caption_end"] == reveal["caption_answer"] == 514
+    assert 3.5 < reveal["hold_frames"] < 3.6
+    # Recreate the alternate transition, where the plane crossed the cut
+    # 11 frames earlier and "plan" finished 5 frames earlier.
+    ep.shots = [replace(s, start=503) if s.id == "long" else s for s in ep.shots]
+    words[51]["end"] -= 5 / ep.fps
+    with pytest.raises(ValueError, match=r"picture waits -2\.44"):
+        assess(ep, rules, words, captions)

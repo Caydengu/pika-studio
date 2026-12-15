@@ -543,3 +543,7 @@ Two clean environments reproduced the 58-second master, while the 3.11 build cha
 ## 125 · End the viewing test on the last shared image
 
 Stopping both short films before the moving convoy would expose the historical photograph in one version, long enough to hear the next line. A [last included shot](../docs/FIRST_LOOK.md#when-the-edits-part-company) now keeps 118 and 97 frames and records the next scene separately. Both preview clips end on “ice.” Tested film selection, a rotated assignment, an interrupted session, answer download and editor comparison with the browser offline. A [separate mute and mono screening](TEMPO.md#what-comes-through-on-a-poor-connection) marked the project name as a moment to investigate with viewers.
+
+## 126 · Let the question finish before the aircraft appears
+
+In a [new timing comparison](TEMPO.md#when-should-the-plane-enter), the shorter pause sent the plane across the screen while the final word of the question was still audible. All three independent reviewers preferred the original spacing. The first check in the photo edit now protects the pause and a test recreates both timings from the actual voice. The following roof reveal and underwater ending remain unchanged.

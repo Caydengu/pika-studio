@@ -22,7 +22,7 @@ For Habakkuk, ask **what actually floated?** A runway seen beside an aircraft an
 - Keep the 57-second vertical edit at 1080 × 1920, 24 fps and 48 kHz. Preserve the locked read and source notes. Test at half resolution before authorizing a full render.
 - Ask what was built. An answer that puts an operational ice carrier in the Atlantic sends the cut back to the edit.
 
-The open choice is whether the first five seconds work better close to the plane or far enough away to see the runway immediately.
+For the original 57-second exercise, try starting close to the plane and then far enough away to see the runway immediately. The [release cut](ALTERNATES.md#the-photo-and-the-lake) opens wide. It adds the archival photograph and returns to the chart before the flight through cloud. Compare [the two final hooks](FIRST_LOOK.md#when-the-edits-part-company) after the single-variable exercise below.
 
 ## 3 · Check the script against the picture
 

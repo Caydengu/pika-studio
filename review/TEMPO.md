@@ -216,7 +216,7 @@ Belt made “made of ice?” sound more surprised. Its single sentence about the
 | 39.50 s | Move the summer result onto the outdoor shot. | The first card and the sunlit roof now appear together. The reading starts two frames before the cut. |
 | 52.79–58.04 s | Clear “melted” as the camera goes under. | The words “Decades later” appear five frames into the dive. The final 18.44 frames after the last word leave the pipe in view. |
 
-The timing [checklist](../episodes/habakkuk/edits/feature/edit/holds.json) covers three of those moments. Test the full edit with effects and in silence. The numbers alone say little about the listener’s appetite for the answer.
+The timing [checklist](../episodes/habakkuk/edits/feature/edit/holds.json) covers four of those moments. Test the full edit with effects and in silence. The numbers alone say little about the listener’s appetite for the answer.
 
 <details><summary>Fourth screening file identities</summary>
 
@@ -244,6 +244,33 @@ The [two-hook comparison](../docs/FIRST_LOOK.md#when-the-edits-part-company) sto
 ```
 6d6fb4146c6cff5f3ecfc729d027c68cb308fd1933e6af93bbfeecff45bae2f7  build/habakkuk/edits/feature/small/mobile.mp4
 2411c8ad524cf91f8b74f942f5a051b987ade79c37f9654a7d1666bbf398e84c  build/habakkuk/edits/short/small/mobile.mp4
+```
+
+</details>
+
+### When should the plane enter?
+
+We made the second version after a reader wanted a faster transition from the tabletop experiment to the project name. Two versions used the same recorded performance. The revised cut took eleven frames off the end of the material close-up. We also trimmed several silences, advanced the aircraft sounds and music, and moved the caption changes. These related changes make this an editorial comparison. It cannot isolate the effect of a picture cut alone.
+
+| At 24 fps, zero-based | Willow | Copper |
+|---|---:|---:|
+| End of the word “plan” | 510.44 | 505.44 |
+| First frame of the overflight | 514 | 503 |
+| First frame with “Project Habakkuk” | 514 | 509 |
+| End of “plan” to the first aircraft frame | +3.56 frames | −2.44 frames |
+| End of “floated” to the roof | 10.48 frames | 10.48 frames |
+
+Three fresh model reviewers compared the anonymous cuts. The director saw and heard both passages, the listener had sound only and the muted reader worked at 234 pixels across. All preferred Willow by a small margin. In Copper a viewer starts following the plane, then has to look back down for the name. Willow lets the viewer finish reading the question and look up. The listener preferred the breath after “pykrete” and the swell before “Project Habakkuk.” We kept Willow. Its [first timing rule](../episodes/habakkuk/edits/feature/edit/holds.json) now catches the early picture in Copper.
+
+This does not tell us whether a real viewer would have swiped. Look at 20–23 seconds on the actual upload before spending another render on this passage.
+
+<details><summary>Listening and viewing copies</summary>
+
+```
+bd4b521abd8fe895bf7b9c25aaddeede021d36bf22adebba26228e5c04621af7  Copper-mix.mp4
+cf1ad5532d3883ba825f0cba7e3af04e93701226db83600d2e1e2400a6405420  Copper.mp4
+1c899ca5c141f13e71a0b647ea7b5cfd18c5e28c4c87d8990cce3cc7f384a082  Willow-mix.mp4
+c998abdbfb388417ce932baed675f79081f76ba71a1b2869fcf75e032cd66772  Willow.mp4
 ```
 
 </details>

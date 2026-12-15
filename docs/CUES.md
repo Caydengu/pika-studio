@@ -105,3 +105,5 @@ After a mix, run `python -m studio.holds --episode NAME` with the episode or edi
 4. Prints measured endpoints in frames, with fractions for speech. A master built with this file includes the same report in its review ZIP. Changing the timing directions during a build invalidates it.
 
 Listen with the picture. These checks rely on aligned speech estimates. They cannot tell whether the composition reveals the answer earlier within a shot, whether the name sounds right or whether the pause feels natural.
+
+For example, the [two overflights](../review/TEMPO.md#when-should-the-plane-enter) differ by less than half a second. In the chosen cut “The plan?” finishes 3.56 frames before the aircraft appears. Its printed question clears on the cut, the name appears immediately and the spoken answer starts six frames later. In the other version the aircraft appears 2.44 frames before the question ends. The first rule in [the photo edit](../episodes/habakkuk/edits/feature/edit/holds.json) checks that handoff. The [regression test](../tests/test_holds.py) rebuilds the word positions from the recording and reintroduces the early cut.

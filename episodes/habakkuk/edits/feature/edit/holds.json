@@ -1,5 +1,13 @@
 [
   {
+    "before": "The plan?",
+    "shot": "long",
+    "answer": "Project Habakkuk.",
+    "min_frames": 2,
+    "max_frames": 8,
+    "tolerance_frames": 7
+  },
+  {
     "before": "What actually floated?",
     "shot": "match",
     "answer": "A 60-foot test model",
