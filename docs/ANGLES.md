@@ -112,6 +112,41 @@ To change the timing, make a copy of the edit and give its path both to the soun
 
 For a larger study, choose a fresh output directory, use `--width 3840` on both commands and remove both sample overrides. The render then uses each camera’s sample budget. For a single selected range, `--frames` on the render command accepts explicit comma-separated numbers. You can omit frames that will be trimmed.
 
+## Revise the exterior while keeping the deck
+
+In the low view, an even strip of blue cut across protrusions and deep cavities. The [matched trials](../review/DECK.md#blue-under-the-ledge) show why the middle treatment won. Changes made at one angle need to hold up in the remaining views. Keep the original camera package for the tyre, wing and ground shots.
+
+Create the revised set only once. The [surfacing command](../studio/surfacing.py) reopens the first recording, duplicates its cache into an independent folder and checks that the mesh and recording remain the same. Allow space for a full second copy. With two supplied camera archives, unzip them to separate locations and point `primary` and `shore` at their respective `Views` folders. Skip the creation step when both folders are already available.
+
+```sh
+wide=build/habakkuk/wide
+primary="$wide/Views"
+shore="$wide/Shore"
+python -m studio.surfacing "$primary" "$shore"
+python -m studio.angles verify "$shore"
+```
+
+Use the same width and per-camera sample counts at both ends of the edit. Here the three exterior cameras use 96 samples and the original deck cameras keep their authored counts. Pick an unused destination for the mix and the finished study. The `seq` commands produce inclusive local frame numbers.
+
+```bash
+take_frames() {
+  python -m studio.angles render "$1" "$2" --width 3840 \
+    --frames "$(seq -s , "$3" "$4")" --target "$wide/renders" "${@:5}"
+}
+take_frames "$primary" rain 1 46
+take_frames "$primary" wing 1 24
+take_frames "$primary" ground 25 54
+take_frames "$shore" waterline 1 54 --samples 96
+take_frames "$shore" wash 9 40 --samples 96
+take_frames "$shore" at_sea 1 54 --samples 96
+python -m episodes.habakkuk.art.tide --out "$wide/study-mix"
+python -m studio.reel "$primary" episodes/habakkuk/art/reel.json \
+  "$wide/renders" "$wide/study-mix/master.wav" "$wide/final" \
+  --width 3840 --revised "$shore" --revised-samples 96
+```
+
+Use Bash for this example. The new file carries a report of the original scene, coordinates, material field and scripts. Its manifest ties this report to the saved Blender file. Verification opens the scene again with automatic scripts disabled. The assembler checks the pairing and selects the revised unit only for `waterline`, `wash` and `at_sea`. Check the original and revised unit IDs in `film.study.json`. The sound stays on the same frame and sample clock.
+
 ## Check the footsteps
 
 The [score](../episodes/habakkuk/art/tide.py) reads the four impact times directly from the numeric drop table in the Blender scene source. The mix file keeps its hash and the sample of each action. The editor checks both against the camera recording and the picture trim. This can still be wrong if an action was timed to the passing swing of the boot. Use the [sole check](../episodes/habakkuk/art/check_boot_contacts.py) on the actual animated recording after a change of camera or gait.

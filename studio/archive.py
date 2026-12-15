@@ -143,6 +143,7 @@ The camera, materials and lighting are editable. The water has been recorded in 
 def views(ep, source):
     """Share the verified lenses, Blender scene and cache as a single unit."""
     from .angles import verify, writers
+    from .surfacing import check_revision
 
     ep.require_source()
     source = Path(source)
@@ -158,6 +159,10 @@ def views(ep, source):
         and shot.count == plan["frames"],
         "Rebuild these cameras from the selected episode and recording",
     )
+    check_revision(record)
+    note = plan.get("note", "")
+    if "revision" in record:
+        note += "\n\nThis copy includes the revised ice and horizon. Use the waterline, wash and at_sea cameras from this file for the exterior sequence. Keep the base archive separate when extracting."
     files = {"Views/" + key: source / key for key in [*record["files"], "manifest.json"]}
     files.update(_credits(ep))
     cameras = "\n".join(f"* **{c['title']}** · `{c['id']}` · {c['lens']} mm" for c in plan["angles"])
@@ -166,7 +171,7 @@ def views(ep, source):
         f"""
 ## {plan["title"]}
 
-{plan.get("note", "")}
+{note}
 
 Extract everything before opening `Views/Views.blend` in Blender 4.2.9 LTS. Leave automatic script execution off. Choose your render device, then change Resolution Percentage to 25 for a quick preview. Keep an untouched copy of the extracted directory for verification.
 

@@ -33,7 +33,20 @@ class Range:
 class Study:
     sr = 48000
 
-    def __init__(self, cameras, edit, width, samples=None):
+    def __init__(self, cameras, edit, width, samples=None, *, revised=None, revised_samples=None):
+        need(
+            "revision" not in cameras,
+            "Supply the original cameras first and use --revised for the exterior",
+        )
+        if revised is None:
+            need(revised_samples is None, "Supply a revised unit for its samples")
+            updated = frozenset()
+        else:
+            from .surfacing import check_parent, check_revision
+
+            check_revision(revised)
+
+            updated = check_parent(cameras, revised)
         keys = {"title", "description", "fps", "shots"}
         need(isinstance(edit, dict) and keys <= edit.keys() <= keys | {"look"}, "Check edit keys")
         for tag in ("title", "description"):
@@ -61,7 +74,11 @@ class Study:
             )
             name = row["camera"]
             need(isinstance(name, str) and name not in self.sources, "Use distinct cameras")
-            spec = angles.spec(cameras, name, width, samples)
+            if name in updated:
+                budget = revised_samples if revised_samples is not None else samples
+                spec = angles.spec(revised, name, width, budget)
+            else:
+                spec = angles.spec(cameras, name, width, samples)
             a, b = row["first"], row["last"]
             need(
                 type(a) is int and type(b) is int and 1 <= a <= b <= plan["frames"], "Check camera range"
@@ -70,6 +87,7 @@ class Study:
             self.shots.append(Range(name, self.total, stop, a))
             self.sources[name] = spec
             self.total = stop
+        need(not updated or updated.intersection(self.sources), "No revised camera in the cut")
         self.mix_samples = self.total * (self.sr // self.fps)
         self.seconds = self.total / self.fps
         self.grade = look.for_timeline(self)
@@ -223,7 +241,9 @@ def command(study, audio, movie, crf):
     return args
 
 
-def conform(source, edit, root, audio, output, width, samples=None, crf=14):
+def conform(
+    source, edit, root, audio, output, width, samples=None, crf=14, *, revised=None, revised_samples=None
+):
     """Publish one bundle. A failed render or check leaves the previous cut intact."""
     source, root, output = map(angles._direct, (source, root, output))
     need(
@@ -232,7 +252,12 @@ def conform(source, edit, root, audio, output, width, samples=None, crf=14):
     )
     pack = angles.source_data(source)
     plan = read(edit)
-    study = Study(pack, plan, width, samples)
+    extra = None
+    if revised is not None:
+        revised = angles._direct(revised)
+        need(not output.is_relative_to(revised), "Keep the movie outside its camera packages")
+        extra = angles.source_data(revised)
+    study = Study(pack, plan, width, samples, revised=extra, revised_samples=revised_samples)
     mix_receipt = _mix_hash(audio)
     mix = check_sound(study, edit, audio)
     frames = list(plates(study, root))
@@ -252,6 +277,7 @@ def conform(source, edit, root, audio, output, width, samples=None, crf=14):
             result = verify(study, movie)
         need(
             angles.source_data(source) == pack
+            and (extra is None or angles.source_data(revised) == extra)
             and read(edit) == plan
             and digest(audio) == mix
             and _mix_hash(audio) == mix_receipt,
@@ -271,6 +297,8 @@ def conform(source, edit, root, audio, output, width, samples=None, crf=14):
             movie_sha256=result["sha256"],
             checks_sha256=digest(stage / "film.checks.json"),
         )
+        if extra is not None:
+            data["revision"] = dict(unit=fingerprint(extra), **extra["revision"])
         write(stage / "film.study.json", data)
         need(not output.exists(), "Output folder already exists")
         stage.rename(output)
@@ -284,8 +312,23 @@ def main():
     p.add_argument("--width", type=int, required=True)
     p.add_argument("--samples", type=int)
     p.add_argument("--crf", type=int, default=14)
+    p.add_argument("--revised", type=Path, help="Matched unit for the Habakkuk exterior shots")
+    p.add_argument("--revised-samples", type=int, help="Sample override for the revised shots")
     a = p.parse_args()
-    print(conform(a.source, a.edit, a.frames, a.audio, a.output, a.width, a.samples, a.crf))
+    print(
+        conform(
+            a.source,
+            a.edit,
+            a.frames,
+            a.audio,
+            a.output,
+            a.width,
+            a.samples,
+            a.crf,
+            revised=a.revised,
+            revised_samples=a.revised_samples,
+        )
+    )
 
 
 if __name__ == "__main__":

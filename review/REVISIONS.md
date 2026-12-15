@@ -423,3 +423,11 @@ A private pass over matching 540-pixel and 2160-pixel images became a [reusable 
 ## 96 · Test the background source case without freezing an earlier script
 
 The Canadian council’s account became a live source for the cost decision. Three old checks still treated it as background. Trace the change through the [worked example](../docs/EVIDENCE.md) first. In the 57-second cut, Stacey now reaches cards 26 and 29, and the council reaches 29 plus the drawing. In the 45-second cut the corresponding cards are 21 and 24. The [tests](../tests/test_evidence.py) assert the live links and still exercise background-only and silent-picture references in an isolated copy. This edit leaves the rendered pictures alone.
+
+## 97 · Check the colour of wet faces at two distances
+
+An unbroken blue belt made the visible ice look painted. A stronger chalk treatment lost the sheen at wave height. Two separate model reviews chose [the middle trial](DECK.md#blue-under-the-ledge) at both distances. Thin aerial mist also made arcs near the horizon. Fade the contribution at grazing angles, and leave all the native geometry linked. The still and moving scenes measured the same 2,028,265 wall points and the same field. A 59-evaluation sweep over the first revised recording kept the fine wave boundary within 0.032 mm per coordinate and the spray centres within 0.009 mm. These are continuity checks. The appearance still needs review in motion.
+
+## 98 · Protect the original recording when revising an exterior
+
+The first revision check could accept a scene paired with an older material report after someone updated the inventory. It also offered writable shared cache links. The [new workflow](../docs/ANGLES.md#revise-the-exterior-while-keeping-the-deck) copies the cache independently, checks the saved scene and embedded report, and binds their digests. Keep the original under the deck shots and the revised unit under the exterior shots. Reject stale reports, wrong recordings and a revised unit supplied as the primary. A two-camera test exercised these checks through the actual editor and decoder. The rebuilt motion package contains 672 separate recording files and the revised scene.

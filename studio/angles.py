@@ -147,6 +147,10 @@ def source_data(folder):
         ),
         "Missing recording",
     )
+    if "revision" in d:
+        from .surfacing import check_revision
+
+        check_revision(d)
     return d
 
 
@@ -226,6 +230,10 @@ def prepare(source, plan_file, destination):
 
 def verify(folder):
     data = source_data(folder)
+    if "revision" in data:
+        from .surfacing import inspect_blend
+
+        inspect_blend(_direct(folder), data)
     with tempfile.TemporaryDirectory(prefix="angle-") as d:
         _invoke(Path(d), "check", _open(_direct(folder), data))
     need(source_data(folder) == data, "Camera package changed on reopening")

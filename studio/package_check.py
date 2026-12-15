@@ -121,6 +121,9 @@ def _camera(ep, z, members, plan_file):
         and any(key.startswith("cache/") for key in files),
         "Check camera scene and cache contents",
     )
+    from .surfacing import check_revision
+
+    check_revision(data)
     return {header, *["Views/" + key for key in files]}
 
 

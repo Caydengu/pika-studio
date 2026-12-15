@@ -121,3 +121,21 @@ The [loaded walk](../episodes/habakkuk/scenes/crew.py) starts a 28-frame stride 
 | 53–54 | Toe roll trails into the cut to water | 197088 | 4.1060 s | +1 ms |
 
 In the [saved scene](../docs/ANGLES.md#check-the-footsteps), measure the sole against the plane of the runway in metres. During the approach to each of these four intervals the gap fell from 2.0 to 0.3 to 0.1 mm and forward displacement went from 74 to 12 mm per frame. At the old times the passing boot was 38 mm above the deck. Moving each step **13,088 samples later** fixed the slip. We also softened the sound to the left before the cut and damped the very last toe sound. The last column gives the strongest 1 ms stereo RMS block of the isolated effects stem within −20 to +35 ms of contact. Judge the transition across the cut in the full mix.
+
+## Blue under the ledge
+
+![Matched shore and ledge trials in three rows](plates/shore-study.jpg)
+
+Each row shows the same two views at 20 samples on CPU. The first column looks along the side at wave height. The second looks down across the broad end. These crops are for judging the material before final colour and atmosphere.
+
+* **Top** shows the starting material. The shallow and deep faces shared a dark blue belt. The eye could follow it continuously beneath the ice, particularly on the right.
+* **Middle** measures local relief across three distances along the actual upper rim. Protruding patches scatter more nearly white light. Recesses retain some blue. Breaks in the surface also affect roughness, sheen, subsurface scattering and glow. The thin cracks remain visible.
+* **Bottom** tries a shorter, stronger pale pattern. It breaks up the belt, but the nearest rounded surfaces turn waxy, and several separate shelves merge into a line of chalk at the broad end.
+
+Two independent model reviewers saw the six unlabeled crops in different orders. Each ranked the middle first for both cameras. They split on the other two in the nearer view. One flagged repeating scallops and sparse contact foam. The other flagged broad highlights high on the wall. Watch those areas in motion. These are judgments on the appearance of an invented exposed section. The ship was never built and the test does not establish what the real material would have looked like at sea.
+
+![Double arcs in the sky at left and the corrected view at right](plates/smoke-study.jpg)
+
+Near the horizon, the camera could see through several folds of the thin aerial mist geometry. Removing the mist in a diagnostic shot isolated the cause. The [chosen material](../episodes/habakkuk/art/shore.py) now fades its contribution toward horizontal views. The same object stays linked to all seven scenes. The rising spray, ocean, sun and sky keep their own settings. These crops use 24 samples at 100% resolution.
+
+The point attribute in the Blender file is named **Draining ledges**. Both the still and motion versions measured 2,028,265 points, with 190,686 above a mix weight of 0.25 before the fine shader detail. The wall coordinates and material field matched by digest. [Rebuild either set](../docs/ANGLES.md#revise-the-exterior-while-keeping-the-deck) and check the surface, then judge the pictures at delivery size.

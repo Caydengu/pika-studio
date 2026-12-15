@@ -271,3 +271,54 @@ def test_visible_steps_compared_with_independent_geometry(edit):
     tracks[0][10]["gap"] = 38
     with pytest.raises(ValueError, match="steps"):
         boot.check(tracks, receipt, edit)
+
+
+@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="FFmpeg required")
+def test_cut_revised_exterior_after_original_deck(setup, tmp_path):
+    """Exercise real frame checks, one on each side of the unit change."""
+    from studio import surfacing
+
+    draft, args = setup
+    src, plan, root, mix, out, width, samples = args
+    alt = tmp_path / "shore"
+    shutil.copytree(src, alt)
+    (alt / "Views.blend").write_bytes(b"new surface")
+    a = angles.source_data(src)
+    b = deepcopy(a)
+    b["files"] = angles._files(alt)
+    receipt = dict(
+        source=a["files"]["Views.blend"],
+        writers=surfacing.writers(),
+        ice="0" * 64,
+        record=dict(points=50, exposed=7, field_sha256="1" * 64),
+    )
+    b["revision"] = dict(
+        parent=fingerprint(a),
+        receipt=receipt,
+        cameras=list(surfacing.EXTERIOR),
+        evidence_sha256=surfacing.evidence(b["files"], receipt),
+    )
+    write(alt / "manifest.json", b)
+    edited = read(plan)
+    edited["shots"][-1]["camera"] = "wash"
+    write(plan, edited)
+    cut = reel.Study(a, edited, width, samples, revised=b, revised_samples=5)
+    need = cut.sources["wash"]
+    before = angles.stage_path(root, draft.sources["wing"])
+    stage = angles.stage_path(root, need)
+    write(stage / "recipe.json", need)
+    for n in draft.shots[-1].local():
+        f = stage / f"{n:04}.png"
+        shutil.copyfile(before / f.name, f)
+        write(f.with_suffix(".json"), dict(frame=n, recipe_sha256=fingerprint(need), sha256=digest(f)))
+    with pytest.raises(ValueError, match="recipe for wash"):
+        reel.conform(*args)
+    with pytest.raises(ValueError, match="recipe for wash"):
+        reel.conform(*args, revised=alt, revised_samples=6)
+    movie = reel.conform(*args, revised=alt, revised_samples=5)
+    data = read(movie.with_suffix(".study.json"))
+    assert data["recipes"]["rain"]["unit"] == data["unit"] == fingerprint(a)
+    assert data["recipes"]["wash"]["unit"] == data["revision"]["unit"] == fingerprint(b)
+    assert data["revision"]["parent"] == fingerprint(a)
+    assert data["frames"][12]["camera"] == "wash"
+    assert data["audio_sha256"] == digest(mix)

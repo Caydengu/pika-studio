@@ -46,6 +46,18 @@ The optional `--waterline` pass is specific to the original 1,220-interval Swell
 
 For the full 16-bit PNG, omit `--scale` and `--samples`. On a compatible NVIDIA system choose `--device optix`. The Linux generator uses [Swell](../episodes/habakkuk/scenes/swell) for the original sea state. Other generators can fall back to Blender's native ocean. Opening the packed file lets an artist work with the original geometry directly.
 
+## Add the revised ice and horizon
+
+To reproduce the final [material study](../review/DECK.md#blue-under-the-ledge), start from a prepared set made with `--waterline`. Run the following after the camera setup above.
+
+```sh
+python -m studio.surfacing build/Set.blend build/Shore.blend
+camera_set build/Shore.blend --inspect
+python -m studio.prints build/Shore.blend waterline build/Alongside.png
+```
+
+This pass leaves all geometry in place. It measures the field again after reopening the copy. The supplied **Habakkuk-carrier.blend** already includes the pass. For the moving ocean use [the recording workflow](ANGLES.md#revise-the-exterior-while-keeping-the-deck).
+
 ## Prepare the print for sharing
 
 The [print command](../studio/prints.py) checks the renderer’s output before handing off a picture. It catches Cycles shader failures even when Blender saves a valid PNG. The log and a JSON receipt sit next to the exported image. The receipt identifies the packed scene, camera, scale, renderer, samples, actual image dimensions and pixel data. Keep the log private. A rejected render can leave a log and a quarantine folder for diagnosis. Choose a new output name after investigating the failure.
