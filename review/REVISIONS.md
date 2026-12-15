@@ -323,3 +323,11 @@ A single film-wide average was too sensitive to which shots happened to finish f
 ## 71 · Check the file behind the photograph
 
 Blender saved the private source path inside a print without a visible stamp. [Export a publication copy](../docs/STILLS.md#prepare-the-print-for-sharing) and verify the compressed picture before and after. Thirteen chunks were removed from the 6144 × 3012 Atlantic print. The compressed image payload stayed identical.
+
+## 72 · Check the read before committing to the move
+
+The first drop was lost against wet highlights. A 12.3 cm lateral move separated the ripple from the tyre. On the reverse view, moving alongside the walker kept the bag and the second person legible. [Six new camera moves](../docs/ANGLES.md) share a 54-frame sea recording. The installation now reopens the scene and compares every keyed camera to its plan.
+
+## 73 · Keep a bounce light local to its subject
+
+From the tyre the extra light looked natural. From above it painted a conspicuous white patch under the wing. The [paired images](plates/local-light.jpg) match the two camera poses, size and sample count. The lower row links the light only to the rubber. Inspect light receivers in the reloaded scene as well as the camera keys.

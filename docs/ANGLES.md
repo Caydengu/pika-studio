@@ -1,0 +1,45 @@
+# Direct a second camera over a recorded sea
+
+A director can compare camera moves after the waves and spray have been recorded. The [camera plan](../episodes/habakkuk/art/angles.json) gives six ways to shoot the **same 54 frames**. At 24 fps each angle lasts 2.25 seconds. They cover the same instant from different positions. Editing them together suggests successive events. Use that device for an impression, with no claims about a continuous observation.
+
+| Camera | Lens | What to judge |
+| --- | ---: | --- |
+| `rain` | 82 mm | Find the first drop between the dark tyre and the bright streak. Follow focus into the tread as the second transport enters the top of the picture. |
+| `wing` | 45 mm | Watch the bag handles clear the frame, revealing the wheel and the people beneath the wing. |
+| `ground` | 48 mm | Follow the hand and the bag. The camera moves with the walker so the silhouettes stay separate. |
+| `waterline` | 52 mm | Look along the exposed edge just above the sea. The camera dips into the trough, then rises. |
+| `at_sea` | 32 mm | Climb and drift across the end of the runway. The scale of the distant island becomes clearer as the horizon rises. |
+| `wash` | 56 mm | Follow the fractures at the corner and watch the water retreat. This is an alternative to the low shot. |
+
+## Open an artist copy
+
+Keep `Views.blend`, `manifest.json` and `cache/` together. Leave Auto Run Python Scripts off. In the Outliner open **Moving cameras**. Select the intended camera and use **Ctrl Numpad 0** to switch the scene camera. Set Resolution Percentage to 25 for a small test. Press **F12**. Scrub between 1 and 54 with the original frame rate. The recording includes an extra sample on each side for motion blur. Keep an untouched copy for verification. Renders or edits made inside the verified folder will change its inventory.
+
+## Prepare from the shot recording
+
+Start with the `threshold` directory inside the [motion archive](MESH_BAKE.md) or a local recording produced by the same workflow. Use Blender 4.2.9 LTS for the supplied cache. The new folder needs room for another copy of the recording. Run from the repository root after [setup](../README.md).
+
+```sh
+unit=build/habakkuk/wide/Views
+python -m studio.angles prepare build/habakkuk/motion/threshold \
+  episodes/habakkuk/art/angles.json "$unit"
+python -m studio.angles verify "$unit"
+python -m studio.angles render "$unit" rain --width 640 --samples 16
+python -m studio.angles render "$unit" rain --width 640 --samples 16 --check
+```
+
+The default render covers first, middle and last. Use `--frames 1,6,10,54` to review specific frames or `--frames all` for animation. Set `--width 3840` and omit `--samples` to use the per-camera settings. The height is half the width. `--device cpu` and `--device optix` force a specific device. Use a dedicated `--target` per device when comparing them. A frame receipt records the actual backend, Blender version, render time, recipe and PNG digest. A check reruns the file comparisons without invoking Blender. The command prints the folder containing numbered frames.
+
+Preparation checks the original recording, installs camera actions in a fresh file, reopens it, measures each keyed lens and pose and compares every copied cache file with the source. A separate verification repeats the structural inspection after copying or relocating the package. Test the opening and closing pictures with a render as well. File integrity cannot tell you whether the fill light was visible in an unwanted reflection.
+
+## A lighting check
+
+![Two views of a too-bright wing followed by the same views with the bounce restricted to the tyre](../review/plates/local-light.jpg)
+
+The same two camera positions appear in each row at 448 pixels and 12 samples. Look at the underside of the near wing in the top row. The rubber needed a bounce light to separate it from the wet deck. With the light enabled across the set, it also painted a bright stripe on the aircraft. The lower row shows the light linked to the rubber alone. Check the reloaded file from **every** camera whenever a new prop or source of light is installed.
+
+## Change the move
+
+Copy the JSON outside the source tree. Every `eye`, `aim` or optional `focus` path holds three vectors in metres. The first two are endpoints. The third is the offset from the straight line at the midpoint. A value of `[0, 0, -0.53]` drops the camera 53 centimetres before it recovers. `roll` takes start, end and middle deviation in degrees. `ease` blends constant travel at zero with a smooth step at one. `shift` is the two-axis Blender lens shift, with horizontal sensor fit and a 36 mm sensor. The optional focus runs on its own easing curve. The signed distance along the optical axis sets the focus plane.
+
+Use `"preset": "none"` for another Pika motion package and match its source name, frame count and fps. The optional [wet deck](../episodes/habakkuk/art/wet_deck.py) adds compressed rubber, a shallow reflective patch, animated ripples, droplets and a local bounce light. It is specific to the Habakkuk approach. The angle list contains data only. It cannot select an arbitrary Python module.
