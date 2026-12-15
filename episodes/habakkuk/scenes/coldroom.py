@@ -3,7 +3,7 @@
 The open timber casing, blocks of lake ice, and sheet-metal ducts follow
 Langley (1986), pp. 123–125, and the historical photographs linked in
 assets/coldroom/CREDITS.md. The upturned elbow echoes the wreck shot.
-The path under the blocks and the wisp of condensation are illustrative.
+The paths under the blocks, bands and condensation are illustrative.
 All geometry, textures, lighting and motion are generated here.
 """
 
@@ -357,7 +357,13 @@ def lighting(sc):
         0.913,
     )
     area(
-        "Copper reflection", (1.30, -0.07, 1.64), (0.02, 0.018, 0.53), (1, 0.604, 0.288), 34, 0.097, 1.08
+        "Copper reflection",
+        (1.30, -0.07, 1.64),
+        (0.02, 0.018, 0.53),
+        (1, 0.604, 0.288),
+        26,
+        0.164,
+        1.08,
     )
     area(
         "Reflected sunlight off the wall",
@@ -403,7 +409,7 @@ def duct_material():
     cloud = g.noise(p, 12, 6, 0.69, 0.42)
     stain = g.noise(g.scale(p, 2.3, 2.3, 0.31), 18.5, 5, 0.586, 0.339)
     grain = g.noise(p, 683, 3, 0.598, 0.21)
-    shine = g.mix((0.175, 0.194, 0.198), (0.525, 0.531, 0.497), g.ramp(cloud, 0.27, 0.72))
+    shine = g.mix((0.082, 0.091, 0.095), (0.317, 0.336, 0.312), g.ramp(cloud, 0.27, 0.72))
     sheen = g.mix(shine, g.ramp(flake, 0, 1, 0.791, 1.156), 1, "MULTIPLY")
     coat = g.mix(sheen, (0.107, 0.089, 0.068), g.ramp(stain, 0.50, 0.732, 0, 0.796))
     crystals = g.noise(p, 97, 5, 0.62, 0.31)
@@ -414,7 +420,10 @@ def duct_material():
     )
     up = g.xyz(g.geo.outputs["Normal"])[2]
     threshold = g.op("ADD", dust, g.ramp(up, -0.45, 0.948, 0, 0.113))
-    frost = g.ramp(threshold, 0.97, 1.082)
+    cold = g.node("Attribute")
+    cold.attribute_name = "hoarfrost"
+    threshold = g.op("ADD", threshold, g.op("MULTIPLY", cold.outputs["Fac"], 0.159))
+    frost = g.ramp(threshold, 0.968, 1.098)
     # Variations in the brushed pitch follow individual metal joins. The gold
     # in the edges is mostly light reflected off the timber, with oxidation
     # confined to intermittent specks at the worn edges of the coating.
@@ -440,10 +449,12 @@ def duct_material():
     )
     coated = g.mix(coated, wet_foot, 1, "MULTIPLY")
     col = g.mix(coated, (0.788, 0.838, 0.862), frost)
-    g.feed(g.bs, "Base Color", col)
+    # Pull down the warm bounce on the lower duct lost in the shadow of the ice.
+    shade = g.ramp(g.xyz(p)[1], 0.212, 0.319, 1, 0.414)
+    g.feed(g.bs, "Base Color", g.mix(col, shade, 1, "MULTIPLY"))
     metal = g.op("MAXIMUM", frost, g.op("MAXIMUM", g.op("MULTIPLY", oxide, 0.633), tar))
-    g.feed(g.bs, "Metallic", g.ramp(metal, 0, 1, 0.917, 0.017))
-    rough = g.op("ADD", g.ramp(stain, 0.285, 0.761, 0.229, 0.438), g.op("MULTIPLY", frost, 0.263))
+    g.feed(g.bs, "Metallic", g.ramp(metal, 0, 1, 0.808, 0.017))
+    rough = g.op("ADD", g.ramp(stain, 0.285, 0.761, 0.393, 0.603), g.op("MULTIPLY", frost, 0.263))
     g.feed(g.bs, "Roughness", g.op("ADD", rough, g.op("MULTIPLY", oxide, 0.118)))
     scrape = g.noise(g.scale(p, 2.6, 0.071, 1.4), 392, 2, 0.5, 0.036)
     bump = g.op("ADD", g.op("MULTIPLY", flake, 0.127), g.op("ADD", g.op("MULTIPLY", grain, 0.38), frost))
@@ -489,6 +500,7 @@ def pipe():
     faces = []
     paint = []
     rim = []
+    cold = []
     rings = np.r_[
         np.linspace(-1.566, 0, 579, endpoint=False),
         np.linspace(0, 1, 92, endpoint=False),
@@ -540,6 +552,20 @@ def pipe():
             junction = max(0.0, 0.859 - abs(collar - 0.063 + 0.019 * sin(a * 3)) / 0.054)
             tar = max(0.0, 1.27 - abs(join + 0.003 * sin(9 * a)) / 0.021)
             bead = max(upper, lower, junction, tar)
+            # Feathery rime on the shoulders of each bead, leaving the
+            # painted creases and the scraped centres of the panels visible.
+            shoulder = min(
+                abs(dt) / 0.042,
+                abs(join) / 0.052,
+                abs(dz - 1.765) / 0.177,
+                abs(t + 0.447) / 0.031,
+                abs(collar - 0.107) / 0.132,
+                abs(t - 1.973) / 0.076,
+                abs(collar - 0.933) / 0.105,
+                abs(collar - 0.54) / 0.091,
+            )
+            deposit = exp(-(shoulder**2)) * (1 - 0.745 * min(1, bead))
+            cold.append(deposit)
             paint.append(bead)
             rim.append(
                 max(
@@ -560,12 +586,21 @@ def pipe():
                 adjacent = (j - 1) * m + (i + 1) % m
                 faces.append((k, adjacent, adjacent + m, k + m))
             if j % 3 == 0 and t > -0.99:
-                points.append((q, n))
+                points.append((q, n, deposit))
     ob = geom("Sheet metal • upturned mouth", pts, faces, metal, True)
-    for name, data in (("pitch", paint), ("rim", rim)):
+    for name, data in (("pitch", paint), ("rim", rim), ("hoarfrost", cold)):
         attr = ob.data.attributes.new(name, "FLOAT", "POINT")
         attr.data.foreach_set("value", data)
+    # Solidify gives the folded sheet two outward-facing surfaces. A
+    # separate finish keeps the dry, shaded inner wall free of outer rime.
+    bore = Surface("Dull inner skin", rough=0.496, metal=0.602)
+    stain = bore.noise(bore.p, 24, 5, 0.638, 0.212)
+    finish = bore.mix((0.021, 0.017, 0.014), (0.16, 0.145, 0.117), bore.ramp(stain, 0.36, 0.716))
+    bore.feed(bore.bs, "Base Color", finish)
+    bore.bump(bore.noise(bore.p, 234, 3, 0.587), 0.00133, 0.414)
+    ob.data.materials.append(bore.finish())
     mod = ob.modifiers.new("Sheet", "SOLIDIFY")
+    mod.material_offset = 1
     mod.thickness = 0.00254
     mod = ob.modifiers.new("Rolled edge", "BEVEL")
     mod.width = 0.00086
@@ -578,7 +613,7 @@ def coupling():
     c, d = elbow_point(-0.667)
     front = V((-d.y, d.x, 0))
     z = V((0, 0, 1))
-    a = 0.816
+    a = 1.081
     n = front * cos(a) + z * sin(a)
     v = z * cos(a) - front * sin(a)
     g = Surface("Blackened band iron", (0.079, 0.071, 0.06), 0.37, 0.778)
@@ -592,7 +627,7 @@ def coupling():
     iron = g.finish()
     steel = Surface("Worn bolt", (0.235, 0.201, 0.156), 0.329, 0.782).finish()
     verts, faces = [], []
-    wall = [(-0.016, 0.113), (0.016, 0.113), (0.016, 0.119), (-0.016, 0.119)]
+    wall = [(-0.023, 0.113), (0.023, 0.113), (0.023, 0.119), (-0.023, 0.119)]
     for i, t in enumerate(np.linspace(a + 0.055, a + TAU - 0.055, 128)):
         radial = front * cos(t) + z * sin(t)
         for b, h in wall:
@@ -607,14 +642,14 @@ def coupling():
         box(
             "Turned lug",
             c + n * 0.13 + v * (0.007 * sign),
-            (0.032, 0.029, 0.0047),
+            (0.046, 0.029, 0.0047),
             iron,
             Matrix((d, n, v)).transposed().to_euler(),
             0.0011,
         )
     for y, radius, depth, count, mat in [
-        (-0.014, 0.011, 0.009, 6, steel),
-        (0.014, 0.011, 0.009, 6, steel),
+        (-0.014, 0.013, 0.009, 6, steel),
+        (0.014, 0.013, 0.009, 6, steel),
         (0.002, 0.0056, 0.045, 16, iron),
     ]:
         bpy.ops.mesh.primitive_cylinder_add(
@@ -630,6 +665,38 @@ def coupling():
         bevel = bolt.modifiers.new("Turned edges", "BEVEL")
         bevel.width = 0.0009
         bevel.segments = 2
+
+
+def second_run(mats):
+    # Glimpsed in the next course, partly hidden by the blocks in front.
+    steel = bpy.data.materials["Weathered galvanized sheet"]
+    vertices, faces, paint, cold = [], [], [], []
+    drift = Scatter(392)
+    r = Random(522)
+    sides = 97
+    for j, x in enumerate(np.linspace(-1.631, 1.62, 630)):
+        for i in range(sides):
+            a = TAU * i / sides
+            n = V((0, cos(a), sin(a)))
+            u = min(abs(x - seam + 0.0025 * sin(5 * a)) for seam in (-1.042, -0.328, 0.39, 1.108))
+            bead = exp(-(((u - 0.016) / 0.006) ** 2))
+            h = 0.111 + 0.0052 * bead + 0.00155 * sin(4 * a + 2 * x)
+            p = V((x, 0.45, 0.131)) + h * n
+            p += n * (0.002 * noise.noise(p * 19))
+            vertices.append(p)
+            paint.append(max(0, 1.31 - u / 0.021))
+            cold.append(exp(-(((u - 0.031) / 0.046) ** 2)))
+            if n.z > 0.46 and r.random() < (0.086 if u < 0.06 else 0.018):
+                drift.chip(p, r.uniform(0.001, 0.007), r.choice([0, 1, 2]))
+            if j:
+                k = (j - 1) * sides + i
+                b = (j - 1) * sides + (i + 1) % sides
+                faces.append((k, b, b + sides, k + sides))
+    ob = geom("Far duct in the next course", vertices, faces, steel, True)
+    for name, data in (("pitch", paint), ("rim", paint), ("hoarfrost", cold)):
+        attr = ob.data.attributes.new(name, "FLOAT", "POINT")
+        attr.data.foreach_set("value", data)
+    drift.finish("Frost along the rear course", mats)
 
 
 def ice_material():
@@ -755,21 +822,25 @@ def masonry():
                 continue
             blocks.append(
                 block(
-                    (x, j * 0.482, -0.181 + r.uniform(-0.003, 0.006)), (0.537, 0.479, 0.37), mat, r, 19
+                    (x, j * 0.482, -0.181 + r.uniform(-0.003, 0.006)),
+                    (0.537, 0.479, 0.37),
+                    mat,
+                    r,
+                    19,
                 )
             )
     blocks.append(block((-0.545, -0.082, 0.2565), (0.61, 0.651, 0.529), mat, r, 74, broken_corner=True))
     for x, y, z, dx, dy, h in [
         (-1.154, -0.022, 0, 0.6, 0.57, 0.441),
-        (0.58, 0.075, -0.011, 0.576, 0.484, 0.36),
+        (0.58, 0.075, -0.011, 0.576, 0.484, 0.227),
         (1.221, 0.082, 0, 0.667, 0.45, 0.37),
-        (-0.711, 0.591, 0, 0.801, 0.633, 0.548),
-        (-0.014, 0.603, 0, 0.578, 0.632, 0.246),
-        (0.612, 0.637, 0, 0.654, 0.63, 0.232),
-        (-1.433, 0.591, 0, 0.626, 0.633, 0.54),
-        (-0.472, 1.238, 0, 0.731, 0.627, 0.421),
-        (0.234, 1.274, 0, 0.67, 0.676, 0.165),
-        (-0.913, 0.608, 0.542, 0.632, 0.612, 0.468),
+        (-0.711, 0.783, 0, 0.801, 0.387, 0.548),
+        (-0.014, 0.771, 0, 0.578, 0.382, 0.419),
+        (0.612, 0.771, 0, 0.654, 0.383, 0.341),
+        (-1.433, 0.787, 0, 0.626, 0.39, 0.54),
+        (-0.472, 1.298, 0, 0.731, 0.627, 0.421),
+        (0.234, 1.321, 0, 0.67, 0.676, 0.165),
+        (-0.913, 0.781, 0.542, 0.632, 0.362, 0.468),
         (0.912, 1.196, 0, 0.634, 0.458, 0.193),
     ]:
         blocks.append(
@@ -781,8 +852,9 @@ def masonry():
                 74 if y < 1 else 29,
             )
         )
+
     # A sawn cap bears on two strips of ice astride the duct.
-    centre, direction = elbow_point(-1.127)
+    centre, direction = elbow_point(-1.205)
     cross = V((-direction.y, direction.x, 0))
     for offset, z, size in [
         (-0.235, 0.132, (0.372, 0.205, 0.265)),
@@ -932,9 +1004,9 @@ def hoar(points, mats):
     beads = Scatter(606)
     r = Random(6192)
     c, axis = elbow_point(2)
-    for p, n in points:
+    for p, n, deposit in points:
         q = noise.noise(p * 14.13)
-        mask = q + 0.536 * noise.noise(p * 89) + 0.311 * n.z
+        mask = q + 0.536 * noise.noise(p * 89) + 0.271 * n.z + 0.371 * deposit - 0.074
         if p.z < 0.261 and p.y < -0.121:
             mask += 0.134
         lip = (c - p).dot(axis)
@@ -946,7 +1018,8 @@ def hoar(points, mats):
                 pos = p + delta - n * n.dot(delta)
                 rad = r.uniform(0.00031, 0.00178)
                 if lip < 0.012 or p.y < -0.29:
-                    rad *= 1.59
+                    rad *= 1.43
+                rad *= 1 + 0.86 * deposit
                 flakes.shard(pos + n * (rad * 0.23), rad, r.choice((0, 0, 0, 1, 2)))
         elif r.random() < 0.118 and n.y < -0.18 and -0.35 < mask < 0.319 and p.z > 0.129:
             rad = 0.00058 + 0.00294 * r.random() ** 2.8
@@ -1027,6 +1100,9 @@ def pack(mats):
             ramp = min(1, max(0, (-y - 0.099) / 0.117))
             shore = 0.097 + 0.073 * rough + 0.027 * noise.noise(V((41 * x, 37 * y, 3.811)))
             h = max(h, -0.019 + ramp * shore * exp(-((ridge / 0.083) ** 2)))
+        if y > 0.294:
+            rough = noise.noise(V((x * 21, y * 33, 4.64)))
+            h += (0.044 + 0.024 * rough) * exp(-(((y - 0.367) / 0.034) ** 2))
         return max(-0.021, h)
 
     g = Surface("Slush in the cut", (0.359, 0.595, 0.642), 0.228)
@@ -1051,8 +1127,8 @@ def pack(mats):
     g.bump(grain, 0.006, 0.719)
     pts = []
     faces = []
-    for j, y in enumerate(np.linspace(-0.812, 0.316, 176)):
-        for i, x in enumerate(np.linspace(-0.26, 0.738, 148)):
+    for j, y in enumerate(np.linspace(-0.812, 0.458, 197)):
+        for i, x in enumerate(np.linspace(-0.381, 0.738, 148)):
             pts.append((x, y, height(x, y)))
             k = len(pts) - 1
             if i and j:
@@ -1091,6 +1167,20 @@ def pack(mats):
             x, y = r.gauss(cx, 0.051), r.gauss(cy, 0.055)
             scale = r.uniform(0.002, 0.013)
             spill.chip(V((x, y, 0.004 + scale * 0.28)), scale, r.choice((0, 1, 1, 2)))
+    # Loose chips bedded in the shoulder of the far cut.
+    for _ in range(1941):
+        x = r.uniform(-0.364, 0.413)
+        y = r.uniform(0.296, 0.377)
+        rad = r.uniform(0.003, 0.016)
+        spill.chip(V((x, y, height(x, y) - rad * 0.21)), rad, r.choice((0, 1, 2, 2)))
+    # Slush pushed into the gap where the pipe vanishes under the cap.
+    for _ in range(1514):
+        u = r.uniform(0.442, 0.585)
+        t = r.uniform(0.064, 0.145) * r.choice((-1, 1))
+        x = foot.x - direction.x * u + direction.y * t
+        y = foot.y - direction.y * u - direction.x * t
+        rad = r.uniform(0.003, 0.014)
+        spill.chip(V((x, y, height(x, y))), rad, r.choice((0, 1, 2, 2)))
     spill.finish("Chopped pack at the foot", mats, True)
 
 
@@ -1136,9 +1226,9 @@ def buried():
     r = Random(776)
     for x, y, z, w, h in [
         (-0.55, -0.377, 0.02, 0.487, 0.44),
-        (0.563, -0.142, 0.02, 0.481, 0.304),
-        (-0.014, 0.31, 0.04, 0.456, 0.169),
-        (0.608, 0.347, 0.034, 0.537, 0.167),
+        (0.563, -0.142, 0.02, 0.436, 0.168),
+        (-0.014, 0.599, 0.04, 0.405, 0.331),
+        (0.608, 0.596, 0.034, 0.503, 0.266),
     ]:
         for _ in range(42):
             cx = x + r.uniform(-w * 0.48, w * 0.48)
@@ -1213,33 +1303,41 @@ def condensation(sc):
     lateral = V((axis.x, axis.y, 0))
     g.feed(dot, 1, lateral / lateral.length_squared)
     u = dot.outputs["Value"]
-    fall = op("MULTIPLY", squared(op("MAXIMUM", u, 0)), 1.882)
+    fall = op("MULTIPLY", squared(op("MAXIMUM", u, 0)), 4.71)
     stream = g.vec("ADD", rel, g.scale(fall, 0, 0, 1))
     center = g.vec("MULTIPLY", u, axis)
+    # The draught shifts most at the foot of the turn. Carry
+    # the slight eddies downstream, keeping the source at the opening fixed.
+    age_in_stream = op("SUBTRACT", age, op("MULTIPLY", u, 4.425))
+    sway = op("SINE", op("MULTIPLY", age_in_stream, 4.34), 0)
+    gust = op("SINE", op("MULTIPLY", age_in_stream, 7.19), 0)
+    flicker = op("ADD", sway, op("MULTIPLY", gust, 0.43))
+    swing = op("MULTIPLY", g.ramp(u, 0.018, 0.282, 0, 0.048), flicker)
+    stream = g.vec("ADD", stream, g.scale(swing, 0.684, 0.674, 0.539))
     offset = g.vec("SUBTRACT", stream, center)
-    advect = g.vec("SUBTRACT", stream, g.vec("MULTIPLY", age, axis * 0.182))
+    advect = g.vec("SUBTRACT", stream, g.vec("MULTIPLY", age, axis * 0.226))
     curl = g.noise(advect, 11.5, 4, 0.564, 0.44)
     fine = g.noise(advect, 36, 2, 0.57, 0.174)
     billow = op("ADD", curl, op("MULTIPLY", fine, 0.422))
-    radius = g.ramp(u, 0, 0.413, 0.097, 0.19)
+    radius = g.ramp(u, 0, 0.413, 0.084, 0.194)
     length = g.node("VectorMath")
     length.operation = "LENGTH"
     g.feed(length, 0, offset)
     d = op("DIVIDE", length.outputs["Value"], radius)
     feather = g.ramp(d, 0.45, 1.0, 1, 0)
-    fade = op("MULTIPLY", g.ramp(u, -0.047, 0.077), g.ramp(u, 0.208, 0.524, 1, 0))
-    amount = op("MULTIPLY", op("MULTIPLY", feather, fade), g.ramp(billow, 0.622, 0.888, 0, 1.786))
+    fade = op("MULTIPLY", g.ramp(u, -0.047, 0.077), g.ramp(u, 0.244, 0.402, 1, 0))
+    amount = op("MULTIPLY", op("MULTIPLY", feather, fade), g.ramp(billow, 0.624, 0.839, 0, 2.274))
     mist = g.node("VolumePrincipled")
     g.feed(mist, "Color", (0.76, 0.878, 1))
     g.feed(mist, "Density", amount)
     g.feed(mist, "Emission Color", (0.523, 0.771, 1))
-    g.feed(mist, "Emission Strength", op("MULTIPLY", amount, 0.306))
+    g.feed(mist, "Emission Strength", op("MULTIPLY", amount, 0.527))
     g.feed(g.out, "Volume", mist.outputs[0])
     g.m.cycles.emission_sampling = "NONE"
     box(
         "Condensation in the air",
-        c + V((0.214, -0.227, -0.131)),
-        (0.814, 0.852, 0.799),
+        c + V((0.163, -0.146, -0.278)),
+        (0.712, 0.759, 1.167),
         g.finish(),
         bevel=0,
     )
@@ -1256,14 +1354,15 @@ def camera(sc):
     cam = add("Float past the timber", data)
     sc.camera = cam
     for s in np.linspace(0, 1, 17):
-        p = V((-0.342 + 0.548 * s, -2.513 + 0.202 * s, 1.32 - 0.374 * s))
-        q = V((0.106 + 0.016 * s, 0.01, 0.148 + 0.033 * s))
+        glide = s * (1.31 - 0.31 * s)
+        p = V((-0.774 + 1.071 * s, -2.822 + 0.502 * glide, 2.087 - 1.171 * glide))
+        q = V((0.215 - 0.083 * glide, -0.167 + 0.154 * glide, 0.235 - 0.058 * glide))
         f = 1 + (sc.frame_end - 1) * s
         cam.location = p
         cam.rotation_euler = (q - p).to_track_quat("-Z", "Y").to_euler()
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_euler", frame=f)
-        data.dof.focus_distance = (p - V((0.114, -0.229, 0.286 + 0.301 * s))).length
+        data.dof.focus_distance = (p - V((0.246, -0.331, 0.179 + 0.482 * glide))).length
         data.dof.keyframe_insert("focus_distance", frame=f)
     for ob in [cam, data]:
         for fc in ob.animation_data.action.fcurves:
@@ -1281,6 +1380,7 @@ def build(shot):
     site(chips)
     hoar(pipe(), mats)
     coupling()
+    second_run(mats)
     blocks = masonry()
     bpy.context.view_layer.update()
     crystals(blocks, chips)

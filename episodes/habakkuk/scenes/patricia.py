@@ -313,7 +313,7 @@ def sky(sc, late=False):
     light("Lake fill", "AREA", (3, -15, 11), 890, (0.60, 0.79, 1), (-3, 10, -10), 12)
 
 
-def timber(name, base, axis=0, late=False):
+def timber(name, base, axis=0, late=False, summer=False):
     g = Graph(name)
     p = g.node("TexCoord").outputs["Object"]
     z = g.xyz(g.node("NewGeometry").outputs["Position"])[2]
@@ -348,6 +348,17 @@ def timber(name, base, axis=0, late=False):
     stain = g.mix(stain, (0.29, 0.234, 0.148), g.math("MULTIPLY", mineral, 0.36))
     wet = g.range(g.math("ADD", z, g.range(age, 0.23, 0.71, -0.047, 0.046)), 0.037, 0.18, 1, 0)
     stain = g.mix(stain, (0.012, 0.016, 0.012), g.math("MULTIPLY", wet, 0.73))
+    if summer:
+        # Dry residue follows the boards as the whole model moves. Preserve the
+        # moving meniscus below it and the full height of the shiplap above.
+        patches = g.noise(g.vec("MULTIPLY", p, (0.463, 0.463, 0.125)), 1, 4, 0.55, 0.37)
+        line = g.math("ADD", tide, g.range(patches, 0.28, 0.71, -0.34, 0.34))
+        wicking = g.range(line, 0.44, 0.75, 0.77, 0.0)
+        deposit = g.math("MULTIPLY", g.range(line, 0.47, 0.54), g.range(line, 0.56, 0.64, 1, 0))
+        stain = g.mix(stain, (0.19, 0.24, 0.17), wicking, "MULTIPLY")
+        stain = g.mix(stain, (0.204, 0.156, 0.086), g.math("MULTIPLY", deposit, 0.19))
+        runs = g.math("ADD", patches, g.math("MULTIPLY", age, 0.78))
+        stain = g.mix(stain, (0.37, 0.32, 0.26), g.range(runs, 0.937, 1.16, 0, 0.83), "MULTIPLY")
     if late:
         # The surface is dark at the new, higher waterline.
         tide = g.math("ADD", z, g.range(pockets, 0.264, 0.711, -0.146, 0.189))
@@ -363,7 +374,7 @@ def timber(name, base, axis=0, late=False):
     return g.finish()
 
 
-def tin(level, late=False):
+def tin(level, late=False, summer=False):
     g = Graph("Pressed zinc • " + str(level), rough=0.55, metal=0.43)
     p = g.node("TexCoord").outputs["Object"]
     v = g.vec("MULTIPLY", p, (0.45, 7.11, 0.43))
@@ -383,6 +394,13 @@ def tin(level, late=False):
     sheet = g.mix(coat, (0.128, 0.064, 0.033), g.range(rust, 1.008, 1.29, 0, 0.93))
     condition = g.noise(p, 0.56, 4, 0.588, 0.53)
     sheet = g.mix(sheet, (0.101, 0.078, 0.062), g.range(condition, 0.53, 0.757, 0, 0.741))
+    if summer:
+        # Rain flushing down the pitches accumulates residue near the eaves.
+        trail = g.noise(g.vec("MULTIPLY", p, (0.24, 0.82, 0.15)), 1, 4, 0.55, 0.31)
+        skirt = g.range(g.xyz(p)[2], 1.75, 4.3, 1.0, 0.37)
+        residue = g.math("ADD", trail, g.math("MULTIPLY", threads, 0.49))
+        band = g.math("MULTIPLY", skirt, g.range(residue, 0.66, 0.916, 0, 0.91))
+        sheet = g.mix(sheet, (0.050, 0.035, 0.023), band)
     if late:
         scale = g.noise(g.vec("MULTIPLY", p, (0.266, 2.214, 0.284)), 1.038, 5, 0.624, 0.468)
         oxide = g.range(
@@ -546,20 +564,22 @@ def sag(pt):
     return x, y, z - dip
 
 
-def boathouse(sc, late=False):
+def boathouse(sc, late=False, summer=False):
     rnd = Random(1943)
 
     def pal(prefix, axis):
         return [
-            timber(prefix + " " + str(i), tuple(s * k for k in (0.339, 0.223, 0.134)), axis, late)
+            timber(
+                prefix + " " + str(i), tuple(s * k for k in (0.339, 0.223, 0.134)), axis, late, summer
+            )
             for i, s in enumerate((0.54, 0.82, 1.0, 1.15))
         ]
 
     xwood = pal("Spruce • transverse", 0)
     ywood = pal("Spruce • longitudinal", 1)
-    trim = timber("Rough cut framing", (0.246, 0.145, 0.069), 2, late)
+    trim = timber("Rough cut framing", (0.246, 0.145, 0.069), 2, late, summer)
     frame = timber("Waterlogged timber", (0.077, 0.048, 0.034), 0, late)
-    zinc = [tin(i, late) for i in range(5)]
+    zinc = [tin(i, late, summer) for i in range(5)]
     edge = basic("Raised seams", (0.176, 0.185, 0.189), 0.51, 0.71)
     iron = basic("Black iron", (0.046, 0.035, 0.029), 0.48, 0.51)
     rope = basic("Hemp", (0.164, 0.113, 0.057))
@@ -871,13 +891,17 @@ def boathouse(sc, late=False):
         ]:
             pts = [V(a).lerp(V(tip), u) - V((0, 0, 1.77 * u * (1 - u))) for u in np.linspace(0, 1, 18)]
             structure.line(pts, 0.019, rope)
+    # Keep the visible free ends out on the water. Seat the other ends
+    # against the wall and land each crosspiece on both tapered poles.
+    cap = basic("Sun on damp end battens", (0.203, 0.127, 0.067), 0.413)
     for y in (-7.03, -6.432, 3.9):
         for j in range(2):
-            a = (4.73, y + 0.224 * j, 0.04)
+            a = (4.53, y + 0.224 * j, 0.04)
             c = (14.33, y + 0.19 * j + 0.17, 0.034)
-            structure.rod(a, c, 0.106, ywood[1], 0.079, n=10)
-            for x in (5.18, 9.252, 13.99):
-                structure.box((x, y + 0.17, 0.143), (0.131, 0.642, 0.047), xwood[1])
+            structure.rod(a, c, 0.106, xwood[2], 0.079, n=12)
+        for x in (5.18, 9.252, 13.99):
+            t = (x - 4.53) / 9.8
+            structure.box((x, y + 0.112 + 0.153 * t, 0.163 - 0.033 * t), (0.17, 0.574, 0.055), cap)
     structure.obj("Lines to shore").parent = boat
 
 

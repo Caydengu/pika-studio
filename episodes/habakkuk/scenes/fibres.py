@@ -914,8 +914,19 @@ def build(shot):
         for o in sc.objects:
             if o.name.startswith(("A bead of meltwater", "Condensed water")):
                 recipients.objects.link(o)
-        for pos, w, h in [((-0.24, -1.82, 1.44), 0.56, 0.73), ((1.59, -0.89, 1.05), 0.34, 1.37)]:
-            glint = panel("Window glints", pos, (0.38, -0.49, 0.64), (w, h), (0.902, 0.967, 1), 398)
+        # A bank of uneven workshop windows reflected in moving water.
+        for pos, w, h, power in [
+            ((-0.74, -1.77, 1.53), 0.43, 0.87, 245),
+            ((-0.33, -1.92, 1.53), 0.26, 0.87, 126),
+            ((1.63, -1.15, 0.91), 0.47, 1.19, 163),
+            ((-1.24, -1.83, 0.38), 1.19, 0.44, 42),
+            ((0.44, -2.13, 0.45), 1.10, 1.91, 56),
+            ((1.65, -1.31, 0.61), 0.20, 1.07, 266),
+            ((-1.86, -1.34, 0.67), 1.32, 1.84, 70),
+        ]:
+            glint = panel(
+                "Window glints", pos, (0.38, -0.49, 0.64), (w, h), (0.646, 0.874, 1), power * 0.69
+            )
             glint.light_linking.receiver_collection = recipients
         near_surface_air()
     camera(shot, sc)
@@ -944,7 +955,7 @@ def trickle(scene):
     """
     from mathutils.bvhtree import BVHTree
 
-    mesh = bpy.data.objects["Sample"].data
+    mesh = bpy.data.objects["Sample"].evaluated_get(bpy.context.evaluated_depsgraph_get()).data
     wall = BVHTree.FromPolygons([v.co for v in mesh.vertices], [p.vertices[:] for p in mesh.polygons])
 
     def face(x, z):
@@ -954,35 +965,57 @@ def trickle(scene):
     def path(z):
         return 0.386 + 0.009 * sin(36 * z) + 0.002 * cos(52 * z) + 0.002 * sin(61 * z)
 
-    rings = 48
-    seg = 30
+    # One continuous air/water surface. The advancing edge is round and
+    # steep. The receding edge draws out a narrow uneven film, fixed in
+    # the surface coordinates of the block as the bulb moves down.
+    cap, film, seg = 48, 116, 24
     faces = []
-    for j in range(rings):
+    for j in range(cap + film):
         for i in range(seg):
-            a = j * seg + i
-            b = j * seg + (i + 1) % seg
-            faces.append((a, b, b + seg, a + seg))
+            a = j * (seg + 1) + i
+            faces.append((a, a + 1, a + seg + 2, a + seg + 1))
 
     def profile(z, rad, tail):
         verts = []
-        for j in range(rings + 1):
-            t = j / rings
-            h = -cos(pi * t)
-            # Broad, rounded lower cap with a long taper adhering to the surface.
-            depth = z + h * rad * 1.26 + tail * max(0, h) ** 3.0
-            x = path(z) + min(1, 0.115 + max(0, h) ** 2) * (path(depth) - path(z))
-            w = 1.23 * rad * sin(pi * t) * (1 - 0.07 * h) / (1 + tail * 27 * max(0, h) ** 2)
-            for i in range(seg):
-                a = TAU * i / seg
-                u = x + w * cos(a)
+        shoulder = z + 1.17 * rad + tail * 0.79
+        top = max(0.823, shoulder + 0.003)
+        for j in range(cap + film + 1):
+            if j <= cap:
+                t = j / cap
+                h = -cos(pi * t)
+                depth = z + h * 1.17 * rad + tail * 0.79 * max(0, h) ** 3
+            else:
+                depth = shoulder + (top - shoulder) * (j - cap) / film
+                h = 1.0
+            bend = min(1, 0.14 + 0.86 * max(0, h) ** 2)
+            x = path(z) + bend * (path(depth) - path(z))
+            cap_width = (
+                1.19 * rad * max(0, 1 - h * h) ** 0.5 * (1 - 0.12 * h) / (1 + tail * 18 * max(0, h) ** 2)
+            )
+            remnant = min(1, max(0, (top - depth) / 0.018)) ** 0.5
+            film_width = 0.0031 + 0.00108 * sin(128 * depth) + 0.00051 * cos(283 * depth)
+            film_width *= remnant * max(0, h) ** 2
+            w = (cap_width**2 + film_width**2) ** 0.5
+            bulge = (0.48 + 0.045 * sin(z * 96) - 0.071 * h) * cap_width**2 / (1.19 * rad)
+            height = bulge + film_width * (0.102 + 0.051 * sin(depth * 182))
+            for i in range(seg + 1):
+                edge = -cos(pi * i / seg)
+                u = x + w * edge
                 y = face(u, depth)
-                verts.append((u, y + w * sin(a) * (0.648 if i > seg / 2 else 0.10) - 0.0007, depth))
+                crown = (1 - edge**2) * (1 + edge * 0.14 * sin(58 * depth))
+                verts.append((u, y + 0.000045 - height * crown, depth))
         return verts
 
-    water = Surface("Meltwater", (0.793, 0.901, 0.983), 0.033, 0, 1, 1.333)
+    water = Surface("Meltwater", (0.56, 0.795, 1), 0.082, 0, 1, 1.333)
     side = water.node("NewGeometry").outputs["Backfacing"]
-    join = water.node("MixShader", Fac=side)
-    water.set(join, 1, water.b.outputs[0])
+    shadow = water.node("LightPath").outputs["Is Shadow Ray"]
+    join = water.node("MixShader", Fac=water.op("MAXIMUM", side, shadow))
+    # The moist interface lets some of the soft colour of the frosted
+    # block show through the otherwise clear, magnifying lens.
+    frost = water.node("MixShader", Fac=0.221)
+    water.set(frost, 1, water.b.outputs[0])
+    water.set(frost, 2, water.node("BsdfTransparent", Color=(0.79, 0.93, 1, 1)).outputs[0])
+    water.set(join, 1, frost.outputs[0])
     water.set(join, 2, water.node("BsdfTransparent").outputs[0])
     water.set(water.out, "Surface", join.outputs[0])
     material = water.m
@@ -1040,7 +1073,7 @@ def trickle(scene):
 
     def pearl(z, rad, off, start, end, merge):
         x = path(z) + off
-        o = beads("Condensed water", [(0, 0, 0, rad, rad * 0.77, rad * 1.10)], material, 24, 14)
+        o = beads("Condensed water", [(0, 0, 0, rad, rad * 0.61, rad * 1.10)], material, 24, 14)
         o.location = (x, face(x, z) + rad * 0.19, z)
         for t, s in [(start, 1 if merge else 0.001), (end, 0.001 if merge else 1)]:
             o.scale = (s, s, s)

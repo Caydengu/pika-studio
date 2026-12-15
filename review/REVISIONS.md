@@ -161,3 +161,15 @@ Save the word anchors, cut suggestions and their [review method](../docs/VOICE.m
 The tracking view held the whole aeroplane in sharp relief while every ship below it crossed mist. Compare twelve matched frames of the same trajectory with a second wisp crossing the near wing. Make the bank a little gentler and vary the strength and length of the turbulent water. At local frames 24–33 part of the fuselage goes soft in the cloud and clears again. At 84 and 98 the two ships leave noticeably different wakes. Rebuild the recorded Blender motion and check it again.
 
 For any layer intended to pass between subject and camera, compare the image just before, inside and after it. Check the actual moving render as well, especially on the first bright metal reflection after the layer clears.
+
+## 33 · Recognize the pipe twice
+
+A reviewer could read a shiny pipe in isolation and still miss how the lake experiment worked. In the third trial, the camera starts high enough to see a second run between the ice blocks. The air bends down through the gap. The collar has more frost than the bore. Inspect the little particles at both sides of the junction when a block moves.
+
+At the end, keep the matching curve but tip it further. Move the light across the foreground first. The second test left a near-perfect dome of silt. The third breaks the mound up into a lower bank. Leave the last half-second to the drifting sediment. All the underwater geometry remains illustrative. The survey supports surviving ductwork without identifying this particular elbow.
+
+## 34 · Show what the water touched
+
+The running melt drop took on so much colour from the fibres it read as amber. In three tests the strongest cue for water was a very thin film left behind the moving drop, with shifting window reflections. Reduce the glint at the tail so it stays a wet surface.
+
+A separate test found timber ends floating short of the model. Seat the crosspieces on the logs, connect the near ends to the wall and break up their reflections. Leave the outer ends in open water. Keep the camera and water level unchanged when judging summer staining. The sunlight should reveal grain through the marks.

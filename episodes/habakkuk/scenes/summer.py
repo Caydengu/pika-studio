@@ -457,7 +457,7 @@ def build(shot):
         raise ValueError(shot)
     sc = bpy.context.scene
     afternoon(sc)
-    p.boathouse(sc)
+    p.boathouse(sc, summer=True)
     camera(sc)
     p.mountain()
     summer_air()

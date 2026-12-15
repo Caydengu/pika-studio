@@ -95,6 +95,20 @@ def water(sc):
         g.math("MULTIPLY", heave, 1.789),
         g.math("ADD", swells, g.math("MULTIPLY", flashes, 0.382)),
     )
+    # Short, broken reflections beside each pair of floats. The water itself
+    # stays level. Track the boom positions in the model's own coordinates.
+    coord = g.node("TexCoord")
+    coord.object = bpy.data.objects["The test model"]
+    x0, y0, _ = g.xyz(coord.outputs["Object"])
+    m = g.math
+    along = m("MULTIPLY", g.range(x0, 4.5, 4.85), g.range(x0, 14.32, 14.64, 1, 0))
+    center = m("SUBTRACT", y0, g.range(x0, 4.53, 14.33, 0.112, 0.265))
+    near = m("ABSOLUTE", m("ADD", center, 6.731))
+    far = m("ABSOLUTE", m("SUBTRACT", center, 3.9))
+    gap = m("MINIMUM", m("SUBTRACT", near, 0.299), far)
+    edge = m("ADD", gap, g.range(flashes, 0.26, 0.73, -0.07, 0.07))
+    touch = m("MULTIPLY", along, g.range(edge, 0.15, 0.53, 1, 0))
+    pattern = m("ADD", pattern, m("MULTIPLY", touch, 0.53))
     bump = g.bump(pattern, 0.137, 1)
     g.feed(bump, "Strength", g.range(wind, 0.281, 0.693, 0.313, 1))
     floor = g.noise(p, 0.099, 6, 0.625, 0.61)
@@ -109,6 +123,13 @@ def water(sc):
     deep = g.mix(deep, shoal, shallow)
     chop = g.range(swells, 0.23, 0.743, 0.63, 1.316)
     deep = g.mix(deep, chop, 1, "MULTIPLY")
+    # Occlude some of the lake bed glow at the contact line. Let broken
+    # glints appear immediately outside it in patches of finer chop.
+    shadow = m("MULTIPLY", along, g.range(edge, 0.19, 0.66, 0.63, 0))
+    deep = g.mix(deep, (0.001, 0.008, 0.012), shadow)
+    crest = m("MULTIPLY", g.range(edge, 0.218, 0.307), g.range(edge, 0.315, 0.468, 1, 0))
+    reflections = m("MULTIPLY", along, g.range(flashes, 0.49, 0.693, 0, 0.38))
+    deep = g.mix(deep, (0.176, 0.223, 0.232), m("MULTIPLY", crest, reflections))
     g.feed(g.bs, "Base Color", deep)
     g.feed(g.bs, "Emission Color", deep)
     g.feed(g.bs, "Emission Strength", 0.263)

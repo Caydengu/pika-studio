@@ -343,6 +343,13 @@ def mantle(x, y):
     k += 0.212 * exp(-(((x + 0.97) / 0.966) ** 2 + ((y - 0.884) / 1.13) ** 2))
     k += 0.116 * exp(-(((x + 0.02) / 0.68) ** 2 + ((y + 0.566) / 0.6) ** 2))
     k += 0.181 * exp(-(((x - 0.556) / 0.675) ** 2 + ((y + 1.241) / 0.363) ** 2))
+    # Sediment banks between the trapped inlet and the uphill duct.
+    k += (0.277 + 0.08 * drift) * exp(
+        -(((x + 0.621 + y * 0.32) / 0.518) ** 2 + ((y - 0.043) / 0.473) ** 2)
+    )
+    k += (0.117 + 0.047 * noise.fractal(p * 8.7, 1.04, 2.1, 4)) * exp(
+        -(((x + 0.428) / 0.307) ** 2 + ((y - 0.093) / 0.225) ** 2)
+    )
     return ground(x, y) + k
 
 
@@ -543,13 +550,16 @@ def pipe(name, coords, rad, iron, r, quality=1, deposits=None):
         q.segments = 2
 
 
-def elbow(iron, deposits):
+def elbow(iron, deposits, bed):
     """Visual rhyme with the construction close-up. The exact fit and damage
     are speculative. The quarter turn and double joint remain recognizable."""
-    up = V((0.171, -0.023, 1)).normalized()
-    out = V((0.883, -0.895, 0.368)).normalized()
+    from mathutils import Quaternion
+
+    slump = Quaternion((0, 0, 1), -0.093) @ Quaternion((0, 1, 0), 0.184)
+    up = slump @ V((0.171, -0.023, 1)).normalized()
+    out = slump @ V((0.883, -0.895, 0.368)).normalized()
     axis = up.cross(out).normalized()
-    knuckle = V((-0.347, 0.226, 1.385))
+    knuckle = V((-0.314, 0.201, 1.166))
 
     def centre(t):
         if t < 0:
@@ -564,13 +574,15 @@ def elbow(iron, deposits):
         return [a + (b - a) * i / n for i in range(n)]
 
     rings = (
-        section(-0.934, 0, 164) + section(0, 1, 75) + section(1, 1.68, 51) + section(1.68, 2, 52) + [2.0]
+        section(-0.732, 0, 128) + section(0, 1, 75) + section(1, 1.68, 51) + section(1.68, 2, 52) + [2.0]
     )
     m = 166
     pts = []
     faces = []
     wear = []
     laps = []
+    silt = []
+    shelf = []
     r = Random(9017)
     for j, t in enumerate(rings):
         c, d = centre(t)
@@ -609,6 +621,11 @@ def elbow(iron, deposits):
             if t < -0.6:
                 q.x -= 0.182 * ((t + 0.6) / 0.334) ** 2
             pts.append(q)
+            # A cap of glacial flour eases into the old seam. Its scalloped
+            # margins break into small patches near the eroded opening.
+            rise = n.z - 0.602 + 0.315 * patch + 0.115 * scale - 0.577 * exposure**2
+            h_silt = 0.062 * rise + 0.0021 * fine
+            silt.append(q + V((0, 0, max(-0.0012, h_silt))))
             joint = max(
                 exp(-(((dz - 1.746) / 0.061) ** 4)), exp(-(((t + 0.241) / 0.027) ** 4)), 0.7 * lap
             )
@@ -635,6 +652,8 @@ def elbow(iron, deposits):
                 ):
                     continue
                 faces.append((k, adjacent, adjacent + m, k + m))
+                if n.z > 0.29 and t < 1.97:
+                    shelf.append(faces[-1])
                 # Tiny broken crusts cling to lifted edges and the upper faces.
                 probability = 0.113 + 0.28 * max(0.0, n.z) + 0.61 * wear[-1]
                 if r.random() < probability and patch + 0.49 * scale > -0.066:
@@ -648,6 +667,7 @@ def elbow(iron, deposits):
                                 r.choice([0, 0, 0, 2]) if n.z < 0.32 else r.choice([0, 1, 1, 2]),
                             )
                         )
+    mesh("Silt shelf on the high bend", silt, shelf, bed, True)
     o = mesh("Elbow | breached lap, double joint", pts, faces, iron, True)
     for name, values in (("lap", laps), ("wear", wear)):
         attr = o.data.attributes.new(name, "FLOAT", "POINT")
@@ -679,14 +699,14 @@ def ducts(iron, bed, algae):
         ],
         0.155,
     )
-    elbow(iron, deposits)
+    elbow(iron, deposits, bed)
 
     P(
         [
             (-1.86, -0.73, 1.199),
             (-1.423, -0.658, 1.128),
-            (-0.482, -0.485, 0.934),
-            (0.344, -0.381, 0.738),
+            (-0.482, -0.485, 0.811),
+            (0.344, -0.381, 0.712),
             (0.58, -0.355, 0.64),
             (0.803, -0.351, 0.57),
             (1.23, -0.513, 0.188),
@@ -827,27 +847,32 @@ def illuminate(sc):
     # Follow the diver's approach with an off-axis searchlight. It travels
     # from the slumped pipe across the joint and catches the torn end.
     lamp = bpy.data.lights.new("Dive lamp", "SPOT")
-    lamp.color = (0.914, 0.951, 0.884)
-    lamp.shadow_soft_size = 0.091
-    lamp.spot_size = 0.713
+    lamp.color = (0.792, 0.965, 0.94)
+    lamp.shadow_soft_size = 0.081
+    lamp.spot_size = 0.505
     lamp.spot_blend = 0.812
     torch = obj("Exploration light", lamp)
     for f in range(1, sc.frame_end + 1):
-        t = (f - 1) / (sc.frame_end - 1)
+        t = glide((f - 1) / (sc.frame_end - 1))
         p, _ = placement(t)
         torch.location = p + V((-0.512 - 0.052 * sin(t * 5), 0.231, 0.319 + 0.115 * sin(t * 4)))
-        v = min(1.0, max(0.0, (t - 0.056) / 0.762))
-        v = v * v * (3.0 - 2.0 * v)
+
+        def pass_over(start, end):
+            v = min(1.0, max(0.0, (t - start) / (end - start)))
+            return v * v * (3.0 - 2.0 * v)
+
+        slide = pass_over(0.076, 0.584)
+        lift = pass_over(0.43, 0.89)
         look = V(
             (
-                -0.387 + 0.359 * v + 0.04 * sin(7.6 * t),
-                -0.176 + 0.262 * v,
-                0.881 + 0.721 * v + 0.051 * sin(8.62 * t),
+                -0.691 + 0.997 * slide - 0.342 * lift + 0.051 * sin(6.5 * t),
+                -0.767 + 0.863 * slide - 0.145 * lift,
+                0.652 + 0.123 * slide + 0.541 * lift + 0.042 * sin(9.74 * t),
             )
         )
         beam = look - torch.location
         torch.rotation_euler = beam.to_track_quat("-Z", "Y").to_euler()
-        lamp.energy = 149.0 * beam.length**1.61
+        lamp.energy = (127.0 - 7.0 * lift) * beam.length**1.61
         torch.keyframe_insert("location", frame=f)
         torch.keyframe_insert("rotation_euler", frame=f)
         lamp.keyframe_insert("energy", frame=f)
@@ -855,16 +880,24 @@ def illuminate(sc):
     return torch
 
 
+def glide(t):
+    # Ease to rest over the last part of the approach. The water keeps moving.
+    if t >= 0.895:
+        return 1.0
+    u = t / 0.895
+    return u + u**4 * (1.0 - u)
+
+
 def placement(t):
     # A short glide below the broken lip, slowing into a final hover.
     f = t + 0.918 * t * t - 0.918 * t * t * t
     breath = sin(t * TAU * 0.91)
-    p = V((0.819 - 1.034 * f - 0.044 * breath, -3.485 + 1.943 * f, 1.512 - 0.111 * f + 0.029 * breath))
+    p = V((0.819 - 1.034 * f - 0.044 * breath, -3.485 + 1.943 * f, 1.469 - 0.241 * f + 0.029 * breath))
     aim = V(
         (
-            -0.147 - 0.042 * f + 0.012 * breath,
+            -0.147 - 0.015 * f + 0.012 * breath,
             0.101 - 0.139 * f,
-            1.012 + 0.227 * f + 0.012 * sin(6 * t + 0.67),
+            0.915 + 0.148 * f + 0.012 * sin(6 * t + 0.67),
         )
     )
     return p, aim
@@ -881,14 +914,14 @@ def camera(sc):
     data.dof.aperture_fstop = 1.56
     data.dof.aperture_blades = 9
     for f in range(1, sc.frame_end + 1):
-        t = (f - 1) / (sc.frame_end - 1)
+        t = glide((f - 1) / (sc.frame_end - 1))
         p, aim = placement(t)
         cam.location = p
         bank = 0.026 * sin(4 * t - 0.85)
         cam.rotation_euler = (
             (aim - p).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), bank)
         ).to_euler()
-        data.dof.focus_distance = (p - V((-0.14, 0.09, 1.462))).length - 0.095
+        data.dof.focus_distance = (p - V((-0.031, 0.011, 1.347))).length - 0.095
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_euler", frame=f)
         data.dof.keyframe_insert("focus_distance", frame=f)
@@ -947,6 +980,15 @@ def sediments(silt, tar, algae):
             stones.append(
                 ((dx, dy, z + 0.002), (size, size * 0.78, size * 0.36), r.choice([0, 0, 0, 1, 2]))
             )
+    # Fragments caught on the shallow side of the drift, closer to the bend.
+    for _ in range(29):
+        x = r.uniform(-0.81, -0.31)
+        y = r.uniform(-0.357, 0.052)
+        for _ in range(r.randint(4, 26)):
+            dx, dy = x + r.gauss(0, 0.028), y + r.gauss(0, 0.026)
+            z = mantle(dx, dy)
+            w = 0.0013 + 0.0112 * r.random() ** 3
+            stones.append(((dx, dy, z), (w, 0.71 * w, 0.39 * w), r.choice([0, 0, 0, 0, 1, 2])))
     scatter("Grit on the glacial till", stones, [silt, tar, algae])
 
 
