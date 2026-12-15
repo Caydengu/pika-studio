@@ -1,0 +1,18 @@
+# Untracked production caches, sources and private configuration
+.env
+.env.*
+.venv/
+**/__pycache__/
+*.py[cod]
+*.blend[0-9]*
+.pytest_cache/
+.ruff_cache/
+build/
+.cache/
+.local/
+scratch/
+references-raw/
+renders/
+**/.DS_Store
+*.token
+*.pem
