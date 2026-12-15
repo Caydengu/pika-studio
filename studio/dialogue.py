@@ -7,6 +7,7 @@ from scipy.signal import resample_poly
 import soundfile as sf
 
 from .project import need, read, write
+from .scriptcheck import check_transcript
 
 
 def breath_gain(source, rate, words, moves):
@@ -39,6 +40,7 @@ def breath_gain(source, rate, words, moves):
 
 
 def lock(ep):
+    check_transcript(ep)
     folder = ep.home / "voice"
     audio, rate = sf.read(folder / "take.flac")
     need(audio.ndim == 1, "Use a dry mono voice recording")
@@ -75,6 +77,10 @@ def lock(ep):
                     end=round(word["end"] - src + dst, 4),
                 )
             )
+    need(
+        all(a["end"] <= b["start"] for a, b in zip(aligned, aligned[1:])),
+        "Dialogue edits change word order",
+    )
     dest = ep.path("audio", "voice.flac")
     dest.parent.mkdir(exist_ok=True, parents=True)
     write(dest.with_suffix(".words.json"), aligned)

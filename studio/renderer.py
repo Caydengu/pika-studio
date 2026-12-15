@@ -8,9 +8,11 @@ import struct
 import subprocess
 import tempfile
 
+from .backends import ocean_backend, preflight_swell, swell_cache
 from .project import ROOT, digest, executable, fingerprint, read, write, need
 
 DRIVER = ROOT / "studio" / "blender.py"
+DELIVERY = ROOT / "studio" / "scene_delivery.py"
 
 
 def png_ok(path, dimensions):
@@ -59,7 +61,7 @@ def recipe(ep, shot, percent, samples=None):
             if match.is_dir()
             else [match]
         )
-    return dict(
+    inputs = dict(
         shot=asdict(shot),
         beats={name: ep.data["events"][name] - shot.start + 1 for name in shot.sync},
         size=list(ep.size(percent)),
@@ -67,6 +69,27 @@ def recipe(ep, shot, percent, samples=None):
         fps=ep.fps,
         hashes={str(p.relative_to(ROOT)): digest(p) for p in sorted(set(files))},
     )
+
+    if backend := ocean_backend(shot):
+        inputs["ocean_backend"] = backend
+    return inputs
+
+
+def package_inputs(inputs):
+    # Only packed files depend on the artist workspace and delivery notes.
+    return dict(recipe_sha256=fingerprint(inputs), scene_delivery_sha256=digest(DELIVERY))
+
+
+def package_ok(scene_file, signature):
+    try:
+        if not scene_file.is_file() or scene_file.stat().st_size <= 10000:
+            return False
+        if fingerprint(read(scene_file.parent / "recipe.json")) != signature["recipe_sha256"]:
+            return False
+        info = read(scene_file.with_suffix(".blend.json"))
+        return info == dict(**signature, sha256=digest(scene_file))
+    except (OSError, ValueError):
+        return False
 
 
 def folder(ep, shot, percent, samples=None):
@@ -135,7 +158,8 @@ def render(ep, shot, percent=100, samples=None, frames="all", blend=False, devic
     size = ep.size(percent)
     scene_file = stage / f"{shot.id}.blend"
     indices = [n for n in wanted if force or not frame_ok(stage, shot, n, size)]
-    package = blend and (force or not scene_file.exists())
+    signature = package_inputs(inputs) if blend else None
+    package = blend and (force or not package_ok(scene_file, signature))
     if not indices and not package:
         print(f"{shot.id} · {len(wanted)} verified cache hits", flush=True)
         return stage
@@ -143,6 +167,7 @@ def render(ep, shot, percent=100, samples=None, frames="all", blend=False, devic
         f"{shot.id} · {len(indices)} frames · {size} · {inputs['samples']} samples · {stage.name}",
         flush=True,
     )
+    preflight_swell(ep, shot)
     write(stage / "recipe.json", inputs)
     job = stage / "job.json"
     write(job, dict(recipe=inputs, home=str(ep.home), frames=indices, save=package, device=device))
@@ -161,21 +186,36 @@ def render(ep, shot, percent=100, samples=None, frames="all", blend=False, devic
         str(job),
     ]
     env = os.environ.copy()
-    env.setdefault("SWELL_CACHE", str(ep.path("cache", "swell")))
+    env["SWELL_CACHE"] = str(swell_cache(ep))
     env.setdefault("OMP_NUM_THREADS", os.getenv("PIKA_THREADS", "6"))
     affected = [stage / f"{n:04d}.png" for n in indices]
     if shot.locators:
         affected.extend(stage / f"{n:04d}.projection.json" for n in indices)
+    for n in indices:
+        # A cancelled write must never promote a leftover partial from another job.
+        (stage / f".{n:04d}.part.png").unlink(missing_ok=True)
     if package:
+        receipt = scene_file.with_suffix(".blend.json")
+        receipt.unlink(missing_ok=True)
+        if scene_file.is_file():
+            # Preserve local edits and require fresh output even on a zero exit.
+            previous = Path(tempfile.mkdtemp(prefix="superseded-", dir=stage))
+            scene_file.replace(previous / scene_file.name)
         affected.append(scene_file)
     run_blender(cmd, env, log, affected)
     if package:
         need(scene_file.is_file() and scene_file.stat().st_size > 10000, "Missing packed scene")
     need(all(frame_ok(stage, shot, n, size) for n in wanted), f"Damaged frame in {stage}")
     need(
-        read(stage / "recipe.json") == recipe(ep, shot, percent, samples),
+        read(stage / "recipe.json") == inputs == recipe(ep, shot, percent, samples),
         f"Inputs changed during {shot.id}, rerender the changed shot",
     )
+    if package:
+        need(
+            signature == package_inputs(inputs),
+            f"Scene delivery changed during {shot.id}, rebuild the package",
+        )
+        write(receipt, dict(**signature, sha256=digest(scene_file)))
     return stage
 
 

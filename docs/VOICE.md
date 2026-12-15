@@ -57,3 +57,19 @@ Provider guidance checked December 14, 2026. Recheck on publication and whenever
 - For OpenAI API output, check the applicable [Services Agreement](https://openai.com/policies/services-agreement/) and [Service Terms](https://openai.com/policies/service-terms/). The agreement addresses output ownership between the parties to the extent permitted by law. ChatGPT Voice Output has separate restrictions. Use the appropriate API rights for a public production and retain provenance.
 - For ElevenLabs, verify the plan **at generation time** and confirm the specific voice and feature are cleared for your use. [Publishing guidance](https://help.elevenlabs.io/hc/en-us/articles/13313564601361-Can-I-publish-the-content-I-generate-on-the-platform), [terms](https://elevenlabs.io/terms-of-use) and [service-specific conditions](https://elevenlabs.io/service-specific-terms) distinguish noncommercial free-plan content from eligible paid-plan content. The guidance excludes beta services from commercial use and production, and describes attribution requirements for noncommercial sharing. For a monetized or sponsored channel, retain evidence of eligibility before choosing a take.
 - Review the script, model, voice and effects separately. A provider's terms alone do not establish historical accuracy or clear unrelated third-party rights. A receipt confirms what came back from an audition. Editorial approval and publication clearance are separate decisions.
+
+## Review a replacement performance
+
+Read [the word timing guide](align.md) and listen through the dry take alongside its word timings. Check place names, years, breaths, late consonants and any words carried into a pause. Audition the cut again against the score. An aligner can assign times to the wrong words.
+
+```sh
+# Inspect the current recording. Read-only.
+python -m studio transcript
+# After listening and correcting the take, explicitly pin the changed files.
+python -m studio transcript --record
+python -m studio mix
+```
+
+The review receipt links the English display script and claim IDs, the performance prompt, its pronunciation exceptions, the dry FLAC and the alignment. The checker expands written numbers and compares every word in order. A single spoken name can have a phonetic spelling in the episode’s `transcript.pronunciations`. Timing rows refer to the prompt. The receipt detects later changes. It cannot tell who listened or prove the recording says what was intended.
+
+The `mix` map names each score or effect generator and sets its working level and ducking depth. Use `level_rides` for local changes. A row contains an event name or zero, a signed offset in seconds and a gain adjustment in decibels. The first and last values hold at the edges. Between them the fader moves linearly in decibels. Check how the master and the mono fold sound after moving a cut.

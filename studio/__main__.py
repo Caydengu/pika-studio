@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 import sys
+from subprocess import CalledProcessError
 
 from .project import Episode, executable, need
 
@@ -15,6 +16,14 @@ def parser():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("plan", help="Validate claims, coverage and clock, then print the edit")
     sub.add_parser("doctor", help="Find rendering tools and check all listed scene inputs")
+    transcript = sub.add_parser(
+        "transcript", help="Check the reviewed English take, script and dry word clock"
+    )
+    transcript.add_argument(
+        "--record",
+        action="store_true",
+        help="Pin the take after listening and checking its word timings",
+    )
     for cmd, about in [
         ("render", "Render one or more shots in separate Blender processes"),
         ("cut", "Encode a contiguous selection of shots with matching sound and captions"),
@@ -42,7 +51,12 @@ def parser():
         if cmd == "cut":
             q.add_argument("--clean", action="store_true", help="Skip captions and editorial graphics")
             q.add_argument(
-                "--no-graphics", action="store_true", help="Keep captions and hide measurements"
+                "--graphics-only", action="store_true", help="Keep editorial graphics and skip captions"
+            )
+            q.add_argument(
+                "--no-graphics",
+                action="store_true",
+                help="Keep captions and hide all editorial graphics",
             )
             q.add_argument(
                 "--native", action="store_true", help="Keep supersampled source dimensions in the output"
@@ -61,9 +75,23 @@ def parser():
     windows = sub.add_parser("windows", help="Extract review clips centred on each cut and event")
     windows.add_argument("movie", type=Path)
     windows.add_argument("--span", type=int, default=12)
-    review = sub.add_parser("verify", help="Decode a finished movie and inspect its picture and sound")
+    review = sub.add_parser(
+        "verify",
+        help="Decode a finished movie and inspect its picture and sound",
+        description="Check picture and sound. Add --release MODE to verify the cut against this project.",
+    )
     review.add_argument("movie", type=Path)
     review.add_argument("--output", type=Path)
+    review.add_argument(
+        "--release",
+        choices=("captioned", "clean", "graphics-only"),
+        help="Require a matching cut receipt, current project and house master in addition to decoding",
+    )
+    review.add_argument(
+        "--check-frames",
+        action="store_true",
+        help="With --release, also rehash every rendered PNG and check the projected graphics",
+    )
     review.add_argument("--uhd", action="store_true", help="Require the double-resolution master")
     review.add_argument(
         "--proof-scale",
@@ -83,13 +111,34 @@ def run(a):
         for sh in ep.shots:
             print(f"{sh.start:4}–{sh.end:<4}  {sh.id:<13} {sh.kind:<15} {sh.purpose}")
         if a.cmd == "doctor":
+            from .backends import preflight_swell
             from .renderer import recipe
 
             for name in ["blender", "ffmpeg", "ffprobe"]:
                 print(name, executable(name))
+            # One ocean source directory and one extension cache per episode.
+            backend = None
             for shot in ep.shots:
                 recipe(ep, shot, 100)
+                if backend is None:
+                    backend = preflight_swell(ep, shot)
+            if backend:
+                print("Ocean backend", backend)
             print("All scene inputs available.")
+        return
+    if a.cmd == "transcript":
+        from .scriptcheck import check_transcript, record_transcript
+        from .project import read
+
+        if a.record:
+            record_transcript(ep)
+        check_transcript(ep)
+        path = ep.home / "voice/transcript.json"
+        need(path.is_file(), "No review recorded. Listen to the take, then use transcript --record")
+        receipt = read(path)
+        print(
+            f"{receipt['tokens']} aligned tokens · {receipt['frames']} samples at {receipt['sample_rate']} Hz · {receipt['audio_sha256']}"
+        )
         return
     if a.cmd == "mix":
         from .sound import mix
@@ -117,7 +166,15 @@ def run(a):
     if a.cmd == "verify":
         from .verify import verify
 
-        verify(ep, a.movie, a.output, proof_scale=a.proof_scale, uhd=a.uhd)
+        verify(
+            ep,
+            a.movie,
+            a.output,
+            proof_scale=a.proof_scale,
+            uhd=a.uhd,
+            release=a.release,
+            check_frames=a.check_frames,
+        )
         return
     shots = ep.select(a.shots)
     need(a.samples is None or a.samples > 0, "Samples must be positive")
@@ -140,6 +197,7 @@ def run(a):
                 a.silent,
                 a.crf,
                 graphics=not a.no_graphics,
+                graphics_only=a.graphics_only,
                 native=a.native,
                 external_mix=a.external_mix,
             )
@@ -153,5 +211,5 @@ def run(a):
 if __name__ == "__main__":
     try:
         run(parser().parse_args())
-    except (ValueError, FileNotFoundError, RuntimeError) as e:
+    except (ValueError, OSError, RuntimeError, CalledProcessError) as e:
         sys.exit(f"Pika · {e}")

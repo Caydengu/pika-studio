@@ -1,0 +1,42 @@
+# Check and deliver a cut
+
+Use the same episode, variant and build root throughout. Work from the project root after setup. These commands assume complete 100% renders at each shot's own sample budget. The mix and caption commands prepare the house soundtrack and SRT.
+
+```sh
+python -m studio mix
+python -m studio captions
+python -m studio cut
+python -m studio verify build/habakkuk/habakkuk.mp4 --release captioned --check-frames
+```
+
+For a handoff, copy the **MP4, matching `.cut.json` and `.checks.json` together**. Include the SRT, the source revision, and `audio/master.wav` with `audio/master.json` for rechecking. The SRT comes from the caption export. The release check covers the burned captions when enabled. Check any separately delivered SRT against a fresh export.
+
+## Select the layers
+
+| Assembly option | Burned captions | Editorial graphics | Default 100% file | Verify option |
+| --- | --- | --- | --- | --- |
+| Default | Yes | Yes | `habakkuk.mp4` | `--release captioned` |
+| `--clean` | No | No | `habakkuk-clean.mp4` | `--release clean` |
+| `--graphics-only` | No | Yes | `habakkuk-graphics-only.mp4` | `--release graphics-only` |
+| `--no-graphics` | Yes | No | `habakkuk-captions-only.mp4` | Technical review only |
+
+All four keep the house soundtrack by default. Graphics include the projected measurement and any editorial labels. The clean cut retains lettering photographed in the 3D scene. Variants, shot ranges, nonstandard scales, sample overrides, native output, alternate CRFs, silent reviews and external mixes get distinct filenames. `cut --output FILE.mp4` overrides that naming protection. Use a fresh path to keep an earlier version.
+
+```sh
+python -m studio cut --clean
+python -m studio verify build/habakkuk/habakkuk-clean.mp4 --release clean
+python -m studio cut --graphics-only
+python -m studio verify build/habakkuk/habakkuk-graphics-only.mp4 --release graphics-only
+```
+
+For double dimensions, render at 200%, cut with `--scale 200 --native` and add `--uhd` to the matching release check. Without `--native`, supersampled images are reduced to the project size.
+
+## Understand the check
+
+- **Technical review** runs with `verify FILE`. It checks the full clock, decodes picture and stereo sound, measures levels and flags brightness changes for review. Use `--proof-scale 50` for a half-size full-length proof. External sound can pass these tests. The report has `scope: technical` and `delivery_verified: false`. The older `kind` field describes the size class. A partial or silent review needs separate inspection.
+- **Release** adds `--release MODE`. It requires the whole edit in order, source scale of at least 100%, each shot's sample budget or higher, the selected layers, and the current house mix and its receipt. It compares the assembled MP4, edit, shot recipes, active font and caption inputs, finishing code and audio with the cut receipt. The receipt records output size, native sizing, frame rate, scale, sample override and CRF. Inspect compression quality visually. A passing check writes `scope: release` and `delivery_verified: true`.
+- **Frame comparison** adds `--check-frames` to a release check. Assembly hashes the exact PNG bytes it decodes, in timeline order, and records the projected measurement positions, progress and opacity as a digest. Frame comparison rereads every PNG and recomputes the projected graphics. This can require many gigabytes of reads. Without it, a matching source checkout and house mix can check the delivered movie without a render cache. The current renderer must select the same backend for each shot recipe.
+
+Each new cut invalidates its previous default checks report. Verification clears that report before retrying. Treat exported copies as snapshots. Compare the movie and cut receipt SHA-256 values with the report and rerun the release check after changing sources. If the mix is stale, rerun `mix`. If a shot recipe changed, render the affected shots before cutting again. Never patch a receipt to fit a new edit.
+
+The hashes detect local changes. Anyone able to replace the files can also regenerate the receipts. The checks cannot establish authorship, prove the origin of a supplied PNG or substitute for listening and watching. Review the exact encoded file at phone size, inspect flagged frames and confirm the claims and source rights before publication.

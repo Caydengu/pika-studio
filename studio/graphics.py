@@ -131,3 +131,7 @@ def stroke(bgr, uv, progress, opacity, caption=None, colour=(128, 207, 252)):
     pixels = region * (1 - np.clip(shadow * (1.44 * opacity), 0, 0.52))[:, :, None]
     mix = light[:, :, None] * opacity
     region[:] = np.rint(pixels * (1 - mix) + np.asarray(colour) * mix).clip(0, 255).astype(np.uint8)
+
+
+def labels(ep, frame_number, image):
+    return image

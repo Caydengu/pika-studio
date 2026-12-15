@@ -79,3 +79,11 @@ After a test of eight voices, keep the first long continuous Jules read for the 
 ## 15 · Make a new take travel with its mix
 
 The first 54-second export left the previous mix in the audio folder. The cut now checks the sample count, stereo layout, clock, source hashes, event times and actual master bytes before using the house mix. A separate full-length alternative can be auditioned with `--external-mix`. Applying the limiter to the sum alone also left a floating-point dialogue stem peaking above unity. Apply its gain to the component stems, then check they sum back to the mastered programme. In the second edit this took the isolated voice from +2.44 to −1.58 dBTP while the master stayed at −1.86 dBTP.
+
+## 16 · Check the words before rebuilding the sound
+
+A listener can miss a small change in a familiar voice. The audit found that a revised display script could pass the caption test while an older performance still played. [Review the take](../docs/VOICE.md#review-a-replacement-performance) before recording its receipt. The clock now checks the prompt, display words, alignment, take metadata and audio bytes. The mix rejects edits which reorder spoken words. The score and effects have independent gain curves anchored to picture cues, so a burst of spray can give a quiet phrase room.
+
+## 17 · Separate a playable review copy from a checked release
+
+A technical decode passed for a synthetic short fixture made with an unrelated mix. A second test left a zero-byte Blender package in an otherwise healthy frame directory. Preserve superseded artist files, hash the scene before reusing it, and distinguish the native ocean from the compiled solver. The [delivery check](../docs/DELIVERY.md) can now bind each finished movie to the complete timeline, actual picture hashes, sample budgets, editorial graphics, font, script and sound. A fresh source checkout can check a release with the matching audio package. Add `--check-frames` on a machine that still has the renders.

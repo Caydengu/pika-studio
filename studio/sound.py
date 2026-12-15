@@ -42,6 +42,47 @@ def envelope(voice, sr):
     return np.interp(np.arange(len(voice)) / step, np.arange(len(slow)), slow)
 
 
+def rides_for(ep):
+    """Gain curves use [event, signed offset in seconds, dB]. Zero names frame 0."""
+    rides = ep.data.get("level_rides", {})
+    need(isinstance(rides, dict) and set(rides).issubset(levels_for(ep)), "Unknown track in level rides")
+    result = {}
+    for stem, rows in rides.items():
+        need(isinstance(rows, list) and rows, f"Missing level rides for {stem}")
+        curve = []
+        last = -1
+        for row in rows:
+            need(
+                isinstance(row, list) and len(row) == 3,
+                f"Each level ride for {stem} needs an event, offset and dB",
+            )
+            anchor, offset, db = row
+            need(
+                type(anchor) in (str, int) and (anchor == 0 or anchor in ep.data["events"]),
+                f"Unknown sound cue {anchor}",
+            )
+            name = ep.data["events"].get(anchor, 0)
+            need(
+                type(offset) in (int, float)
+                and type(db) in (int, float)
+                and np.isfinite([offset, db]).all()
+                and -120 <= db <= 24,
+                f"Invalid mix move {stem}",
+            )
+            sample = round((name / ep.fps + offset) * ep.sr)
+            need(last < sample <= ep.mix_samples, f"Check order and timing of level rides for {stem}")
+            last = sample
+            curve.append([sample, db])
+        result[stem] = curve
+    return result
+
+
+def fader(n, points):
+    if not points:
+        return 0.0
+    return np.interp(np.arange(n), *zip(*points))
+
+
 def mix_inputs(ep):
     """Capture the edit clock and only the files that can affect these stems."""
     files = [ep.home / "edit" / f"{stem}.py" for stem in levels_for(ep)]
@@ -57,9 +98,14 @@ def mix_inputs(ep):
         sample_rate=ep.sr,
         beats=ep.data["events"],
         lines=ep.lines,
+        transcript=ep.data.get("transcript", {}),
         mix=levels_for(ep),
+        level_rides=rides_for(ep),
         source={str(p.relative_to(ep.home)): digest(p) for p in sorted(set(files))},
-        engine={p: digest(ROOT / "studio" / p) for p in ("sound.py", "dialogue.py", "surf.py")},
+        engine={
+            p: digest(ROOT / "studio" / p)
+            for p in ("sound.py", "dialogue.py", "surf.py", "align.py", "scriptcheck.py")
+        },
     )
 
 
@@ -153,7 +199,9 @@ def mix(ep):
         s = music(ep.home / "edit" / (name + ".py"), ep)
         raw = meter.integrated_loudness(s)
         need(np.isfinite(raw), f"No measurable energy in {name}")
-        s *= gain(level - raw - reduction * duck)[:, None]
+        s *= gain(
+            level - raw - reduction * duck + fader(ep.mix_samples, before["level_rides"].get(name))
+        )[:, None]
         stems[name] = s
     master = master_bus(stems, sr)
     directory = ep.path("audio")

@@ -270,6 +270,10 @@ def render(sr, n, at):
     t = clock(1.12)
     frost = noise(t, 165, 617) * 0.14 + noise(t, 1550, 3100) * 0.018
     add(crack - 1.1, frost * np.sin(t / 1.12 * np.pi) ** 1.5, 0.21)
+    # Let the consonant start the fracture. A little of the sharp energy
+    # arrives behind it but the sound of contact stays on the picture.
+    knock(crack, 176, 0.27, 0.039, -0.16, 0.52)
+    crack += 0.079
     for dt, f, g, d, p in [
         (0, 155, 1.02, 0.106, -0.23),
         (0.008, 648, 0.75, 0.027, -0.24),
@@ -283,7 +287,7 @@ def render(sr, n, at):
         knock(crack + dt, f, g * 0.87, d * 0.48, p, 1.4)
     t = clock(1.65)
     x = noise(t, 170, 2200) * np.exp(-t / 0.15) * (0.18 + gust(t, 141) ** 2)
-    add(crack, x * 1.31, -0.14, 0.001)
+    add(crack, x * 1.17, -0.14, 0.001)
     # A flexural, dispersive tail under the bright granular attacks.
     y = np.sin(tau * (167 * t + 68 * (1 - np.exp(-t / 0.23)))) * np.exp(-t / 0.23)
     add(crack + 0.037, y * 0.112, 0.15, 0.012)
@@ -381,7 +385,7 @@ def render(sr, n, at):
     add(cooling - 0.105, (fan + wind + ducts) * (0.68 + 0.31 * gust(t, 1.8)), 0.107, 0.14)
     knock(cooling + 1.26, 145, 0.39, 0.086, -0.21, 0.23)
     knock(cooling + 1.33, 312, 0.13, 0.043, -0.16, 0.15)
-    knock(ledger - 0.09, 176, 0.33, 0.048, 0.11, 0.21)
+    knock(ledger - 0.09, 176, 0.17, 0.048, 0.11, 0.21)
 
     # Shift the paper as we see the estimate. Dry, close room after the fan.
     t = clock(aircraft - ledger + 0.45)
@@ -412,6 +416,12 @@ def render(sr, n, at):
     )
     air(lake - 0.08, dive - lake + 0.15, [(0, 0), (0.3, 0.19), (1.6, 0.14), (dive - lake + 0.15, 0)])
     creak(lake + 0.17, 0.89, 149, 0.16)
+    # A dark underwater preview below the fading lap just before the dive.
+    t = clock(0.932)
+    for pan in (-0.62, 0.62):
+        murmur = noise(t, 57, 177, 3) * 0.189 + noise(t, 182, 476, 3) * 0.058
+        pressure = shape(t, [(0, 0), (0.39, 0.32), (0.68, 0.71), (0.92, 1.18)])
+        add(dive - 0.932, murmur * pressure, pan, 0.024)
     # At the submerged wreck, replace air and slap with distant underwater
     # turbulence, a handful of small bubbles and a low bending timber.
     # The 9 ms fade ends right at the picture cut, without a sample step.
@@ -482,8 +492,8 @@ def render(sr, n, at):
         crest=at["crest"],
         convoy=convoy,
         prop=1.26,
-        strain=0.75,
-        water=1.07,
+        strain=0.776,
+        water=1.232,
     )
     k = round(convoy * sr)
     out[:k] = 0

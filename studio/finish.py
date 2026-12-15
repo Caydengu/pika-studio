@@ -1,14 +1,18 @@
 """Contact prints and CFR H.264 conform from verified shot-local renders."""
 
+from hashlib import sha256
+from io import BytesIO
 from itertools import pairwise
 from pathlib import Path
 import subprocess
+from uuid import uuid4
 
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
-from .graphics import stroke, track
+from .graphics import labels, stroke, track
+from .provenance import audio_input, check_stages, cut_inputs, default_movie, publish
 from .project import executable, need
 from .renderer import folder, sequence
 from .titles import burn, font, load
@@ -49,22 +53,41 @@ def cut(
     graphics=True,
     native=False,
     external_mix=None,
+    graphics_only=False,
 ):
+    need(shots, "Select at least one shot")
     need(
         all(a.end == b.start for a, b in pairwise(shots)), "Render a contiguous range in timeline order"
     )
     need(not silent or external_mix is None, "Choose either silent or an external mix")
     need(0 <= crf <= 40, "CRF out of range")
+    need(not graphics_only or graphics and not clean, "Choose one overlay mode")
+    if clean:
+        mode = "clean"
+    elif graphics_only:
+        mode = "graphics-only"
+    else:
+        mode = "captioned" if graphics else "captions-only"
+
+    def inputs_now():
+        audio = audio_input(ep, silent, external_mix)
+        return cut_inputs(ep, shots, mode, scale, samples, native, crf, audio)
+
+    inputs = inputs_now()
     paths = sequence(ep, scale, samples, shots)
     start, end = shots[0].start, shots[-1].end
-    size = ep.size(scale if native else min(scale, 100))
-    marks = track(ep, shots, paths) if graphics and not clean else {}
-    cues = () if clean else load(ep)
+    size = tuple(inputs["size"])
+    check_stages(inputs, paths)
+    marks = track(ep, shots, paths) if inputs["graphics"] else {}
+    cues = load(ep) if inputs["captions"] else ()
     slot = {n: c.text for c in cues for n in range(c.start, c.end)}
-    movie = output or ep.path(f"{ep.name}{'-clean' if clean else ''}.mp4")
-    movie = Path(movie)
+    movie = (
+        Path(output)
+        if output
+        else default_movie(ep, shots, mode, scale, samples, native, crf, inputs["audio"])
+    )
     movie.parent.mkdir(exist_ok=True, parents=True)
-    tmp = movie.with_suffix(".part.mp4")
+    tmp = movie.with_suffix(f".{uuid4().hex}.part.mp4")
     w, h = size
     cmd = [
         executable("ffmpeg"),
@@ -84,9 +107,7 @@ def cut(
         "pipe:0",
     ]
     if not silent:
-        from .sound import checked_master
-
-        mix = checked_master(ep, external_mix)
+        mix = external_mix if external_mix is not None else ep.path("audio", "master.wav")
         cmd += [
             "-ss",
             f"{start / ep.fps:.9f}",
@@ -142,20 +163,30 @@ def cut(
         str(tmp),
     ]
     cv2.setNumThreads(2)
-    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as output_stream:
-        try:
-            for n, path in enumerate(paths, start):
-                with Image.open(path) as src:
-                    frame = cv2.cvtColor(np.asarray(src.convert("RGB")), cv2.COLOR_RGB2BGR)
-                if frame.shape[1::-1] != size:
-                    frame = cv2.resize(frame, size, interpolation=cv2.INTER_AREA)
-                if n in marks:
-                    stroke(frame, *marks[n], caption=slot.get(n))
-                if n in slot:
-                    burn(frame, slot[n])
-                output_stream.stdin.write(memoryview(frame))
-        finally:
-            output_stream.stdin.close()
-        need(output_stream.wait() == 0, "Video encoder failed")
-    tmp.replace(movie)
+    png_hashes = []
+    try:
+        with subprocess.Popen(cmd, stdin=subprocess.PIPE) as output_stream:
+            try:
+                for n, path in enumerate(paths, start):
+                    raw = path.read_bytes()
+                    png_hashes.append(sha256(raw).hexdigest())
+                    with Image.open(BytesIO(raw)) as src:
+                        need(src.size == ep.size(scale), f"Changed image dimensions at {n}")
+                        frame = cv2.cvtColor(np.asarray(src.convert("RGB")), cv2.COLOR_RGB2BGR)
+                    if frame.shape[1::-1] != size:
+                        frame = cv2.resize(frame, size, interpolation=cv2.INTER_AREA)
+                    if n in marks:
+                        stroke(frame, *marks[n], caption=slot.get(n))
+                    if inputs["graphics"]:
+                        labels(ep, n, frame)
+                    if n in slot:
+                        burn(frame, slot[n])
+                    output_stream.stdin.write(memoryview(frame))
+            finally:
+                output_stream.stdin.close()
+            need(output_stream.wait() == 0, "Video encoder failed")
+        need(inputs == inputs_now(), "Cut inputs changed during assembly. Assemble again")
+        publish(movie, tmp, inputs, png_hashes, marks)
+    finally:
+        tmp.unlink(missing_ok=True)
     return movie

@@ -77,6 +77,8 @@ def test_source_and_delivery_receipt(tmp_path):
     ep.home = tmp_path / "source"
     ep.total = ep.fps
     ep.data["mix"] = {}
+    ep.data.pop("level_rides", None)
+    ep.data.pop("transcript", None)
     voice = ep.home / "voice"
     voice.mkdir(parents=True)
     t = np.arange(ep.sr) / ep.sr
@@ -93,3 +95,38 @@ def test_source_and_delivery_receipt(tmp_path):
     sf.write(dest, np.zeros((ep.sr, 2)), ep.sr)
     with pytest.raises(ValueError, match="bytes changed"):
         checked_master(ep)
+
+
+def test_level_automation_interpolates_in_db():
+    from studio.sound import fader, rides_for
+
+    ep = Episode("habakkuk")
+    ep.data["events"] = {"folio": 1}
+    ep.data["level_rides"] = {"foley": [[0, 0, 0], ["folio", 0, -12]]}
+    end = ep.sr // ep.fps
+    curve = fader(end + 7, rides_for(ep)["foley"])
+    assert list(curve[[0, end // 2, end, end + 6]]) == [0, -6, -12, -12]
+    assert fader(30, []) == 0
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        {"missing": [[0, 0, -3]]},
+        {"foley": []},
+        {"foley": [[0, 0, -3], [0, 0, 10]]},
+        {"foley": [[0, 0, float("nan")]]},
+        {"foley": [[0, -1, 0]]},
+        {"foley": [["unwritten", 0, 0]]},
+        {"foley": [[0, 1]]},
+        {"foley": [[0, 1, 1], [0, 0, 0]]},
+        {"foley": [[0, 1000, 0]]},
+    ],
+)
+def test_invalid_rides(rows):
+    from studio.sound import rides_for
+
+    ep = Episode("habakkuk")
+    ep.data["level_rides"] = rows
+    with pytest.raises(ValueError):
+        rides_for(ep)
