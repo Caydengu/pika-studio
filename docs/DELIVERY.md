@@ -46,6 +46,8 @@ If a job stops **between encodes**, run the same command with `--resume`. The hi
 
 For a download, extract the review ZIP alongside its MP4s in a fresh folder. Run `sha256sum -c SHA256SUMS` for the reports and `sha256sum -c MOVIES.sha256` for the videos. On macOS replace `sha256sum` with `shasum -a 256`. Inspect a ZIP alone using `python -m studio.archive --check FILE.zip`. Keep the [sound delivery](#pack-the-edit-sources) for the master WAV and its receipt.
 
+To show a cut with its source notes, make an [offline film programme](SCREENING.md) from the checked captioned MP4. Either embed the film or send a small HTML companion that recognises the matching download.
+
 ## What a release check establishes
 
 A passing check establishes the media properties and, with `--release`, the connection from those bytes to the specified edit. It cannot tell a narrated story from a level tone or decide whether a reference supports a statement. The JSON always reports `editorial_review` as `separate`. Keep the dated editorial record alongside it.

@@ -1,0 +1,30 @@
+{
+  "title": "An aircraft carrier made of ice",
+  "place": "North Atlantic",
+  "period": "1942–43",
+  "logline": "How close did Britain get to building one? The trail starts in the Atlantic and ends at the bottom of a Canadian lake.",
+  "credit": "Original 3D animation with a synthetic narrator. The full-size carrier remained a proposal.",
+  "shots": {
+    "threshold": {
+      "title": "A runway in the Atlantic",
+      "original": "A full-size runway at sea was never completed. The deck surface, sunlight and parked aircraft are illustrative choices.",
+      "note": "Britain never built the full-size ice carrier. We imagined the deck surface, the sunlight and the aircraft parked on it."
+    },
+    "island": "At deck level",
+    "convoy": "A merchant ship at sea",
+    "gap": "Beyond the reach of aircraft",
+    "ice": "Where ice gives way",
+    "pulp": "Wood pulp in the ice",
+    "long": "Measuring the runway",
+    "match": "From the deck to a roof",
+    "lake": "The Patricia Lake test",
+    "pipes": "Air beneath the floor",
+    "summer": "A summer on the water",
+    "cost": "The price of keeping it frozen",
+    "flight": "Longer flights over the Atlantic",
+    "lake_end": "The model loses buoyancy",
+    "wreck": "What the divers found",
+    "establish": "An airfield in open water",
+    "flyover": "Above the proposed runway"
+  }
+}

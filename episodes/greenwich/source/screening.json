@@ -1,0 +1,17 @@
+{
+  "title": "The woman who sold time",
+  "place": "London",
+  "period": "1892–1940",
+  "logline": "Ruth Belville carried Greenwich time through London in her pocket. In 1936, Londoners could hear the time by dialling three letters.",
+  "credit": "Original 3D illustrations with a synthetic narrator. The desk and the action are imagined.",
+  "shots": {
+    "seconds": {
+      "title": "The seconds hand",
+      "original": "The hands move continuously to illustrate elapsed time. The shot does not reproduce the watch’s escapement.",
+      "note": "The hands glide across the dial to show time passing. We imagined the movement and the light on the watch."
+    },
+    "rounds": "Monday at Greenwich",
+    "dial": "Three letters for the time",
+    "noon": "The last round"
+  }
+}

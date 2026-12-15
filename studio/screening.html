@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@ / Pika Studio</title>
+<style>
+@font-face{font-family:Source;src:url("data:font/ttf;base64,@@SOURCE_SANS@@") format("truetype");font-weight:200 900;font-display:swap}
+:root{--paper:#f4f2ea;--ink:#182220;--muted:#535e58;--pen:#943d21;--rule:#c7cbc0;--serif:Georgia,"Iowan Old Style","Times New Roman",serif;--gap:clamp(28px,5.4vw,86px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{font:17px/1.41 Source,system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-underline-offset:3px}
+a:hover,button:hover:not(:disabled){color:var(--pen)}
+button{font:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
+button:disabled{opacity:.27;cursor:default}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #096850;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(1120px,92%);margin:auto}
+.mast{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink)}
+.logo{display:flex;gap:11px;align-items:center;font-weight:770;letter-spacing:-.046em;font-size:26px}
+.logo svg{width:30px;fill:var(--pen)}
+.edition{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:16px}
+.edition span+span{border-left:1px solid var(--rule);padding-left:16px}
+.small{letter-spacing:.099em;text-transform:uppercase;font-weight:675;font-size:14px;line-height:1.35}
+main{display:grid;grid-template-columns:clamp(330px,min(44vw,calc((100svh - 164px)*.5625)),455px) minmax(0,1fr);column-gap:var(--gap);align-items:start;padding:clamp(24px,4vh,52px) 0 48px}
+aside{position:sticky;top:22px}
+figure{position:relative;background:#111a1b;aspect-ratio:9/16;box-shadow:0px 12px 26px #1a2b260e,0 4px 9px #0d141616}
+video{display:block;width:100%;height:100%;background:#111a1b;aspect-ratio:9/16;object-fit:contain}
+#choose{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent,#0c151859)}
+#choose button{padding:10px 22px 11px;border:1px solid #d7dcd5c7;border-radius:28px;color:white;background:#152021df;font-weight:625}
+#choose button:hover{background:#304a44}
+#status{color:var(--pen);margin-top:12px;overflow-wrap:anywhere}
+.below{margin-top:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#save{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-bottom:1px solid var(--rule)}
+#save svg{width:17px;stroke:currentColor;fill:none;stroke-width:1.6}
+.intro{padding:clamp(2px,1.8vh,25px) 0 0}
+.line{display:flex;gap:12px;align-items:center;color:var(--pen)}
+.line:before{content:"";display:block;width:29px;background:var(--pen);height:2px}
+h1{font:normal clamp(42px,min(5.3vw,8.2vh),79px)/.99 var(--serif);letter-spacing:-.045em;max-width:15em;margin:18px 0 14px;text-wrap:balance}
+#deck{font-size:clamp(18px,1.7vw,22px);max-width:56ch;line-height:1.32;letter-spacing:-.01em;color:#3a4541}
+.cues{margin:clamp(20px,3.4vh,42px) 0 22px}
+#strip{display:flex;gap:4px;padding:6px 4px 8px;margin:-6px -4px -4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#787f76 transparent}
+.thumb{position:relative;flex:1 0 32px;height:clamp(53px,8.7vh,89px);min-width:0;overflow:hidden;background:#364442}
+.thumb img{width:100%;height:238%;position:absolute;left:0;top:43%;transform:translateY(-43%);display:block;object-fit:cover;object-position:50% 43%;opacity:.77;filter:saturate(.8);transition:opacity .16s ease}
+.thumb[aria-current],.thumb:hover{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.thumb[aria-current] img,.thumb:hover img{opacity:1;filter:none}
+.thumb[aria-current]{outline-color:var(--pen)}
+.jump{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:12px;font-size:15px;font-weight:590;letter-spacing:.012em;min-height:34px}
+#position{font-variant-numeric:tabular-nums}
+.arrows{display:flex;align-items:center;gap:8px}
+.arrows button{width:46px;height:36px;display:grid;place-items:center;border:1px solid #a6ada2;border-radius:18px}
+.arrows svg{width:23px;stroke:currentColor;fill:none;stroke-width:1.5}
+.tabs{display:flex;gap:clamp(15px,2.4vw,34px);border-bottom:1px solid var(--rule);margin-bottom:20px}
+.tabs button{font-size:17px;letter-spacing:-.014em;color:var(--muted);font-weight:556;padding:4px 0 10px;border-bottom:3px solid transparent;position:relative;top:1px;white-space:nowrap}
+.tabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink);font-weight:720}
+h2{font:normal clamp(28px,2.8vw,38px)/1.1 var(--serif);letter-spacing:-.024em;margin:8px 0 9px;text-wrap:balance}
+#kind{color:var(--pen)}
+#interpretation{font-size:18px;max-width:61ch;color:#2f3c35}
+.facts{margin-top:23px;padding:15px 0 0;border-top:1px solid var(--rule)}
+.facts h3{margin:0 0 8px;color:var(--muted)}
+.fact{margin-top:8px;max-width:63ch}
+cite{font-style:normal;display:inline}
+.cite{font-size:16px;font-weight:710;color:var(--pen);font-variant-numeric:tabular-nums;margin:0 1px 0 3px;padding:2px 5px 3px;text-decoration:underline;text-decoration-color:#b97861;text-underline-offset:3px}
+.cite:hover{text-decoration-color:currentColor}
+#text,#sources{max-height:clamp(340px,49svh,680px);overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin;padding:3px 13px 5px 4px;margin-left:-4px}
+.utterance{padding:9px 0 14px;display:grid;grid-template-columns:61px minmax(0,1fr);border-bottom:1px solid var(--rule);align-items:start}
+.utterance:last-child{border-bottom:0}
+.utterance .at{font-variant-numeric:tabular-nums;color:var(--pen);font-weight:670;font-size:16px;padding-top:3px}
+.words{line-height:1.28;font-size:19px;letter-spacing:-.01em;text-align:left}
+.utterance.on .words{font-weight:695}
+.utterance.on .at:before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;vertical-align:middle;border-radius:50%;background:var(--pen)}
+.ref{display:grid;grid-template-columns:39px minmax(0,1fr);padding:13px 0 16px;border-top:1px solid var(--rule)}
+.ref:first-child{border:0;padding-top:3px}
+.ref p,dialog p{font-size:16px;color:var(--muted);margin-top:6px;line-height:1.42;margin-bottom:8px}
+.ref .index{font-weight:710;color:var(--pen);font-variant-numeric:tabular-nums}
+.ref a{font-weight:670;line-height:1.28;text-decoration-color:#aab3a9}
+.credits{display:flex;align-items:baseline;gap:24px;border-top:1px solid var(--rule);padding:20px 0 30px;color:var(--muted);font-size:15px}
+.credits p{flex:1}
+.credits button{text-decoration:underline;white-space:nowrap}
+dialog{width:min(470px,90vw);color:var(--ink);background:var(--paper);border:1px solid #364840;box-shadow:0 24px 90px #10121043;padding:27px 28px 29px;max-height:86svh}
+dialog::backdrop{background:rgba(16,28,27,.62)}
+dialog form{margin:0;display:flex;justify-content:space-between;align-items:center;color:var(--pen);margin-bottom:19px}
+dialog a{color:var(--pen);font-weight:660}
+dialog form button{font-size:26px;width:35px;line-height:32px;text-align:center;color:var(--ink)}
+dialog h2{font-size:29px;margin-bottom:14px}
+dialog p{font-size:17px;margin:6px 0 21px}
+dialog code{font-size:13px;overflow-wrap:anywhere}
+dialog details{margin-top:16px}
+dialog summary{cursor:pointer}
+dialog pre{font:14px/1.45 Source,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:880px){.wrap{width:94%}main{grid-template-columns:min(36vw,320px) minmax(0,1fr);column-gap:4vw}.mast{height:63px}.tabs button{font-size:16px}#strip{gap:5px}.small{font-size:13px}.below{font-size:14px}.intro{padding-top:0}}
+@media(max-width:690px){.wrap{width:min(91%,520px)}.mast{height:56px}.logo{font-size:21px;gap:8px}.logo svg{width:25px}.edition{font-size:14px}.edition span:first-child{display:none}.edition span+span{border-left:0;padding:0}main{display:flex;flex-direction:column;gap:28px;padding:17px 0 25px}aside{position:static;margin:auto;width:min(100%,max(220px,36svh))}.below{margin-top:9px}.intro{width:100%}h1{font-size:clamp(38px,9.8vw,53px);margin:12px 0}#deck{font-size:18px}.cues{margin:22px 0 18px}.thumb{min-width:42px;height:70px}.credits{display:block;font-size:15px}.credits button{margin-top:12px}.tabs{justify-content:space-between;gap:9px;margin-bottom:17px}.tabs button{font-size:clamp(15px,4vw,17px)}#text,#sources{max-height:65svh}.arrows button{height:40px}#interpretation{font-size:17px}.fact{font-size:16px}}
+.return{display:none}
+@media(max-width:690px){
+.return{display:block;font-size:16px;font-weight:630;color:var(--pen);text-decoration:underline;min-height:42px;letter-spacing:-.01em}
+#back-notes{width:100%;text-align:center;margin-bottom:-16px}
+#to-film{margin:-8px 0 4px}
+.utterance #to-film{margin:5px 0 -7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+<div class="logo"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 22 12 2h7L9 22zm11-5 7.5-15h7L20 17zm9-4 5-10h4l-5 10z"/></svg>Pika Studio</div>
+<div class="edition"><span>Short documentaries</span><span id="spec">Film notes</span></div>
+</header>
+<main>
+<aside aria-label="Film">
+<figure>
+<video id="film" tabindex="0" playsinline preload="metadata" aria-label="Captioned film"></video>
+<div id="choose"><button id="open" type="button" disabled>Preparing film…</button></div>
+<input id="file" type="file" hidden accept="video/mp4,.mp4">
+</figure>
+<div id="status" hidden role="status"></div>
+<div class="below"><span id="elapsed"></span><a id="save" hidden download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>Save film</a></div>
+<button type="button" class="return" hidden id="back-notes">Back to notes ↓</button>
+</aside>
+<article class="intro">
+<div class="line small" id="context"></div>
+<h1 id="title"></h1>
+<p id="deck"></p>
+<div class="cues">
+<nav id="strip" aria-label="Select a shot"></nav>
+<div class="jump">
+<div id="position"></div>
+<div class="arrows">
+<button id="prev" type="button" aria-label="Previous shot"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M22 8H3m6-6L3 8l6 6"/></svg></button>
+<button id="next" type="button" aria-label="Next shot"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19m-6-6 6 6-6 6"/></svg></button>
+</div>
+</div>
+</div>
+<button type="button" class="return" hidden id="to-film">View frame ↑</button>
+<div class="tabs" role="tablist" aria-label="Film notes">
+<button id="show-shot" type="button" role="tab" aria-controls="shot" aria-selected="true">On screen</button>
+<button id="show-text" type="button" role="tab" aria-controls="text" aria-selected="false" tabindex="-1">Transcript</button>
+<button id="show-sources" type="button" role="tab" aria-controls="sources" aria-selected="false" tabindex="-1">Sources</button>
+</div>
+<section id="shot" role="tabpanel" aria-labelledby="show-shot" tabindex="0">
+<div id="kind" class="small"></div><h2 id="scene"></h2>
+<p id="interpretation"></p><div class="facts"><h3 class="small">Historical record</h3><div id="facts"></div></div>
+</section>
+<section id="text" role="tabpanel" aria-labelledby="show-text" tabindex="0" hidden></section>
+<section id="sources" role="tabpanel" aria-labelledby="show-sources" tabindex="0" hidden></section>
+</article>
+</main>
+<footer class="credits"><p id="credit"></p><button type="button" id="edition">About this copy</button></footer>
+<noscript>Open this page in a browser with JavaScript enabled or play the captioned MP4 directly.</noscript>
+</div>
+<dialog id="paper" aria-labelledby="paper-title">
+<form method="dialog"><span class="small" id="tag"></span><button aria-label="Close" value="ok">×</button></form>
+<h2 id="paper-title"></h2><div id="body"></div>
+</dialog>
+<template id="terms"><details><summary>Source Sans 3 licence</summary><pre>@@OFL@@</pre></details></template>
+<script id="data" type="application/json">@@SCREENING@@</script>
+<script id="video-data" type="text/plain">@@FILM@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent), film=$('film'), paper=$('paper');
+const double=n=>String(n).padStart(2,'0'), minutes=sec=>double(Math.floor(sec/60))+':'+double(Math.floor(sec%60)), clock=n=>minutes(n/data.fps);
+const img=raw=>'data:image/jpeg;base64,'+raw;
+const count=data.shots.length, total=data.frames, rate=data.fps;
+let current=-1, frame=0, loaded=false, objectUrl='', tabs=['shot','text','sources'], active='shot', lastLine=-1;
+function node(tag,txt,style){
+  const el=document.createElement(tag);
+  if(txt!==undefined)el.textContent=txt;
+  if(style)el.className=style;
+  return el;
+}
+function button(txt,title,fn,style){
+  const el=node('button',txt,style);
+  el.type='button';el.title=title;el.setAttribute('aria-label',title);el.addEventListener('click',fn);
+  return el;
+}
+function link(ref,txt){
+  const a=node('a',txt);
+  const url=new URL(ref.url);
+  if(url.protocol!=='https:')throw Error('Invalid source link');
+  a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';
+  a.addEventListener('click',()=>film.pause());
+  return a;
+}
+function alertCopy(label,title,...parts){
+  film.pause();
+  $('tag').textContent=label;
+  $('paper-title').textContent=title;
+  $('body').replaceChildren(...parts);
+  paper.showModal();
+}
+function source(i){
+  const ref=data.refs[i];
+  alertCopy('Source '+double(i+1),ref.title,node('p',ref.locator),link(ref,'Open reference ↗'));
+}
+function cite(parent,ids){
+  const links=node('cite');
+  for(const id of Array.from(new Set(ids.flatMap(k=>data.facts[k].refs))).sort((a,b)=>a-b)){
+    const b=button('['+(id+1)+']',data.refs[id].title,()=>source(id),'cite');
+    links.append(b);
+  }
+  parent.append(' ',links);
+}
+const copy=data.copy;
+$('title').textContent=copy.title;
+$('deck').textContent=copy.logline;
+$('context').textContent=copy.place+'   /   '+copy.period;
+$('credit').textContent=copy.credit;
+$('elapsed').textContent=data.size.join(' × ')+'  ·  '+rate+' fps';
+$('spec').textContent='Film notes   /   '+Math.round(total/rate).toLocaleString('en')+' s';
+$('show-sources').textContent='Sources ('+data.refs.length+')';
+$('edition').onclick=()=>{
+  const quality=data.size.join(' × ')+'  ·  '+rate+' fps  ·  '+total.toLocaleString('en')+' frames  ·  '+(total/rate).toLocaleString('en',{maximumFractionDigits:3})+' s';
+  alertCopy('Pika Studio',copy.title,node('p',quality),node('p',copy.credit),
+      node('p','The film and notes work offline. The numbered references open local notes. Following an external source requires a connection.'),
+      node('p',data.name+' · SHA-256'),node('code',data.movie),$('terms').content.cloneNode(true));
+};
+const thumbs=data.shots.map((s,i)=>{
+  const b=button('',clock(s.start)+' · '+s.title,event=>pick(event.currentTarget,s.start,true),'thumb');
+  const image=node('img');image.alt='';image.src=img(data.strip.scenes[i]);
+  b.append(image);$('strip').append(b);return b;
+});
+const narration=data.lines.map((line,i)=>{
+  const item=node('div',undefined,'utterance');
+  const stamp=clock(line.start), fine=stamp+' · '+line.text;
+  const time=button(stamp,fine,event=>pick(event.currentTarget,line.start,false),'at');
+  const words=button(line.text,fine,event=>pick(event.currentTarget,line.start,false),'words');
+  const t=node('div');t.append(words);cite(t,line.facts);
+  item.append(time,t);$('text').append(item);
+  return item;
+});
+data.refs.forEach((ref,i)=>{
+  const item=node('div',undefined,'ref'),body=node('div');
+  body.append(link(ref,ref.title+' ↗'),node('p',ref.locator));
+  item.append(node('span',double(i+1),'index'),body);$('sources').append(item);
+});
+function reveal(el,container,x=false){
+  const a=el.getBoundingClientRect(),b=container.getBoundingClientRect();
+  const gap=5;
+  if(x){
+    if(a.left<b.left+gap||a.right>b.right-gap)container.scrollLeft+=a.left+a.width/2-b.left-b.width/2;
+  }else if(a.top<b.top+gap||a.bottom>b.bottom-gap){
+    container.scrollTop+=a.top+a.height/2-b.top-b.height/2;
+  }
+}
+function activate(id){
+  if(id==='sources')film.pause();
+  if(id!==active){$('to-film').hidden=true;$('back-notes').hidden=true;}
+  active=id;
+  for(const k of tabs){
+    const btn=$('show-'+k);
+    btn.setAttribute('aria-selected',String(k===id));btn.tabIndex=k===id?0:-1;$(k).hidden=k!==id;
+  }
+  if(id==='text'&&lastLine>=0)reveal(narration[lastLine],$('text'));
+}
+tabs.forEach((id,i)=>{
+  const btn=$('show-'+id);
+  btn.onclick=()=>activate(id);
+  btn.onkeydown=e=>{
+    const next=({ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2})[e.key];
+    if(next!==undefined){e.preventDefault();activate(tabs[next]);$('show-'+tabs[next]).focus();}
+  };
+});
+function locate(n){
+  frame=Math.max(0,Math.min(total-1,n));
+  const i=data.shots.findIndex(s=>s.end>frame),shot=data.shots[i];
+
+  if(current!==i){
+    current=i;
+    $('kind').textContent=shot.kind;
+    $('position').textContent='Shot '+double(i+1)+' of '+double(count)+'   /   '+clock(shot.start);
+    $('scene').textContent=shot.title;
+    $('interpretation').textContent=shot.note;
+    $('facts').replaceChildren();
+    for(const fact of shot.facts){
+      const p=node('p',data.facts[fact].text,'fact');cite(p,[fact]);$('facts').append(p);
+    }
+    thumbs.forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+    $('prev').disabled=i===0;$('next').disabled=i===count-1;
+    reveal(thumbs[i],$('strip'),true);
+  }
+  // Two short lines may share a subtitle. Both have evidence for that card.
+  let q=-1;
+  data.lines.forEach((l,k)=>{
+    const here=frame>=l.start&&frame<l.end;
+    if(here&&q<0)q=k;
+    narration[k].classList.toggle('on',here);
+  });
+  if(q!==lastLine){
+    lastLine=q;
+    if(active==='text'&&q>=0)reveal(narration[q],$('text'));
+  }
+}
+function go(n,view=false){
+  film.pause();
+  if(view)activate('shot');
+  locate(n);
+  if(loaded&&film.readyState>=1){
+    film.currentTime=(frame+.24)/rate;
+  }else if(!loaded){
+    film.poster=img(data.strip.scenes[current]);
+  }
+}
+const narrow=window.matchMedia('(max-width:690px)');
+let origin=null;
+function pick(control,n,view){
+  go(n,view);
+  const jump=$('to-film'), row=control.closest('.utterance');
+  origin=control.disabled?thumbs[current]:control;
+  if(row)row.lastElementChild.append(jump);
+  else document.querySelector('.cues').after(jump);
+  jump.hidden=false;
+  $('back-notes').hidden=true;
+  if(narrow.matches&&row)reveal(row,$('text'));
+}
+$('to-film').onclick=()=>{
+  $('back-notes').hidden=false;
+  const target=loaded?film:$('open');
+  target.focus({preventScroll:true});
+  document.querySelector('aside').scrollIntoView({block:'center'});
+};
+$('back-notes').onclick=()=>{
+  const el=origin&&origin.getClientRects().length?origin:$('show-'+active);
+  el.focus({preventScroll:true});el.scrollIntoView({block:'center'});
+  $('back-notes').hidden=true;
+};
+$('prev').onclick=()=>{if(current>0)pick($('prev'),data.shots[current-1].start,true);};
+$('next').onclick=()=>{if(current<count-1)pick($('next'),data.shots[current+1].start,true);};
+film.poster=img(data.strip.cover);
+locate(0);
+function measure(){
+  if(loaded && film.readyState>=1 && Number.isFinite(film.currentTime))locate(Math.floor(film.currentTime*rate+.0001));
+}
+film.addEventListener('timeupdate',measure);
+film.addEventListener('seeked',measure);
+film.addEventListener('ended',measure);
+function update(){
+  measure();
+  if(!film.paused&&!film.ended)window.requestAnimationFrame(update);
+}
+film.addEventListener('playing',update);
+function choose(msg=''){
+  $('choose').hidden=false;
+  $('open').textContent='Open film';
+  $('open').disabled=false;
+  $('status').hidden=!msg;
+  $('status').textContent=msg;
+}
+async function attach(file){
+  try{
+    $('open').disabled=true;$('open').textContent='Checking film…';
+    if(!file||file.size!==data.bytes)throw Error('Choose '+data.name+' for these notes.');
+    if(!globalThis.crypto?.subtle)throw Error('This browser cannot check the local movie. Open this page in a current desktop browser.');
+    const checked=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    const hash=Array.from(new Uint8Array(checked),q=>q.toString(16).padStart(2,'0')).join('');
+    if(hash!==data.movie)throw Error('That movie belongs to a different cut. Choose '+data.name+'.');
+    if(objectUrl)URL.revokeObjectURL(objectUrl);
+    objectUrl=URL.createObjectURL(file);
+    $('status').hidden=true;
+    $('save').href=objectUrl;$('save').download=data.name;$('save').hidden=false;
+    film.onloadedmetadata=()=>{
+      if(Math.abs(film.duration-total/rate)>.05||film.videoWidth!==data.size[0]||film.videoHeight!==data.size[1]){
+        choose('Please use the captioned MP4 on your device. This browser reports a different picture size or running time.');return;
+      }
+      loaded=true;
+      film.controls=true;
+      $('choose').hidden=true;
+      if(frame>0)go(frame);
+    };
+    film.onerror=()=>{loaded=false;choose('The film is intact. Playback on this device requires MP4 with H.264 and AAC.');};
+    film.src=objectUrl;
+  }catch(error){choose(error.message);}
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)attach(f);};
+if(data.standalone){
+  const raw=$('video-data').textContent; $('video-data').remove();
+  const parts=[],step=4*256*1024;
+  try{
+    for(let i=0;i<raw.length;i+=step){
+      const block=atob(raw.slice(i,i+step)),bytes=new Uint8Array(block.length);
+      for(let k=0;k<bytes.length;k++)bytes[k]=block.charCodeAt(k);
+      parts.push(bytes);
+    }
+    attach(new Blob(parts,{type:'video/mp4'}));
+  }catch(error){choose('This copy is incomplete. Please open the matching MP4.');}
+}else{choose('Choose '+data.name+' or explore the notes with the filmstrip.');}
+</script>
+</body>
+</html>
