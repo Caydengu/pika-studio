@@ -1,0 +1,187 @@
+{
+  "title": "The house got there first",
+  "years": [
+    1870,
+    1970,
+    1999
+  ],
+  "references": {
+    "move": {
+      "title": "National Park Service · Moving the Cape Hatteras Lighthouse",
+      "url": "https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm",
+      "locator": "Opening photo of the Principal Keeper’s Quarters. See the aerial photo caption and the relocation account below it for the order of work, length of the route, size of each move and return to service."
+    },
+    "shore": {
+      "title": "National Park Service · Historic Cape Hatteras Lighthouse Site",
+      "url": "https://www.nps.gov/places/000/historic-cape-hatteras-lighthouse-site.htm",
+      "locator": "Site history and text beside the coast erosion illustration, especially the paragraph comparing the ocean’s distance from the 1870 tower in 1870 and 1970."
+    }
+  },
+  "claims": {
+    "steps": {
+      "basis": "The support frame and tower advanced along rails in five-foot steps. The tower began its journey in June 1999.",
+      "sources": [
+        "move"
+      ]
+    },
+    "beach": {
+      "basis": "The National Park Service gives 1,500 feet from the ocean in 1870 and 120 feet a century later. A later, closer approach is a separate observation.",
+      "sources": [
+        "shore",
+        "move"
+      ]
+    },
+    "road": {
+      "basis": "The route from the old site to the new one measured 2,900 feet. That was the distance travelled, distinct from the final distance to the sea.",
+      "sources": [
+        "move",
+        "shore"
+      ]
+    },
+    "house": {
+      "basis": "The keeper’s quarters moved months before the tower. The relative arrangement of the buildings was restored.",
+      "sources": [
+        "move"
+      ]
+    },
+    "light": {
+      "basis": "The lighthouse returned to service in November 1999.",
+      "sources": [
+        "move"
+      ]
+    }
+  },
+  "narration": [
+    {
+      "id": "opening",
+      "text": "That lighthouse is moving. Five feet at a time.",
+      "claims": [
+        "steps"
+      ]
+    },
+    {
+      "id": "site",
+      "text": "In 1870, the Cape Hatteras lighthouse stood fifteen hundred feet from the ocean.",
+      "claims": [
+        "beach"
+      ]
+    },
+    {
+      "id": "tide",
+      "text": "By 1970, just a hundred and twenty feet separated them.",
+      "claims": [
+        "beach"
+      ]
+    },
+    {
+      "id": "lift",
+      "text": "So in 1999, a crew rolled the whole tower inland.",
+      "claims": [
+        "steps",
+        "road"
+      ]
+    },
+    {
+      "id": "path",
+      "text": "The trip covered twenty-nine hundred feet.",
+      "claims": [
+        "road"
+      ]
+    },
+    {
+      "id": "first",
+      "text": "And at the other end, the keeper’s house was already waiting.",
+      "claims": [
+        "house"
+      ]
+    },
+    {
+      "id": "order",
+      "text": "The buildings stood in the same positions around each other.",
+      "claims": [
+        "house"
+      ]
+    },
+    {
+      "id": "closing",
+      "text": "That November, the light went back to work.",
+      "claims": [
+        "light"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "roller",
+      "frames": 120,
+      "kind": "reconstruction",
+      "purpose": "Start at rail height. Let an edge of the tower move past a stationary mark.",
+      "claims": [
+        "steps"
+      ],
+      "interpretation": "The mark, angle and timing are invented. Compress the travel into separate cuts."
+    },
+    {
+      "id": "stripe",
+      "frames": 168,
+      "kind": "reconstruction",
+      "purpose": "Follow a stripe up to the lantern. Cut to the coast from above.",
+      "claims": [
+        "steps",
+        "beach"
+      ],
+      "interpretation": "Check the silhouette and paint against the photographs. Keep the coastline impressionistic."
+    },
+    {
+      "id": "distance",
+      "frames": 144,
+      "kind": "illustration",
+      "purpose": "Show two clearances from a fixed base at the same scale.",
+      "claims": [
+        "beach"
+      ],
+      "interpretation": "This is a distance comparison. The shape and position of individual waves are unknown."
+    },
+    {
+      "id": "tower",
+      "frames": 192,
+      "kind": "reconstruction",
+      "purpose": "Rise above the base as the tower starts to move.",
+      "claims": [
+        "steps"
+      ],
+      "interpretation": "The move is condensed. The position of a person or tool at a given moment is unknown."
+    },
+    {
+      "id": "roof",
+      "frames": 192,
+      "kind": "reconstruction",
+      "purpose": "Travel ahead to find the waiting house beside the route.",
+      "claims": [
+        "road",
+        "house"
+      ],
+      "interpretation": "Use the order visible from the air. Avoid implying that the distance travelled is the final gap to the water."
+    },
+    {
+      "id": "neighbours",
+      "frames": 144,
+      "kind": "reconstruction",
+      "purpose": "Match the roof to a view of the reunited station.",
+      "claims": [
+        "house"
+      ],
+      "interpretation": "Restore the relative positions of the principal buildings. The choice of framing and weather is ours."
+    },
+    {
+      "id": "evening",
+      "frames": 96,
+      "kind": "reconstruction",
+      "purpose": "Catch a sliver of light past the edge of the lantern.",
+      "claims": [
+        "light"
+      ],
+      "interpretation": "November is supported. The time of day, weather and camera position are choices. Use a soft constant light."
+    }
+  ]
+}

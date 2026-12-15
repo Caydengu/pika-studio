@@ -1,0 +1,91 @@
+# Start with a new story
+
+A pitch becomes a usable plan when the editor knows what was said, what the camera shows and what each source establishes. The first pass needs two files in the episode. `episode.json` holds the narration, shots and provisional clock. `source/claims.json` holds the evidence and the visual assumptions. The [first lesson](DIRECTOR.md#1--find-a-question-the-camera-can-answer) helps choose the opening.
+
+## Try one before writing your own
+
+From the [project root after setup](../README.md#inspect-a-story-before-rendering-it), use a name you have not used before.
+
+```sh
+python -m studio.start create hatteras examples/hatteras/brief.json
+python -m studio --episode hatteras plan
+python -m studio --episode hatteras evidence --story
+python -m studio.start words hatteras --out build/hatteras/spoken.txt
+```
+
+Open `build/hatteras/story.md`. Find the shot called **roof**. The film covers 2,900 feet on the way to the keeper’s house. That number describes the trip. An editor joining an aerial view to a beach shot could accidentally imply a new distance from the ocean. The [aerial photograph and moving history](https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm) and [history at the old site](https://www.nps.gov/places/000/historic-cape-hatteras-lighthouse-site.htm) let you check those facts separately. The brief cites the records. It includes no third-party photographs.
+
+The written sentence uses 1870. The [recording copy](../examples/hatteras/spoken.txt) spells it out as “eighteen seventy.” Check the proposed reading of each date before recording.
+
+This makes a 44-second plan. The seven shots use 1,056 frames at 24 fps. The first two are reconstructions, the third is a distance illustration and the remaining four are reconstructions. Check the two long disclosure labels in `episodes/hatteras/episode.json`. A label can remain across consecutive shots. Keep it readable for at least one second.
+
+## Make a blank brief
+
+```sh
+python -m studio.start blank build/my_story.json
+```
+
+Fill out the file using the [worked brief](../examples/hatteras/brief.json) as a model. Each ID for a shot or a line starts with a lowercase letter. Use lowercase letters, digits and underscores. Keep a separate row for every line and shot. They do not have to correspond one to one.
+
+| Field | Decision to make |
+|---|---|
+| `title` | Give the edit a working title that a new viewer can understand. |
+| `references` | Identify each public HTTPS source with a title and a usable locator such as a page number, diagram or photograph caption. |
+| `claims` | For each reported fact, explain the evidence in your own words and cite one or more reference IDs. |
+| `narration` | Write the spoken sentences in order. Attach claim IDs to every line. |
+| `shots` | Give each view a purpose, a frame count and a kind. Cite the facts behind the picture and explain which details are invented, simplified or uncertain. |
+| `years` and `pronunciations` | List four-digit numbers read as years and single-word pronunciation guides for the transcript check. Both fields are optional. |
+
+The four picture kinds are `proposal`, `reconstruction`, `illustration` and `archive`. The first two get on-screen labels. Reserve the last one for actual archival material with clearance. A generated image of a historical event needs an interpretation and appropriate disclosure. Check the links yourself. No content is fetched or cleared by creating a brief.
+
+```sh
+python -m studio.start create newfilm build/my_story.json
+python -m studio --episode newfilm plan
+python -m studio --episode newfilm evidence --story
+```
+
+Creation is a one-time conversion. From now on edit `episodes/newfilm/` directly. The clock starts at frame zero and the end of each interval is excluded. Each shot has a matching start event and defaults to the `tableau` scene module. Give a camera its own module or add a branch to `build(shot_id)` in `scenes/tableau.py`. Declare additional inputs on each affected shot. The [Greenwich set](../episodes/greenwich/scenes/desk.py) demonstrates several cameras around the same objects. The empty scene and edit folders invite original work. The story review works before any of these assets exist.
+
+## Bring in the first voice
+
+Use `python -m studio.start words newfilm --out build/spoken.txt` to write a proposed reading from the display script. Inspect it first. A different pronunciation or year reading also needs a corresponding transcript rule.
+
+Record dry mono audio and keep it as FLAC. Use a UTF-8 text file with the words as read. Preserve the recording credit and any generation prompt, seed, model and usage terms with your source materials. The import below takes just the performance, spoken words and alignment. It does not copy a provider’s settings, audio edits, credits or approvals.
+
+```sh
+# Use the alignment environment for this command.
+python -m studio.align build/read.flac build/spoken.txt --out build/times.json
+
+# Return to the studio environment.
+python -m studio.start take newfilm --audio build/read.flac \
+  --times build/times.json --spoken build/spoken.txt
+```
+
+See the [alignment setup](align.md) for the separate dependencies. The first take runs from the beginning of the file to its true end, starting at zero in the edit. A shorter take leaves silence after the recording ends. If a take is too long, revise the clock, reread or take the pause editing route below. The importer never cuts a syllable to meet a duration. An existing `voice/` folder stays intact. Audition further readings separately.
+
+Listen to the entire take. Check the words, numbers, proper nouns and file boundaries against the supplied word clock. The transcript receipt records a review of this combination of files. Only after that review, run
+
+```sh
+python -m studio --episode newfilm transcript --record
+python -m studio --episode newfilm mix
+```
+
+The first mix contains narration alone. It requires no anchors or inherited breath decisions. Check `build/newfilm/audio/voice.words.json` before placing [captions](CUES.md) in `episodes/newfilm/edit/captions.json`. Run `python -m studio --episode newfilm evidence` for the timed review. Make the [programme notes](SCREENING.md), media credits and any [sound decisions](VOICE.md) specific to the new production. Finish a [short rehearsal](../README.md#see-five-seconds-in-motion) before booking the full render.
+
+## Fit an overlong reading
+
+Suppose the narration is five seconds long, the planned scene lasts four seconds and a large pause separates the first two words. Add `--for-planning` to the rejected import. This preserves the full original duration. The mixer still rejects the overrun. Listen to the file and review the alignment before recording approval of the dry take.
+
+```sh
+python -m studio.start take newfilm --for-planning --audio build/read.flac \
+  --times build/times.json --spoken build/spoken.txt
+python -m studio --episode newfilm transcript --record
+```
+
+Make `episodes/newfilm/voice/anchors.json`. Suppose “At” starts at 0.17 seconds, finishes at 0.40, and “sea.” starts at 2.25. Keep the opening in place and aim for 1.0 second on “sea.” These tokens and times belong only to this exercise.
+
+```json
+[[1, "At", 0.17], [2, "sea.", 1.0]]
+```
+
+Run `python -m studio.pause_plan --episode newfilm`. Inspect the [proposed edits](VOICE.md#place-a-fresh-take-on-an-existing-cut) under `build/newfilm/pause-plan/`. In the exercise the recording now ends at 3.75 seconds. Keep the first uncut edit available. Place the chosen `edits.json` and `breaths.json` in that episode’s `voice/`, mix and listen again. Preserve pauses that help the story. If the performance cannot fit comfortably, change the script or the picture clock.

@@ -255,6 +255,7 @@ def markdown(data, focus=None):
             out += [
                 f"### {span(shot['start'], shot['end'])} · {_safe(sid)}",
                 "",
+                *([f"**{_safe(shot['kind'])}** · {_safe(shot['purpose'])}", ""] if story else []),
                 _safe(note["interpretation"]),
                 "",
             ]

@@ -31,6 +31,8 @@ Open the HTML offline. The letter for a take stays the same between words. Use A
 
 The tool listens in mono with up to a second of context on either side. One fixed gain per take matches the integrated loudness of the full dry recordings. All takes use the same target, at most −18 LUFS, reduced together to leave at least 1.5 dB of true-peak headroom by the studio’s four-times oversampled estimate. A five-millisecond edge fade stays outside the word. No time stretch or compression is applied. The neighboring words may be truncated by the excerpt. Always listen through the full delivery in context, especially the breaths on either side of a splice.
 
+For a new episode, [import its first uncut reading](START.md#bring-in-the-first-voice) before considering any new pause edits.
+
 ## Place a fresh take on an existing cut
 
 In the [pilot's anchors](../episodes/habakkuk/voice/anchors.json), each row has a one-based word number, the exact dry token with its punctuation, and its desired start in seconds on the film clock. Count every row in the alignment, including any standalone punctuation. Choose a spoken word for the anchor. “Sixty-foot” has its own single entry. Use the same script review as the mixer before asking for a plan.

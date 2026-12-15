@@ -59,7 +59,7 @@ The [scene module](scenes/desk.py) uses one desk for the four views. The prop co
 
 ## Reuse the structure
 
-1. Copy the folder to `episodes/your_slug`. Replace all spoken lines and their claim IDs in [episode.json](episode.json). Replace the [source notes](source/claims.json), including the account of what your pictures imply. The picture references for the telephone here have no spoken lines.
+1. Use the [clean episode starter](../../docs/START.md). Supply a new brief, including the account of what the pictures imply. Write fresh programme notes and credits for this film. The picture references for the telephone here have no spoken lines.
 2. Start with a clean recording and [review its timing](../../docs/VOICE.md). The [performance profile](voice/take.json) documents the revised direction and the script used for this take. For another story, replace the script and direction together. Never carry over the transcript receipt for a new read.
 3. Lay out shots on the master frame clock. Local Blender frames start at one. Keep each shot's inputs explicit, including imported prop modules. The last frame of each interval is excluded. Move the events, [caption cards](edit/captions.json) and any protected words together.
 4. Replace the [set](scenes/desk.py) and sound. A minimal module exports `build(kind)` and assigns a scene camera. Use `"mix": {}` to hear narration alone. With sound, the episode's `edit/NAME.py` returns a stereo array for each named stem.

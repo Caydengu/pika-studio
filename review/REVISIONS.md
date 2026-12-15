@@ -463,3 +463,7 @@ A trial run as a new producer exposed a circular dependency. The source index ne
 ## 106 · Return to the roof before saying what melted
 
 The 51.29-second trial started “Without cooling” over an aircraft. Moving both the caption and the audio to the first lake frame left two pauses to shorten. The [manual join](../docs/VOICE.md#keep-a-close-join-on-the-right-picture) kept each spoken word intact. Including margins for the fades, the peak levels in the removed sections were −60.91 and −61.06 dBFS. The mix replay matched byte for byte. The editor now checks exact dry times and word pairs and rejects even a single transient in those intervals. Leave the automatic 225 ms threshold alone. Listen to both joins and check the decoded picture across the cut.
+
+## 107 · Leave the last film’s credits on the last film
+
+A producer following the old directions could inherit the previous episode’s transcript, programme copy, credits and breath cuts. The [new starter](../docs/START.md) takes a blank or supplied brief, checks its sources and writes only the episode plan and claim file. The Cape Hatteras test exposed a date reading and a missing shot description. The spoken draft now uses the year reading and the picture review names both status and purpose. In a separate test a five-second take first failed a four-second clock. Importing it for pause planning, reviewing the words and fitting the silence let the mixer deliver four seconds without borrowing an old anchor. The first import creates no transcript approval.
