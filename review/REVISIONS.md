@@ -267,3 +267,15 @@ A matte footpath exposed the parked figures and repeated paint. Four isolated [p
 ## 57 · Make the spray survive reopening
 
 The low haze and whitecaps now break at different scales in the [wide test](DECK.md#air-between-camera-and-water). A separate frame callback prevented the wind-driven spray from joining the portable animation. The approach now registers the falling drops and lifting mist together, even when a layer is invisible at the sampled frame. Two new archives were extracted and reopened with automatic scripts disabled. They reproduced 870 and 639 exact integer field checks. The full test run passed 393 cases.
+
+## 58 · Let the picture and voice explain the split
+
+In two blind passes through [three readings and mixes](LISTENING.md), the shorter hook held attention. Both listeners heard a possible gunshot in the isolated fracture even after a 3.8 dB reduction. Bring back the spoken ice problem. Break the resistance of the whole block into smaller contacts, follow the branch positions and hear the response of the wooden surface. The explanation of lost air cover and the distinction between lake ice and a proposal also survived the cut.
+
+## 59 · Keep a breath that belongs to a word pair
+
+The 141-token take puts a close breath between “planned” and “to.” Its gap is too short for a pause cut. A [gain note](../episodes/habakkuk/voice/touchups.json) attenuates the middle by 6.1 dB. The pause planner checks both neighboring words and the exact dry times before printing the chosen move. The original timing stays intact. The planner reproduced the approved silence edits and breath moves. The script, chart, narration, [audition phrases](../studio/audition.py) and 35 caption cards now share one reading.
+
+## 60 · Keep two clocks and one repeatable mix
+
+The earlier wind and score automation ran backward in two different 45-second test cuts. Tie their interior points to the interval between story events. Both shorter clocks now pass a full scan and the long mix retains the same samples. The float WAV writer also added a changing date to the peak metadata. The new stem writer kept every sample and matched all five SHA-256 digests across repeat prints. [Listening notes and signatures](LISTENING.md#full-length-comparison-print).

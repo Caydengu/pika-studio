@@ -24,7 +24,10 @@ def render(sr, n, at):
         return np.arange(round(sr * length)) / sr
 
     def shape(t, points):
-        return np.interp(t, *zip(*points))
+        positions, gain = zip(*points)
+        if any(a >= b for a, b in zip(positions, positions[1:])):
+            raise ValueError(f"Reversed Foley envelope at {positions}")
+        return np.interp(t, positions, gain)
 
     def noise(t, lo, hi, order=2):
         sos = signal.butter(order, [lo, min(hi, 0.46 * sr)], btype="bandpass", fs=sr, output="sos")
@@ -192,13 +195,16 @@ def render(sr, n, at):
 
     # Come down to the busy sea lanes. A low pulse under the foam carries
     # us through the change of scale into the paper chart.
+    # A tighter cut still needs the hold before the drop into the chart.
+    # Shorten the inside of the envelope, leaving its tail on the cut.
+    crossing = min(1.0, (chart - convoy) / 2.25)
     air(
         convoy - 0.19,
         chart - convoy + 1.04,
         [
             (0, 0.22),
-            (0.87, 0.40),
-            (2.2, 0.39),
+            (0.87 * crossing, 0.40),
+            (2.2 * crossing, 0.39),
             (chart - convoy + 0.25, 0.22),
             (chart - convoy + 0.97, 0),
         ],
@@ -262,45 +268,89 @@ def render(sr, n, at):
     knock(touch + 0.082, 183, 0.36, 0.042, 0.20, 0.28)
 
     # Let the sound floor recede to a cold, close hum before the crack.
+    freezer = min(1.0, (runway - ice) / 7.0)
     air(
         ice - 0.16,
         runway - ice + 0.38,
-        [(0, 0), (0.37, 0.085), (1.35, 0.055), (3.5, 0.10), (6, 0.087), (runway - ice + 0.3, 0.01)],
+        [
+            (0, 0),
+            (0.37 * freezer, 0.085),
+            (1.35 * freezer, 0.055),
+            (3.5 * freezer, 0.10),
+            (6 * freezer, 0.087),
+            (runway - ice + 0.3, 0.01),
+        ],
     )
     t = clock(1.12)
     frost = noise(t, 165, 617) * 0.14 + noise(t, 1550, 3100) * 0.018
     add(crack - 1.1, frost * np.sin(t / 1.12 * np.pi) ** 1.5, 0.21)
-    # Let the consonant start the fracture. A little of the sharp energy
-    # arrives behind it but the sound of contact stays on the picture.
-    knock(crack, 176, 0.27, 0.039, -0.16, 0.52)
-    crack += 0.079
-    for dt, f, g, d, p in [
-        (0, 155, 1.02, 0.106, -0.23),
-        (0.008, 648, 0.75, 0.027, -0.24),
-        (0.044, 1060, 0.5, 0.019, -0.05),
-        (0.064, 430, 0.78, 0.054, 0.1),
-        (0.11, 2106, 0.29, 0.025, 0.47),
-        (0.188, 784, 0.53, 0.04, 0.68),
-        (0.32, 356, 0.29, 0.06, 0.72),
-        (0.514, 411, 0.048, 0.008, 0.4),
+    # Isolate this take from changes to the other sounds.
+    # The crack crosses the centre, forks left and right, then settles.
+    rng = np.random.default_rng(7212)
+    forks = [
+        (0, 0.30, 0.09),
+        (28, 0.18, 0.03),
+        (49, 1.28, 0.02),
+        (68, 0.61, -0.08),
+        (91, 0.25, -0.17),
+        (126, 0.92, -0.23),
+        (131, 0.52, -0.29),
+        (172, 0.40, 0.18),
+        (228, 0.68, 0.23),
+        (235, 0.34, 0.31),
+        (308, 0.24, -0.15),
+        (329, 0.12, -0.2),
+        (418, 0.14, 0.19),
+        (477, 0.12, 0.15),
+    ]
+    for ms, strength, pan in forks:
+        t = clock(0.19)
+        # A short, hollow stress release followed by a finer surface split.
+        hz = rng.uniform(610, 1470)
+        v = noise(t, 346, 1970) * 0.64 * np.exp(-t / 0.006)
+        v += noise(t, hz * 0.8, hz * 1.22, 3) * 0.33 * np.exp(-t / 0.015)
+        v += noise(t, 1770, 8360) * 0.67 * np.exp(-t / 0.0019)
+        for f, g in ((673, 0.18), (1907, 0.09), (3114, 0.055)):
+            phase = tau * (f * t + (hz - 890) * 0.003 * (1 - np.exp(-t / 0.004)))
+            v += g * np.sin(phase) * np.exp(-t / 0.026)
+        add(crack + ms / 1000, v * strength, pan, 0.00039)
+        # Locally clustered releases excite short-lived, inharmonic modes.
+        for j in range(33):
+            dt = rng.exponential(0.018)
+            hz = rng.uniform(1170, 6230)
+            d = rng.uniform(0.0019, 0.0075)
+            t = clock(7 * d)
+            wave = np.sin(tau * hz * t) + 0.49 * np.sin(tau * hz * 1.482 * t)
+            wave += noise(t, 1510, 9060) * 0.77 * np.exp(-t / 0.0011)
+            amp = strength * rng.uniform(0.075, 0.49) * np.exp(-dt / 0.063)
+            add(
+                crack + ms / 1000 + dt,
+                wave * amp * np.exp(-t / d),
+                pan + rng.uniform(-0.21, 0.21),
+                0.00018,
+            )
+    # One short low split transfers from the ice into the wooden bench.
+    for ms, strength, pan in [
+        (12, 0.43, -0.02),
+        (82, 1.08, 0.01),
+        (113, 0.33, -0.19),
+        (149, 0.65, 0.10),
+        (331, 0.18, -0.06),
     ]:
-        knock(crack + dt, f, g * 0.87, d * 0.48, p, 1.4)
-    t = clock(1.65)
-    x = noise(t, 170, 2200) * np.exp(-t / 0.15) * (0.18 + gust(t, 141) ** 2)
-    add(crack, x * 1.17, -0.14, 0.001)
-    # A flexural, dispersive tail under the bright granular attacks.
-    y = np.sin(tau * (167 * t + 68 * (1 - np.exp(-t / 0.23)))) * np.exp(-t / 0.23)
-    add(crack + 0.037, y * 0.112, 0.15, 0.012)
-    for _ in range(155):
-        dt = min(rng.exponential(0.18), 0.84)
-        knock(
-            crack + dt,
-            rng.uniform(870, 4780),
-            rng.uniform(0.05, 0.34) * np.exp(-dt),
-            rng.uniform(0.002, 0.009),
-            rng.uniform(-0.6, 0.6),
-            1.7,
-        )
+        t = clock(0.253)
+        bend = rng.uniform(0.78, 1.19)
+        # A breath of strain, without an impact to set it off.
+        v = noise(t, 151, 812, order=2) * 0.93 * np.exp(-t / 0.013)
+        v += noise(t, 162, 524) * 0.52 * np.exp(-t / 0.035)
+        for f, g in [(207, 0.53), (269, 0.43), (653, 0.15)]:
+            phase = tau * f * bend * (t + 0.013 * (1 - np.exp(-t / 0.008)))
+            v += g * np.sin(phase) * np.exp(-t / 0.029)
+        add(crack + ms / 1000, v * strength, pan, 0.001)
+    # A narrow rift travels away after the larger split.
+    t = clock(0.23)
+    shard = noise(t, 482, 2350) * 0.034 + np.sin(tau * (294 * t + 3.5 * (1 - np.exp(-38 * t)))) * 0.051
+    add(crack + 0.166, shard * np.exp(-t / 0.096), 0.07, 0.017)
+    rng = np.random.default_rng(195811)
 
     # Damp fibres: a small shift of water and soft suspended particles.
     # The plank-like scratch sound in the first test confused pulp and paper.

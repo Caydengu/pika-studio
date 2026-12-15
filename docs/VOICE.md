@@ -31,6 +31,8 @@ The output directory contains three files.
 - `edits.json` gives source in, source out and destination in, all in seconds. The mixer fades for eight milliseconds on each side of a cut. It does not resample the words to fit the interval.
 - `breaths.json` suggests a gain reduction and taper inside some dry pauses. A sound between two words could be the end of an “s”, a breath or the start of the next word. Review each in isolation and again in the score. Delete individual moves that harm the performance.
 
+An editor can keep a short breath decision across rebuilds with [touchups.json](../episodes/habakkuk/voice/touchups.json). Each row gives the one-based index of the left word, both adjacent tokens with punctuation, dry start and end seconds, gain in dB and fade length in seconds. The pilot trims a brief inhale after “planned” by 6.1 dB. It stays audible. A note replaces any suggested gain move for that pair without moving either word. Changed words, overlaps and invalid fades stop the preview. The mixer reads the approved `breaths.json` after review.
+
 Compare the proposed files with the ones in `episodes/habakkuk/voice/`. For a new reading, copy the chosen edits and breath moves into that episode, then mix and inspect the [synchronization report](SYNC.md). Listen to the original passage and its edited counterpart at matched level before accepting an edit. Anchors are a record of direction and a way to regenerate a suggestion. Only the chosen edit and breath files control the final sound.
 
 ## Which experiment is worth running?

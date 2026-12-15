@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from studio.pause_plan import plan, export
+from studio.pause_plan import plan, export, touchups
 from studio.project import Episode, read, digest
 
 WORDS = [
@@ -98,3 +98,27 @@ def test_standalone_punctuation_is_silent_and_keeps_dry_indexes():
         propose([[2, "At", 0.2], [4, "—", 0.93]], words=words)
     with pytest.raises(ValueError, match="word"):
         propose([[2, "At", 0.2]], words=[*words, dict(word="end", start=1.9, end=1.9)])
+
+
+def test_one_word_pair_can_replace_or_add_a_gain_move():
+    instructions = [[2, "sea.", "At", 0.85, 1.2, -4, 0.04], [1, "At", "sea.", 0.3, 0.33, -2, 0.008]]
+    result = touchups(np.zeros(2000), 1000, WORDS, propose()["breaths"], instructions)
+    assert result == [instructions[1][3:], instructions[0][3:]]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        None,
+        [[1]],
+        [[0, "At", "sea.", 0.3, 0.33, -2, 0.005]],
+        [[2, "changed", "At", 0.93, 0.98, -2, 0.005]],
+        [[2, "sea.", "At", 0.7, 0.9, -4, 0.01]],
+        [[2, "sea.", "At", 0.93, 0.98, 3, 0.005]],
+        [[2, "sea.", "At", 0.93, 0.98, -4, 0.08]],
+        [[2, "sea.", "At", 0.93, 0.98, -4, 0.005]] * 2,
+    ],
+)
+def test_catch_stale_or_unsafe_breath_notes(bad):
+    with pytest.raises(ValueError):
+        touchups(np.zeros(2000), 1000, WORDS, [], bad)

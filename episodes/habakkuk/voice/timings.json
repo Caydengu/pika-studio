@@ -2,823 +2,847 @@
   {
     "word": "Britain",
     "start": 0.0,
-    "end": 0.4575,
-    "score": 0.9128
+    "end": 0.5175,
+    "score": 0.8536
   },
   {
     "word": "once",
-    "start": 0.5175,
-    "end": 0.7925,
+    "start": 0.5775,
+    "end": 0.8725,
     "score": 0.9997
   },
   {
     "word": "planned",
-    "start": 0.7975,
-    "end": 1.2325,
-    "score": 0.9427
+    "start": 0.8775,
+    "end": 1.4175,
+    "score": 0.9947
   },
   {
     "word": "to",
-    "start": 1.2325,
-    "end": 1.3725,
-    "score": 1.0
+    "start": 1.5375,
+    "end": 1.7325,
+    "score": 0.9999
   },
   {
     "word": "build",
-    "start": 1.3725,
-    "end": 1.7025,
-    "score": 0.9999
-  },
-  {
-    "word": "an",
-    "start": 1.7025,
-    "end": 1.8725,
+    "start": 1.7325,
+    "end": 2.0325,
     "score": 0.9997
   },
   {
+    "word": "an",
+    "start": 2.0325,
+    "end": 2.1825,
+    "score": 0.9996
+  },
+  {
     "word": "aircraft",
-    "start": 1.8975,
-    "end": 2.5125,
-    "score": 0.9998
+    "start": 2.1975,
+    "end": 2.6925,
+    "score": 0.9994
   },
   {
     "word": "carrier...",
-    "start": 2.5125,
-    "end": 3.0575,
-    "score": 0.9999
+    "start": 2.6925,
+    "end": 3.1775,
+    "score": 0.9947
   },
   {
     "word": "out",
     "start": 3.5575,
-    "end": 3.7525,
-    "score": 1.0
+    "end": 3.7325,
+    "score": 0.9999
   },
   {
     "word": "of",
-    "start": 3.7525,
-    "end": 3.9175,
-    "score": 0.9998
+    "start": 3.7325,
+    "end": 3.8625,
+    "score": 0.9999
   },
   {
     "word": "ice.",
-    "start": 3.9975,
-    "end": 4.3175,
-    "score": 0.9999
-  },
-  {
-    "word": "In",
-    "start": 5.3775,
-    "end": 5.5325,
-    "score": 0.9998
-  },
-  {
-    "word": "nineteen",
-    "start": 5.5325,
-    "end": 5.9625,
-    "score": 0.9999
-  },
-  {
-    "word": "forty-two,",
-    "start": 5.9625,
-    "end": 6.5575,
-    "score": 0.9992
-  },
-  {
-    "word": "patrol",
-    "start": 6.8775,
-    "end": 7.3325,
-    "score": 0.9955
-  },
-  {
-    "word": "planes",
-    "start": 7.3325,
-    "end": 7.6925,
-    "score": 0.8553
-  },
-  {
-    "word": "could",
-    "start": 7.6925,
-    "end": 7.9325,
+    "start": 3.8625,
+    "end": 4.1775,
     "score": 1.0
   },
   {
+    "word": "In",
+    "start": 5.2375,
+    "end": 5.4225,
+    "score": 1.0
+  },
+  {
+    "word": "nineteen",
+    "start": 5.4375,
+    "end": 5.9725,
+    "score": 1.0
+  },
+  {
+    "word": "forty-two,",
+    "start": 5.9725,
+    "end": 6.6375,
+    "score": 0.9674
+  },
+  {
+    "word": "patrol",
+    "start": 7.1175,
+    "end": 7.6025,
+    "score": 0.9987
+  },
+  {
+    "word": "planes",
+    "start": 7.6025,
+    "end": 7.9825,
+    "score": 0.8505
+  },
+  {
+    "word": "could",
+    "start": 7.9825,
+    "end": 8.2025,
+    "score": 0.9996
+  },
+  {
     "word": "only",
-    "start": 7.9575,
-    "end": 8.2625,
+    "start": 8.2025,
+    "end": 8.5125,
     "score": 1.0
   },
   {
     "word": "follow",
-    "start": 8.2625,
-    "end": 8.6225,
+    "start": 8.5125,
+    "end": 8.9325,
     "score": 1.0
   },
   {
     "word": "Atlantic",
-    "start": 8.6225,
-    "end": 9.1425,
-    "score": 0.9997
+    "start": 8.9325,
+    "end": 9.4125,
+    "score": 0.9999
   },
   {
     "word": "convoys",
-    "start": 9.1425,
-    "end": 9.6725,
-    "score": 0.9693
+    "start": 9.4125,
+    "end": 9.9825,
+    "score": 0.9999
   },
   {
     "word": "so",
-    "start": 9.6725,
-    "end": 9.8825,
+    "start": 9.9825,
+    "end": 10.2025,
     "score": 1.0
   },
   {
     "word": "far.",
-    "start": 9.8825,
-    "end": 10.2775,
+    "start": 10.2025,
+    "end": 10.6175,
     "score": 1.0
   },
   {
     "word": "The",
-    "start": 10.9175,
-    "end": 11.0925,
+    "start": 11.3175,
+    "end": 11.5125,
     "score": 0.9999
   },
   {
     "word": "planes",
-    "start": 11.0925,
-    "end": 11.5575,
-    "score": 0.8501
+    "start": 11.5125,
+    "end": 11.9425,
+    "score": 0.856
   },
   {
     "word": "turned",
-    "start": 11.6575,
-    "end": 12.0525,
-    "score": 0.9998
+    "start": 11.9425,
+    "end": 12.2525,
+    "score": 0.9995
   },
   {
     "word": "back.",
-    "start": 12.0525,
-    "end": 12.4175,
+    "start": 12.2525,
+    "end": 12.5975,
     "score": 1.0
   },
   {
     "word": "The",
-    "start": 13.0175,
-    "end": 13.2025,
-    "score": 0.9998
+    "start": 13.1775,
+    "end": 13.3725,
+    "score": 0.9999
   },
   {
     "word": "ships",
-    "start": 13.2025,
-    "end": 13.4925,
-    "score": 0.9356
+    "start": 13.3725,
+    "end": 13.6725,
+    "score": 0.8413
   },
   {
     "word": "sailed",
-    "start": 13.4925,
-    "end": 13.8725,
+    "start": 13.6725,
+    "end": 14.0525,
     "score": 0.9999
   },
   {
     "word": "on",
-    "start": 13.8775,
-    "end": 14.0325,
-    "score": 0.9998
-  },
-  {
-    "word": "without",
-    "start": 14.0325,
-    "end": 14.4025,
+    "start": 14.0575,
+    "end": 14.2125,
     "score": 0.9999
   },
   {
+    "word": "without",
+    "start": 14.2125,
+    "end": 14.6025,
+    "score": 1.0
+  },
+  {
     "word": "air",
-    "start": 14.4025,
-    "end": 14.5725,
-    "score": 0.9996
+    "start": 14.6175,
+    "end": 14.8225,
+    "score": 0.9986
   },
   {
     "word": "cover.",
-    "start": 14.5725,
-    "end": 14.9575,
+    "start": 14.8225,
+    "end": 15.2175,
     "score": 1.0
   },
   {
     "word": "What",
-    "start": 15.8175,
-    "end": 16.0025,
-    "score": 0.9996
+    "start": 16.0575,
+    "end": 16.2425,
+    "score": 0.999
   },
   {
     "word": "if",
-    "start": 16.0025,
-    "end": 16.0925,
-    "score": 0.9997
+    "start": 16.2425,
+    "end": 16.3325,
+    "score": 0.9999
   },
   {
     "word": "you",
-    "start": 16.0925,
-    "end": 16.2125,
-    "score": 0.9992
+    "start": 16.3325,
+    "end": 16.4925,
+    "score": 0.9999
   },
   {
     "word": "put",
-    "start": 16.2125,
-    "end": 16.3625,
+    "start": 16.4925,
+    "end": 16.6925,
     "score": 0.9999
   },
   {
     "word": "a",
-    "start": 16.3625,
-    "end": 16.4325,
-    "score": 0.9968
+    "start": 16.6925,
+    "end": 16.7825,
+    "score": 0.9996
   },
   {
     "word": "runway",
-    "start": 16.4325,
-    "end": 16.8325,
-    "score": 0.9999
-  },
-  {
-    "word": "right",
-    "start": 16.8325,
-    "end": 17.0725,
-    "score": 0.9997
+    "start": 16.7825,
+    "end": 17.2525,
+    "score": 1.0
   },
   {
     "word": "here?",
-    "start": 17.0725,
-    "end": 17.4175,
+    "start": 17.2525,
+    "end": 17.6175,
     "score": 0.9999
   },
   {
-    "word": "One",
-    "start": 18.0575,
-    "end": 18.2725,
-    "score": 1.0
-  },
-  {
-    "word": "problem.",
-    "start": 18.2725,
-    "end": 18.7775,
-    "score": 1.0
-  },
-  {
     "word": "Ice",
-    "start": 19.5175,
-    "end": 19.7725,
+    "start": 17.9575,
+    "end": 18.1925,
+    "score": 1.0
+  },
+  {
+    "word": "seemed",
+    "start": 18.1925,
+    "end": 18.5225,
+    "score": 0.998
+  },
+  {
+    "word": "cheaper",
+    "start": 18.5225,
+    "end": 18.9025,
+    "score": 1.0
+  },
+  {
+    "word": "than",
+    "start": 18.9025,
+    "end": 19.0925,
+    "score": 0.9998
+  },
+  {
+    "word": "steel.",
+    "start": 19.0925,
+    "end": 19.5375,
+    "score": 0.9998
+  },
+  {
+    "word": "But",
+    "start": 20.0575,
+    "end": 20.3375,
+    "score": 0.9994
+  },
+  {
+    "word": "ice",
+    "start": 20.4175,
+    "end": 20.7025,
     "score": 1.0
   },
   {
     "word": "cracks.",
-    "start": 19.7725,
-    "end": 20.2775,
-    "score": 0.9973
-  },
-  {
-    "word": "Ice",
-    "start": 20.9775,
-    "end": 21.2325,
-    "score": 0.9992
-  },
-  {
-    "word": "mixed",
-    "start": 21.2325,
-    "end": 21.5125,
-    "score": 0.9996
-  },
-  {
-    "word": "with",
-    "start": 21.5125,
-    "end": 21.6825,
-    "score": 1.0
-  },
-  {
-    "word": "wood",
-    "start": 21.6825,
-    "end": 21.9425,
-    "score": 0.9999
-  },
-  {
-    "word": "pulp",
-    "start": 21.9425,
-    "end": 22.2225,
-    "score": 0.9996
-  },
-  {
-    "word": "was",
-    "start": 22.2225,
-    "end": 22.4525,
+    "start": 20.7025,
+    "end": 21.2375,
     "score": 0.9998
   },
   {
+    "word": "Mixed",
+    "start": 22.0975,
+    "end": 22.4025,
+    "score": 0.9999
+  },
+  {
+    "word": "with",
+    "start": 22.4025,
+    "end": 22.5725,
+    "score": 0.9999
+  },
+  {
+    "word": "wood",
+    "start": 22.5725,
+    "end": 22.8225,
+    "score": 0.9999
+  },
+  {
+    "word": "pulp,",
+    "start": 22.8225,
+    "end": 23.1775,
+    "score": 0.9235
+  },
+  {
+    "word": "it",
+    "start": 23.6975,
+    "end": 23.8225,
+    "score": 1.0
+  },
+  {
+    "word": "was",
+    "start": 23.8225,
+    "end": 24.0125,
+    "score": 1.0
+  },
+  {
     "word": "much",
-    "start": 22.4575,
-    "end": 22.7425,
+    "start": 24.0125,
+    "end": 24.2625,
     "score": 1.0
   },
   {
     "word": "less",
-    "start": 22.7425,
-    "end": 22.9925,
-    "score": 1.0
+    "start": 24.2625,
+    "end": 24.4925,
+    "score": 0.9999
   },
   {
     "word": "brittle.",
-    "start": 22.9925,
-    "end": 23.4175,
-    "score": 0.9861
+    "start": 24.4925,
+    "end": 24.8975,
+    "score": 0.974
   },
   {
     "word": "They",
-    "start": 23.8575,
-    "end": 24.0825,
-    "score": 0.9996
+    "start": 25.4375,
+    "end": 25.6525,
+    "score": 1.0
   },
   {
     "word": "called",
-    "start": 24.0825,
-    "end": 24.3925,
+    "start": 25.6525,
+    "end": 25.9325,
     "score": 0.9999
   },
   {
     "word": "it",
-    "start": 24.3925,
-    "end": 24.5325,
-    "score": 0.9983
+    "start": 25.9325,
+    "end": 26.0725,
+    "score": 0.9998
   },
   {
     "word": "pie-crete.",
-    "start": 24.5375,
-    "end": 25.2775,
-    "score": 0.8874
+    "start": 26.0775,
+    "end": 26.7775,
+    "score": 0.9551
   },
   {
-    "word": "Project",
-    "start": 26.1575,
-    "end": 26.6925,
-    "score": 0.9997
-  },
-  {
-    "word": "Habakuk",
-    "start": 26.6925,
-    "end": 27.2325,
-    "score": 0.4678
-  },
-  {
-    "word": "called",
-    "start": 27.2325,
-    "end": 27.5325,
-    "score": 0.9999
-  },
-  {
-    "word": "for",
-    "start": 27.5325,
-    "end": 27.7125,
+    "word": "Under",
+    "start": 27.5575,
+    "end": 27.8725,
     "score": 1.0
   },
   {
-    "word": "a",
-    "start": 27.7125,
-    "end": 27.7925,
-    "score": 0.9958
+    "word": "Project",
+    "start": 27.8725,
+    "end": 28.4225,
+    "score": 0.9999
+  },
+  {
+    "word": "Habakuk,",
+    "start": 28.4225,
+    "end": 29.0375,
+    "score": 0.5358
+  },
+  {
+    "word": "the",
+    "start": 29.2975,
+    "end": 29.5025,
+    "score": 0.9999
   },
   {
     "word": "runway",
-    "start": 27.7925,
-    "end": 28.2525,
-    "score": 0.9997
+    "start": 29.5025,
+    "end": 29.9125,
+    "score": 0.9999
+  },
+  {
+    "word": "would",
+    "start": 29.9125,
+    "end": 30.1025,
+    "score": 1.0
+  },
+  {
+    "word": "be",
+    "start": 30.1025,
+    "end": 30.2525,
+    "score": 1.0
   },
   {
     "word": "nearly",
-    "start": 28.2575,
-    "end": 28.6825,
+    "start": 30.2525,
+    "end": 30.7175,
     "score": 1.0
   },
   {
     "word": "two",
-    "start": 28.6975,
-    "end": 29.0225,
-    "score": 0.9999
+    "start": 30.9975,
+    "end": 31.3525,
+    "score": 0.9996
   },
   {
     "word": "thousand",
-    "start": 29.0375,
-    "end": 29.5825,
+    "start": 31.3775,
+    "end": 31.9225,
     "score": 1.0
   },
   {
     "word": "feet",
-    "start": 29.5825,
-    "end": 29.9325,
-    "score": 1.0
+    "start": 31.9225,
+    "end": 32.1925,
+    "score": 0.9999
   },
   {
     "word": "long.",
-    "start": 29.9375,
-    "end": 30.3975,
+    "start": 32.1925,
+    "end": 32.5775,
     "score": 1.0
   },
   {
     "word": "What",
-    "start": 30.8175,
-    "end": 31.0525,
-    "score": 0.9998
+    "start": 33.2975,
+    "end": 33.5925,
+    "score": 0.9918
   },
   {
     "word": "actually",
-    "start": 31.0525,
-    "end": 31.4625,
-    "score": 0.9999
+    "start": 33.6175,
+    "end": 34.0725,
+    "score": 0.9998
   },
   {
     "word": "floated?",
-    "start": 31.4625,
-    "end": 31.9175,
-    "score": 0.9999
+    "start": 34.0725,
+    "end": 34.5575,
+    "score": 0.9987
   },
   {
     "word": "A",
-    "start": 32.6775,
-    "end": 32.8125,
-    "score": 0.9995
+    "start": 35.1175,
+    "end": 35.2725,
+    "score": 0.9993
   },
   {
     "word": "sixty-foot",
-    "start": 32.8125,
-    "end": 33.4425,
+    "start": 35.2775,
+    "end": 35.9925,
     "score": 1.0
   },
   {
     "word": "model",
-    "start": 33.4425,
-    "end": 33.8325,
-    "score": 0.9499
+    "start": 35.9925,
+    "end": 36.3725,
+    "score": 0.9468
   },
   {
     "word": "on",
-    "start": 33.8325,
-    "end": 33.9725,
-    "score": 0.9998
+    "start": 36.3725,
+    "end": 36.5125,
+    "score": 0.9997
   },
   {
     "word": "Canada's",
-    "start": 33.9725,
-    "end": 34.4625,
-    "score": 0.9954
+    "start": 36.5125,
+    "end": 37.0425,
+    "score": 0.9971
   },
   {
     "word": "Patricia",
-    "start": 34.4625,
-    "end": 34.9225,
-    "score": 0.9998
-  },
-  {
-    "word": "Lake.",
-    "start": 34.9225,
-    "end": 35.2575,
+    "start": 37.0425,
+    "end": 37.5225,
     "score": 0.9999
   },
   {
-    "word": "They",
-    "start": 36.0975,
-    "end": 36.3225,
+    "word": "Lake.",
+    "start": 37.5225,
+    "end": 37.8575,
+    "score": 1.0
+  },
+  {
+    "word": "Under",
+    "start": 38.7375,
+    "end": 39.0025,
+    "score": 1.0
+  },
+  {
+    "word": "that",
+    "start": 39.0025,
+    "end": 39.2025,
+    "score": 0.9973
+  },
+  {
+    "word": "roof,",
+    "start": 39.2025,
+    "end": 39.5575,
+    "score": 1.0
+  },
+  {
+    "word": "they",
+    "start": 39.9575,
+    "end": 40.1825,
     "score": 1.0
   },
   {
     "word": "tested",
-    "start": 36.3225,
-    "end": 36.7025,
-    "score": 0.9995
+    "start": 40.1825,
+    "end": 40.5925,
+    "score": 0.9998
   },
   {
     "word": "a",
-    "start": 36.7025,
-    "end": 36.7825,
+    "start": 40.5925,
+    "end": 40.6925,
     "score": 0.9997
   },
   {
     "word": "cooling",
-    "start": 36.7825,
-    "end": 37.2125,
+    "start": 40.6925,
+    "end": 41.1425,
     "score": 0.9999
   },
   {
     "word": "system",
-    "start": 37.2125,
-    "end": 37.6025,
-    "score": 0.9999
+    "start": 41.1425,
+    "end": 41.5025,
+    "score": 1.0
   },
   {
     "word": "on",
-    "start": 37.6025,
-    "end": 37.7625,
-    "score": 0.9996
+    "start": 41.5025,
+    "end": 41.6775,
+    "score": 0.9997
   },
   {
     "word": "ordinary",
-    "start": 37.7775,
-    "end": 38.3125,
-    "score": 0.9999
+    "start": 41.7175,
+    "end": 42.2425,
+    "score": 1.0
   },
   {
     "word": "lake",
-    "start": 38.3125,
-    "end": 38.6225,
+    "start": 42.2425,
+    "end": 42.5325,
     "score": 1.0
   },
   {
     "word": "ice.",
-    "start": 38.6225,
-    "end": 38.9375,
+    "start": 42.5375,
+    "end": 42.8375,
     "score": 1.0
   },
   {
-    "word": "Pipes",
-    "start": 39.7575,
-    "end": 40.1925,
-    "score": 0.9998
-  },
-  {
-    "word": "carried",
-    "start": 40.1925,
-    "end": 40.6125,
-    "score": 1.0
-  },
-  {
-    "word": "cold",
-    "start": 40.6125,
-    "end": 41.0375,
-    "score": 1.0
+    "word": "Cold",
+    "start": 43.6575,
+    "end": 44.1175,
+    "score": 0.9999
   },
   {
     "word": "air",
-    "start": 41.0975,
-    "end": 41.3325,
+    "start": 44.1975,
+    "end": 44.4775,
+    "score": 0.9997
+  },
+  {
+    "word": "circulated",
+    "start": 44.5175,
+    "end": 45.1425,
     "score": 0.9999
   },
   {
-    "word": "to",
-    "start": 41.3325,
-    "end": 41.4525,
-    "score": 1.0
+    "word": "through",
+    "start": 45.1425,
+    "end": 45.3725,
+    "score": 0.9998
   },
   {
-    "word": "keep",
-    "start": 41.4525,
-    "end": 41.6525,
-    "score": 0.9999
-  },
-  {
-    "word": "it",
-    "start": 41.6525,
-    "end": 41.7825,
-    "score": 0.9989
-  },
-  {
-    "word": "frozen.",
-    "start": 41.7825,
-    "end": 42.2975,
-    "score": 0.9999
+    "word": "pipes.",
+    "start": 45.3725,
+    "end": 45.8375,
+    "score": 0.9998
   },
   {
     "word": "The",
-    "start": 43.1975,
-    "end": 43.3725,
+    "start": 46.5775,
+    "end": 46.7725,
     "score": 0.9999
   },
   {
     "word": "model",
-    "start": 43.3725,
-    "end": 43.7325,
-    "score": 0.9864
+    "start": 46.7725,
+    "end": 47.1525,
+    "score": 0.9381
   },
   {
     "word": "survived",
-    "start": 43.7325,
-    "end": 44.2625,
-    "score": 0.9945
+    "start": 47.1525,
+    "end": 47.7025,
+    "score": 0.9789
   },
   {
     "word": "the",
-    "start": 44.2625,
-    "end": 44.3925,
-    "score": 0.9985
+    "start": 47.7025,
+    "end": 47.8325,
+    "score": 0.9989
   },
   {
     "word": "summer.",
-    "start": 44.3925,
-    "end": 44.7975,
-    "score": 0.9995
-  },
-  {
-    "word": "But",
-    "start": 45.2975,
-    "end": 45.4925,
-    "score": 0.9998
-  },
-  {
-    "word": "a",
-    "start": 45.4925,
-    "end": 45.5825,
-    "score": 0.9995
-  },
-  {
-    "word": "steel",
-    "start": 45.5825,
-    "end": 45.9025,
-    "score": 0.9992
-  },
-  {
-    "word": "ship",
-    "start": 45.9025,
-    "end": 46.1925,
-    "score": 0.9999
-  },
-  {
-    "word": "could",
-    "start": 46.1925,
-    "end": 46.3825,
-    "score": 0.9999
-  },
-  {
-    "word": "cost",
-    "start": 46.3825,
-    "end": 46.7125,
-    "score": 0.9993
-  },
-  {
-    "word": "less,",
-    "start": 46.7125,
-    "end": 47.1175,
+    "start": 47.8325,
+    "end": 48.2175,
     "score": 1.0
   },
   {
-    "word": "and",
-    "start": 47.4775,
-    "end": 47.6725,
-    "score": 0.9994
-  },
-  {
-    "word": "longer-range",
-    "start": 47.6725,
-    "end": 48.4925,
-    "score": 0.9997
-  },
-  {
-    "word": "planes",
-    "start": 48.4925,
-    "end": 48.9625,
-    "score": 0.8502
-  },
-  {
-    "word": "were",
-    "start": 48.9625,
+    "word": "But",
+    "start": 48.9575,
     "end": 49.1525,
     "score": 0.9996
   },
   {
-    "word": "closing",
+    "word": "a",
     "start": 49.1525,
-    "end": 49.6025,
-    "score": 0.999
+    "end": 49.2525,
+    "score": 0.9991
   },
   {
-    "word": "the",
-    "start": 49.6025,
-    "end": 49.7225,
-    "score": 0.9997
-  },
-  {
-    "word": "gap.",
-    "start": 49.7225,
-    "end": 50.0975,
-    "score": 0.9999
-  },
-  {
-    "word": "The",
-    "start": 50.9175,
-    "end": 51.0725,
+    "word": "steel",
+    "start": 49.2525,
+    "end": 49.6725,
     "score": 1.0
   },
   {
-    "word": "carrier",
-    "start": 51.0725,
-    "end": 51.5125,
+    "word": "ship",
+    "start": 49.6775,
+    "end": 49.9925,
+    "score": 1.0
+  },
+  {
+    "word": "might",
+    "start": 49.9925,
+    "end": 50.2625,
+    "score": 0.9998
+  },
+  {
+    "word": "cost",
+    "start": 50.2625,
+    "end": 50.5925,
+    "score": 0.9998
+  },
+  {
+    "word": "less,",
+    "start": 50.5925,
+    "end": 50.9975,
+    "score": 1.0
+  },
+  {
+    "word": "and",
+    "start": 51.5775,
+    "end": 51.7825,
+    "score": 0.9998
+  },
+  {
+    "word": "longer-range",
+    "start": 51.7825,
+    "end": 52.5925,
     "score": 0.9999
   },
   {
+    "word": "planes",
+    "start": 52.5925,
+    "end": 52.9825,
+    "score": 0.8429
+  },
+  {
+    "word": "were",
+    "start": 52.9825,
+    "end": 53.1625,
+    "score": 0.9992
+  },
+  {
+    "word": "closing",
+    "start": 53.1625,
+    "end": 53.5525,
+    "score": 1.0
+  },
+  {
+    "word": "the",
+    "start": 53.5525,
+    "end": 53.6625,
+    "score": 0.9998
+  },
+  {
+    "word": "gap.",
+    "start": 53.6625,
+    "end": 54.0175,
+    "score": 1.0
+  },
+  {
+    "word": "The",
+    "start": 55.2575,
+    "end": 55.4325,
+    "score": 0.9999
+  },
+  {
+    "word": "carrier",
+    "start": 55.4325,
+    "end": 55.8925,
+    "score": 0.9994
+  },
+  {
     "word": "was",
-    "start": 51.5125,
-    "end": 51.6625,
+    "start": 55.8925,
+    "end": 56.0525,
     "score": 1.0
   },
   {
     "word": "never",
-    "start": 51.6625,
-    "end": 51.9125,
-    "score": 0.9998
+    "start": 56.0525,
+    "end": 56.3125,
+    "score": 1.0
   },
   {
     "word": "built.",
-    "start": 51.9125,
-    "end": 52.2575,
+    "start": 56.3125,
+    "end": 56.6775,
     "score": 0.9999
   },
   {
     "word": "The",
-    "start": 52.8375,
-    "end": 53.0025,
-    "score": 0.9999
-  },
-  {
-    "word": "model's",
-    "start": 53.0025,
-    "end": 53.4525,
-    "score": 0.9127
+    "start": 57.3175,
+    "end": 57.5725,
+    "score": 1.0
   },
   {
     "word": "ice",
-    "start": 53.4775,
-    "end": 53.7225,
+    "start": 57.5975,
+    "end": 57.8925,
     "score": 1.0
   },
   {
     "word": "eventually",
-    "start": 53.7225,
-    "end": 54.3825,
-    "score": 0.9997
+    "start": 57.9175,
+    "end": 58.6975,
+    "score": 0.9998
   },
   {
     "word": "melted.",
-    "start": 54.3825,
-    "end": 54.8575,
-    "score": 1.0
+    "start": 58.7575,
+    "end": 59.2775,
+    "score": 0.9999
   },
   {
     "word": "Decades",
-    "start": 56.0375,
-    "end": 56.5325,
-    "score": 0.9958
+    "start": 60.5775,
+    "end": 61.0225,
+    "score": 0.9989
   },
   {
     "word": "later,",
-    "start": 56.5325,
-    "end": 56.9375,
-    "score": 1.0
+    "start": 61.0225,
+    "end": 61.3975,
+    "score": 0.9999
   },
   {
     "word": "divers",
-    "start": 57.1375,
-    "end": 57.6225,
-    "score": 0.9999
-  },
-  {
-    "word": "found",
-    "start": 57.6225,
-    "end": 57.9125,
+    "start": 61.9575,
+    "end": 62.4325,
     "score": 1.0
   },
   {
-    "word": "its",
-    "start": 57.9125,
-    "end": 58.0825,
-    "score": 0.9994
-  },
-  {
-    "word": "cooling",
-    "start": 58.0825,
-    "end": 58.4825,
-    "score": 0.9997
-  },
-  {
-    "word": "pipes",
-    "start": 58.4825,
-    "end": 58.8425,
-    "score": 0.9996
-  },
-  {
-    "word": "on",
-    "start": 58.8425,
-    "end": 58.9425,
-    "score": 0.9997
+    "word": "found",
+    "start": 62.4325,
+    "end": 62.6825,
+    "score": 1.0
   },
   {
     "word": "the",
-    "start": 58.9425,
-    "end": 59.0625,
-    "score": 0.9997
+    "start": 62.6825,
+    "end": 62.8025,
+    "score": 0.9994
+  },
+  {
+    "word": "model's",
+    "start": 62.8025,
+    "end": 63.1825,
+    "score": 0.819
+  },
+  {
+    "word": "cooling",
+    "start": 63.1825,
+    "end": 63.6325,
+    "score": 0.9999
+  },
+  {
+    "word": "pipes",
+    "start": 63.6325,
+    "end": 64.0975,
+    "score": 1.0
+  },
+  {
+    "word": "on",
+    "start": 64.1975,
+    "end": 64.3325,
+    "score": 0.9998
+  },
+  {
+    "word": "the",
+    "start": 64.3325,
+    "end": 64.4625,
+    "score": 0.9999
   },
   {
     "word": "lake",
-    "start": 59.0625,
-    "end": 59.2725,
-    "score": 0.9999
+    "start": 64.4625,
+    "end": 64.6825,
+    "score": 0.9996
   },
   {
     "word": "bed.",
-    "start": 59.2725,
-    "end": 59.5375,
-    "score": 0.9999
+    "start": 64.6825,
+    "end": 64.9775,
+    "score": 1.0
   }
 ]

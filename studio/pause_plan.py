@@ -9,6 +9,7 @@ import numpy as np
 import soundfile as sf
 
 from .align import spoken
+from .dialogue import breath_gain
 from .project import Episode, digest, need, read, write
 from .scriptcheck import check_transcript
 
@@ -138,18 +139,58 @@ def plan(samples, rate, words, anchors, duration):
     return dict(edits=np.round(edits, 7).tolist(), breaths=breaths, anchors=markers, end=tail)
 
 
+def touchups(samples, rate, words, automatic, instructions):
+    """Replace a proposed breath or target a short pause that has no timing anchor."""
+    need(isinstance(instructions, list), "Breath choices must be a list")
+    moves = list(automatic)
+    seen = set()
+    for row in instructions:
+        need(isinstance(row, list) and len(row) == 7, "Give the word pair, dry times, dB and fade")
+        index, first, second, start, end, gain, ramp = row
+        need(
+            type(index) is int and 1 <= index < len(words) and index not in seen,
+            "Use a single edit per adjacent pair",
+        )
+        seen.add(index)
+        left, right = words[index - 1 : index + 1]
+        need(
+            left["word"] == first and right["word"] == second and spoken(first) and spoken(second),
+            "Edited word pair changed",
+        )
+        need(
+            all(_number(x) for x in row[3:]) and left["end"] <= start < end <= right["start"],
+            "Keep the gain inside the selected dry pause",
+        )
+        moves = [x for x in moves if x[1] <= left["end"] or x[0] >= right["start"]]
+        moves.append([start, end, gain, ramp])
+    moves.sort()
+    breath_gain(samples, rate, words, moves)
+    return moves
+
+
 def export(ep):
     check_transcript(ep)
     folder = ep.home / "voice"
 
     def inputs():
-        return {k: digest(folder / k) for k in ("take.flac", "timings.json", "anchors.json")}
+        files = ["take.flac", "timings.json", "anchors.json"]
+        if (folder / "touchups.json").exists():
+            files.append("touchups.json")
+        return {k: digest(folder / k) for k in files}
 
     before = inputs()
     samples, rate = sf.read(folder / "take.flac")
     result = plan(
         samples, rate, read(folder / "timings.json"), read(folder / "anchors.json"), ep.seconds
     )
+    if "touchups.json" in before:
+        result["breaths"] = touchups(
+            samples,
+            rate,
+            read(folder / "timings.json"),
+            result["breaths"],
+            read(folder / "touchups.json"),
+        )
     need(inputs() == before, "Voice inputs changed while planning")
     output = ep.path("pause-plan")
     need(not output.resolve().is_relative_to(ep.home.resolve()), "Keep review files outside the episode")

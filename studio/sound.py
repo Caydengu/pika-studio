@@ -7,8 +7,18 @@ import numpy as np
 import pyloudnorm as pyln
 import soundfile as sf
 from scipy import signal, ndimage
+from scipy.io import wavfile
 
 from .project import NAME, ROOT, atomic_output, need, read, write, digest
+
+
+def print_track(path, samples, rate, *, master=False):
+    """Use lossless float stems without a time-dependent RIFF PEAK edit stamp."""
+    with atomic_output(path) as stream:
+        if master:
+            sf.write(stream, samples, rate, format="WAV", subtype="PCM_24")
+        else:
+            wavfile.write(stream, rate, np.asarray(samples, dtype=np.float32))
 
 
 def music(path, ep):
@@ -239,8 +249,7 @@ def mix(ep):
             "dBTP_4x": round(true_peak(x), 2),
         }
         path = ep.path("audio", k + ".wav")
-        with atomic_output(path) as stream:
-            sf.write(stream, x, sr, format="WAV", subtype="PCM_24" if k == "master" else "FLOAT")
+        print_track(path, x, sr, master=k == "master")
         hashes[path.name] = digest(path)
     need(before == mix_inputs(ep), "Mix inputs changed during the run. Run mix again")
     write(directory / "master.json", {"inputs": before, "hashes": hashes})

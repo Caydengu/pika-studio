@@ -259,12 +259,14 @@ def render(sr, n, at):
     # dark, increasingly distant reflection with no new pitched attacks.
     # Make the lake feel small on exactly the frame when the runway turns
     # into a roof. Leave air for the first crack, the estimate and the crest.
+    # Dip midway between arriving at deck level and seeing the wave.
+    deck_start, impact = at["deck"] + 0.05, at["crest"] + 0.075
     shape = [
         (0, -2),
-        (1.5, -2),
-        (at["deck"] + 0.05, -7),
-        (3.25, -8),
-        (at["crest"] + 0.075, -6),
+        (at["deck"] * 2 / 3, -2),
+        (deck_start, -7),
+        ((deck_start + impact) / 2, -8),
+        (impact, -6),
         (at["convoy"] + 0.05, -6),
         (at["convoy"] + 0.77, -1),
         (chart, 0),
@@ -285,6 +287,9 @@ def render(sr, n, at):
         (lake, 0),
         (dive - 0.12, -2),
     ]
+    for a, b in zip(shape, shape[1:]):
+        if a[0] >= b[0]:
+            raise ValueError(f"Score envelope doubles back at {a[0]:.3f} s and {b[0]:.3f} s")
     level = np.interp(np.arange(n) / sr, *zip(*shape))
     out *= np.power(10.0, level / 20)[:, None]
     k = round(dive * sr)

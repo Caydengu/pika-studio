@@ -367,7 +367,6 @@
     ],
     "The planes turned back": "gap",
     "The ships sailed on without air cover": "gap",
-    "One problem": "ice",
     "Ice cracks": "ice",
     "pykrete": "pulp",
     "nearly 2,000 feet": "long",
@@ -375,15 +374,21 @@
     "ordinary lake ice": "pipes",
     "steel ship": "cost",
     "The carrier was never built": "flight",
-    "its cooling pipes": "wreck",
     "Project Habakkuk": "long",
     "The model survived the summer": "summer",
     "60-foot model": "lake",
-    "The model’s ice eventually melted": "lake_end",
     "a cooling system": [
       "lake",
       "pipes"
-    ]
+    ],
+    "The ice eventually melted": "lake_end",
+    "Ice seemed cheaper than steel": [
+      "gap",
+      "ice"
+    ],
+    "Under that roof": "lake",
+    "Cold air circulated through pipes": "pipes",
+    "model’s cooling pipes": "wreck"
   },
   "narration": [
     {
@@ -402,29 +407,36 @@
     },
     {
       "id": "question",
-      "text": "What if you put a runway right here?",
+      "text": "What if you put a runway here?",
       "claims": [
         "distance",
         "proposal"
       ]
     },
     {
+      "id": "economy",
+      "text": "Ice seemed cheaper than steel.",
+      "claims": [
+        "economy"
+      ]
+    },
+    {
       "id": "crack",
-      "text": "One problem. Ice cracks.",
+      "text": "But ice cracks.",
       "claims": [
         "material"
       ]
     },
     {
       "id": "fibres",
-      "text": "Ice mixed with wood pulp was much less brittle. They called it pykrete.",
+      "text": "Mixed with wood pulp, it was much less brittle. They called it pykrete.",
       "claims": [
         "material"
       ]
     },
     {
       "id": "airfield",
-      "text": "Project Habakkuk called for a runway nearly 2,000 feet long.",
+      "text": "Under Project Habakkuk, the runway would be nearly 2,000 feet long.",
       "claims": [
         "runway",
         "proposal"
@@ -439,7 +451,7 @@
     },
     {
       "id": "pipes",
-      "text": "They tested a cooling system on ordinary lake ice. Pipes carried cold air to keep it frozen. The model survived the summer.",
+      "text": "Under that roof, they tested a cooling system on ordinary lake ice. Cold air circulated through pipes. The model survived the summer.",
       "claims": [
         "cooling",
         "model",
@@ -448,7 +460,7 @@
     },
     {
       "id": "bill",
-      "text": "But a steel ship could cost less,",
+      "text": "But a steel ship might cost less,",
       "claims": [
         "comparison"
       ]
@@ -470,7 +482,7 @@
     },
     {
       "id": "end",
-      "text": "The model’s ice eventually melted. Decades later, divers found its cooling pipes on the lake bed.",
+      "text": "The ice eventually melted. Decades later, divers found the model’s cooling pipes on the lake bed.",
       "claims": [
         "wreck",
         "cooling"
@@ -483,9 +495,9 @@
     "crest": 99,
     "convoy": 121,
     "chart": 175,
-    "turn": 267,
-    "sailing": 306,
-    "touch": 383,
+    "turn": 263,
+    "sailing": 298,
+    "touch": 369,
     "ice": 408,
     "ice_break": 445,
     "pulp_reveal": 466,
@@ -493,7 +505,7 @@
     "macro": 525,
     "pykrete": 564,
     "runway": 584,
-    "name": 594,
+    "name": 596,
     "draw": 626,
     "span": 656,
     "clear": 695,
@@ -585,22 +597,22 @@
       [
         "runway",
         -0.26,
-        -3.05
+        -4.7
       ],
       [
         "name",
         0.08,
-        -5.72
+        -7.62
       ],
       [
         "name",
         0.96,
-        -4.48
+        -6.38
       ],
       [
         "draw",
         0.21,
-        -1.42
+        -1.85
       ],
       [
         "span",
@@ -827,160 +839,55 @@
         -0.56
       ],
       [
-        "name",
-        -0.075,
-        -0.66
-      ],
-      [
-        "name",
-        0.18,
-        -0.58
-      ],
-      [
-        "name",
-        0.38,
-        -0.17
-      ],
-      [
-        "name",
-        0.72,
-        0.28
-      ],
-      [
-        "name",
-        0.94,
+        "runway",
+        -0.121,
         0
-      ],
-      [
-        "roof_top",
-        0.115,
-        0
-      ],
-      [
-        "roof_top",
-        0.39,
-        -1.32
-      ],
-      [
-        "roof_top",
-        0.76,
-        -1.6
-      ],
-      [
-        "roof_top",
-        1.29,
-        -0.12
-      ],
-      [
-        "roof",
-        0.2,
-        -0.18
-      ],
-      [
-        "roof",
-        0.53,
-        -0.86
-      ],
-      [
-        "roof",
-        1.16,
-        0
-      ],
-      [
-        "cooling",
-        0.05,
-        0.58
-      ],
-      [
-        "cooling",
-        1.93,
-        0
-      ],
-      [
-        "steel",
-        0,
-        -0.73
-      ],
-      [
-        "aircraft",
-        0,
-        0.35
-      ],
-      [
-        "aircraft",
-        1.48,
-        0
-      ],
-      [
-        "lake_return",
-        0.11,
-        0.08
-      ],
-      [
-        "dive",
-        -0.25,
-        0.95
       ],
       [
         "dive",
         0,
-        0
-      ],
-      [
-        "dive",
-        0.98,
-        0
-      ],
-      [
-        "dive",
-        1.104,
-        -0.2
-      ],
-      [
-        "dive",
-        1.137,
-        -4.22
-      ],
-      [
-        "dive",
-        1.21,
-        -5.33
-      ],
-      [
-        "dive",
-        1.38,
-        -3.64
-      ],
-      [
-        "dive",
-        1.433,
-        -0.44
-      ],
-      [
-        "dive",
-        1.67,
         0
       ]
     ],
     "foley": [
       [
+        "ice_break",
+        -0.24,
+        0
+      ],
+      [
+        "ice_break",
+        -0.022,
+        2.5
+      ],
+      [
+        "ice_break",
+        0.26,
+        2.74
+      ],
+      [
+        "pulp_reveal",
+        -0.15,
+        0
+      ],
+      [
         "runway",
-        0.14,
+        -0.065,
         0
       ],
       [
         "name",
-        0.04,
-        -2.5
+        -0.31,
+        -4
       ],
       [
         "name",
-        1.18,
-        -2.5
+        0.83,
+        -4
       ],
       [
         "name",
-        1.76,
+        1.4100000000000001,
         0
       ],
       [

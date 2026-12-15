@@ -5,7 +5,16 @@ import pytest
 import soundfile as sf
 
 from studio.project import Episode, digest, read, write
-from studio.sound import checked_master, levels_for, master_bus, mix, mix_inputs, music, true_peak
+from studio.sound import (
+    checked_master,
+    levels_for,
+    master_bus,
+    mix,
+    mix_inputs,
+    music,
+    print_track,
+    true_peak,
+)
 from studio.renderer import recipe
 
 
@@ -44,11 +53,12 @@ def test_reject_broken_mix(cfg):
 def test_edition_clock_in_player_and_master(tmp_path):
     ep = Episode("habakkuk", build_root=tmp_path)
     ep.total = ep.fps
+    ep.data["events"]["turn"] = 17
     gen = tmp_path / "mock.py"
     gen.write_text("import numpy as np\ndef render(sr,n,at):\n return np.full((n,2),at['turn']/sr)\n")
     first = music(gen, ep)
     assert first.shape == (48000, 2)
-    assert first[0, 0] == pytest.approx(267 / 24 / 48000)
+    assert first[0, 0] == pytest.approx(17 / 24 / 48000)
     t = np.arange(ep.mix_samples) / ep.sr
     d = np.sin(2 * np.pi * 590 * t) * 0.061
     d[len(d) // 2] = 2
@@ -161,3 +171,17 @@ def test_voice_automation_changes_monitor_without_recutting_take(tmp_path):
     ep.data["level_rides"]["dialogue"][2][2] = -3.0
     with pytest.raises(ValueError, match="changed"):
         checked_master(ep)
+
+
+def test_float_prints_store_samples_without_a_clock(tmp_path):
+    x = np.array([[0.00123, -0.5], [0.81, -0.0034], [0.0, 1.00003]], float)
+    a, b = tmp_path / "a.wav", tmp_path / "b.wav"
+    print_track(a, x, 48000)
+    print_track(b, x, 48000)
+    assert digest(a) == digest(b)
+    assert b"PEAK" not in a.read_bytes().split(b"data", 1)[0]
+    y, sr = sf.read(a)
+    assert sr == 48000 and sf.info(a).subtype == "FLOAT"
+    np.testing.assert_array_equal(x.astype(np.float32), y)
+    print_track(b, x * 0.95, 48000, master=True)
+    assert sf.info(b).subtype == "PCM_24"
