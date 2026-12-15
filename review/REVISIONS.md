@@ -315,3 +315,11 @@ The low tracking shot looked like a cliff in heavy surf. The general edge wash a
 ## 69 · Read each hold over its weakest background
 
 Two reviewers found a faint label over bright sky. One preferred a compact treatment and one wanted a heavier shadow. Both saw the halo around the darkest version. The [selected lettering](../docs/TYPEPROOF.md) uses an intermediate size, leaves the main caption scale alone and combines two pairs of short cues. A new report scans the decoded movie and presents the most difficult moment of each label and caption for review.
+
+## 70 · Measure each kind of frame separately
+
+A single film-wide average was too sensitive to which shots happened to finish first. [The render survey](../docs/CAPACITY.md) isolates the chosen size and samples, uses only current source frames and shows blank estimates for untested shots. On an alternate cut it counts the frames actually kept. Do a second check after the expensive reveals have been sampled.
+
+## 71 · Check the file behind the photograph
+
+Blender saved the private source path inside a print without a visible stamp. [Export a publication copy](../docs/STILLS.md#prepare-the-print-for-sharing) and verify the compressed picture before and after. Thirteen chunks were removed from the 6144 × 3012 Atlantic print. The compressed image payload stayed identical.

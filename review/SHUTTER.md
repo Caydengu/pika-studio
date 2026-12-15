@@ -45,3 +45,14 @@ Reopen the two opening archives from the eighth cut and visit 42, 1, the last fr
 The larger comparison is the archived render against the live surface. Across these visits the highest mean absolute differences per channel were 0.6271 and 0.6274 respectively. One edge on the approach differed by 185 levels. An average can conceal a shifted bright edge. Keep the high-percentile and tile figures with the averages.
 
 For the next version we ask Cycles to sample deformation during the camera exposure in **both** the live and artist scenes. [The helper](../episodes/habakkuk/scenes/wave_sampling.py) adds a displacement modifier with nonzero strength and a constant input equal to its midpoint. This leaves the coordinates alone but prompts Cycles to evaluate the subframes. Only the listed wave and spray meshes receive it. Check a continuous sequence and a return visit after changing Blender versions.
+
+## Repeat on the ninth approach
+
+Same OptiX resolution, samples and visit order. The source simulation, including the return wash, also changed between editions. These measurements describe agreement within each edition. The controlled tests above isolate the effect of sampling.
+
+| Shot | Peak frame mean vs live | Worst frame P99 | Worst tile mean | Largest channel difference | Mean on return to 42 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Approach | 0.11698 | 2 | 1.862 | 122 | 0.0157440 |
+| Side | 0.29702 | 3 | 1.684 | 26 | 0.0104726 |
+
+Of 518,400 pixels, one changed by more than two levels on returning to the approach. None did on returning to the side view. The largest individual changes between live and recorded motion remain much higher. The film uses the live simulation. The archive provides editable animation with sampled ocean movement.

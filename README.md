@@ -2,6 +2,8 @@
 
 An independent production kit for short 3D documentaries. The pilot follows **Project Habakkuk** from a proposed runway on the Atlantic to a roof on a Canadian lake and the pipes divers found on the lake bed.
 
+![An imagined aerial view of the proposed runway in the North Atlantic](review/plates/atlantic.jpg)
+
 [Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Blender camera set](docs/STILLS.md) · [Review player](review/README.md) · [Revision log](review/REVISIONS.md)
 
 **For a first build, try [The Woman Who Sold Time](episodes/greenwich/README.md).** This 16-second exercise uses one desk, two period objects and a separate narrator. You can reframe the four cameras, listen for the moment the ticking changes and reuse the edit with a new story. It needs no ocean simulation or asset downloads after setup.
@@ -55,6 +57,7 @@ A proof is half resolution. Use the same flags throughout. A repeat render resum
 | Set type and draw a length | [House style](assets/styles/documentary.json), [caption timing](docs/CUES.md) and [projected graphics](docs/MEASUREMENT.md) |
 | Review actual encoded frames | [Finishing](docs/FINISH.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md), [phone-size type](docs/TYPEPROOF.md) and [caption parity](docs/CAPTION_CHECK.md) |
 | Cut a new runtime and keep existing renders | [Alternate edits](docs/ALTERNATES.md) and [source frame approval](docs/FRAME_APPROVAL.md) |
+| Estimate hours and disk space | [Measure one pass at the selected settings](docs/CAPACITY.md) |
 | Prepare a master | [Delivery checks](docs/DELIVERY.md) and [Blender motion](docs/MESH_BAKE.md) |
 
 Run `python -m pytest -q` and `ruff check studio tests episodes`. Add `PIKA_TEST_BLENDER=1` for the Blender fixtures. Keep raw reference footage and private credentials outside the checkout. Nothing here posts a film or buys a service automatically.

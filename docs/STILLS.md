@@ -42,6 +42,16 @@ camera_set build/Set.blend --render at_sea --device cpu --scale 25 --samples 16 
 
 For the full 16-bit PNG, omit `--scale` and `--samples`. On a compatible NVIDIA system choose `--device optix`. The Linux generator uses [Swell](../episodes/habakkuk/scenes/swell) for the original sea state. Other generators can fall back to Blender's native ocean. Opening the packed file lets an artist work with the original geometry directly.
 
+## Prepare the print for sharing
+
+Some versions of Blender include a source path in the PNG text even when the picture has no visible stamp. Make a separate copy for publication.
+
+```sh
+python -m studio.print_export build/Atlantic-proof.png build/Atlantic-public.png
+```
+
+The tool keeps RGB or RGBA data at the original eight or sixteen bits per channel. It checks chunk CRCs, removes text, EXIF and time chunks and verifies that the compressed image data and dimensions have stayed the same. The report includes a SHA-256 for each file and another for the compressed picture. Use an unused output path. This deliberately narrow exporter stops on unknown chunk types including embedded ICC profiles. Check those in your color workflow before publishing. Also inspect the image itself for baked watermarks or stamps.
+
 ## Verify a copy
 
 Move the result to an empty directory and run `camera_set /path/to/Set.blend --inspect`. The tool reopens the file with scripts disabled. It checks the opening scene, packed assets, shared objects and all camera settings. It switches the active scene and checks the evaluated camera transform. Reading an inactive camera's stored world matrix in a headless session can give the identity transform before evaluation. The tests also open the file outside the source tree and render its two test cameras in different aspect ratios. The checks describe the original handoff. An artist's edited version can legitimately differ.
