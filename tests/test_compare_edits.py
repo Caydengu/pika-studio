@@ -86,6 +86,7 @@ def releases(tmp_path_factory):
         for ep in (base, short):
             write(ep.home / "edit/captions.json", [[0, ep.total, "Sea"]])
             write(ep.home / "voice/edits.json", [[0, ep.seconds, 0]])
+            write(ep.home / "voice/timings.json", [dict(word="Sea", start=0.05, end=1)])
             sf.write(ep.home / "voice/take.flac", 0.1 * np.sin(np.arange(ep.mix_samples) * 0.1), ep.sr)
             sound.mix(ep)
             movie = finish.cut(ep, ep.shots, 100, None)
@@ -362,3 +363,26 @@ def test_master_resumption_does_not_adopt_foreign_files(active_edit, tmp_path):
         masters.build(active_edit, "Other", resume=True)
     assert untouched.read_text() == "do not touch"
     assert not target.exists()
+
+
+def test_story_timing_reaches_review_zip(active_edit):
+    from studio.archive import inspect_archive
+    from studio import holds
+
+    ep = active_edit
+    rule = ep.home / "edit/holds.json"
+    clock = ep.path("audio/voice.words.json")
+    original = clock.read_bytes()
+    try:
+        write(rule, [dict(before="Sea", min_frames=10, max_frames=14)])
+        write(clock, [dict(word="Sea", start=0.05, end=0.4)])
+        with pytest.raises(ValueError, match="Stale word clock"):
+            holds.report(ep)
+        clock.write_bytes(original)
+        folder = masters.build(ep, "Story")
+        report = folder / "Story-holds.json"
+        assert read(report)["holds"][0]["hold_frames"] == 12
+        assert inspect_archive(folder / "Story-review.zip")[report.name] == digest(report)
+    finally:
+        rule.unlink(missing_ok=True)
+        clock.write_bytes(original)

@@ -507,3 +507,7 @@ The longer take that extends the runway starts with 114 frames a returning edito
 ## 116 · Keep the proposal visible until the test appears
 
 [Silent viewing](TEMPO.md#keep-a-location-in-the-last-line) exposed a gap between the measurement and the cut. Keep the qualifier on the whole overflight. A longer phrase at the new size touched the wingtip. Use “The proposal” at 66 pixels per 1080-wide frame, up from 58. Set the centre at 12.1% of height, inspect the wing crossing and check all three bow landmarks. Repeat the flight pass with captions off. Verify the shadow and colour at 540, 1080 and 2160 pixels across, including the photo label.
+
+## 117 · Check both routes to a premature reveal
+
+The image could arrive during the question even when the answer caption was correctly timed. Set [a pause on an individual cut](../docs/CUES.md#keep-the-answer-behind-the-cut) using the spoken words, the shot and the answer. Rebuild the edited word clock before measuring. Check the outgoing and incoming cards as well as the voice. Archive the measurements with the master and keep the chosen range an editorial decision. In the 1,402-frame trial the pause measured 10.48 frames. The last picture ran 18.44 frames beyond the final word.

@@ -70,3 +70,38 @@ These rules validate editorial intent. Watch the actual encoded frame on a phone
 “The carrier was never built” used to continue for five frames over the collapsing lake structure. Both pictures illustrated the same story, but the sentence belongs to the proposal. Restrict it to the departing aircraft shot, `flight`. Hold a short gap after that cut before introducing the model’s ice. Only the model existed.
 
 Keep a short question together when the whole thing fits on two lines. On the map, “What if you put / a runway here?” holds for 42 frames, so the viewer can follow the landing instead of reading the last two words as a separate cue. Check every line at the proxy and final widths. Test the small role labels over both the brightest sky and the darkest water. Their shadow now sits just under the lettering.
+
+## Keep the answer behind the cut
+
+A viewer in the first lake screening could see the rowboat while the narrator was still asking the question. Checking the caption against a list of permitted shots caught several earlier mistakes, but those checks did not listen for the end of the question. When the timing of a reveal matters, add an optional `edit/holds.json` to **that edit**.
+
+```json
+[
+  {
+    "before": "What actually floated?",
+    "shot": "match",
+    "answer": "A 60-foot test model",
+    "min_frames": 8,
+    "max_frames": 18,
+    "tolerance_frames": 2
+  },
+  {
+    "before": "on the lake bed",
+    "min_frames": 12,
+    "max_frames": 24
+  }
+]
+```
+
+The first row protects three moments. The final sound of “floated” must land 8–18 frames before the first frame of the roof. The “60-foot” card must appear on that cut or up to two frames after it. The spoken answer can start up to two frames on either side. At 24 frames per second, eight frames are a third of a second. The second row measures from the last word to the end of the film, so the viewer can examine the pipes.
+
+Choose these ranges by watching a rehearsal. A joke, a troubling photograph and a closing credit may warrant quite different waits. The application imposes no default speech rate or hold length.
+
+After a mix, run `python -m studio.holds --episode NAME` with the episode or edit name. The reader does four things.
+
+1. Checks the current stereo master and reproduces the word clock in a scratch directory from the original performance and its edit points.
+2. Finds the phrases once each in the performance and in the display script. The English matching rules understand quantities such as “60-foot”, common hyphens and declared pronunciations. Choose a longer phrase if the same words recur.
+3. Requires the two phrases to be adjacent in the narration. The previous card must clear by the change of picture. There is a separate check against an answer card that appears even one frame early. A final hold must follow the last words. List checks in time order.
+4. Prints measured endpoints in frames, with fractions for speech. A master built with this file includes the same report in its review ZIP. Changing the timing directions during a build invalidates it.
+
+Listen with the picture. These checks rely on aligned speech estimates. They cannot tell whether the composition reveals the answer earlier within a shot, whether the name sounds right or whether the pause feels natural.

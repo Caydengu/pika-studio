@@ -9,7 +9,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from . import caption_parity, evidence, finish, provenance, retention, titles, typeproof, verify
+from . import caption_parity, evidence, finish, holds, provenance, retention, titles, typeproof, verify
 from .project import ROOT, Episode, digest, fingerprint, need, read, write
 from .renderer import sequence
 
@@ -37,13 +37,17 @@ def _plan(ep, label, scale, native, crf, clean):
         "Review and approve all source frames first",
     )
     index = evidence.build(ep)
-    return dict(
+    plan = dict(
         schema=SCHEMA,
         stem=label,
         inputs={k: fingerprint(v) for k, v in current.items()},
         frames=fingerprint(approvals),
         evidence=fingerprint(index),
     )
+    timing = holds.report(ep)
+    if timing is not None:
+        plan["holds"] = fingerprint(timing)
+    return plan
 
 
 def _folder(ep, stem):
@@ -122,7 +126,7 @@ def _review(ep, stage, plan, movies):
     (stage / (name + "-sources.md")).write_text(evidence.markdown(index), encoding="utf8")
     write(stage / (name + "-sources.json"), index)
     (stage / (name + ".srt")).write_bytes(_srt(ep).encode())
-    return {
+    names = {
         name + s
         for s in (
             ".srt",
@@ -133,6 +137,14 @@ def _review(ep, stage, plan, movies):
             "-retention.html",
         )
     }
+
+    if "holds" in plan:
+        timing = holds.report(ep)
+        need(fingerprint(timing) == plan["holds"], "Speech timing changed during export")
+        report = name + "-holds.json"
+        write(stage / report, timing)
+        names.add(report)
+    return names
 
 
 def _review_copy(plan, stage, proofs, wanted, proof_hashes):

@@ -38,6 +38,7 @@ Find these under `build/habakkuk/edits/short/masters/`. Keep the editions in dif
 | Main MP4, `-graphics.mp4` and optional `-clean.mp4` | Captioned, graphics without captions and a clean plate with sound. All carry the same mix. |
 | `.cut.json` and `.checks.json` for each | Reproduce the exact selection and check its delivery properties. |
 | SRT and `-sources.md` | Add subtitles to the graphics version. Read the timed source index while watching. |
+| `-holds.json` when an edit specifies timing | Check [the silence before the answer and the last word against the picture](CUES.md#keep-the-answer-behind-the-cut). |
 | `-type.html`, `-parity.json` and `-retention.html` | Check the weakest type holds, inspect the comparisons and [relate audience data to the edit](RETENTION.md). |
 | `-review.zip` | All reports, the subtitle file and a checklist of the exact MP4s to download separately. |
 | `plan.json` and `SHA256SUMS` | Identify the production inputs and check the complete local set. |
