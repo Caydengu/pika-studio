@@ -19,9 +19,17 @@ def test_all_cards_and_links(base):
     review = base["review"]
     assert set(base["cards"]) == {n for entry in review.values() for n in entry["cards"]}
     assert set(base["shots"]) == {s for entry in review.values() for s in entry["shots"]}
-    assert review["stacey"] == dict(claims=["comparison"], lines=["bill"], cards=["26"], shots=["cost"])
+    assert review["stacey"] == dict(
+        claims=["expense", "comparison"],
+        lines=["bill", "decision"],
+        cards=["26", "29"],
+        shots=["cost", "flight"],
+    )
     assert review["divers"]["shots"] == ["lake_end", "wreck"]
-    assert review["nrc"]["lines"] == []
+    assert review["nrc"] == dict(
+        claims=["expense", "cheap"], lines=["decision"], cards=["29"], shots=["cost", "flight"]
+    )
+    assert "expense" in base["shots"]["cost"]["picture"]["claims"]
     assert base["cards"]["5"]["shots"] == ["convoy", "gap"]
     assert base["cards"]["20"]["shots"] == ["lake"]
     assert base["cards"]["21"]["shots"] == ["lake"]
@@ -60,12 +68,12 @@ def test_edition_change_and_reading_copy(base):
     assert "steel ship" in page and "Cards 26" in page and "### ref-stacey" in page
     assert "Britain once planned" not in page
     assert all(f"### ref-{k}" in page for k in ("mcevoy", "stacey"))
-    assert "Background reading only" in markdown(base, "nrc")
+    assert "Cards 29" in markdown(base, "nrc")
     with pytest.raises(ValueError, match="Unknown source"):
         markdown(base, "missing")
 
 
-def test_changed_reference_and_deleted_background(base):
+def test_changed_reference_and_deleted_source(base):
     later = deepcopy(base)
     later["references"]["stacey"]["locator"] += " Rechecked"
     assert list(changes(base, later)) == ["stacey"]
@@ -124,6 +132,11 @@ def test_a_silent_picture_needs_no_adjacent_spoken_claim(tmp_path, base):
         shutil.copyfile(old / rel, episode.home / rel)
     file = episode.home / "source/claims.json"
     notes = episode.sources["pictures"]
+    # Isolate the historical background-only and picture-only cases in this fixture.
+    episode.sources["claims"]["expense"]["sources"].remove("nrc")
+    write(file, episode.sources)
+    prior = build(episode)
+    assert "Background reading only" in markdown(prior, "nrc")
     notes["cost"]["claims"].append("cheap")
     write(file, episode.sources)
     data = build(episode)
@@ -131,7 +144,7 @@ def test_a_silent_picture_needs_no_adjacent_spoken_claim(tmp_path, base):
     assert info["shots"] == ["cost"] and not info["lines"] and not info["cards"]
     page = markdown(data, "nrc")
     assert "Picture reference only." in page and "original props" in page
-    assert "shots" in changes(base, data)["nrc"]["changed"]
+    assert "shots" in changes(prior, data)["nrc"]["changed"]
     assert "fps" in changes(data, dict(data, fps=30))["nrc"]["changed"]
     notes["typo"] = notes["cost"]
     write(file, episode.sources)

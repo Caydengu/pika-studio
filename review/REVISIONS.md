@@ -411,3 +411,15 @@ The four drop times lived in two files. A test noticed a change, but an edit cou
 ## 93 · Check a heel against the runway before mixing its sound
 
 The original steps landed on the passing swing of a boot. They were early by 6.544 frames. A [Blender check](../docs/ANGLES.md#check-the-footsteps) now follows both soles through the 54 poses in the saved animation. The revised mix passed all four brackets. A synthetic replay with the original last step failed. The first step plays quietly to the left and the toe of the last one trails across the cut. Compare the [walking frames](DECK.md#find-the-footfall) and listen all the way into the waterline camera.
+
+## 94 · Distinguish the hope for cheap ice from a later steel comparison
+
+An early read asserted a saving and a second version made steel the original benchmark. A historical review separated three questions. Perutz describes cheap construction and the energy to make equal weights of the two materials. The Canadian study found a need for insulation, refrigeration and steel. Mackenzie’s preliminary comparison favored steel for a structure of similar size. Use “Ice looked cheap” at the start, leave cost estimates conditional and avoid claiming a cost breakdown. The [source file](../episodes/habakkuk/source/NOTES.md#why-the-ship-stayed-on-paper) and the [shot index](../episodes/habakkuk/source/claims.json) link both cost claims to the desk view. A separate review found the ordinary lake ice and summer lines supportable.
+
+## 95 · Keep the source shot number when comparing two resolutions
+
+A private pass over matching 540-pixel and 2160-pixel images became a [reusable rehearsal comparison](../docs/FRAME_APPROVAL.md#compare-the-finish-to-the-rehearsal). A subset originally displayed its own order as if it were the original shot list. The first nine completed shots now keep their original positions, even if requested backwards. Their 795 frame pairs showed no repeated small finishing images, displaced locator marks or neighbouring frames ahead by more than 0.25 code values. The table sent us to the surface of the clear cube at 36. Its tiny highlights were different, and in both passes the fracture was visible at 38. A separate test with a stale picture, a repeated frame and an offset projected mark caught all three. Offline viewing exercised five widths between 320 and 1440 pixels, including the links between shots.
+
+## 96 · Test the background source case without freezing an earlier script
+
+The Canadian council’s account became a live source for the cost decision. Three old checks still treated it as background. Trace the change through the [worked example](../docs/EVIDENCE.md) first. In the 57-second cut, Stacey now reaches cards 26 and 29, and the council reaches 29 plus the drawing. In the 45-second cut the corresponding cards are 21 and 24. The [tests](../tests/test_evidence.py) assert the live links and still exercise background-only and silent-picture references in an isolated copy. This edit leaves the rendered pictures alone.

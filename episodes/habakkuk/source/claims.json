@@ -33,7 +33,7 @@
     "nrc": {
       "title": "National Research Council Canada, Pulp non-fiction",
       "url": "https://cnrc.canada.ca/en/corporate/history/1916-1945",
-      "locator": "Project Habbakuk. Initial hope of an inexpensive ice airstrip and the cost of refrigeration."
+      "locator": "Pulp non-fiction, the Project Habbakuk section. The proposed low-cost airstrip and the Canadian assessment of insulation, refrigeration, steel and investment."
     },
     "stacey": {
       "title": "C. P. Stacey, Arms, Men and Governments (1970)",
@@ -97,8 +97,10 @@
       ]
     },
     "expense": {
-      "basis": "Material, labour and construction costs counted against scaling up. Timing and other difficulties also mattered.",
+      "basis": "At full size the ship would have needed costly insulation and refrigeration as well as steel. Construction time, labour and equipment also counted against it. These were preliminary projections.",
       "sources": [
+        "nrc",
+        "stacey",
         "jasper",
         "museum",
         "perutz"
@@ -242,7 +244,8 @@
     },
     "cost": {
       "claims": [
-        "comparison"
+        "comparison",
+        "expense"
       ],
       "interpretation": "The desk and drawing are original props. The scene does not reproduce the paperwork that reported the cost estimate."
     },
