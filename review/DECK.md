@@ -22,7 +22,11 @@ Each row isolates a change against the preceding gallery file. The working camer
 * **Luggage.** The wood rails were as pristine as the cart frame. [The revision](../episodes/habakkuk/scenes/luggage.py) gives the boards their own exposed grain and wear. The top panel sags under a strap, the end panel pulls toward its anchor and the handles follow the curve of the bag. The grip and buckle can catch narrow highlights. The 16 mesh checks in the cart test looked for open edges and inverted volume.
 * **Cabin.** The window row originally repeated its reflections. Look at the sky as it crosses the last three panes in the bottom right. [Cabin materials](../episodes/habakkuk/scenes/cabin_wear.py) vary glass distortion, soften the patches of cabin light and draw rain residue below the sills in aircraft coordinates.
 
-A subsequent independent look at the combined wide picked up the rigid torso, a level bag held mid-stride and the sun lined up with the mast. At a phone glance the small figures read more like a practical model than full-size workers. These criticisms matter most in a large print or a paused shot. They remain open for a further motion and lens test.
+A subsequent independent look at the combined wide picked up the rigid torso, a level bag held mid-stride and the sun lined up with the mast. At a phone glance the small figures read more like a practical model than full-size workers. These criticisms matter most in a large print or a paused shot. We moved the ground camera sideways so that the mast and the sun no longer compete with the action.
+
+![The original stance at left and the revised weight shift and carry at right](plates/gesture.jpg)
+
+The [second blocking pass](../episodes/habakkuk/scenes/directed_pose.py) keeps boot and pelvis trajectories fixed, adds a glance, rolls the shoulder and lets the weight of the tool bag follow the hand. The fundamental of the bag pitch lags the grip by 2.54 frames in a 28-frame walking cycle. Across 31 overlapping frames, the world matrices of all 25 moving parts match at the cut. Sampled handle contact was within 0.016 mm on frame and 0.070 mm halfway between frames. Those figures measure the character rig. The people still have simplified faces and clothing, especially at poster scale.
 
 ## Air between camera and water
 
@@ -32,10 +36,22 @@ The first horizon vanished into the sky. Eight variations of low sky and haze le
 
 The two lower rows are trials along the way to the final water material. The early whitecaps looked like a line of cotton balls. At the same camera and wave phase the replacement breaks up the crest across the direction of travel, leaves a wake of smaller bubbles and opens up calmer patches. The [surface](../episodes/habakkuk/scenes/swell/) is animated geometry. [Short waves and broken froth](../episodes/habakkuk/scenes/sea_light.py) change the reflections on that surface. Patchy rime reduces the long bright reflection at the toe of the ice. Separate wind-driven sheets and small groups of droplets share the times and positions of visible breakers. The drops follow arcs. Contact spray is directed by eye against the waves.
 
+## Two kinds of foam
+
+![Matched waterline and high-angle tests. The treatment changes in the right column.](plates/undertow.jpg)
+
+From the water, a repeated pattern of vertical scratches flattened the side. [Weathering](../episodes/habakkuk/scenes/undercut.py) changes the depth and the rime around individual bays. This is an artistic interpretation informed by [Environment Canada's discussion of iceberg erosion](https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/publications/iceberg-melt/chapter-4.html). The chosen test broke up the waterline reflection without changing the upper rim or the contact vertices below 1.17 m. The top pair shows the change. The lower pair shows the combined effect in the distance. The exact shape and wear of the proposed airfield are unknown.
+
+The middle pair isolates a second defect. A wave hit the wall but the image went dark immediately below the spray. [The new surface pass](../episodes/habakkuk/scenes/backwash.py) samples the rise of the sea along the visible side eight times a second, starting six seconds before the take. A steep rise leaves foam that travels outwards, shears and fades. With the same wave history a jump to an earlier frame recovers the same values. [Tests](../tests/test_coast.py) try flat water, a single passing wave, a half-frame jump and the return to an earlier moment. The effect predicts a layer of entrained air for shading. It does not feed forces back into the ocean.
+
+![Four moments in the side view. The bottom row separates the impacts.](plates/hits.jpg)
+
+The low side view had the opposite problem. A continuous white bank sat under the individual waves. The local [breaker material](../episodes/habakkuk/scenes/breakers.py) now reduces the general edge wash in troughs, keeping the separate impact spray and spectral foam. At frame 48 the fraction above a luma threshold of 103 in a fixed strip fell from 45.8% to 19.1%. At frame 67 it went from 27.1% to 15.8%. The comparison used 376 × 668, 13 CPU samples. The two runs gave matching camera transforms, focus, topology and 675 motion field digests at 69 integer and six fractional times. This is a visual continuity test of those two shots. The percentages are diagnostic measurements for those particular crops.
+
 ## Reopen in a clean scene
 
 An early attempt to save the spray failed. The new mist had a separate callback outside the portable writer’s supported effects. [Spindrift](../episodes/habakkuk/scenes/spindrift.py) now registers both meshes with one simulation clock. This keeps a transparent sheet in the cache even when it happens to be invisible during discovery.
 
-The relocated approach archive passed 870 exact integer field checks. The side view passed 639. Five half-frame probes per scene measured a maximum absolute difference of 0.0000611 or less. Those are comparisons of stored motion fields. The [separate image check](../docs/MESH_BAKE.md) and the phone edit answer different questions. A silhouette that looks posed in the render can still reproduce perfectly.
+The previous relocated approach archive passed 870 exact integer field checks. The side view passed 639. Five half-frame probes per scene measured a maximum absolute difference of 0.0000611 or less. Those are comparisons of stored motion fields. The [separate image check](../docs/MESH_BAKE.md) and the phone edit answer different questions. A silhouette that looks posed in the render can still reproduce perfectly.
 
 The study used Blender 4.2.9, Linux, Cycles and the spectral ocean. See [print cameras](../docs/STILLS.md) for the full scene and [opening studies](APPROACH.md) for the earlier camera comparison.

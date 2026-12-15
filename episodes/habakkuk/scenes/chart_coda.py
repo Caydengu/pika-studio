@@ -138,8 +138,18 @@ def aircraft_turn():
 
 def passage():
     o = bpy.data.objects["Convoy • pewter miniature"]
-    for f, d in [(67, 0.0), (81, 0.326), (105, 0.648), (126, 0.795)]:
-        key(o, "location", f, (d, -0.186 - 0.898 * d, 0.003))
+    # Match the angle of the preceding ship on entry. Turn the miniature as the atlas
+    # comes into view so it travels along the line between the two planes.
+    for f, angle in [
+        (1, radians(-42)),
+        (3, radians(-42)),
+        (9, radians(-24)),
+        (18, radians(5.5)),
+        (25, 0.137),
+    ]:
+        key(o, "rotation_euler", f, (0.0, 0.0, angle))
+    for f, d in [(67, 0.0), (81, 0.319), (105, 0.625), (126, 0.784)]:
+        key(o, "location", f, (d, -0.186 + 0.137 * d, 0.003))
 
 
 def descend():
@@ -175,9 +185,9 @@ def close(sc, show_deck):
     data = cam.data
     ending = (
         [
-            (92, 3.63, 31, 2, 2, 0.106, -0.579, 0.055, 0.211),
-            (109, 2.57, 35, 1, 1, 0.115, -0.515, 0.091, 0.33),
-            (127, 2.17, 39, 2, 0, 0.125, -0.538, 0.124, 0.43),
+            (92, 3.63, 31, 2, 2, 0.213, -0.535, 0.055, 0.211),
+            (109, 2.57, 35, 1, 1, 0.302, -0.431, 0.091, 0.33),
+            (127, 2.17, 39, 2, 0, 0.339, -0.414, 0.124, 0.43),
         ]
         if show_deck
         else [

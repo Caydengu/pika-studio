@@ -9,6 +9,7 @@ For an editable view of the whole unbuilt airfield, open **Habakkuk-carrier.blen
 | 03 · The exposed edge | `wash` | 4096 × 2008 | Airborne water, recesses and the ice below the deck. |
 | 04 · The handover | `ground` | 3840 × 2160 | A worker carrying tools, a signal and a waiting cart. Watch their shadows on the wet surface. |
 | 05 · Last light on the wing | `aircraft` | 3840 × 2160 | The low angle separates the shapes of the wing, landing gear and people. |
+| 06 · Alongside | `waterline` | 4096 × 2016 | From 2.7 metres above the water the foam separates from the darker troughs. Follow the sunlight into the worn ice. |
 | 90 · Film camera | — | 2160 × 3840 | The moving approach, plus the earlier steeper camera in the Cameras collection. |
 
 These are separate camera scenes sharing the same objects, lights and materials. Changes to a shared material travel across views. Duplicate the file before experimenting. Each still has its own film gate, focus distance, lens shift and output. Motion blur is disabled in the stills. The print cameras hold frame 1. The film scene retains the camera path and native animation, with the procedural ocean and spray held at the first exposure. For the moving surface use the [separate ocean package](MESH_BAKE.md) for `threshold`.

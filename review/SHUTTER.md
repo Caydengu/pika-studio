@@ -32,3 +32,16 @@ The following are separate, newly built 216 × 384 CPU tests at three samples. T
 | Flight | 53, 1, 106, 76, 53 | Yes | Yes |
 
 Do not extrapolate the low-sample CPU numbers to a different renderer, a complete shot or an encoded film. The CPU and GPU denoisers also differ. On the earlier approach a GPU proof returned two different RGB hashes at frame 42 despite both pictures having nearly the same mean error against the live reference. This prompted a direct measurement from visit to visit, alongside the comparison with live.
+
+## A repeat visit on the GPU
+
+Reopen the two opening archives from the eighth cut and visit 42, 1, the last frame, 22, 23, 24 and 42. At 540 × 960 with 24 OptiX samples the second visit to frame 42 gave these differences against the first. Channels are eight-bit RGB. Count a pixel once if any channel exceeds the threshold.
+
+| Shot | Mean absolute change per channel | Pixels with any change | More than two levels | Largest channel change |
+| --- | ---: | ---: | ---: | ---: |
+| Approach | 0.0157864 | 21,998 | 8 | 5 |
+| Side | 0.0103427 | 15,775 | 0 | 1 |
+
+The larger comparison is the archived render against the live surface. Across these visits the highest mean absolute differences per channel were 0.6271 and 0.6274 respectively. One edge on the approach differed by 185 levels. An average can conceal a shifted bright edge. Keep the high-percentile and tile figures with the averages.
+
+For the next version we ask Cycles to sample deformation during the camera exposure in **both** the live and artist scenes. [The helper](../episodes/habakkuk/scenes/wave_sampling.py) adds a displacement modifier with nonzero strength and a constant input equal to its midpoint. This leaves the coordinates alone but prompts Cycles to evaluate the subframes. Only the listed wave and spray meshes receive it. Check a continuous sequence and a return visit after changing Blender versions.

@@ -147,6 +147,18 @@ def roof_plane(boat, sc):
                     ob.data.materials[i] = section(mat, mat.name.startswith("Waterlogged timber"))
 
 
+def freeze_texture(mat, boat):
+    """Let the frost and ice move with the pontoon as it bobs at anchor."""
+    tree = mat.node_tree
+    ref = tree.nodes.new("ShaderNodeTexCoord")
+    ref.object = boat
+    for node in list(tree.nodes):
+        if node.type == "NEW_GEOMETRY":
+            ref.location = node.location + V((0, 500))
+            for link in list(node.outputs["Position"].links):
+                tree.links.new(ref.outputs["Object"], link.to_socket)
+
+
 def contents(boat):
     """Stage the refrigerated material below the visible timber line."""
     rnd = Random(610)
@@ -157,16 +169,22 @@ def contents(boat):
     shader = next(n for n in g.t.nodes if n.type == "BSDF_PRINCIPLED")
     tint = shader.inputs["Base Color"].links[0].from_socket
     rndval = g.node("ObjectInfo").outputs["Random"]
-    variation = g.math("MULTIPLY_ADD", rndval, 0.50)
-    g.feed(variation.node, 2, 0.37)
+    variation = g.math("MULTIPLY_ADD", rndval, 0.34)
+    g.feed(variation.node, 2, 0.53)
     mixed = g.node("MixRGB")
     mixed.blend_type = "MULTIPLY"
     for i, v in enumerate([1, tint, variation]):
         g.feed(mixed, i, v)
     g.feed(shader, "Base Color", mixed.outputs[0])
     e = shader.inputs["Emission Strength"].links[0].from_socket
-    g.feed(shader, "Emission Strength", g.math("MULTIPLY", e, 0.67))
+    g.feed(shader, "Emission Strength", g.math("MULTIPLY", e, 1.03))
+    # A thin wet film on the cut ice picks up the opening in the roof.
+    g.feed(shader, "Coat Weight", 0.19)
+    g.feed(shader, "Coat Roughness", 0.147)
+    g.feed(shader, "Coat IOR", 1.333)
     steel = coldroom.duct_material()
+    for mat in (blocks, steel):
+        freeze_texture(mat, boat)
     gasket = p.basic("Flange recess", (0.037, 0.039, 0.035), 0.56, 0.23)
     roll = p.basic("Rolled zinc bands", (0.57, 0.627, 0.656), 0.33, 0.69)
     join = p.timber("Chamber • timber in section", (0.226, 0.134, 0.065), 0)
@@ -196,11 +214,11 @@ def contents(boat):
                 dx = b - a
                 x = center - span / 2 + (a + b) / 2
                 b = coldroom.block(
-                    (x, y, 0.993 + rnd.uniform(-0.063, 0.045)),
+                    (x, y, 1.006 + rnd.uniform(-0.055, 0.041)),
                     (dx - 0.011, length - 0.01, 0.598 + rnd.random() * 0.188),
                     blocks,
                     rnd,
-                    6.5,
+                    11.0,
                     rnd.random() < 0.37,
                 )
                 b.parent = boat
@@ -426,6 +444,10 @@ def contents(boat):
             cabin.rod((x, y, 1.993), (x - ssign * 0.108, y, 1.993), 0.017, brass, n=9)
     cabin.obj("Section • central machinery chamber", 0.0057).parent = boat
 
+    # Short seams and frost collect at the rolled joints, as in coldroom.pipe.
+    plating = {}
+    crystals = Random(1099)
+
     def circuit(a, b):
         # Outer elbow joins the longitudinal band, then dives through the
         # exposed floor course and returns at the machinery-room edge.
@@ -445,6 +467,10 @@ def contents(boat):
             a + d * (h + h * (1 - cos(q))) + up * (low + h - h * sin(q))
             for q in np.linspace(0, pi / 2, 14)
         )
+        # Sample the straight run so the riming can vary along its length.
+        end = b - d * (2 * h) + up * low
+        start = path[-1]
+        path.extend(start.lerp(end, u) for u in np.linspace(0, 1, 39)[1:-1])
         path.extend(
             b - d * (2 * h - h * sin(q)) + up * (low + h * (1 - cos(q)))
             for q in np.linspace(0, pi / 2, 14)
@@ -453,22 +479,49 @@ def contents(boat):
             b - d * (h * cos(q)) + up * (high - h + h * sin(q)) for q in np.linspace(0, pi / 2, 14)
         )
         path.append(b + d * 0.29 + up * high)
+        # Halfway round each upper elbow, sample the curve more densely
+        # for the two raised hems and the narrow line of asphalt between.
+        # Preserve the endpoints and the original radii of both elbows.
+        details = {}
+        first = 7 + crystals.choice((-1, 0, 0, 0, 1))
+        last = len(path) - 9 + crystals.choice((-1, 0, 0, 1))
+        for knot in (last, first):
+            left, right = path[knot], path[knot + 1]
+            insert = [left.lerp(right, u) for u in (0.22, 0.5, 0.78)]
+            path[knot + 1 : knot + 1] = insert
+        for knot in (first + 2, last + 5):
+            for step, lift, pitch, frost in [
+                (0, 0.002, 0.92, 0.21),
+                (1, 0.003, 0.67, 0.39),
+                (2, 0.005, 0.21, 0.98),
+                (3, 0.001, 0.02, 0.916),
+            ]:
+                for sign in (-1, 1):
+                    details[knot + sign * step] = (lift, pitch, frost)
         pts, faces = [], []
-        n = 28
+        n = 36
         for i, c in enumerate(path):
             along = (path[min(i + 1, len(path) - 1)] - path[max(0, i - 1)]).normalized()
             nr = side.cross(along).normalized()
             for k in range(n):
                 q = 2 * pi * k / n
                 m = side * cos(q) + nr * sin(q)
-                pos = c + m * r
+                lift, tar, deposit = details.get(i, (0, 0, None))
+                pos = c + m * (r + lift + 0.0016 * sin(3 * q + 1.7 * c.y))
+                if deposit is not None:
+                    plating[len(duct.verts) + len(pts)] = (tar, deposit)
+                    if deposit > 0.96 and m.z > -0.28 and crystals.random() < 0.42:
+                        radius = crystals.uniform(0.0013, 0.0047)
+                        cold.shard(pos + m * (0.26 * radius), radius, crystals.choice((0, 0, 2)))
                 pts.append(pos)
                 ii = i * n + k
                 jj = i * n + (k + 1) % n
                 if i:
-                    faces.append((ii - n, jj - n, jj, ii))
+                    # The angular coordinate runs clockwise about the path.
+                    # Present the galvanized outside of the sheet to the lens.
+                    faces.append((ii - n, ii, jj, jj - n))
                 if i > 1 and m.z > 0.21 and grain.random() < 0.088:
-                    cold.shard(pos, 0.004 + grain.random() * 0.0085, grain.choice((0, 0, 2)))
+                    cold.shard(pos, 0.0009 + grain.random() * 0.0035, grain.choice((0, 0, 2)))
         duct.add(pts, faces, steel)
         for org in [a - d * 0.092, b + d * 0.075]:
             t = org + up * high
@@ -489,26 +542,22 @@ def contents(boat):
     for sign in (-1, 1):
         duct.box((sign * 4.122, -2.284, 1.484), (0.317, 12.22, 0.847), cap)
     duct.box((0, -8.391, 1.513), (8.55, 0.38, 0.833), cap)
-    # Bedding left at the top. A ragged line of chipped ice softens the
-    # interfaces where the metal passes into the ice floor.
-    for k in range(5126):
-        span = k % 11 - 5
-        q = grain.uniform(0.08, 1)
-        x = (0.294 + 0.45 * q) * span + grain.uniform(-0.122, 0.115)
-        y = -4.59 - 3.576 * q + grain.uniform(-0.068, 0.068)
-        if q < 0.067 or sin(q * 9.11 + span * 7.241) + grain.uniform(-0.62, 0.81) < -0.54:
-            continue
-        where = V((x, y, 1.322 + grain.gauss(0, 0.044)))
-        cold.chip(where, 0.011 + grain.random() * 0.034, grain.choice((0, 1, 1, 2)))
     cold.finish("White bloom at the turn", grains).parent = boat
     tubes = duct.obj("Circulation • illustrative walls and floor", 0.0023)
+    steel_slot = duct.mats.index(steel)
+    for poly in tubes.data.polygons:
+        if poly.material_index == steel_slot:
+            poly.use_smooth = True
     tubes.parent = boat
     # White encrustation catches on the top seam. Match the close lens.
-    frost = tubes.data.attributes.new("hoarfrost", "FLOAT", "POINT")
-    frost.data.foreach_set(
-        "value",
-        [0.72 + 0.44 * sin(q[0] * 9.077 + q[1] * 6.91) + 0.17 * cos(q[0] * 12.01) for q in duct.verts],
-    )
+    deposit = [0.413 + 0.32 * sin(x * 6.9 + y * 8.41) + 0.129 * cos(y * 14.01) for x, y, z in duct.verts]
+    pitch = [0.0] * len(duct.verts)
+    for index, (tar, amount) in plating.items():
+        deposit[index] = amount
+        pitch[index] = tar
+    for name, values in (("hoarfrost", deposit), ("pitch", pitch), ("rim", pitch)):
+        attr = tubes.data.attributes.new(name, "FLOAT", "POINT")
+        attr.data.foreach_set("value", values)
     support.obj("Roof and sides in section", 0.016).parent = boat
     braces = p.Batch()
     for y in (-6.66, -4.085, -1.53, 1.23):

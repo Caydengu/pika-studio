@@ -204,7 +204,7 @@ def ice(sea, *, seed=1283):
     return obj
 
 
-def approach(amount=1.0, width=1.0, moving=False, *, spume=None):
+def approach(amount=1.0, width=1.0, moving=False, *, spume=None, return_flow=None):
     """Add the short impacts during the two-second approach, using the swell clock."""
     from crest_marks import Crests
 
@@ -229,6 +229,8 @@ def approach(amount=1.0, width=1.0, moving=False, *, spume=None):
                 elapsed = (scene.frame_current_final - 1) * scene.render.fps_base / scene.render.fps
                 for _, draw in layers:
                     draw(elapsed)
+                if return_flow is not None:
+                    return_flow(elapsed)
 
         bpy.app.handlers.frame_change_pre.append(update)
     return crests.obj

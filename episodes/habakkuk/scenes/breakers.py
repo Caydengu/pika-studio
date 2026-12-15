@@ -516,6 +516,21 @@ def bind_drainage(packet):
 
 def foam_shader(obj):
     g = ContactShader(obj, "Aerated sea | returning breaker")
+    if bpy.context.scene.name == "island":
+        # In water.waves the white tint is driven by the porous edge
+        # of max(spectral foam, general ice wash). Keep the spectral
+        # field intact. Only thin the general wash where the close
+        # breaker is already contributing its own moving sheet.
+        tint = g.original("Base Color").node
+        porous_edge = tint.inputs[0].links[0].from_node
+        flecks = porous_edge.inputs[0].links[0].from_node
+        coverage = flecks.inputs[0].links[0].from_node
+        if coverage.type != "MATH" or coverage.operation != "MAXIMUM":
+            raise ValueError("Expected the Atlantic foam and wash mixer")
+        wash = coverage.inputs[1].links[0].from_socket
+        height = g.xyz(g.pos())[2]
+        retained = g.range(height, 0.21, 1.67, 0.14, 0.43)
+        g.feed(coverage, 1, g.mul(wash, retained))
     flow, lateral, coat = g.xyz(g.attribute("surge_swash", "Vector"))
     uv = g.combine(flow, lateral, 0.0)
     turbulence = g.node("TexNoise")

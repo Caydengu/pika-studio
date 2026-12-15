@@ -287,3 +287,27 @@ A cold reopen and an integer mesh check leave two questions. Does a return to th
 ## 62 · Match the shutter as well as the mesh
 
 A camera exposure spans a fraction of a frame. [A controlled test](SHUTTER.md) found a change in how Cycles sampled a recorded surface after a Geometry Nodes modifier was added. For the callback-only case, matching the effective blur reduced average differences by over 99% on both test images. Preserve the original shutter settings on other objects, check every recorded stack after relocation and measure direct pixel changes on repeat visits. Repeat visits to the new convoy and flight packages matched the selected live CPU proofs exactly.
+
+## 63 · Let the bag lag behind the hand
+
+The crew read as figurines and the mast competed with the sun. [Move the ground camera and direct the upper body](DECK.md#a-handover). Test boot plants, grip, overlapping poses and the view of the gesture at both print and phone scale. The two shots now share 31 matching frames of action and the printable scene adds a low waterline view.
+
+## 64 · Break up the ice in silhouette
+
+A long glint turned repeated grooves into vertical ribs. A blind comparison of four treatments preferred [broken reflections and patches of cloudy ice](DECK.md#two-kinds-of-foam) at the lower angle. From higher up the original was competitive. Check both the distant silhouette and the grazing view before accepting a surface close-up. Test the shape at the deck and the unchanged contact ring.
+
+## 65 · Keep a trace of the wave that just passed
+
+The spray landed on a dark strip of water. [Read the recent history of the spectral surface](../episodes/habakkuk/scenes/backwash.py) to time a fading film under the impact. Test the trail with still water, one isolated wave and jumps backward through the same half frame. The [shutter study](SHUTTER.md) records the separate effect of the renderer on motion.
+
+## 66 · Keep the direction legible when the camera pulls back
+
+The angle that made a good match with the previous ship appeared to send the miniature south once the chart filled the frame. The bottom row [keeps the entry angle and turns the miniature](plates/course.jpg) as the camera rises. The ship then follows the visual line between the two aircraft. Test the opening and geographic reading independently. The map remains an illustration, with no claim about a specific voyage.
+
+## 67 · Compare frost across the cut
+
+White gravel tracked every pipe through the cutaway. [A fourth trial](plates/in-the-ice.jpg) replaces the loose fragments with a thin crust on the actual zinc, varies the rolled joints, corrects the metal face direction and lets some bends vanish beneath the ice. The textures now travel with the model. Verify continuity against the following close-up and preserve the roof, camera and lighting keys.
+
+## 68 · Leave dark water between the hits
+
+The low tracking shot looked like a cliff in heavy surf. The general edge wash and the local impact material were both painting white water. [Four matched moments](plates/hits.jpg) compare the edited wash with the earlier view. Keep this adjustment local to the side view. Check the visible wave pattern and measure whether camera and motion inputs actually changed.

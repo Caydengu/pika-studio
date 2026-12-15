@@ -3,6 +3,8 @@
 from math import radians
 
 import cabin_wear
+import directed_pose
+import wave_sampling
 import luggage
 import surface_wear
 import wardrobe
@@ -15,6 +17,7 @@ def refine(scene):
     luggage.refine()
     cabin_wear.refine()
     surface_wear.refine()
+    directed_pose.refine(scene)
 
 
 def build(kind):
@@ -25,3 +28,4 @@ def build(kind):
     island_view.build(kind)
     if kind == "island":
         refine(bpy.context.scene)
+        wave_sampling.sample(bpy.context.scene, kind)

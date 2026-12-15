@@ -57,7 +57,15 @@ def coast(scene, moving):
         tree.links.new(plug.links[0].from_socket, mix.inputs[0])
         tree.links.new(factor.outputs[0], mix.inputs[1])
         tree.links.new(mix.outputs[0], plug)
-    spindrift.approach(1.65, 0.45, moving=moving, spume=_spume)
+    import undercut
+    import backwash
+
+    undercut.weather(scene.objects["Visible frozen material • illustrative section"])
+    sea, surface, epoch = next(h.swell for h in bpy.app.handlers.frame_change_pre if hasattr(h, "swell"))
+    wash = backwash.Return(
+        sea, surface, epoch, (scene.frame_end - 1) * scene.render.fps_base / scene.render.fps
+    )
+    spindrift.approach(1.65, 0.45, moving=moving, spume=_spume, return_flow=wash.update)
 
 
 def _spume():
@@ -296,4 +304,10 @@ def build(kind):
     _sky(scene)
     marine_layer.marine_layer(scene, 1.17)
     break_up()
+    if ocean.sea_backend() == "swell":
+        import backwash
+        import wave_sampling
+
+        backwash.material()
+        wave_sampling.sample(scene, kind)
     scene.view_settings.exposure = -0.15
