@@ -140,6 +140,45 @@ The camera, materials and lighting are editable. The water has been recorded in 
     return files
 
 
+def views(ep, source):
+    """Share the verified lenses, Blender scene and cache as a single unit."""
+    from .angles import verify
+
+    ep.require_source()
+    source = Path(source)
+    record = verify(source)
+    plan = record["plan"]
+    name = plan["source"]
+    shot = ep.select(name)[0]
+    need(
+        name == shot.id
+        and record.get("recipe") == fingerprint(recipe(ep, shot, 200))
+        and ep.fps == plan["fps"]
+        and shot.count == plan["frames"],
+        "Rebuild these cameras from the selected episode and recording",
+    )
+    files = {"Views/" + key: source / key for key in [*record["files"], "manifest.json"]}
+    files.update(_credits(ep))
+    cameras = "\n".join(f"* **{c['title']}** · `{c['id']}` · {c['lens']} mm" for c in plan["angles"])
+    files["README.md"] = _notes(
+        ep,
+        f"""
+## {plan["title"]}
+
+{plan.get("note", "")}
+
+Extract everything before opening `Views/Views.blend` in Blender 4.2.9 LTS. Leave automatic script execution off. Choose your render device, then change Resolution Percentage to 25 for a quick preview. Keep an untouched copy of the extracted directory for verification.
+
+Expand **Moving cameras** in the Outliner. Select a camera and press **Ctrl Numpad 0** over the 3D Viewport. Press **F12** to render that camera. All angles cover the same {plan["frames"]} local frames of the {name} take at {ep.fps} fps. They show simultaneous action. The ocean is baked. Move the whole Views folder whenever you copy the file.
+
+{cameras}
+
+Camera poses, focus, lenses, recorded file hashes and the original recipe are in `Views/manifest.json`. [Camera and playback guide](https://github.com/Caydengu/pika-studio/blob/main/docs/ANGLES.md).
+""",
+    )
+    return files
+
+
 def native(ep):
     ep.require_source()
     files = _credits(ep)
@@ -204,6 +243,9 @@ def main():
     parser.add_argument("--variant")
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--motion", metavar="SHOT")
+    selection.add_argument(
+        "--views", type=Path, metavar="FOLDER", help="Reopen and pack an installed camera set"
+    )
     selection.add_argument("--stems", action="store_true")
     selection.add_argument("--native", action="store_true")
     selection.add_argument("--check", type=Path)
@@ -217,7 +259,14 @@ def main():
     if args.motion or args.native:
         ep.require_source()
     ep.output(args.out)
-    payload = motion(ep, args.motion) if args.motion else native(ep) if args.native else stems(ep)
+    if args.views:
+        need(
+            not args.out.resolve().is_relative_to(args.views.resolve()),
+            "Export outside the camera folder",
+        )
+        payload = views(ep, args.views)
+    else:
+        payload = motion(ep, args.motion) if args.motion else native(ep) if args.native else stems(ep)
     path = publish(args.out, payload)
     print(f"{digest(path)}  {path.name}  {path.stat().st_size:,} bytes")
 

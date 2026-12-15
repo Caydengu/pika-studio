@@ -157,3 +157,42 @@ def test_frame_and_provenance(unit, tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Inspect existing"):
         run()
     assert calls == [[1, 2], [3]]
+
+
+def test_archive_uses_verified_unit_and_all_its_cameras(unit, monkeypatch, tmp_path):
+    from studio import archive
+    from studio.project import Episode
+
+    calls = []
+
+    def inspect(folder):
+        data = a.source_data(folder)
+        calls.append(folder)
+        data["recipe"] = fingerprint({"test": "water"})
+        return data
+
+    monkeypatch.setattr(a, "verify", inspect)
+    monkeypatch.setattr(archive, "recipe", lambda *args: {"test": "water"})
+    ep = Episode("habakkuk")
+    files = archive.views(ep, unit)
+    assert calls == [unit]
+    assert b"54 local frames" in files["README.md"]
+    assert b"82 mm" in files["README.md"]
+    assert files["Views/Views.blend"] == unit / "Views.blend"
+    assert "Views/manifest.json" in files
+    archive_file = archive.publish(tmp_path / "views.zip", files)
+    members = archive.inspect_archive(archive_file)
+    assert "Views/cache/0000/193/ocean" in members
+    assert "Credits/ocean.md" in members
+    monkeypatch.setattr(archive, "recipe", lambda *args: {"test": "changed"})
+    with pytest.raises(ValueError, match="Rebuild these cameras"):
+        archive.views(ep, unit)
+
+
+def test_archive_rejects_changed_camera_recording(unit):
+    from studio.archive import views
+    from studio.project import Episode
+
+    (unit / "cache" / "0000" / "193" / "ocean").write_bytes(b"replaced")
+    with pytest.raises(ValueError, match="Changed or missing"):
+        views(Episode("habakkuk"), unit)

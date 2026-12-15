@@ -32,6 +32,15 @@ The default render covers first, middle and last. Use `--frames 1,6,10,54` to re
 
 Preparation checks the original recording, installs camera actions in a fresh file, reopens it, measures each keyed lens and pose and compares every copied cache file with the source. A separate verification repeats the structural inspection after copying or relocating the package. Test the opening and closing pictures with a render as well. File integrity cannot tell you whether the fill light was visible in an unwanted reflection.
 
+## Send a copy to another artist
+
+```sh
+python -m studio.archive --views build/habakkuk/wide/Views --out build/Views.zip
+python -m studio.archive --check build/Views.zip
+```
+
+The export reopens the scene, matches the recording and its clock to the selected episode and writes the scene, cache, manifest, credits and a camera list. Keep the ZIP outside the directory being checked. Verify the archive digest against the copy you received, extract the whole ZIP to an empty location and run `python -m studio.angles verify /absolute/path/to/Views` on the copy. A checksum confirms the bytes. A successful reopen also checks Blender’s view of the recordings and animated cameras.
+
 ## A lighting check
 
 ![Two views of a too-bright wing followed by the same views with the bounce restricted to the tyre](../review/plates/local-light.jpg)

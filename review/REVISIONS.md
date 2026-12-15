@@ -343,3 +343,7 @@ The deck rims read as a string of identical bright pixels over black brackets. [
 ## 76 · Give each hit a different shape and time
 
 The exposed spray had three equally spaced fingers. [Four crops](plates/three-waves.jpg) show a taller central plume, a shoulder losing lift and a lower last splash. Inspect the turn through a full second at speed. The revised side view needs its own motion package because the wave geometry changed. The other fourteen shot recipes stay the same.
+
+## 77 · Ship the pictures a camera depends on
+
+The extra cameras play the same water as the original take. Installing the camera file alone would strand those recordings. [The new export](../docs/ANGLES.md#send-a-copy-to-another-artist) reopens the scene, checks the clock and render recipe, and packages the six lenses with their cache. In the extracted test, 679 files matched the list and all six cameras passed the 54-frame check.
