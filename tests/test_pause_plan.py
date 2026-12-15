@@ -122,3 +122,57 @@ def test_one_word_pair_can_replace_or_add_a_gain_move():
 def test_catch_stale_or_unsafe_breath_notes(bad):
     with pytest.raises(ValueError):
         touchups(np.zeros(2000), 1000, WORDS, [], bad)
+
+
+JOIN = [3, "sea.", "At", 0.81, 1.234]
+TIGHT = [[1, "At", 0.2], [3, "At", 0.944]]
+
+
+def test_a_close_join_needs_a_listened_handle_and_preserves_both_words():
+    samples = np.zeros(2000)
+    samples[705:755] = 0.2
+    samples[1260:1380] = 0.25
+    with pytest.raises(ValueError, match="pause"):
+        plan(samples, 1000, WORDS, TIGHT, 2.4)
+    result = plan(samples, 1000, WORDS, TIGHT, 2.4, joins=[JOIN])
+    a, b = result["edits"]
+    assert a == [0.0, 0.81, 0.08]
+    assert b == [1.234, 2.0, 0.908]
+    assert result["anchors"][-1]["realized"] == 0.944
+    assert plan(samples, 1000, WORDS, ANCHORS, 2.4, joins=[]) == plan(samples, 1000, WORDS, ANCHORS, 2.4)
+
+
+@pytest.mark.parametrize("idx", [799, 822, 967, 1200, 1245])
+def test_even_a_short_transient_inside_or_near_a_join_rejects_it(idx):
+    samples = np.zeros(2000)
+    samples[idx] = 0.0021
+    with pytest.raises(ValueError, match="crosses sound"):
+        plan(samples, 1000, WORDS, TIGHT, 2.4, joins=[JOIN])
+
+
+@pytest.mark.parametrize(
+    "opts,pattern",
+    [
+        ([JOIN, JOIN], "anchor"),
+        ([JOIN[:4]], "right index"),
+        ([["3", *JOIN[1:]]], "anchor"),
+        ([[1, *JOIN[1:]]], "anchor"),
+        ([[4, *JOIN[1:]]], "anchor"),
+        ([[3, "Sea.", "At", 0.81, 1.234]], "dry tokens"),
+        ([[3, "sea.", "AT", 0.81, 1.234]], "dry tokens"),
+        ([[3, "sea.", "At", 0.752, 1.234]], "handles"),
+        ([[3, "sea.", "At", 0.81, 1.265]], "handles"),
+        ([[3, "sea.", "At", float("inf"), 1.234]], "handles"),
+        ([[3, "sea.", "At", 0.86, 1.234]], "overlap"),
+        ({"value": JOIN}, "list"),
+    ],
+)
+def test_tight_decisions_are_pair_specific(opts, pattern):
+    with pytest.raises(ValueError, match=pattern):
+        plan(np.zeros(2000), 1000, WORDS, TIGHT, 2.4, joins=opts)
+
+
+@pytest.mark.parametrize("target", [0.90, 1.13])
+def test_join_below_or_above_range(target):
+    with pytest.raises(ValueError, match="short pause"):
+        plan(np.zeros(2000), 1000, WORDS, [[1, "At", 0.2], [3, "At", target]], 2.4, joins=[JOIN])

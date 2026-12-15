@@ -77,7 +77,47 @@ def _anchors(words, anchors, duration):
     return {i: left for left, i in zip(audible, audible[1:])}
 
 
-def plan(samples, rate, words, anchors, duration):
+def _joins(words, anchors, before, decisions):
+    """Retain exact handles only at word pairs marked after a dry listening pass."""
+    if decisions is None:
+        return {}
+    need(isinstance(decisions, list), "Use a list of tight joins")
+    pairs = {}
+    indices = {row[0] for row in anchors}
+    for row in decisions:
+        need(
+            isinstance(row, list) and len(row) == 5,
+            "Use [right index, left token, right token, cut out, resume] for a join",
+        )
+        i, left, right, stop, resume = row
+        need(
+            type(i) is int and i in before and i in indices and i not in pairs, "Check tight join anchor"
+        )
+        a, b = words[before[i] - 1], words[i - 1]
+        need((a["word"], b["word"]) == (left, right), "Check both dry tokens for a tight join")
+        need(
+            _number(stop)
+            and _number(resume)
+            and a["end"] + 0.020 <= stop < resume <= b["start"] - 0.020,
+            "Keep both join handles inside the pause",
+        )
+        pairs[i] = (stop, resume)
+    return pairs
+
+
+def _room_tone(samples, rate, stop, resume, gap):
+    # The mixer fades eight milliseconds at both edges. Check all audio that
+    # would be faded or removed, with a small margin for sample rounding.
+    left = round((stop - 0.012) * rate)
+    right = round((resume + 0.012) * rate)
+    need(
+        0 <= left < right <= len(samples) and np.max(np.abs(samples[left:right])) <= 0.002,
+        "Tight join crosses sound. Check the dry take",
+    )
+    need(0.095 <= gap < 0.225, "Use tight joins only for a short pause")
+
+
+def plan(samples, rate, words, anchors, duration, *, joins=None):
     """Place selected words near given times without time-stretching or dropping speech."""
     need(
         samples.ndim == 1 and len(samples) and np.isfinite(samples).all(), "Provide finite mono samples"
@@ -88,6 +128,7 @@ def plan(samples, rate, words, anchors, duration):
     )
     source = len(samples) / rate
     before = _anchors(words, anchors, source)
+    pairs = _joins(words, anchors, before, joins)
     samples = samples.astype(float, copy=False)
     edits, breaths, markers = [], [], []
     start = 0.0
@@ -106,18 +147,23 @@ def plan(samples, rate, words, anchors, duration):
             if move:
                 breaths.append(move)
             # Preserve an unedited join when the cue is within 12 ms.
-            if abs(gap - room) >= 0.012:
-                need(
-                    gap >= 0.225,
-                    f"Target pause before word {i} is too short. Adjust the read or target.",
-                )
-                need(room >= 0.065, f"No safe handles before word {i}. Move the anchor.")
-                if room < 0.205:
-                    stop = resume = (a + b) * 0.5
+            if i in pairs or abs(gap - room) >= 0.012:
+                if i in pairs:
+                    stop, resume = pairs[i]
+                    _room_tone(samples, rate, stop, resume, gap)
+                    need(gap - (stop - a) - (b - resume) >= 0.003, "Join handles overlap in the edit")
                 else:
-                    budget = min(room, gap) - 0.007
-                    stop = _quiet(samples, rate, a, 1, 0.092 if ending else 0.077, budget * 0.505)
-                    resume = _quiet(samples, rate, b, -1, 0.086, budget * 0.495)
+                    need(
+                        gap >= 0.225,
+                        f"Target pause before word {i} is too short. Adjust the read or target.",
+                    )
+                    need(room >= 0.065, f"No safe handles before word {i}. Move the anchor.")
+                    if room < 0.205:
+                        stop = resume = (a + b) * 0.5
+                    else:
+                        budget = min(room, gap) - 0.007
+                        stop = _quiet(samples, rate, a, 1, 0.092 if ending else 0.077, budget * 0.505)
+                        resume = _quiet(samples, rate, b, -1, 0.086, budget * 0.495)
                 need(a <= stop <= resume <= b, f"Unable to isolate pause at word {i}")
                 edits.append([start, stop, put])
                 start = resume
@@ -174,14 +220,18 @@ def export(ep):
 
     def inputs():
         files = ["take.flac", "timings.json", "anchors.json"]
-        if (folder / "touchups.json").exists():
-            files.append("touchups.json")
+        files.extend(name for name in ("touchups.json", "joins.json") if (folder / name).exists())
         return {k: digest(folder / k) for k in files}
 
     before = inputs()
     samples, rate = sf.read(folder / "take.flac")
     result = plan(
-        samples, rate, read(folder / "timings.json"), read(folder / "anchors.json"), ep.seconds
+        samples,
+        rate,
+        read(folder / "timings.json"),
+        read(folder / "anchors.json"),
+        ep.seconds,
+        joins=read(folder / "joins.json") if "joins.json" in before else None,
     )
     if "touchups.json" in before:
         result["breaths"] = touchups(

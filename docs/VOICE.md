@@ -40,7 +40,7 @@ python -m studio transcript
 python -m studio.pause_plan
 ```
 
-The new suggestions go to `build/habakkuk/pause-plan/`. The original performance, edit and mix remain untouched. The planner keeps the leading room tone and the tail of the take. Across an existing pause it searches for two quiet places for the fades. For incoming pauses under 205 ms it can add space at the middle. With less than 65 ms available it leaves the phrase together or asks for a different anchor. New pauses in a cut need at least 225 ms. If the difference is under 12 ms, it leaves the pause alone. These are adjustable editorial choices in [the planner](../studio/pause_plan.py).
+The new suggestions go to `build/habakkuk/pause-plan/`. The original performance, edit and mix remain untouched. The planner keeps the leading room tone and the tail of the take. Across an existing pause it searches for two quiet places for the fades. For incoming pauses under 205 ms it can add space at the middle. With less than 65 ms available it leaves the phrase together or asks for a different anchor. The automatic planner leaves at least 225 ms for a new pause. If the difference is under 12 ms, it leaves the pause alone. These are adjustable editorial choices in [the planner](../studio/pause_plan.py).
 
 The output directory contains three files.
 
@@ -51,6 +51,18 @@ The output directory contains three files.
 An editor can keep a short breath decision across rebuilds with [touchups.json](../episodes/habakkuk/voice/touchups.json). Each row gives the one-based index of the left word, both adjacent tokens with punctuation, dry start and end seconds, gain in dB and fade length in seconds. The pilot trims a brief inhale after “planned” by 6.1 dB. It stays audible. A note replaces any suggested gain move for that pair without moving either word. Changed words, overlaps and invalid fades stop the preview. The mixer reads the approved `breaths.json` after review.
 
 Compare the proposed files with the ones in `episodes/habakkuk/voice/`. For a new reading, copy the chosen edits and breath moves into that episode, then mix and inspect the [synchronization report](SYNC.md). Listen to the original passage and its edited counterpart at matched level before accepting an edit. Anchors are a record of direction and a way to regenerate a suggestion. Only the chosen edit and breath files control the final sound.
+
+### Keep a close join on the right picture
+
+In one reading, “Without cooling” began six frames before we saw the lake. Moving the start of the phrase to the first lake frame pushed the last syllable into the dive. Two stretches of clean room tone in the middle gave us the time back. Check a dry recording as well as the edited playback. A waveform alone cannot tell you whether the pause sounds natural.
+
+For a gap from 95 ms up to but excluding 225 ms, set the new onset in `anchors.json` and give explicit cut points in `voice/joins.json`. Use this only after listening to the dry pause. Here is the first decision from that trial.
+
+```json
+[[114, "cooling,", "the", 53.4295, 53.7205]]
+```
+
+The index identifies the **right** word, counted from one. Supply the exact left and right tokens, then the dry time to cut out and the dry time to resume. The planner checks the neighbouring spoken tokens, at least 20 ms of handle on each word and at least 3 ms of space between the edited regions. It checks every sample between the two cuts plus 12 ms on both sides. An amplitude above 0.002 of full scale, about −54 dBFS, stops the proposal. Check the original eight-millisecond fades for missing consonants and noise changes. If speech is crowded, allow a longer shot or try another read.
 
 ## Which experiment is worth running?
 

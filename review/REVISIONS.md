@@ -459,3 +459,7 @@ An editorial line can clear the edge on a full portrait and still lose letters i
 ## 105 · Check picture sources while a rewrite is cheap
 
 A trial run as a new producer exposed a circular dependency. The source index needed final caption timing before it could say whether a scene had a basis in the record. The [story review](../docs/EVIDENCE.md#before-recording) checks every planned picture and spoken claim without reading any caption or voice file. It keeps timings explicitly provisional and gives its index a separate name. Both films passed from a script and source file alone. Missing and misassigned picture records failed. The timed index still required the caption sheet.
+
+## 106 · Return to the roof before saying what melted
+
+The 51.29-second trial started “Without cooling” over an aircraft. Moving both the caption and the audio to the first lake frame left two pauses to shorten. The [manual join](../docs/VOICE.md#keep-a-close-join-on-the-right-picture) kept each spoken word intact. Including margins for the fades, the peak levels in the removed sections were −60.91 and −61.06 dBFS. The mix replay matched byte for byte. The editor now checks exact dry times and word pairs and rejects even a single transient in those intervals. Leave the automatic 225 ms threshold alone. Listen to both joins and check the decoded picture across the cut.
