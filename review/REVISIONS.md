@@ -355,3 +355,7 @@ The phone review excludes captions and platform controls. It lost useful picture
 ## 79 · Keep the worked examples on the current clock
 
 A handoff review found the previous 59.68-second voice in the dry recording table and older timings for the change to the lake. The 57-second source film draws from a 65.12-second take. [Examples now under test](../tests/test_published_examples.py) cover the current recording’s samples, checksum, excerpt clock, event table and measurement anchors. Keep the first cut’s failed caption example reproducible by reading its actual files from Git.
+
+## 80 · Catch a valid package from the wrong cut
+
+A previous flyover ZIP could still pass all its own checksums after a change to the sea. The handoff now compares a whole archive with the active episode using `studio.archive --check … --current`. The first pass matched 3,227 entries across ten new archives for two films. Tests change individual stems, scenes, cache files, lens plans, receipts and credits while preserving a valid internal list. The separate shot playback check still matters.

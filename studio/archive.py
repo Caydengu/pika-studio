@@ -249,10 +249,23 @@ def main():
     selection.add_argument("--stems", action="store_true")
     selection.add_argument("--native", action="store_true")
     selection.add_argument("--check", type=Path)
+    parser.add_argument(
+        "--current", action="store_true", help="Compare checked ZIP contents with this episode's sources"
+    )
+    parser.add_argument("--camera-plan", type=Path, help="Alternative camera plan for --check --current")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    need(not args.current or args.check, "--current requires an archive to check")
+    need(not args.camera_plan or args.current, "--camera-plan requires --check --current")
     if args.check:
-        print(f"Read and verified {len(inspect_archive(args.check))} files")
+        files = inspect_archive(args.check)
+        print(f"Read and verified {len(files)} files")
+        if args.current:
+            from .package_check import current
+
+            source = Episode(args.episode, args.variant, args.build_root)
+            role = current(source, args.check, files, args.camera_plan)
+            print(f"Matched {role} receipts against {args.episode} sources")
         return
     need(args.out, "Set --out to a new ZIP path")
     ep = Episode(args.episode, args.variant, args.build_root)

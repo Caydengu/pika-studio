@@ -150,6 +150,14 @@ def source_data(folder):
     return d
 
 
+def writers(plan):
+    paths = [WORKER, ROOT / "studio" / "scene_delivery.py"]
+    if plan["preset"] == "wet_deck":
+        base = ROOT / "episodes" / "habakkuk"
+        paths += [base / "art" / "wet_deck.py", base / "scenes" / "scenic.py"]
+    return {p.name: digest(p) for p in paths}
+
+
 def prepare(source, plan_file, destination):
     source, destination = map(_direct, (source, destination))
     need(
@@ -163,17 +171,13 @@ def prepare(source, plan_file, destination):
         plan["source"] == scene.stem and plan["fps"] == clock["fps"] and plan["frames"] == clock["last"],
         "Plan must use the recorded shot and clock",
     )
-    paths = [WORKER, ROOT / "studio" / "scene_delivery.py"]
-    if plan["preset"] == "wet_deck":
-        base = ROOT / "episodes" / "habakkuk"
-        paths += [base / "art" / "wet_deck.py", base / "scenes" / "scenic.py"]
     info = dict(
         schema=SCHEMA,
         plan=plan,
         source_sha256=digest(source / "manifest.json"),
         recipe=manifest["recipe_sha256"],
         links=_links(read(source / "motion.json")),
-        writers={p.name: digest(p) for p in paths},
+        writers=writers(plan),
     )
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="angle-", dir=destination.parent) as d:

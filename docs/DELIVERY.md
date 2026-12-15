@@ -75,6 +75,15 @@ After a transfer, verify the archive’s external digest against the release rec
 python -m studio.archive --check build/delivery/Habakkuk-convoy.zip
 ```
 
+A file can pass its internal checks even when the script or scene has changed. To check against a production checkout, add `--current` and choose the episode that produced the ZIP. Run this check on the whole ZIP after joining any split parts.
+
+```sh
+python -m studio.archive --check build/delivery/Habakkuk-convoy.zip --current
+python -m studio.archive --episode greenwich --check build/delivery/Greenwich-sound.zip --current
+```
+
+This compares credits, membership and the saved receipts with the source files in the checkout. For sound, it checks the edit and every stem. For native scenes, it checks the full set and every scene hash. For motion, it checks the shot, writer, cache list and recorded reopen result. For a [set of moving cameras](ANGLES.md) it also checks the lens plan. Supply `--camera-plan path/to/plan.json` if the set uses a custom plan. Match the ocean backend used to build the files. On a different backend, use the transfer checks above and compare the full ZIP digest with a trusted release record. Neither check rerenders any frame.
+
 Extract each scene package to a separate directory. Keep each motion cache next to its Blender file. Open with automatic script execution disabled. Check the first, middle and last frames after moving the directory. The source and cache manifests provide a way to diagnose differences after moving between machines. A second copy of a complete folder with the same checksums still needs to be opened to check playback on its destination device.
 
 All audio files start on the first sample. Use the master on its own or sum the stems at unity. Keep the SRT available for the graphics-only version. The captioned version already contains the words.
