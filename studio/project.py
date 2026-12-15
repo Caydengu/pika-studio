@@ -153,7 +153,7 @@ class Episode:
         self.sr = self.data["audio_rate"]
         cuts = self.data["shots"]
         if variant:
-            need(variant in self.data["variants"], f"Unknown edit {variant}")
+            need(variant in self.data.get("variants", {}), f"Unknown edit {variant}")
             override = self.data["variants"][variant]
             need(set(override).issubset({s["id"] for s in cuts}), "Unknown base cut in variant")
             cuts = [dict(cut, **override.get(cut["id"], {})) for cut in cuts]
@@ -181,6 +181,13 @@ class Episode:
             need(type(val) is int and val > 0, "Clock and dimensions must be positive integers")
         need(not self.width % 2 and not self.height % 2, "YUV 4:2:0 needs even dimensions")
         need(self.sr % self.fps == 0, "Choose a sample rate divisible by frame rate")
+        events = self.data.get("events", {})
+        need(isinstance(events, dict), "Expected an event name to frame map")
+        for key, n in events.items():
+            need(
+                isinstance(key, str) and NAME.fullmatch(key) and type(n) is int and 0 <= n < self.total,
+                f"Out-of-range event or invalid name {key}",
+            )
         pos, seen = 0, set()
         for shot in self.shots:
             need(NAME.fullmatch(shot.id) and NAME.fullmatch(shot.module), f"Unsafe shot {shot.id}")
@@ -200,7 +207,7 @@ class Episode:
             need(type(shot.samples) is int and shot.samples > 0, "Invalid sample budget")
             need(isinstance(shot.locators, dict), "Shot locators must be a dictionary")
             for mark in shot.sync:
-                index = self.data["events"].get(mark)
+                index = events.get(mark)
                 need(
                     NAME.fullmatch(mark) and type(index) is int and shot.start <= index < shot.end,
                     f"Event {mark} outside {shot.id}",

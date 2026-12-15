@@ -15,7 +15,7 @@ def music(path, ep):
     spec = spec_from_file_location(path.stem, path)
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
-    at = {name: frame / ep.fps for name, frame in ep.data["events"].items()}
+    at = {name: frame / ep.fps for name, frame in ep.data.get("events", {}).items()}
     wav = np.asarray(module.render(sr=ep.sr, n=ep.mix_samples, at=at), dtype=np.float64)
     need(
         wav.shape == (ep.mix_samples, 2) and np.isfinite(wav).all(),
@@ -61,10 +61,10 @@ def rides_for(ep):
             )
             anchor, offset, db = row
             need(
-                type(anchor) in (str, int) and (anchor == 0 or anchor in ep.data["events"]),
+                type(anchor) in (str, int) and (anchor == 0 or anchor in ep.data.get("events", {})),
                 f"Unknown sound cue {anchor}",
             )
-            name = ep.data["events"].get(anchor, 0)
+            name = ep.data.get("events", {}).get(anchor, 0)
             need(
                 type(offset) in (int, float)
                 and type(db) in (int, float)
@@ -99,7 +99,7 @@ def mix_inputs(ep):
         fps=ep.fps,
         frames=ep.total,
         sample_rate=ep.sr,
-        beats=ep.data["events"],
+        beats=ep.data.get("events", {}),
         lines=ep.lines,
         transcript=ep.data.get("transcript", {}),
         mix=levels_for(ep),

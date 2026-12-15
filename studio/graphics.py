@@ -33,7 +33,7 @@ def spans(ep):
     for raw in ep.data.get("measurements", []):
         r = dict(raw)
         for key in ("start", "full", "end"):
-            r[key] = ep.data["events"].get(r[key], r[key])
+            r[key] = ep.data.get("events", {}).get(r[key], r[key])
             need(type(r[key]) is int, "Missing graphic event")
         c = Span(**r)
         s = by_id.get(c.shot)

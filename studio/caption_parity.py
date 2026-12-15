@@ -247,6 +247,7 @@ def check(ep, captioned: Path, graphics_only: Path):
     return dict(
         status="fail" if failures else "review" if reviews else "pass",
         episode=ep.name,
+        variant=getattr(ep, "variant", None),
         fps=ep.fps,
         width=w,
         height=h,
@@ -267,6 +268,7 @@ def main():
     parser.add_argument("captioned", type=Path)
     parser.add_argument("graphics_only", type=Path)
     parser.add_argument("--episode", required=True)
+    parser.add_argument("--variant", help="Edit of this episode used by both movies")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     need(
@@ -274,7 +276,7 @@ def main():
         "Keep report separate from both videos",
     )
     try:
-        report = check(Episode(args.episode), args.captioned, args.graphics_only)
+        report = check(Episode(args.episode, args.variant), args.captioned, args.graphics_only)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         # A failed retry should never leave a prior pass at the specified report path.
         write(args.out, dict(status="invalid", error=str(exc)))

@@ -1,5 +1,7 @@
 # Sound sources · Patricia Lake
 
+The dialogue is a synthetic performance by a fictional adult voice, generated locally with [Qwen3 TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/tree/5ecdb67327fd37bb2e042aab12ff7391903235d3). No voice samples from an existing presenter were used. The [reading notes and directions](https://github.com/Caydengu/pika-studio/tree/main/episodes/habakkuk/voice) document the take and pauses.
+
 The score is newly composed for this cut. Its recorded instruments are individual notes from [Versilian Studios Chamber Orchestra 2 Community Edition](https://versilian-studios.com/vsco-community/), released by Versilian Studios under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The publisher links to [Sam Gossner's repository](https://github.com/sgossner/VSCO-2-CE/releases). No recordings of existing compositions or historical events were used. Wind, water, engines, ice, workshop and wood textures are synthesized in foley.py.
 
 The links below pin the original WAVs to the sampled repository revision. The acquisition pass verified each original Git blob identifier. To keep the project portable the copies here retain the first 4 seconds of struck or plucked notes and 7 seconds of bowed notes, with peak normalization, a short end fade and 16-bit FLAC encoding at native rate. Filenames give the instrument and sounding MIDI key. The score applies further tuning from measured pitch, envelope shaping, perspective, filtering and synthetic room response at render time.

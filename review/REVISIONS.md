@@ -173,3 +173,7 @@ At the end, keep the matching curve but tip it further. Move the light across th
 The running melt drop took on so much colour from the fibres it read as amber. In three tests the strongest cue for water was a very thin film left behind the moving drop, with shifting window reflections. Reduce the glint at the tail so it stays a wet surface.
 
 A separate test found timber ends floating short of the model. Seat the crosspieces on the logs, connect the near ends to the wall and break up their reflections. Leave the outer ends in open water. Keep the camera and water level unchanged when judging summer staining. The sunlight should reveal grain through the marks.
+
+## 35 · Try a new episode without the pilot’s effects
+
+A cold start on a second story made a technically valid MP4 with a level tone and a placeholder URL. The file check now identifies its limits in the report. Delivery separates source review, viewing and clearance from the decode result. This also uncovered assumptions about sound and alignment. A voice-only timeline now produces a single measured plot and ignores stale effects. Optional marks can be absent, alternate edits carry through the caption comparison, and punctuation-only tokens retain their dry indices without becoming pause anchors. The guide starts with the unedited performance and maps each word once. The 57-second master rebuilt with the same SHA-256.

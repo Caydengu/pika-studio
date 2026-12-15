@@ -32,7 +32,7 @@ On the 1,368-frame Habakkuk edit, frame 99 carries both `ice_word` and `crest`. 
 
 ## Trust and limits
 
-The report requires a reviewed English take, dry timings, pause edits, current house master and receipt, matching stereo `foley.wav`, and the conformed `voice.flac` and `voice.words.json`. It rebuilds the voice and word clock in temporary storage and compares them to the active files. It checks source and mix inputs before and after analysis. It never changes the active mix. If the take has changed, review the transcript and timing before mixing again.
+The report requires a reviewed English take, dry timings, pause edits, current house master and receipt, and the conformed `voice.flac` and `voice.words.json`. If `mix` names a Foley stem, the matching stereo `foley.wav` must also be available. A narration-only mix (`"mix": {}`) displays just the voice and ignores old effects files. It rebuilds the voice and word clock in temporary storage and compares them to the active files. It checks source and mix inputs before and after analysis. It never changes the active mix. If the take has changed, review the transcript and timing before mixing again.
 
 The hashes at the end describe one snapshot. A failed retry leaves any earlier report in place. Check the command result and regenerate after changes. The plots measure pre-encode audio. They cannot establish first visible action, speech intelligibility, or what survived AAC encoding. Watch and listen to the full cut and run the separate [delivery checks](DELIVERY.md).
 

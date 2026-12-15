@@ -8,6 +8,7 @@ import sys
 import numpy as np
 import soundfile as sf
 
+from .align import spoken
 from .project import Episode, digest, need, read, write
 from .scriptcheck import check_transcript
 
@@ -44,28 +45,35 @@ def _tame(samples, rate, left, right, tail):
 def _anchors(words, anchors, duration):
     need(isinstance(words, list) and words, "Need word timings")
     last = 0
-    for w in words:
+    audible = []
+    for index, w in enumerate(words, 1):
         need(
             isinstance(w, dict)
             and isinstance(w.get("word"), str)
             and w["word"]
             and _number(w.get("start"))
             and _number(w.get("end"))
-            and last <= w["start"] < w["end"] <= duration,
+            and last <= w["start"] <= w["end"] <= duration
+            and (w["start"] < w["end"] if spoken(w["word"]) else w["start"] == w["end"] == last),
             "Check word intervals and order",
         )
         last = w["end"]
+        if spoken(w["word"]):
+            audible.append(index)
+    need(audible, "No spoken words in the take")
     need(isinstance(anchors, list) and anchors, "Give at least one word anchor")
     previous, time = 0, -1
     for row in anchors:
         need(isinstance(row, list) and len(row) == 3, "Use [word number, token, onset] for each anchor")
         i, token, onset = row
         need(type(i) is int and 1 <= i <= len(words), "Check the anchor index, counted from one")
-        need(previous or i == 1, "Anchor the first word")
+        need(i in audible, "Choose a spoken word as an anchor")
+        need(previous or i == audible[0], "Anchor the first word")
         need(token == words[i - 1]["word"], f"Check the token at word {i}")
         need(_number(onset) and onset >= 0, f"Invalid target onset at word {i}")
         need(i > previous and onset > time, f"Check anchor order at word {i}")
         previous, time = i, onset
+    return {i: left for left, i in zip(audible, audible[1:])}
 
 
 def plan(samples, rate, words, anchors, duration):
@@ -78,17 +86,17 @@ def plan(samples, rate, words, anchors, duration):
         "Check rate and duration",
     )
     source = len(samples) / rate
-    _anchors(words, anchors, source)
+    before = _anchors(words, anchors, source)
     samples = samples.astype(float, copy=False)
     edits, breaths, markers = [], [], []
     start = 0.0
-    put = anchors[0][2] - words[0]["start"]
+    put = anchors[0][2] - words[anchors[0][0] - 1]["start"]
     need(put >= 0, "Target would trim the leading sound")
     for i, word, goal in anchors:
         right = words[i - 1]
         b = right["start"]
-        if i > 1:
-            left = words[i - 2]
+        if i in before:
+            left = words[before[i] - 1]
             a = left["end"]
             room = b - a
             gap = goal - (put + a - start)

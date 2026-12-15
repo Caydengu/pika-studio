@@ -28,8 +28,12 @@ def _inputs(ep, movie):
     receipt = master.with_suffix(".json")
     files = read(receipt)["hashes"]
     foley = ep.path("audio/foley.wav")
-    need("foley" in levels_for(ep), "This mix has no Foley stem")
-    need(foley.is_file() and digest(foley) == files.get("foley.wav"), "Missing or stale Foley. Run mix")
+    has_foley = "foley" in levels_for(ep)
+    if has_foley:
+        need(
+            foley.is_file() and digest(foley) == files.get("foley.wav"),
+            "Missing or stale Foley. Run mix",
+        )
     need((ep.home / "voice/transcript.json").is_file(), "A reviewed voice transcript is required")
     paths = [
         ep.home / "episode.json",
@@ -37,10 +41,11 @@ def _inputs(ep, movie):
         ep.home / "voice/transcript.json",
         master,
         receipt,
-        foley,
         ep.path("audio/voice.flac"),
         ep.path("audio/voice.words.json"),
     ]
+    if has_foley:
+        paths.append(foley)
     hashes = {p.name: digest(p) for p in paths}
     if movie:
         from .provenance import SCHEMA, audio_input, cut_inputs
@@ -86,6 +91,8 @@ def _audio(ep, work):
         and np.array_equal(voice[:, 0], sf.read(reference)[0]),
         "Stale or malformed conformed voice. Run mix",
     )
+    if "foley" not in levels_for(ep):
+        return words, voice, None
     foley, rate = sf.read(ep.path("audio/foley.wav"), always_2d=True)
     need(
         rate == ep.sr and foley.shape == (ep.mix_samples, 2) and np.isfinite(foley).all(),
@@ -120,7 +127,7 @@ def measure(ep, words, voice, foley):
             if word["end"] > word["start"] and EDGES[0] <= offset < EDGES[-1]:
                 candidates.append((abs(offset), i, offset))
         _, index, start = min(candidates, default=(None, None, None))
-        levels = _bars(foley, at, ep.sr)
+        levels = _bars(foley, at, ep.sr) if foley is not None else []
         peak = max(
             (i for i, value in enumerate(levels) if value is not None and value >= FLOOR),
             key=levels.__getitem__,
@@ -156,8 +163,11 @@ def _offset(t):
 
 def _plot(row):
     # Both tracks share one fixed scale. Set amplitude by height, never by colour alone.
-    parts = ['<svg viewBox="0 0 620 156" aria-hidden="true">']
+    bottom = 148 if row["foley"] else 84
+    parts = [f'<svg viewBox="0 0 620 {bottom + 8}" aria-hidden="true">']
     for key, base, colour in (("voice", 58, "#096660"), ("foley", 122, "#b44c24")):
+        if not row[key]:
+            continue
         parts.append(f'<path d="M10 {base}h600" stroke="#b1bdbb"/>')
         for i, level in enumerate(row[key]):
             if level is None or level <= FLOOR:
@@ -171,8 +181,10 @@ def _plot(row):
         (260, "0 · cue", "middle"),
         (610, "+175 ms", "end"),
     ):
-        parts.append(f'<text x="{x}" y="148" text-anchor="{align}">{label}</text>')
-    parts.append('<path d="M260 2V127" stroke="#142f37" stroke-width="2" stroke-dasharray="4 3"/>')
+        parts.append(f'<text x="{x}" y="{bottom}" text-anchor="{align}">{label}</text>')
+    parts.append(
+        f'<path d="M260 2V{bottom - 21}" stroke="#142f37" stroke-width="2" stroke-dasharray="4 3"/>'
+    )
     for key, y in (("start", 3), ("peak", 67)):
         if row[key] is not None:
             x = 260 + row[key] * 2
@@ -199,6 +211,7 @@ def _card(row, words, fps, link):
         )
         onset = _offset(row["start"])
     peak = _offset(row["peak"]) if row["peak"] is not None else "Below −60 dBFS"
+    peak_label = f"<b>Foley peak &nbsp;{peak}</b>" if row["foley"] else ""
     labels = "".join(f"<code>{escape(k)}</code>" for k in row["events"])
     cut = "Cut to " if row["cut"] else "In "
     clip = f'<a class="clip" href="{escape(quote(link))}">Play excerpt ↗</a>' if link else ""
@@ -208,7 +221,7 @@ def _card(row, words, fps, link):
     <div class="tags">{labels}</div><p>{escape(row["purpose"])}</p>
     <small>Local frame {row["local"]} · Sample {row["sample"]:,}</small></div>
     <div><div class="values"><strong>Word start &nbsp;{onset}</strong>
-    <b>Foley peak &nbsp;{peak}</b></div>{_plot(row)}<div class="phrase">{phrase}</div></div></div>
+    {peak_label}</div>{_plot(row)}<div class="phrase">{phrase}</div></div></div>
     </article>"""
 
 
@@ -285,6 +298,15 @@ def _document(ep, rows, words, hashes, clips):
         index.append(f'<a href="#f{n}"><span>{_time(n, ep.fps)}</span>{escape(label)}</a>')
         cards.append(_card(row, words, ep.fps, clips.get(n)))
     inputs = "".join(f"<dt>{escape(k)}</dt><dd>{v}</dd>" for k, v in hashes.items())
+    if "foley.wav" in hashes:
+        marks = "Triangles mark the nearest aligned word start and the strongest Foley bin."
+        legend = "<strong>Top · Edited voice</strong> &nbsp; <b>Bottom · Foley stem</b>"
+        note = "A peak may be a tail or ambience."
+        units = "Foley offsets mark bin starts."
+    else:
+        marks = "A triangle marks the nearest aligned word start."
+        legend = "<strong>Edited voice</strong>"
+        note = units = ""
     mode = "House cut excerpts" if clips else "Audio only"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -294,17 +316,17 @@ def _document(ep, rows, words, hashes, clips):
 <h1>{title}</h1>
 <div class="dek">{len(rows)} moments · {count} events · {len(ep.shots) - 1} cuts · {ep.fps} fps · {ep.sr:,} Hz</div>
 <p>Read each plot from 125 ms before the scheduled cue to 175 ms after it.
-The dashed line marks the cue. Triangles mark the nearest aligned word start and the strongest Foley bin.
+The dashed line marks the cue. {marks}
 Negative offsets are early.</p>
-<p class="key"><strong>Top · Edited voice</strong> &nbsp; <b>Bottom · Foley stem</b>
-&nbsp; 5 ms RMS, −60 to 0 dBFS. A nearby word may be unrelated. A peak may be a tail or ambience.
+<p class="key">{legend}
+&nbsp; 5 ms RMS, −60 to 0 dBFS. A nearby word may be unrelated. {note}
 Check the action and sound together before moving an edit.</p></header>
 <nav aria-label="Jump to a moment">{"".join(index)}</nav>
 <main>{"".join(cards) or "<p>No internal cuts or named events.</p>"}</main>
 <footer><h2>Review inputs</h2>
 <p>Global frames and per-channel samples start at zero. Local shot frames start at one.
 The clock shows hours, minutes, seconds and frames. Word starts are estimates from the edited alignment.
-Foley offsets mark bin starts. This snapshot measures the stems before movie encoding.</p>
+{units} This snapshot measures the stems before movie encoding.</p>
 <p class="key">SHA-256 · Regenerate after editing any input.</p><dl>{inputs}</dl></footer></body></html>"""
 
 

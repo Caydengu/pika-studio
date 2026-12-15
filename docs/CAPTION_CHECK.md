@@ -7,6 +7,8 @@ python -m studio.caption_parity captioned.mp4 graphics-only.mp4 \
   --episode habakkuk --out report.json
 ```
 
+For another version of the picture, pass the same `--variant` name used for both edits. The JSON identifies the episode and variant selected for the comparison.
+
 The Python call `studio.caption_parity.check(ep, captioned, graphics_only)` returns the same report as a dictionary. Both proofs and masters work without release receipts. Use the two SHA-256 values to identify the files checked. Run the delivery and audio checks separately.
 
 ## Read the result

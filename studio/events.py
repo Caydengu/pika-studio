@@ -7,7 +7,7 @@ from .project import NAME, need, ff, write
 
 def marks(ep):
     result = {}
-    for key, n in ep.data["events"].items():
+    for key, n in ep.data.get("events", {}).items():
         need(
             NAME.fullmatch(key) and type(n) is int and 0 <= n < ep.total,
             f"Out-of-range event or invalid name {key}",

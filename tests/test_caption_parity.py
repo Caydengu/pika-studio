@@ -166,12 +166,31 @@ def test_cli_invalidates_previous_report_on_incomplete_retry(ep, monkeypatch):
     path = ep.home / "report.json"
     base = _encode(ep, "graphics")
     caps = _encode(ep, "good")
-    monkeypatch.setattr(caption_parity, "Episode", lambda name: ep)
+
+    def load(name, variant):
+        assert name == ep.name and variant == "wide"
+        ep.variant = variant
+        return ep
+
+    monkeypatch.setattr(caption_parity, "Episode", load)
     monkeypatch.setattr(
-        sys, "argv", ["caption_parity", str(caps), str(base), "--episode", ep.name, "--out", str(path)]
+        sys,
+        "argv",
+        [
+            "caption_parity",
+            str(caps),
+            str(base),
+            "--episode",
+            ep.name,
+            "--out",
+            str(path),
+            "--variant",
+            "wide",
+        ],
     )
     assert caption_parity.main() == 0
     assert json.loads(path.read_text())["status"] == "pass"
+    assert json.loads(path.read_text())["variant"] == "wide"
     _encode(ep, "good", bad=True)
     assert caption_parity.main() == 1
     assert json.loads(path.read_text())["status"] == "fail"

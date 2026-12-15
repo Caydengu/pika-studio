@@ -1,6 +1,8 @@
 # Offline English narration timing
 
-Use this optional pass to place caption groups and image changes against a clean voice recording. Start from the final edited voice stem. Include its leading silence and any pauses added in the edit. If the voice is stretched, trimmed or moved after alignment, repeat the pass or apply the same time mapping to the JSON. Music and effects are best kept out of the input.
+Align the exact dry take `voice/take.flac` to the words spoken on that take. Keep its original pauses and leading silence. The input transcript should match `voice/take.json` including any spelling used to guide pronunciation. Save the output as `voice/timings.json`. Listen through and check names, numbers and consonants before recording the review with `python -m studio --episode NAME transcript --record`.
+
+The mix applies `voice/edits.json` to both the dry words and the dry take. Set captions and picture changes against the resulting `build/NAME/audio/voice.words.json`. A change to the pause cuts needs a new mix. A replacement, stretch or trim of the original source audio needs a new alignment first. Feeding the conformed timings back into the dry folder would move the words twice.
 
 From the project root, in a Python environment with the packages and model below, run
 

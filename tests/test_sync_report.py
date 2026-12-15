@@ -231,3 +231,28 @@ def test_reject_changes_during_analysis(ep, monkeypatch):
     with pytest.raises(ValueError, match="Inputs changed"):
         sync.generate(ep)
     assert not ep.path("sync.html").exists()
+
+
+def test_voice_alone_without_named_events_or_edits_ignores_orphaned_foley(ep):
+    data = read(ep.home / "episode.json")
+    data.pop("variants")
+    data.pop("events")
+    data["mix"] = {}
+    write(ep.home / "episode.json", data)
+    with pytest.raises(ValueError, match="Unknown edit"):
+        Episode("test", "wide")
+    new = Episode("test")
+    receipt = read(ep.path("audio/master.json"))
+    receipt["inputs"] = mix_inputs(new)
+    receipt["hashes"].pop("foley.wav")
+    write(ep.path("audio/master.json"), receipt)
+    ep.path("audio/foley.wav").write_bytes(b"orphan")
+    page = sync.generate(new).read_text()
+    assert "Foley" not in page and "foley.wav" not in page
+    assert "Cut to lake" in page and "Edited voice" in page and "+40.0 ms" in page
+    assert 'viewBox="0 0 620 92"' in page
+    assert page.count("<svg ") == 1
+    data["events"] = {"end": 24}
+    write(ep.home / "episode.json", data)
+    with pytest.raises(ValueError, match="Out-of-range"):
+        Episode("test")

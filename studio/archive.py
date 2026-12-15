@@ -184,9 +184,9 @@ def stems(ep):
     files["README.md"] = _notes(
         ep,
         f"""
-All WAV files are stereo at {ep.sr} Hz, starting at sample zero. The film has {ep.mix_samples:,} samples per channel. Align every stem at the start, leave the faders at unity and mute master.wav. Use master.wav alone to hear the approved mix.
+All WAV files are stereo at {ep.sr} Hz, starting at sample zero. The film has {ep.mix_samples:,} samples per channel. Align every stem at the start, leave the faders at unity and mute master.wav. Use master.wav alone to hear the printed mix.
 
-The dialogue is an original synthetic performance. The effects and music were created for this reconstruction. See the sound credits for the source of the sampled instruments.
+Check the episode’s sound credits before reusing the dialogue, music or effects. The mix receipt records the sources, timing and levels used to print the stems.
 """,
     )
     return files

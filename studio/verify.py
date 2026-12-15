@@ -155,6 +155,8 @@ def verify(ep, movie, out=None, *, proof_scale=None, uhd=False, release=None, ch
     report = dict(
         scope="release" if release else "technical",
         delivery_verified=bool(release),
+        editorial_review="separate",
+        limits="File checks do not evaluate sourcing, performances, illustration accuracy or reuse rights.",
         release=release,
         frames_rechecked=check_frames,
         cut_receipt_sha256=receipt_hash if release else None,

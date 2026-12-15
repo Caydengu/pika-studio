@@ -11,6 +11,12 @@ python -m studio verify build/habakkuk/habakkuk.mp4 --release captioned --check-
 
 For a handoff, copy the **MP4, matching `.cut.json` and `.checks.json` together**. Include the SRT, the source revision, and `audio/master.wav` with `audio/master.json` for rechecking. The SRT comes from the caption export. The release check covers the burned captions when enabled. Check any separately delivered SRT against a fresh export.
 
+## What a release check establishes
+
+A passing check establishes the media properties and, with `--release`, the connection from those bytes to the specified edit. It cannot tell a narrated story from a level tone or decide whether a reference supports a statement. The JSON always reports `editorial_review` as `separate`. Keep the dated editorial record alongside it.
+
+Use the [evidence index](EVIDENCE.md) to read the passages behind the script. Review the movie once without a script to catch omissions, once muted on a phone, then through a single speaker. Compare every proposal and reconstruction with the record. Log the version, what was heard or seen, uncertain details, sources checked, reuse terms and any outstanding decision. Identify the reviewer as a person or an automated review. A producer can then make a release decision on the exact file.
+
 ## Select the layers
 
 | Assembly option | Burned captions | Editorial graphics | Default 100% file | Verify option |

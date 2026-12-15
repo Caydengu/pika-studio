@@ -81,3 +81,20 @@ def test_pilot_rebuilds_inside_build_only(tmp_path):
     assert np.allclose(read(out / "edits.json"), read(path / "edits.json"), atol=2e-6, rtol=0)
     assert np.allclose(read(out / "breaths.json"), read(path / "breaths.json"), atol=0.02, rtol=0)
     assert before == {p.name: digest(p) for p in path.iterdir() if p.is_file()}
+
+
+def test_standalone_punctuation_is_silent_and_keeps_dry_indexes():
+    words = [
+        dict(word="…", start=0, end=0),
+        *WORDS[:2],
+        dict(word="—", start=0.75, end=0.75),
+        *WORDS[2:],
+    ]
+    result = propose([[2, "At", 0.2], [5, "At", 1.13]], words=words)
+    assert [a["index"] for a in result["anchors"]] == [2, 5]
+    assert result["edits"] == propose()["edits"]
+    assert result["breaths"] == propose()["breaths"]
+    with pytest.raises(ValueError, match="spoken"):
+        propose([[2, "At", 0.2], [4, "—", 0.93]], words=words)
+    with pytest.raises(ValueError, match="word"):
+        propose([[2, "At", 0.2]], words=[*words, dict(word="end", start=1.9, end=1.9)])
