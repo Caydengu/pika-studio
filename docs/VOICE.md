@@ -113,3 +113,19 @@ python -m studio mix
 The review receipt links the English display script and claim IDs, the performance prompt, its pronunciation exceptions, the dry FLAC and the alignment. The checker expands written numbers and compares every word in order. A single spoken name can have a phonetic spelling in the episode’s `transcript.pronunciations`. Timing rows refer to the prompt. For years read as a pair of numbers, use a list such as `"transcript": {"required": true, "years": [1936, 1940]}`. This allows “nineteen thirty-six” in the dry prompt while the caption says “1936”. A grouped quantity like “2,000” keeps its normal expansion. The aligner already knows the pilot’s 1942 and 1943 spellings. The receipt detects later changes. It cannot tell who listened or prove the recording says what was intended.
 
 The `mix` map names each score or effect generator and sets its working level and ducking depth. Use `level_rides` for local changes. A row contains an event name or zero, a signed offset in seconds and a gain adjustment in decibels. The first and last values hold at the edges. Between them the fader moves linearly in decibels. Check how the master and the mono fold sound after moving a cut.
+
+## Audition a return to the opening
+
+The last line ends underwater. A short swell can bridge that shot and the opening aerial view on a loop. [The listening trial](../review/TEMPO.md#stay-underwater-or-come-up-for-air) favoured leaving the ordinary ending quiet. To try the return in a separate copy of the 45-second edit, use a new name.
+
+```sh
+python -m studio.remix --episode habakkuk@short --name surfacing \
+  --layer tide --level -34.25 --duck 2.2
+python -m studio --episode habakkuk@surfacing mix
+```
+
+The first command creates `episodes/habakkuk/edits/surfacing/`. It copies the voice, timings, captions and cut, verifies each file and adds a reference to [the parent layer](../episodes/habakkuk/edit/tide.py). The new audio lives in `build/habakkuk/edits/surfacing/audio/`. The 45-second mix stays where it was. To compare a different level, change the new edit's `mix.tide` pair, then mix again.
+
+The same command accepts any new parent layer with the ordinary `render(sr, n, at)` function. Use trusted source modules. The copy step does not run the layer. Mixing runs it as local Python. Supply a target in LUFS before ducking and a maximum speech-triggered reduction in dB. Check the measured level after mixing. For very short sounds the loudness gate can exclude much of the track.
+
+The sea effect has 0.69 seconds at the end and 0.48 at the start. It expects room between the first frame and `deck` and between `dive` and the last frame. Both file edges return to zero within 8 ms. Listen to the last line alone, the opening alone and a replay through the cut. Try a phone speaker as well as headphones.

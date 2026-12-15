@@ -113,3 +113,18 @@ c35b8eac7aa8b7b80a33361c05ca198766f4516d330351c8873ee2b48ae1526f  S5.mp4
 ```
 
 </details>
+
+## Stay underwater or come up for air?
+
+The last picture shows a pipe on a lake bed. On repeat, that pipe cuts straight to the proposed ice runway in sunlight. We tried four endings on the 50-second work print. Each test played the final 115 frames and first 108 frames with a fresh encode of the mix. The picture turns at 4.792 seconds. Voices, captions and camera cuts stay fixed.
+
+| Test | What the listener hears | Final 100 ms, dBFS RMS |
+|---|---|---:|
+| H8 | The low underwater sound fades to a rest | −56.3 |
+| T3 | A small wave gathers under the last word and breaks over the new shot | −30.2 |
+| W7 | The same wave closer to the mic | −25.6 |
+| P1 | A lighter hiss of air at the surface | −40.4 |
+
+Two independent model listeners heard the joins in the orders T3, H8, W7, P1 and P1, W7, H8, T3. Both preferred H8 when asked to listen to the ending alone. One preferred T3 for the replay, hearing a reason for the abrupt change in light. Both found the last line intelligible. Neither reported a click. The level column describes the decoded PCM master before AAC delivery. It cannot establish which version a viewer prefers.
+
+**Decision.** Let the story finish underwater. Retain T3 for the repeat experiment. The first and last samples of the effect return to zero, so it can also start and stop on its own. The [remix procedure](../docs/VOICE.md#audition-a-return-to-the-opening) reproduced the T3 trial's full 50-second WAV byte for byte. Applying that effect to another reading creates a new experiment. Check the timing again against its last syllable.

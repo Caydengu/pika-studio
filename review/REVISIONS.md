@@ -443,3 +443,7 @@ A 50-second version won three of four independent [editorial comparisons](TEMPO.
 ## 101 · Ask the first question before showing the other openings
 
 A side-by-side preference cannot recover the first impression. [First look](../docs/FIRST_LOOK.md) now plays one anonymous clip up to a shared story beat, locks the viewer’s expectation and keeps comparisons separate. The four cuts stop at 92, 100, 108 and 121 frames. Played and heard the exports, then checked rotation, a deliberate pause, muted viewing, review-only mode and response round trips in offline Chrome at widths from 320 to 1,280 pixels. The four simulated responses were interface tests. No audience response has been measured.
+
+## 102 · Let the lake bed go quiet
+
+Two listeners preferred an ending that settles in the water. One preferred a swell into the opening on repeat. Kept the rest in the picture and made the swell an [optional mix layer](../docs/VOICE.md#audition-a-return-to-the-opening). Reproduced the original 50-second trial WAV byte for byte with the new command. Tested silent sample edges, mono energy, local duration, independent copied inputs, refusal of an existing edit name and retention of the approved transcript.
