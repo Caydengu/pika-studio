@@ -19,6 +19,8 @@ from studio.verify import verify
 
 
 def plates(ep, scale=100, samples=None):
+    from studio.frame_manifest import approve_existing
+
     for shot in ep.shots:
         dest = renderer.folder(ep, shot, scale, samples)
         dest.mkdir(parents=True, exist_ok=True)
@@ -35,6 +37,8 @@ def plates(ep, scale=100, samples=None):
                         points={"a": [0.16, 0.2, 10], "b": [0.64, 0.25, 11]},
                     ),
                 )
+        write(dest / "recipe.json", renderer.recipe(ep, shot, scale, samples))
+        approve_existing(ep, shot, scale, samples)
 
 
 @pytest.fixture

@@ -238,6 +238,10 @@ def render(ep, shot, percent=100, samples=None, frames="all", blend=False, devic
             f"Scene delivery changed during {shot.id}, rebuild the package",
         )
         write(receipt, dict(**signature, sha256=digest(scene_file)))
+    if indices:
+        from .frame_manifest import record
+
+        record(stage, shot, inputs, indices)
     return stage
 
 

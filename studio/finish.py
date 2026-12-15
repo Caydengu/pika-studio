@@ -5,6 +5,7 @@ from io import BytesIO
 from itertools import pairwise
 from pathlib import Path
 import subprocess
+import sys
 from uuid import uuid4
 
 import cv2
@@ -89,7 +90,12 @@ def cut(
     paths = sequence(ep, scale, samples, shots)
     start, end = shots[0].start, shots[-1].end
     size = tuple(inputs["size"])
-    check_stages(inputs, paths)
+    approved = check_stages(inputs, paths)
+    if None in approved:
+        print(
+            "Proof only. Missing approved frames. Run studio.frame_manifest on the reviewed source and recut for release.",
+            file=sys.stderr,
+        )
     marks = track(ep, shots, paths) if inputs["graphics"] else {}
     cues = load(ep) if inputs["captions"] else ()
     slot = {n: c.text for c in cues for n in range(c.start, c.end)}
@@ -182,6 +188,8 @@ def cut(
                 for n, path in enumerate(paths, start):
                     raw = path.read_bytes()
                     png_hashes.append(sha256(raw).hexdigest())
+                    row = approved[n - start]
+                    need(row is None or row[0] == png_hashes[-1], f"Source PNG changed at {path}")
                     with Image.open(BytesIO(raw)) as src:
                         need(src.size == ep.size(scale), f"Changed image dimensions at {n}")
                         frame = cv2.cvtColor(np.asarray(src.convert("RGB")), cv2.COLOR_RGB2BGR)
@@ -199,7 +207,8 @@ def cut(
                 output_stream.stdin.close()
             need(output_stream.wait() == 0, "Video encoder failed")
         need(inputs == inputs_now(), "Cut inputs changed during assembly. Assemble again")
-        publish(movie, tmp, inputs, png_hashes, marks)
+        need(check_stages(inputs, paths) == approved, "Stage changed during assembly")
+        publish(movie, tmp, inputs, png_hashes, marks, approved)
     finally:
         tmp.unlink(missing_ok=True)
     return movie

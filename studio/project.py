@@ -1,5 +1,7 @@
 """One checked editorial clock, from a sourced line to a decoded frame."""
 
+from contextlib import contextmanager
+from uuid import uuid4
 from dataclasses import dataclass, field, replace
 import math
 import hashlib
@@ -18,13 +20,24 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def write(path, data):
-    """Atomic writes keep partial receipts from appearing complete."""
+@contextmanager
+def atomic_output(path):
+    """Write to a new handle beside the destination. Publish only after close."""
     path = Path(path)
     path.parent.mkdir(exist_ok=True, parents=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    tmp = path.with_name(f".{uuid4().hex}.tmp")
+    stream = tmp.open("x+b")
+    try:
+        with stream:
+            yield stream
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def write(path, data):
+    with atomic_output(path) as stream:
+        stream.write((json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
 def digest(path):
@@ -42,6 +55,16 @@ def need(condition, message):
 
 
 SHOT_KINDS = {"illustration", "proposal", "reconstruction", "archive"}
+
+
+def check_transcript_policy(ep):
+    parent = getattr(ep, "parent", None)
+    if parent and parent.data.get("transcript", {}).get("required"):
+        profile = ep.data.get("transcript")
+        need(
+            isinstance(profile, dict) and profile.get("required") is True,
+            "Keep transcript.required true for this source episode",
+        )
 
 
 def label_schedule(ep):
@@ -79,6 +102,10 @@ def label_schedule(ep):
         "Use nonempty text for each context rule",
     )
     need(len(set(rules.values())) == len(rules), "Give each image status its own label")
+    if getattr(ep, "parent", None):
+        original = ep.parent.data.get("context_rules", {})
+        for kind in sorted({s.kind for s in ep.shots} & original.keys()):
+            need(rules.get(kind) == original[kind], f"Preserve the source context rule for {kind}")
     if rules:
         by_start = {a: txt for a, _, txt in cues}
         previous = None
@@ -247,7 +274,8 @@ class Episode:
         path = Path(path)
         if self.parent:
             need(
-                self.build_root.resolve() == self.build_root
+                not self.build_root.is_relative_to((ROOT / "episodes").resolve())
+                and self.build_root.resolve() == self.build_root
                 and Path(os.path.abspath(path)).is_relative_to(self.build_root)
                 and path.resolve().is_relative_to(self.build_root)
                 and not (path.is_file() and path.stat().st_nlink > 1),
@@ -342,7 +370,8 @@ class Episode:
                         f"Source needs URL and locator {ref}",
                     )
         need(used, "Provide a script")
-        label_schedule(self)
+        check_transcript_policy(self)
+        labels = label_schedule(self)
         clearance = self.data.get("label_clearance", {})
         need(isinstance(clearance, dict), "Use a label clearance map")
         active = {s.id: s for s in self.shots}
@@ -361,6 +390,16 @@ class Episode:
                     and 0 < pad < 0.5,
                     f"Check clearance for {shot_id}.{point} as a fraction of image width",
                 )
+
+        if self.parent:
+            for key, points in self.parent.data.get("label_clearance", {}).items():
+                shot = active.get(key)
+                if shot and any(a < shot.end and b > shot.start for a, b, _ in labels):
+                    for point, pad in points.items():
+                        need(
+                            clearance.get(key, {}).get(point, 0) >= pad,
+                            f"Preserve source label clearance for {key}.{point}",
+                        )
 
     def select(self, selected="all"):
         if selected == "all":

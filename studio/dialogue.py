@@ -6,7 +6,7 @@ import numpy as np
 from scipy.signal import resample_poly
 import soundfile as sf
 
-from .project import need, read, write
+from .project import atomic_output, need, read, write
 from .scriptcheck import check_transcript
 
 
@@ -84,5 +84,6 @@ def lock(ep):
     dest = ep.path("audio", "voice.flac")
     dest.parent.mkdir(exist_ok=True, parents=True)
     write(dest.with_suffix(".words.json"), aligned)
-    sf.write(dest, result, ep.sr, subtype="PCM_24")
+    with atomic_output(dest) as stream:
+        sf.write(stream, result, ep.sr, format="FLAC", subtype="PCM_24")
     return dest

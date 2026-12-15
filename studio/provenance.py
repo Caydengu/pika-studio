@@ -4,7 +4,7 @@ from json import JSONDecodeError
 from pathlib import Path
 import re
 
-from . import titles, look
+from . import titles, look, frame_manifest
 from .style import role_hashes
 from .graphics import track
 from .project import ROOT, digest, fingerprint, need, read, write
@@ -61,7 +61,7 @@ def audio_input(ep, silent=False, external=None):
 
 def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
     captions, graphics = LAYERS[mode]
-    engine = ["finish.py", "look.py", "provenance.py", "project.py", "renderer.py"]
+    engine = ["finish.py", "look.py", "provenance.py", "project.py", "renderer.py", "frame_manifest.py"]
     if captions or graphics:
         engine.extend(["titles.py", "graphics.py", "style.py"])
     if captions:
@@ -122,16 +122,43 @@ def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
 
 def check_stages(inputs, paths):
     """Check cache addresses and any stored recipe against the full recipe hashes."""
+    approved = []
     start = inputs["shots"][0]["start"]
     for saved in inputs["shots"]:
         stage = paths[saved["start"] - start].parent
         need(stage.name == saved["recipe_sha256"][:16], "Shot inputs changed during cache lookup")
         recipe_file = stage / "recipe.json"
-        if recipe_file.exists():
+        rows = frame_manifest.load(stage, saved["recipe_sha256"])
+        if rows or recipe_file.exists():
+            spec = read(recipe_file) if recipe_file.is_file() else None
             need(
-                fingerprint(read(recipe_file)) == saved["recipe_sha256"],
+                spec is not None and fingerprint(spec) == saved["recipe_sha256"],
                 f"Render recipe mismatch for {saved['id']}. Rerender this shot",
             )
+
+        projected = bool(spec["shot"]["locators"]) if rows else False
+        offset = saved.get("source_in", 0)
+        for i in range(saved["end"] - saved["start"]):
+            n = offset + i + 1
+            path = paths[saved["start"] - start + i]
+            need(path == stage / f"{n:04d}.png", "Source frame number mismatch")
+            row = rows.get(str(n))
+            if row is not None:
+                need(
+                    isinstance(row, list)
+                    and len(row) == 3
+                    and _sha(row[0])
+                    and (_sha(row[1]) if projected else row[1] is None)
+                    and row[2] in {"approved", "rendered"},
+                    "Invalid source frame entry",
+                )
+                if row[1] is not None:
+                    need(
+                        digest(path.with_suffix(".projection.json")) == row[1],
+                        f"Projected graphics sidecar changed at {path}",
+                    )
+            approved.append(row)
+    return approved
 
 
 def projection_hash(marks):
@@ -141,11 +168,12 @@ def projection_hash(marks):
     )
 
 
-def publish(movie, tmp, inputs, png_hashes, marks):
+def publish(movie, tmp, inputs, png_hashes, marks, approved=None):
     record = dict(
         schema=SCHEMA,
         inputs=inputs,
         png_sha256=png_hashes,
+        source_frames=approved,
         projections_sha256=projection_hash(marks) if inputs["graphics"] else None,
         movie_sha256=digest(tmp),
     )
@@ -193,6 +221,21 @@ def check_release(ep, movie, mode, expected_size, check_frames=False):
             isinstance(hashes, list) and len(hashes) == ep.total and all(map(_sha, hashes)),
             "Incomplete frame hashes in cut receipt",
         )
+        approved = record.get("source_frames")
+        projected_frames = (bool(shot.locators) for shot in ep.shots for _ in range(shot.count))
+        need(
+            isinstance(approved, list)
+            and len(approved) == len(hashes)
+            and all(
+                isinstance(row, list)
+                and len(row) == 3
+                and row[0] == png
+                and (_sha(row[1]) if has_points else row[1] is None)
+                and row[2] in {"approved", "rendered"}
+                for row, png, has_points in zip(approved, hashes, projected_frames, strict=True)
+            ),
+            "Unapproved source frames. Review parent stages with studio.frame_manifest --approve-existing and recut",
+        )
         projected = record["projections_sha256"]
         need(_sha(projected) if LAYERS[mode][1] else projected is None, "Invalid projection receipt")
         need(record["movie_sha256"] == digest(movie), "Movie bytes differ from the cut receipt")
@@ -209,9 +252,9 @@ def check_release(ep, movie, mode, expected_size, check_frames=False):
         titles.load(ep)
     if check_frames:
         paths = sequence(ep, scale, samples)
-        check_stages(current, paths)
         for n, (file, saved) in enumerate(zip(paths, hashes, strict=True)):
             need(digest(file) == saved, f"Source PNG changed at frame {n}")
+        need(check_stages(current, paths) == approved, "Source frame manifest changed")
         if current["graphics"]:
             need(
                 projection_hash(track(ep, ep.shots, paths)) == projected,

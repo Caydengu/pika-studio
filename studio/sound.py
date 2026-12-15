@@ -8,7 +8,7 @@ import pyloudnorm as pyln
 import soundfile as sf
 from scipy import signal, ndimage
 
-from .project import NAME, ROOT, need, read, write, digest
+from .project import NAME, ROOT, atomic_output, need, read, write, digest
 
 
 def music(path, ep):
@@ -90,7 +90,13 @@ def fader(n, points):
 
 def _stem(ep, name):
     owner = ep.parent if ep.parent and name in ep.data.get("parent_stems", []) else ep
-    return owner.home / "edit" / (name + ".py")
+    path = owner.home / "edit" / (name + ".py")
+    if ep.parent:
+        need(
+            path.resolve() == path and (not path.exists() or path.stat().st_nlink == 1),
+            f"Use an unlinked {name}.py or select it through parent_stems",
+        )
+    return path
 
 
 def mix_inputs(ep):
@@ -100,11 +106,13 @@ def mix_inputs(ep):
     if ep.parent and ep.data.get("parent_stems"):
         folders.append(ep.parent.home / "assets/sound")
     for folder in folders:
-        files.extend(
-            f
-            for f in folder.rglob("*")
-            if f.is_file() and f.suffix.lower() in {".flac", ".wav", ".json"}
-        )
+        if ep.parent:
+            need(folder.resolve() == folder, "Use unlinked voice and sound bank directories")
+        for file in folder.rglob("*"):
+            if ep.parent:
+                need(not file.is_symlink(), "Use unlinked files in voice and sound banks")
+            if file.is_file() and file.suffix.lower() in {".flac", ".wav", ".json"}:
+                files.append(file)
     # Qualify alternate paths from the source episode so parent and local banks stay distinct.
     root = (ep.parent or ep).home
     return dict(
@@ -230,10 +238,9 @@ def mix(ep):
             "LUFS": round(float(meter.integrated_loudness(x)), 2),
             "dBTP_4x": round(true_peak(x), 2),
         }
-        path = directory / (k + ".wav")
-        tmp = path.with_suffix(".part.wav")
-        sf.write(tmp, x, sr, subtype="PCM_24" if k == "master" else "FLOAT")
-        tmp.replace(path)
+        path = ep.path("audio", k + ".wav")
+        with atomic_output(path) as stream:
+            sf.write(stream, x, sr, format="WAV", subtype="PCM_24" if k == "master" else "FLOAT")
         hashes[path.name] = digest(path)
     need(before == mix_inputs(ep), "Mix inputs changed during the run. Run mix again")
     write(directory / "master.json", {"inputs": before, "hashes": hashes})

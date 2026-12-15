@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 
 from . import titles
-from .project import Episode, digest, executable, need, write
+from .project import ROOT, NAME, Episode, digest, executable, need, read, write
 
 
 def _probe(path, ep):
@@ -181,7 +181,35 @@ def _measure(actual, base, template):
     return dict(status=status, issues=issues, peak_fraction=round(peak, 4), **metrics)
 
 
-def check(ep, captioned: Path, graphics_only: Path):
+def _release_pair(ep, paths, size):
+    from .provenance import check_release
+
+    need(size in (ep.size(100), ep.size(200)), "Expected release dimensions")
+    receipts = []
+    pair = []
+    for path, mode in zip(paths, ("captioned", "graphics-only"), strict=True):
+        receipt = path.with_suffix(".cut.json")
+        receipts.append(digest(receipt))
+        check_release(ep, path, mode, size)
+        data = read(receipt)
+        need(digest(receipt) == receipts[-1], "Receipt changed during caption audit")
+        inputs = data["inputs"]
+        pair.append(
+            (
+                inputs["shots"],
+                inputs["audio"],
+                inputs["scale"],
+                inputs["crf"],
+                data["png_sha256"],
+                data["source_frames"],
+                data["projections_sha256"],
+            )
+        )
+    need(pair[0] == pair[1], "Use matched source frames, projections, mix and encoding settings")
+    return receipts
+
+
+def check(ep, captioned: Path, graphics_only: Path, *, require_receipts=False):
     """Return JSON-compatible evidence. Invalid clocks and incomplete decodes raise ValueError."""
     paths = [Path(p).resolve() for p in (captioned, graphics_only)]
     hashes = [digest(p) for p in paths]
@@ -189,6 +217,7 @@ def check(ep, captioned: Path, graphics_only: Path):
     fields = ("width", "height", "color_space", "color_range")
     need(all(first.get(k) == second.get(k) for k in fields), "Mismatched dimensions or colour signaling")
     w, h = first["width"], first["height"]
+    receipts = _release_pair(ep, paths, (w, h)) if require_receipts else None
     weights = (0.0722, 0.7152, 0.2126) if first.get("color_space") == "bt709" else (0.114, 0.587, 0.299)
     matrix = np.array([weights], np.float32)
 
@@ -222,6 +251,8 @@ def check(ep, captioned: Path, graphics_only: Path):
             )
     need(hashes == [digest(p) for p in paths], "Movie changed during caption audit")
     need(titles.load(ep) == cues, "Caption cues changed during audit")
+    if require_receipts:
+        need(receipts == _release_pair(ep, paths, (w, h)), "Receipts changed during caption audit")
     summaries = []
     for i, cue in enumerate(cues):
         indices = range(cue.start, cue.end)
@@ -246,6 +277,7 @@ def check(ep, captioned: Path, graphics_only: Path):
     reviews = [r["frame"] for r in frames if r["status"] == "review"]
     return dict(
         status="fail" if failures else "review" if reviews else "pass",
+        cut_receipts_sha256=receipts,
         episode=ep.name,
         variant=getattr(ep, "variant", None),
         fps=ep.fps,
@@ -263,6 +295,23 @@ def check(ep, captioned: Path, graphics_only: Path):
     )
 
 
+def _invalidate_previous(args):
+    # Invalid edit metadata can prevent constructing Episode. Never follow an output alias.
+    base, _, edit = args.episode.partition("@")
+    if not NAME.fullmatch(base) or not NAME.fullmatch(edit):
+        return
+    root = Path(args.build_root or ROOT / "build").resolve() / base / "edits" / edit
+    out = args.out.absolute()
+    if out.resolve() != out or not out.is_relative_to(root) or not out.is_file():
+        return
+    try:
+        prior = read(out)
+    except (ValueError, OSError):
+        return
+    if isinstance(prior, dict) and prior.get("episode") == args.episode and "captioned_sha256" in prior:
+        out.unlink()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("captioned", type=Path)
@@ -271,21 +320,35 @@ def main():
     parser.add_argument("--build-root", type=Path)
     parser.add_argument("--variant", help="Edit of this episode used by both movies")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument(
+        "--require-receipts", action="store_true", help="Require current matching release cuts"
+    )
     args = parser.parse_args()
     need(
-        args.out.resolve() not in (args.captioned.resolve(), args.graphics_only.resolve()),
+        args.out.resolve()
+        not in {
+            p.resolve()
+            for movie in (args.captioned, args.graphics_only)
+            for p in (movie, movie.with_suffix(".cut.json"), movie.with_suffix(".checks.json"))
+        },
         "Keep report separate from both videos",
     )
     ep = None
     if "@" in args.episode:
         # Check the destination before even a failed retry can write a report.
         try:
+            _invalidate_previous(args)
             ep = Episode(args.episode, args.variant, args.build_root)
             ep.output(args.out)
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
     try:
-        report = check(ep or Episode(args.episode, args.variant), args.captioned, args.graphics_only)
+        report = check(
+            ep or Episode(args.episode, args.variant),
+            args.captioned,
+            args.graphics_only,
+            require_receipts=args.require_receipts,
+        )
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         # A failed retry should never leave a prior pass at the specified report path.
         write(args.out, dict(status="invalid", error=str(exc)))

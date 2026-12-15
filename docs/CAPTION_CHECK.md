@@ -20,6 +20,8 @@ The Python call `studio.caption_parity.check(ep, captioned, graphics_only)` retu
 
 Each entry in `cues` indexes the frame before the cue, the first frame, a middle frame, the last frame and the frame immediately after. Missing neighbors at movie boundaries are null. Array indices and the `cue` field start at zero. `card` is one-based to match the [source review](EVIDENCE.md) and SRT. Ends are exclusive. Time in seconds is frame number divided by `fps`. For an adjacent cue change, the frame after one caption is the first frame of the next caption.
 
+For delivery, add `--require-receipts` to compare current full-release cuts. This binds both files to the same source frames, projections, audio and settings. [Frame approval](FRAME_APPROVAL.md) explains how to prepare an older render. The lighter pixel check is also available for low-resolution proofs.
+
 ## What the check measures
 
 FFprobe checks each video stream against the episode clock, including presentation timestamps and packet durations. The checker expects one video packet per frame, as in the studio's H.264 MP4s. Both movies must use the same dimensions at a supported integer percentage of the episode size and agree on color matrix and range. FFmpeg decodes each once without duplicating or dropping frames. The checker reads full-resolution luma in a full-width band spanning all caption plates, including blank intervals. It checks decoded counts and hashes both files before and after the comparison.

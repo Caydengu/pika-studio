@@ -10,7 +10,7 @@ from itertools import zip_longest
 import soundfile as sf
 
 from .align import number, spoken
-from .project import digest, fingerprint, need, read, write
+from .project import check_transcript_policy, digest, fingerprint, need, read, write
 
 
 def _aliases(raw):
@@ -50,7 +50,10 @@ def _compare(expected, actual, label):
 
 
 def _inputs(ep, reviewing=False):
+    check_transcript_policy(ep)
     folder = ep.home / "voice"
+    if getattr(ep, "parent", None):
+        need(folder.resolve() == folder, "Use this edit's own voice folder")
     profile = ep.data.get("transcript", {})
     need(
         isinstance(profile, dict) and profile.keys() <= {"required", "pronunciations", "years"},

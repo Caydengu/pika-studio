@@ -1,6 +1,6 @@
 # Pika Studio
 
-An independent production kit for short 3D documentaries. The pilot follows **Project Habakkuk** from a proposed runway on the Atlantic to a roof on a Canadian lake and the pipes still beneath it.
+An independent production kit for short 3D documentaries. The pilot follows **Project Habakkuk** from a proposed runway on the Atlantic to a roof on a Canadian lake and the pipes divers found on the lake bed.
 
 [Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Blender camera set](docs/STILLS.md) · [Review player](review/README.md) · [Revision log](review/REVISIONS.md)
 
@@ -53,6 +53,7 @@ A proof is half resolution. Use the same flags throughout. A repeat render resum
 | Audit the script or change the performance | [Source guide](docs/EVIDENCE.md), [voice](docs/VOICE.md), [local auditions](docs/LOCAL_VOICE.md) and [alignment](docs/align.md) |
 | Set type and draw a length | [House style](assets/styles/documentary.json), [caption timing](docs/CUES.md) and [projected graphics](docs/MEASUREMENT.md) |
 | Review actual encoded frames | [Finishing](docs/FINISH.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md) and [caption parity](docs/CAPTION_CHECK.md) |
+| Cut a new runtime and keep existing renders | [Alternate edits](docs/ALTERNATES.md) and [source frame approval](docs/FRAME_APPROVAL.md) |
 | Prepare a master | [Delivery checks](docs/DELIVERY.md) and [Blender motion](docs/MESH_BAKE.md) |
 
 Run `python -m pytest -q` and `ruff check studio tests episodes`. Add `PIKA_TEST_BLENDER=1` for the Blender fixtures. Keep raw reference footage and private credentials outside the checkout. Nothing here posts a film or buys a service automatically.

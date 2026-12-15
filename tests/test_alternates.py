@@ -190,6 +190,8 @@ def test_parent_stem_is_opt_in_and_pinned(edit):
 
 
 def _plates(edit):
+    from studio.frame_manifest import record
+
     paths = []
     for shot, first in zip(edit.shots, [5, 3], strict=True):
         parent = edit.parent
@@ -211,6 +213,7 @@ def _plates(edit):
                     ),
                 )
             paths.append(path)
+        record(folder, original, renderer.recipe(parent, original, 100), range(first, first + 24))
     return paths
 
 
