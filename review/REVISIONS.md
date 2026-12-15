@@ -475,3 +475,7 @@ A denser picture won on wood, summer water, the submerged remains and a disappea
 ## 109 · Find the Blender picture after a recut
 
 A timestamp copied into a different edition can point at the wrong ship. Keep the film and note identities together. The [handoff](../docs/PINS.md) pairs shot ID, local render, full recipe and PNG digest, including an explicit result when no picture survives. A missing or unverified set of landmarks never moves a pin. Review exposed two further cases. Recovered notes may carry a null source and a new render recipe can yield identical PNG bytes. Both now have separate messages. The Greenwich check exports three real browser notes and compares the decoded frames across the captioned and graphics passes.
+
+## 110 · Keep the last partial AAC block
+
+The 1,237-frame edit needs 2,474,000 samples per channel. MP4’s default millisecond clock shortened the edit list and the decoder returned 16 fewer samples than required. The same failure is now exercised in an 85-frame fixture. For durations between milliseconds use the sample clock for the edit list. A recut declares the exact duration and decodes the final block. The [verification limit](../docs/DELIVERY.md#understand-the-check) is unchanged. A fresh 16-second build reproduced both Greenwich MP4s and the subtitle file byte for byte.

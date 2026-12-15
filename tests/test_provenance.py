@@ -1,6 +1,8 @@
 """A one-second two-shot conform, including a real projected measurement and stereo track."""
 
 from dataclasses import asdict
+from fractions import Fraction
+import subprocess
 import os
 import shutil
 
@@ -294,3 +296,43 @@ def test_doctor_checks_one_shared_ocean_source(monkeypatch, capsys):
     __main__.run(parser().parse_args(["doctor"]))
     assert calls == ["habakkuk"]
     assert capsys.readouterr().out.count("Ocean backend swell") == 1
+
+
+def test_non_millisecond_cut_keeps_its_last_aac_block(ep):
+    # 85 frames at 24 fps ends 16 samples into the last AAC frame. A movie
+    # timeline rounded down to milliseconds can discard this frame entirely.
+    card = ep.home / "episode.json"
+    data = read(card)
+    data["frames"] = data["shots"][1]["end"] = 85
+    write(card, data)
+    longer = Episode(ep.name)
+    wave = 0.17 * np.sin(2 * np.pi * 440 * np.arange(longer.mix_samples) / longer.sr)
+    path = longer.path("audio/master.wav")
+    sf.write(path, np.stack([wave, wave], axis=1), longer.sr)
+    write(
+        path.with_suffix(".json"), dict(inputs=mix_inputs(longer), hashes={"master.wav": digest(path)})
+    )
+    plates(longer)
+    video = cut(longer, longer.shots, 100, None)
+    report = verify(longer, video, release="captioned", check_frames=True)
+    assert report["delivery_verified"]
+    ts, nb = (
+        subprocess.check_output(
+            [
+                project.executable("ffprobe"),
+                "-v",
+                "error",
+                "-select_streams",
+                "a:0",
+                "-show_entries",
+                "stream=time_base,duration_ts",
+                "-of",
+                "csv=p=0",
+                str(video),
+            ],
+            text=True,
+        )
+        .strip()
+        .split(",")
+    )
+    assert Fraction(ts) * int(nb) == Fraction(85, 24)

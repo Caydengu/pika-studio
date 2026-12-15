@@ -144,6 +144,11 @@ def cut(
             "-ar",
             str(ep.sr),
         ]
+    # MP4 otherwise uses 1,000 ticks per second for its edit list. Rounding
+    # an end time down can hide the last partial AAC frame. Preserve the
+    # old whole-millisecond files and use the shared sample grid otherwise.
+    if (end - start) * 1000 % ep.fps:
+        cmd += ["-movie_timescale", str(ep.sr)]
     cmd += [
         "-threads",
         "6",
