@@ -177,3 +177,7 @@ A separate test found timber ends floating short of the model. Seat the crosspie
 ## 35 · Try a new episode without the pilot’s effects
 
 A cold start on a second story made a technically valid MP4 with a level tone and a placeholder URL. The file check now identifies its limits in the report. Delivery separates source review, viewing and clearance from the decode result. This also uncovered assumptions about sound and alignment. A voice-only timeline now produces a single measured plot and ignores stale effects. Optional marks can be absent, alternate edits carry through the caption comparison, and punctuation-only tokens retain their dry indices without becoming pause anchors. The guide starts with the unedited performance and maps each word once. The 57-second master rebuilt with the same SHA-256.
+
+## 36 · Trace the frame independently of the subtitle
+
+A source change used to reach a picture only when a related line was visible. That missed props, silent inserts and an image whose explanation comes after the cut. Each of the fifteen shots and both alternate opening shots now has a link to the relevant claims and a separate note on interpretation. The source report follows the active version and includes the full shot interval. The test case assigns a visual reference to a shot with no corresponding spoken claim and changes the frame rate without changing the script.

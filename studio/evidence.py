@@ -59,6 +59,26 @@ def build(ep):
             f"Unresolved source in claim {key}",
         )
     shots = {s.id: dict(start=s.start, end=s.end, kind=s.kind, purpose=s.purpose) for s in ep.shots}
+    # A silent illustration has no useful link to captions. Allow an explicit
+    # visual claim and an account of the evidence gaps on an individual shot.
+    known = {s["id"] for s in ep.data["shots"]}
+    for variant in ep.data.get("variants", {}).values():
+        known.update(item["id"] for item in variant.values() if "id" in item)
+    pictures = ep.sources.get("pictures", {})
+    need(isinstance(pictures, dict) and pictures.keys() <= known, "Unknown shot in picture notes")
+    for key, note in pictures.items():
+        need(
+            isinstance(note, dict)
+            and set(note) == {"claims", "interpretation"}
+            and isinstance(note["interpretation"], str)
+            and note["interpretation"].strip()
+            and isinstance(note["claims"], list)
+            and note["claims"]
+            and all(isinstance(cid, str) and cid in claims for cid in note["claims"]),
+            f"Missing evidence or interpretation in picture {key}",
+        )
+        if key in shots:
+            shots[key]["picture"] = note
     cards = {
         str(i): dict(
             start=c.start,
@@ -90,11 +110,15 @@ def build(ep):
         )
         topics = [c for c, claim in claims.items() if key in claim["sources"]]
         affected = [k for k, line in lines.items() if set(line["claims"]).intersection(topics)]
+        relevant = {sid for k in affected for sid in lines[k]["shots"]}
+        relevant.update(
+            sid for sid, note in pictures.items() if set(note["claims"]).intersection(topics)
+        )
         review[key] = dict(
             claims=topics,
             lines=affected,
             cards=list(dict.fromkeys(n for k in affected for n in lines[k]["cards"])),
-            shots=list(dict.fromkeys(s for k in affected for s in lines[k]["shots"])),
+            shots=[sid for sid in shots if sid in relevant],
         )
     return dict(
         schema=SCHEMA,
@@ -139,7 +163,7 @@ def changes(old, new):
                 )
                 if keys != after[kind] or any(old[kind][k] != new[kind].get(k) for k in keys):
                     reason.append(kind)
-            if new["fps"] != old.get("fps") and after["cards"]:
+            if new["fps"] != old.get("fps") and (after["cards"] or after["shots"]):
                 reason.append("fps")
         if reason:
             result[ref] = dict(changed=reason, before=before, after=after)
@@ -171,8 +195,15 @@ def markdown(data, focus=None):
         "A reference supports a reported claim and may leave details of the image unknown.",
         "",
     ]
+    pictures = [
+        (sid, shot)
+        for sid, shot in data["shots"].items()
+        if "picture" in shot
+        and (not focus or set(shot["picture"]["claims"]).intersection(targets[focus]["claims"]))
+    ]
     if not chosen:
-        out += ["Background reading only. This source has no line in the active script.", ""]
+        label = "Picture reference only." if pictures else "Background reading only."
+        out += [f"{label} This source has no line in the active script.", ""]
     for k in chosen:
         line = lines[k]
         a, b = cards[line["cards"][0]]["start"], cards[line["cards"][-1]]["end"]
@@ -186,6 +217,26 @@ def markdown(data, focus=None):
             info = data["shots"][shot]
             out.append(f"- **{_safe(shot)}** · {_safe(info['kind'])} · {_safe(info['purpose'])}")
         out += ["", "Cards " + ", ".join(line["cards"]), ""]
+    if pictures:
+        out += [
+            "## Evidence for the pictures",
+            "",
+            "These notes record the choices made beyond the source material. Times here cover the full shot.",
+            "",
+        ]
+        for sid, shot in pictures:
+            note = shot["picture"]
+            out += [
+                f"### {span(shot['start'], shot['end'])} · {_safe(sid)}",
+                "",
+                _safe(note["interpretation"]),
+                "",
+            ]
+            for topic in note["claims"]:
+                claim = data["claims"][topic]
+                cite = ", ".join(f"[{_safe(s)}](#ref-{s})" for s in claim["sources"])
+                out += [f"{_safe(claim['basis'])} ({cite})", ""]
+                keys += [s for s in claim["sources"] if s not in keys]
     out += ["## Reading list", ""]
     for k in keys:
         ref = refs[k]

@@ -22,3 +22,21 @@ The last command demonstrates a change of camera instead of a correction. The al
 * A source change report compares reference records, named claims, linked lines, timed cards and overlapping shot descriptions for this episode. A change confined to a Blender material is outside its scope. Use the [release checks](DELIVERY.md) to catch changes to rendering inputs and encoded media.
 
 The [pinned repository study](../research/OPEN_TOOLS.md) explains the design choices.
+
+
+## Trace what the camera adds
+
+An optional `pictures` object in `source/claims.json` links a shot directly to reported facts. It follows the shot even if it falls in silence or another line is on screen. Put unverified details and deliberate changes of scale in the accompanying `interpretation`. The pilot includes all the active and alternate shots. Only the shots in the selected edit appear in the reading copy.
+
+```json
+{
+  "pictures": {
+    "match": {
+      "claims": ["model"],
+      "interpretation": "The boat gives a sense of scale. The matching camera angle hides a large change in distance."
+    }
+  }
+}
+```
+
+A source may lead to a shot through a spoken line, the picture notes or both. Keep sources that supply only a prop’s appearance separate from sources for reported speech. Changing a picture note updates the reading copy and final cut receipt. It leaves the render cache intact.

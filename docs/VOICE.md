@@ -14,7 +14,7 @@ No external provider audio was generated or heard for this comparison. The optio
 
 ## Place a fresh take on an existing cut
 
-In the [pilot's anchors](../episodes/habakkuk/voice/anchors.json), each row has a one-based word number, the exact dry token with its punctuation, and its desired start in seconds on the film clock. Count the aligned spoken words. “Sixty-foot” has its own single entry. Use the same script review as the mixer before asking for a plan.
+In the [pilot's anchors](../episodes/habakkuk/voice/anchors.json), each row has a one-based word number, the exact dry token with its punctuation, and its desired start in seconds on the film clock. Count every row in the alignment, including any standalone punctuation. Choose a spoken word for the anchor. “Sixty-foot” has its own single entry. Use the same script review as the mixer before asking for a plan.
 
 ```sh
 python -m studio transcript

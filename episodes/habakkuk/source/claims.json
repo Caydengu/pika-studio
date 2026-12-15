@@ -144,5 +144,112 @@
         "mcevoy"
       ]
     }
+  },
+  "pictures": {
+    "threshold": {
+      "claims": [
+        "proposal"
+      ],
+      "interpretation": "A full-size runway at sea was never completed. The deck surface, sunlight and parked aircraft are illustrative choices."
+    },
+    "island": {
+      "claims": [
+        "proposal"
+      ],
+      "interpretation": "The wall, fittings and movement of a fictional civilian crew give the proposal a human scale. No one operated this airfield."
+    },
+    "establish": {
+      "claims": [
+        "proposal"
+      ],
+      "interpretation": "Alternative high view of the same unrealised runway. The sea state, surface and scale cues are illustrative."
+    },
+    "flyover": {
+      "claims": [
+        "proposal"
+      ],
+      "interpretation": "The ground action and the breaking wave are a staging of what the proposal might have looked like."
+    },
+    "convoy": {
+      "claims": [
+        "distance"
+      ],
+      "interpretation": "An invented merchant ship and its neighbours illustrate a crossing. The shot makes no claim about a named convoy, location or date."
+    },
+    "gap": {
+      "claims": [
+        "distance",
+        "proposal"
+      ],
+      "interpretation": "Tokens on a handmade chart compress time and geography. Coverage varied. The exchange of models shows the idea of a runway."
+    },
+    "ice": {
+      "claims": [
+        "material"
+      ],
+      "interpretation": "The crack shows brittleness in a studio sample. Its path and speed were chosen for clarity. They are not experimental measurements."
+    },
+    "pulp": {
+      "claims": [
+        "material"
+      ],
+      "interpretation": "The camera moves to a separate sample. Its enlarged fibres and meltwater illustrate a composite. They do not establish the mixture used on the lake."
+    },
+    "long": {
+      "claims": [
+        "runway",
+        "proposal"
+      ],
+      "interpretation": "The two marked ends span 600 metres in the model. The proposed airstrip length is independent of the length of the vessel."
+    },
+    "match": {
+      "claims": [
+        "model"
+      ],
+      "interpretation": "The cut matches the roof to the runway in angle, deliberately changing distance. The boat is an illustrative scale reference."
+    },
+    "lake": {
+      "claims": [
+        "model"
+      ],
+      "interpretation": "The long roof follows the photographed structure. The skiff, remote shore, moorings and time of day are inferred."
+    },
+    "pipes": {
+      "claims": [
+        "cooling"
+      ],
+      "interpretation": "The bent duct ties this interior to the last scene. The layout, condensation and light inside are a reconstruction."
+    },
+    "summer": {
+      "claims": [
+        "summer"
+      ],
+      "interpretation": "The roof survived the summer. Vegetation, reflected light and weather express the change of season."
+    },
+    "cost": {
+      "claims": [
+        "comparison"
+      ],
+      "interpretation": "The desk and drawing are original props. The scene does not reproduce the paperwork that reported the cost estimate."
+    },
+    "flight": {
+      "claims": [
+        "range"
+      ],
+      "interpretation": "A fictional period transport and distant merchant ships illustrate the growth of air cover. Their grouping and weather are invented."
+    },
+    "lake_end": {
+      "claims": [
+        "wreck"
+      ],
+      "interpretation": "The lower roof visualises a loss of flotation. The sources do not establish a date, rate or exact sequence for the sinking."
+    },
+    "wreck": {
+      "claims": [
+        "wreck",
+        "cooling"
+      ],
+      "interpretation": "Surveys found ductwork and timber. The particular elbow, its position, rust and the light of the dive are interpretive."
+    }
   }
 }

@@ -106,3 +106,33 @@ def test_locator_drift_leaves_scene_recipe_untouched(tmp_path, base):
         export(ep, against=path)
     ep.home = real_home
     assert recipe(ep, shot, 100) == before
+
+
+def test_a_silent_picture_needs_no_adjacent_spoken_claim(tmp_path, base):
+    episode = Episode("habakkuk", build_root=tmp_path)
+    assert all("picture" in shot for shot in base["shots"].values())
+    old = episode.home
+    episode.home = tmp_path / "paper"
+    for rel in ("episode.json", "edit/captions.json", "source/claims.json"):
+        (episode.home / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(old / rel, episode.home / rel)
+    file = episode.home / "source/claims.json"
+    notes = episode.sources["pictures"]
+    notes["cost"]["claims"].append("cheap")
+    write(file, episode.sources)
+    data = build(episode)
+    info = data["review"]["nrc"]
+    assert info["shots"] == ["cost"] and not info["lines"] and not info["cards"]
+    page = markdown(data, "nrc")
+    assert "Picture reference only." in page and "original props" in page
+    assert "shots" in changes(base, data)["nrc"]["changed"]
+    assert "fps" in changes(data, dict(data, fps=30))["nrc"]["changed"]
+    notes["typo"] = notes["cost"]
+    write(file, episode.sources)
+    with pytest.raises(ValueError, match="Unknown shot"):
+        build(episode)
+    del notes["typo"]
+    notes["cost"]["claims"] = ["missing"]
+    write(file, episode.sources)
+    with pytest.raises(ValueError, match="picture cost"):
+        build(episode)
