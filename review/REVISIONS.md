@@ -237,3 +237,11 @@ The cloud crossing looked good and the aircraft still seemed to hover. In the se
 ## 50 · Keep the people in the shot when the water hits
 
 The angle on the deck let a plane disappear at the very moment its size mattered. The revised descent ends 7.1 metres higher. Crew and aircraft stay against the sky as the wave strikes the ice. The first contact remains on frame 99, while a second crest breaks farther along the wall and the darker sea shows through two gaps in the foam. On the return to Patricia Lake in summer, a closer angle and a moving patch of sunlight let the audience recognize the wall and notice the season. A comparison at small phone width revealed the improvement more plainly than a texture inspection.
+
+## 51 · When the prettiest view loses a viewer
+
+The first listener to object to the cabin wanted the explanation earlier. The picture reviewer wanted to protect the lake image. The [section study](SECTION.md) keeps the arrival at water level and lets the camera look into the test. Angling the section across the boards avoids a one-frame change. The gold trace and “Illustrative cutaway” distinguish an editorial view from a moving roof. The source index now describes the ice floor, the central chamber, the insulation omitted and the uncertainty in the individual fittings.
+
+## 52 · Show the flow inside the metal
+
+The first pipe study let vapour spill into the room. A check against Niven’s description placed the flow inside enclosed ducts. We continued the bend and opened a graphic window into the metal. A second accidental opening at the bottom of the bend disappeared once the section was confined to the upper run. Two events on the review clock now cover the roof and the flow, and a regression test carries the label through both scales. Play the air sound in motion and watch for a flash when the line opens or crosses another surface.

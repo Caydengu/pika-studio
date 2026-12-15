@@ -282,7 +282,7 @@ def render(sr, n, at):
         (0.11, 2106, 0.29, 0.025, 0.47),
         (0.188, 784, 0.53, 0.04, 0.68),
         (0.32, 356, 0.29, 0.06, 0.72),
-        (0.514, 411, 0.076, 0.008, 0.4),
+        (0.514, 411, 0.048, 0.008, 0.4),
     ]:
         knock(crack + dt, f, g * 0.87, d * 0.48, p, 1.4)
     t = clock(1.65)
@@ -387,7 +387,7 @@ def render(sr, n, at):
     add(cooling - 0.105, (fan + wind + ducts) * (0.68 + 0.31 * gust(t, 1.8)), 0.107, 0.14)
     knock(cooling + 1.26, 145, 0.134, 0.086, -0.21, 0.23)
     knock(cooling + 1.33, 312, 0.068, 0.043, -0.16, 0.15)
-    # A short rise in the air at the mouth of the duct. Isolate the noise
+    # The air rises as the graphic cuts into the duct. Isolate the noise
     # sequence so changing this swell never recasts the remaining effects.
     save = rng
     rng = np.random.default_rng(80254)
@@ -399,11 +399,11 @@ def render(sr, n, at):
         [
             (0, 0),
             (0.235, 0),
-            (0.365, 0.152),
-            (0.412, 0.89),
-            (0.537, 0.633),
-            (0.655, 0.925),
-            (0.85, 0.415),
+            (0.399, 0.157),
+            (0.493, 0.772),
+            (0.566, 0.65),
+            (0.712, 0.847),
+            (0.89, 0.446),
             (1, 0),
         ],
     )

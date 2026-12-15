@@ -36,7 +36,7 @@ The report requires a reviewed English take, dry timings, pause edits, current h
 
 The hashes at the end describe one snapshot. A failed retry leaves any earlier report in place. Check the command result and regenerate after changes. The plots measure pre-encode audio. They cannot establish first visible action, speech intelligibility, or what survived AAC encoding. Watch and listen to the full cut and run the separate [delivery checks](DELIVERY.md).
 
-The 57-second edit has 29 named events and 14 internal picture cuts. Several share a timestamp. The report preserves the 43 labels across 28 unique moments. For any new edit, derive these from `python -m studio events`.
+The 57-second edit has 31 named events and 14 internal picture cuts. Several share a timestamp. The report preserves the 45 labels across 30 unique moments. The section at frame 800 and the air in the duct at 900 have separate checks. For any new edit, derive these from `python -m studio events`.
 
 ## Shape the spoken line
 

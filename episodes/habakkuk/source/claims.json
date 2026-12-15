@@ -8,7 +8,7 @@
     "langley": {
       "title": "S. Langley, Scientia Canadensis, 1986",
       "url": "https://doi.org/10.7202/800233ar",
-      "locator": "Page 121 on the model’s purpose, pp. 123–126 on construction and summer survival, pp. 127–129 on the underwater survey."
+      "locator": "Page 121 on the purpose of the model, figure 1 and plate 3 on the machinery room and duct runs, pp. 123–126 on construction and summer survival, pp. 127–129 on the underwater survey."
     },
     "museum": {
       "title": "Alberta Aviation Museum",
@@ -49,6 +49,11 @@
       "title": "W. A. B. Douglas, The Creation of a National Air Force",
       "url": "https://www.canada.ca/content/dam/themes/defence/caf/militaryhistory/dhh/popular/creation-national-air-force-4.pdf#page=89",
       "locator": "Chapter 14, pp. 516–517. The Atlantic air gap in 1942. Its extent varied with conditions."
+    },
+    "hansard": {
+      "title": "UK House of Commons, Shipbuilding Steel, 16 December 1942",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1942/dec/16/shipbuilding-steel",
+      "locator": "HC Deb vol. 385, cols. 1923–24, question 50. The minister distinguishes domestic supply from American shipments and expressly denies a shortage. Check this answer before paraphrasing Pyke’s motivation."
     }
   },
   "claims": {
@@ -131,7 +136,7 @@
       ]
     },
     "cooling": {
-      "basis": "The team tested ice and refrigeration equipment. Air circulated through ducts beside ordinary lake ice. The underwater survey recorded ductwork. The bent pipe shown in both scenes is a storytelling device.",
+      "basis": "The prototype tested a circulating-air cooling system. Ducts ran through the walls and ice flooring. Divers documented tangled ductwork. The similar bends in the close-up and the wreck make a visual connection. The film cannot establish that they were one specific pipe.",
       "sources": [
         "langley",
         "mcevoy"
@@ -142,6 +147,14 @@
       "sources": [
         "langley",
         "mcevoy"
+      ]
+    },
+    "economy": {
+      "basis": "Building in ice initially seemed economical. Pyke considered other materials committed to the war effort. The early expectation differs from the later Canadian comparison. A shortage of shipbuilding steel cannot be inferred from demand alone.",
+      "sources": [
+        "perutz",
+        "mcevoy",
+        "hansard"
       ]
     }
   },
@@ -210,15 +223,16 @@
     },
     "lake": {
       "claims": [
-        "model"
+        "model",
+        "cooling"
       ],
-      "interpretation": "The long roof follows the photographed structure. The skiff, remote shore, moorings and time of day are inferred."
+      "interpretation": "The roof follows the photographed structure. The camera first sees the exterior, then a gold section reveals an illustrative machinery chamber and floor. Langley’s figure 1 and plate 3 inform the pattern. Several insulation layers and repeated runs are omitted. The machinery designs, light, moorings, movement and section are invented."
     },
     "pipes": {
       "claims": [
         "cooling"
       ],
-      "interpretation": "The bent duct ties this interior to the last scene. The layout, condensation and light inside are a reconstruction."
+      "interpretation": "An enclosed metal bend links the floor section with the diver’s discovery. The gold edge cuts across a continuous run to show the air inside. The mist makes an invisible flow readable. The framing, route of this bend, frost, illumination and visualization of moving air are artistic choices."
     },
     "summer": {
       "claims": [

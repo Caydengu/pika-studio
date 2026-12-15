@@ -193,13 +193,15 @@
     },
     {
       "id": "lake",
-      "module": "patricia",
+      "module": "under_roof",
       "start": 737,
       "end": 850,
-      "purpose": "See the 60-foot test structure at water level on Patricia Lake.",
+      "purpose": "Climb from the model’s waterline into a cutaway of the roof, ice floor and central machinery room.",
       "kind": "reconstruction",
       "inputs": [
-        "assets/patricia"
+        "assets/patricia",
+        "scenes/patricia.py",
+        "scenes/coldroom.py"
       ],
       "samples": 120
     },
@@ -207,11 +209,13 @@
       "id": "pipes",
       "start": 850,
       "end": 978,
-      "purpose": "Follow cold air between blocks of plain lake ice in the roofed experiment.",
+      "purpose": "Follow the frost along an enclosed bend. Show the air moving inside in a second cutaway.",
       "samples": 128,
-      "module": "coldroom",
+      "module": "circulation",
       "kind": "reconstruction",
-      "inputs": []
+      "inputs": [
+        "scenes/coldroom.py"
+      ]
     },
     {
       "id": "summer",
@@ -449,7 +453,9 @@
     "aircraft": 1082,
     "lake_return": 1188,
     "dive": 1253,
-    "pipe": 1311
+    "pipe": 1311,
+    "section": 800,
+    "duct": 900
   },
   "measurements": [
     {
@@ -985,6 +991,16 @@
     },
     {
       "first": "roof_top",
+      "stop": "section",
+      "text": "Reconstruction"
+    },
+    {
+      "first": "section",
+      "stop": "summer",
+      "text": "Illustrative cutaway"
+    },
+    {
+      "first": "summer",
       "stop": "ledger",
       "text": "Reconstruction"
     },

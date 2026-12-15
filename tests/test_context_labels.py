@@ -11,7 +11,9 @@ def test_changing_look_preserves_context(version):
     assert label_schedule(ep) == [
         (0, 121, "Proposed design"),
         (584, 626, "Proposed design"),
-        (698, 1030, "Reconstruction"),
+        (698, 800, "Reconstruction"),
+        (800, 978, "Illustrative cutaway"),
+        (978, 1030, "Reconstruction"),
         (1188, 1368, "Reconstruction"),
     ]
 
@@ -49,3 +51,13 @@ def test_optional_for_an_episode_without_context_labels():
     ep.data.pop("editorial_labels")
     ep.validate()
     assert label_schedule(ep) == []
+
+
+def test_cutaway_stays_identified_at_both_scales():
+    ep = Episode("habakkuk")
+    marks = ep.data["events"]
+    windows = label_schedule(ep)
+    for frame in (marks["section"], marks["cooling"], marks["duct"], marks["summer"] - 1):
+        assert [t for first, stop, t in windows if first <= frame < stop] == ["Illustrative cutaway"]
+    for frame in (marks["section"] - 1, marks["summer"]):
+        assert [t for first, stop, t in windows if first <= frame < stop] == ["Reconstruction"]
