@@ -1,0 +1,150 @@
+"""The turning circle, workers and equipment on the speculative deck.
+
+Props are original civilian period studies. Main and background aircraft share
+geometry but have different paint, pose and animation.
+"""
+
+from math import radians, pi
+from random import Random
+
+import bpy
+from airliner import build_airliner
+from crew import build_person
+from portage import build_tug, build_cart, build_cargo
+from scenic import Batch, linear
+
+
+def place(root, x, y, z, heading=0):
+    root.location = (x, y, z)
+    root.rotation_euler.z = radians(heading)
+    return root
+
+
+def turn_props(aircraft, clock=0.0, speed=1.0):
+    scene = bpy.context.scene
+    for item in aircraft.children:
+        if " • Prop " not in item.name:
+            continue
+        first = item.name.endswith("L")
+        rate = 2.0 * pi * (10.39 if first else 9.73) * speed
+        item.cycles.motion_steps = 4
+        for f in (-2, scene.frame_end + 3):
+            item.rotation_euler.y = (0.34 if first else 0) + rate * ((f - 1) / scene.render.fps + clock)
+            item.keyframe_insert("rotation_euler", index=1, frame=f)
+        linear(item)
+
+
+def parked(original, name, accent):
+    root = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(root)
+    for item in original.children:
+        new = item.copy()
+        new.name = name + " • " + item.name.split(" • ")[-1]
+        bpy.context.scene.collection.objects.link(new)
+        new.parent = root
+        if " • Prop " in item.name:
+            # Different resting angles. Mesh data stay linked.
+            new.rotation_euler.y += 0.52 if " R" in item.name else -0.74
+        for slot in new.material_slots:
+            if slot.material and "Oxide vermilion" in slot.material.name:
+                slot.link = "OBJECT"
+                slot.material = accent
+    return root
+
+
+def equipment(p, z):
+    for i, (x, y, yaw) in enumerate(
+        [(32.2, -200, 5), (-40.1, -100, -22), (-39.4, 136, 12), (41.35, 105, -11)]
+    ):
+        tug = place(build_tug("Field tractor " + str(i + 1)), x, y, z, yaw)
+        if i in [0, 2]:
+            c = build_cart("Canvas bags " + str(i + 1))
+            c.parent = tug
+            c.location = (0, -3.20, 0)
+    for i, (x, y, yaw) in enumerate(
+        [
+            (39.34, -208, -9),
+            (40.2, -204.7, -23),
+            (-37.84, -238, -81),
+            (-35.5, -242, 9),
+            (-39.0, -134, 14),
+            (-39.0, 88.0, 19),
+            (39.4, 93, -64),
+            (32.0, 94.0, 0),
+            (39.1, -53.8, 7),
+        ]
+    ):
+        place(build_cargo("Canvas and timber " + str(i + 1)), x, y, z, yaw)
+
+    # Small ground features in irregular groups. Keep large areas of the runway empty.
+    b = Batch()
+    rnd = Random(993)
+    for q in [-1, 1]:
+        for y in [-268, -174, -164, -86, -78, -71, 123, 127, 128, 155, 202, 212]:
+            if rnd.random() < 0.23:
+                continue
+            for j in range(rnd.randint(2, 5)):
+                x = q * (42.71 + (0.55 if j % 2 else -0.16))
+                t = y + 0.62 * (j // 2)
+                radius = 0.288
+                b.rod(
+                    (x, t, 0), (x, t, 0.856), radius, p["red" if rnd.random() < 0.21 else "lead0"], n=14
+                )
+                for h in [0.021, 0.305, 0.59, 0.844]:
+                    b.rod((x, t, h - 0.014), (x, t, h + 0.014), radius + 0.017, p["edge"], n=14)
+            for i in range(2):
+                x = q * (40.8 + i * 0.873)
+                b.box((x, y + 0.36, 0.317), (0.83, 1.46, 0.63), p["wood"])
+                for dy in [-0.56, 0.56]:
+                    b.box((x, y + 0.36 + dy, 0.329), (0.896, 0.10, 0.667), p["lead0"])
+    obj = b.obj("Service stacks | winter storage", 0.015)
+    obj.location.z = z
+
+
+def figures(z):
+    marks = [
+        # x, y, heading, pose, wardrobe
+        (-19.0, -207.0, -131, "signal", 0),
+        (-19.9, -210.4, -93, "stand", 2),
+        (20.0, -218.0, 89, "walk", 3),
+        (22.0, -218.63, 88, "walk", 5),
+        (18.5, -225.0, 60, "stand", 1),
+        (32.1, -197.8, 151, "stand", 0),
+        (31.0, -198.0, -70, "stand", 4),
+        (37.3, -206.6, -93, "walk", 2),
+        (-33.1, -241.0, 98, "stand", 5),
+        (-33.8, -242.0, 14, "stand", 0),
+        (-29.2, -160.0, -125, "walk", 2),
+        (-32.5, -138.0, -15, "stand", 1),
+        (26.6, -101.0, 45, "walk", 5),
+        (35.26, -111.0, 148, "stand", 0),
+        (23.4, -20.0, 11, "walk", 3),
+        (37.0, 3.0, 159, "stand", 1),
+        (-31.0, 53.0, 39, "walk", 2),
+        (-32.4, 54.0, 39, "walk", 3),
+        (-35.3, 133.0, 107, "stand", 4),
+        (34.3, 114.0, -15, "walk", 0),
+    ]
+    rnd = Random(224)
+    for i, (x, y, h, pose, variant) in enumerate(marks):
+        person = build_person("Apron worker %02d" % (i + 1), variant, pose, phase=rnd.random())
+        place(person, x, y, z, h)
+
+
+def populate(p, z, clock=0.0, workers=True):
+    lead = place(build_airliner("Dawn transport", occupied=True), 0.0, -217.0, z)
+    hangar = place(build_airliner("Blue tail"), -33.11, -143.5, z, -86.0)
+    for i, (x, y, hue, angle) in enumerate(
+        [
+            (33.6, -128.0, "lead0", 83.0),
+            (-33.69, -5.44, "gold", -77.0),
+            (-33.60, 33.1, "lead0", -80.0),
+            (33.65, 156.0, "red", 80.0),
+        ]
+    ):
+        place(parked(hangar, "Parking %02d" % (i + 1), p[hue]), x, y, z, angle)
+    turn_props(lead, clock)
+    equipment(p, z)
+    if workers:
+        figures(z)
+    return lead

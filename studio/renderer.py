@@ -1,9 +1,11 @@
 """Render a shot into a content-addressed directory with a recoverable frame log."""
 
 from dataclasses import asdict
+from pathlib import Path
 import os
 import struct
 import subprocess
+import tempfile
 
 from .project import ROOT, digest, executable, fingerprint, read, write, need
 
@@ -46,6 +48,58 @@ def folder(ep, shot, percent, samples=None):
     return ep.path("frames", shot.id, fingerprint(value)[:16])
 
 
+def fatal_render_message(line):
+    # Cycles may return success and save a valid, black PNG on shader failure.
+    # A failed frame_change callback may also allow the render to run to completion.
+    low = line.lower()
+    return any(
+        token in low
+        for token in (
+            b"cycles: out of svm stack space",
+            b"traceback (most recent call last):",
+            b"error: cannot read file",
+            b"error: image file",
+            b"error: missing image",
+            b"compilation failed",
+            b"failed to load image",
+            b"cannot load image",
+            b"cycles: error",
+            b"out of gpu memory",
+            b"cuda error:",
+            b"optix error:",
+        )
+    )
+
+
+def run_blender(cmd, env, log, affected):
+    """Stop on fatal diagnostics and quarantine suspect files, even on a zero exit."""
+    fault = None
+    with (
+        log.open("wb") as sink,
+        subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc,
+    ):
+        for line in proc.stdout:
+            # Per-object sync messages make a single long shot's log hundreds of MB.
+            if b"Synchronizing object |" not in line:
+                sink.write(line)
+            if fault is None and fatal_render_message(line):
+                fault = line.strip().decode(errors="replace")
+                proc.terminate()
+        code = proc.wait()
+    if fault:
+        rejected = Path(tempfile.mkdtemp(prefix="rejected-", dir=log.parent))
+        for file in affected:
+            if file.is_file():
+                file.replace(rejected / file.name)
+        (rejected / "error.txt").write_text(fault + "\n")
+        raise RuntimeError(f"Blender diagnostic in {log.name}. {fault}. See {rejected}")
+    if code:
+        with log.open("rb") as src:
+            src.seek(max(0, log.stat().st_size - 3000))
+            print(src.read().decode(errors="replace"))
+        raise RuntimeError(f"Blender exited {code}, see {log}")
+
+
 def render(ep, shot, percent=100, samples=None, frames="all", blend=False, device="auto", force=False):
     inputs = recipe(ep, shot, percent, samples)
     stage = ep.path("frames", shot.id, fingerprint(inputs)[:16])
@@ -80,11 +134,13 @@ def render(ep, shot, percent=100, samples=None, frames="all", blend=False, devic
         "--",
         str(job),
     ]
-    with log.open("wb") as sink:
-        result = subprocess.run(cmd, stdout=sink, stderr=subprocess.STDOUT)
-    if result.returncode:
-        print(log.read_text(errors="replace")[-3000:])
-        raise RuntimeError(f"Blender exited {result.returncode}, see {log}")
+    env = os.environ.copy()
+    env.setdefault("SWELL_CACHE", str(ep.path("cache", "swell")))
+    env.setdefault("OMP_NUM_THREADS", os.getenv("PIKA_THREADS", "6"))
+    affected = [stage / f"{n:04d}.png" for n in indices]
+    if package:
+        affected.append(scene_file)
+    run_blender(cmd, env, log, affected)
     if package:
         need(scene_file.is_file() and scene_file.stat().st_size > 10000, "Missing packed scene")
     need(all(png_ok(stage / f"{n:04d}.png", size) for n in wanted), f"Damaged frame in {stage}")

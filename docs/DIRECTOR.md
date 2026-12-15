@@ -32,7 +32,7 @@ The open choice is whether the first six seconds work better close to the plane 
 |---|---|
 | `proposal` and `runway` | Keep the conditional wording. The [600 m runway](https://doi.org/10.3189/S0022143000007796) is about 1,969 ft. Retain “nearly” in the spoken approximation. |
 | `material` | The laboratory pair illustrates a material distinction. A stylized crack cannot establish strength or quantify a load. |
-| `model` | Show the roofed 60-foot experiment. Avoid asserting the disputed composition or presenting a scaled-down working carrier. Check [Langley, pp. 123–125](https://doi.org/10.7202/800233ar). |
+| `model` | Show the roofed 60-foot experiment. Describe ordinary lake ice in line with the excavation report and acknowledge the conflicting accounts in the notes. Avoid implying that this was a working carrier. Check [Langley, pp. 123–125](https://doi.org/10.7202/800233ar). |
 | `wreck` | Show documented kinds of remnants. Treat placement, visibility and lighting as reconstruction. Avoid claims about the current state of the site. |
 
 Use [the local record](../episodes/habakkuk/source/NOTES.md) for the detailed comparison. When revising the voice, check the actual reading of proper nouns in context and refresh [alignment](align.md) after every timing change.
@@ -60,7 +60,7 @@ Both pairs have 54 frames followed by 90 frames. The next shot, `convoy`, starts
 
 > Stage [shot ID] so [physical event] reveals [idea]. Give the camera a starting distance, destination and a reason to move. Put a familiar object at the middle distance and let a nearer edge pass it. Identify the surface that catches the key light and the surface that remains dark. Compare the camera view against [reference and locator] and list inferred details. Keep the geometry editable. Fix the seed for incidental variation. Show first, middle and last frames, plus a moving test. Reject intersections, visible tiling, sliding contacts or an occlusion that hides the decisive action. Change only one of camera, material or light per attempt.
 
-For `lake`, start with the gable and waterline. Preserve the bright side of the roof against the darker treeline. Reflections should break on ripples. Let the bird measure the lake without covering it with captions. Compare the roof to the historical photograph and evaluate the dramatic lighting separately.
+For `lake`, start with the gable and waterline. Preserve the bright side of the roof against the darker treeline. Reflections should break on ripples. Keep the reflection of the roof edge clear of the caption line. Compare the roof to the historical photograph and evaluate the dramatic lighting separately.
 
 ## 6 · Make the demonstration earn the cut
 

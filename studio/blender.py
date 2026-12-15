@@ -98,12 +98,17 @@ def run():
     sc.frame_set(1)
     bpy.context.view_layer.update()
     if job["save"]:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from scene_delivery import prepare_for_artist
+
         # Pack images and scripts so stills can be re-lit away from the checkout.
-        for file in [
-            code / (shot["module"] + ".py"),
-            *[Path(job["home"]) / rel for rel in shot["inputs"] if rel.endswith(".py")],
-        ]:
-            text = bpy.data.texts.new(file.name)
+        for relative in sorted(recipe["hashes"]):
+            path = Path(relative)
+            if "scenes" not in path.parts or path.suffix not in {".py", ".cpp"}:
+                continue
+            source_path = Path(*path.parts[path.parts.index("scenes") + 1 :])
+            file = code / source_path
+            text = bpy.data.texts.new(source_path.as_posix())
             text.write(file.read_text(encoding="utf-8"))
         if bpy.data.images:
             bpy.ops.file.pack_all()
@@ -111,6 +116,7 @@ def run():
             if image.packed_file:
                 image.filepath_raw = "//textures/" + Path(image.filepath).name
         sc.render.filepath = "//renders/" + shot["id"] + "_"
+        prepare_for_artist(sc, recipe)
         bpy.context.preferences.filepaths.save_version = 0
         bpy.ops.wm.save_as_mainfile(
             filepath=str(stage / (shot["id"] + ".blend")), compress=True, relative_remap=False

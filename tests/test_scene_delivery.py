@@ -1,0 +1,108 @@
+"""Optional Blender integration test. Run with PIKA_TEST_BLENDER=1 and BLENDER set."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+from PIL import Image
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "studio" / "scene_delivery.py"
+
+BUILD = """
+from pathlib import Path
+import sys
+import bpy
+here = Path(__file__).parent
+sys.path.insert(0,sys.argv[-1])
+from blender import prepare
+from scene_delivery import prepare_for_artist
+shot = dict(id='test', kind='illustration', purpose='Relocation test',
+            module='test', start=24, end=36, inputs=[])
+recipe = dict(shot=shot, fps=24,size=[36,64],samples=1)
+sc,_=prepare(recipe,'cpu')
+bpy.ops.object.camera_add(location=(0,0,4))
+sc.camera=bpy.context.object
+sc.camera.keyframe_insert('location',frame=1)
+sc.camera.location.x=1
+sc.camera.keyframe_insert('location',frame=12)
+sc.frame_set(1)
+bpy.ops.mesh.primitive_plane_add(size=1)
+plane=bpy.context.object
+mat=bpy.data.materials.new("Paint")
+mat.use_nodes=True
+nodes=mat.node_tree.nodes
+tex=nodes.new('ShaderNodeTexImage')
+tex.image=bpy.data.images.load(str(here/'swatch.png'))
+mat.node_tree.links.new(tex.outputs[0],nodes['Principled BSDF'].inputs['Base Color'])
+plane.data.materials.append(mat)
+sc.world=bpy.data.worlds.new('Light')
+sc.world.use_nodes=True
+sc.render.filepath=str(here/'before.png')
+bpy.ops.render.render(write_still=True)
+sc.render.filepath='//renders/test_'
+bpy.ops.file.pack_all()
+source=bpy.data.texts.new('test.py')
+source.write("raise RuntimeError('Source must stay passive')")
+source.use_module=True
+info=prepare_for_artist(sc,recipe)
+assert not source.use_module
+assert sc.camera.location.x==0 and sc.frame_current==1
+assert not info['rebuild_animation']
+bpy.ops.wm.save_as_mainfile(filepath=str(here/'test.blend'),relative_remap=False)
+"""
+
+
+@pytest.mark.skipif(os.getenv("PIKA_TEST_BLENDER") != "1", reason="Opt in to Blender subprocesses")
+def test_move_without_source_folder(tmp_path):
+    blender = shutil.which(os.getenv("BLENDER", "blender"))
+    assert blender
+    command = [
+        blender,
+        "-b",
+        "--factory-startup",
+        "--disable-autoexec",
+        "-t",
+        "2",
+        "--python-exit-code",
+        "1",
+        "-P",
+    ]
+    source = tmp_path / "source"
+    source.mkdir()
+    Image.new("RGB", (8, 8), (192, 84, 33)).save(source / "swatch.png")
+    (source / "build.py").write_text(BUILD, encoding="utf8")
+    subprocess.run([*command, source / "build.py", "--", SCRIPT.parent], check=True, timeout=120)
+    moved = tmp_path / "isolated"
+    moved.mkdir()
+    blend = moved / "test.blend"
+    (source / "test.blend").rename(blend)
+    reference = tmp_path / "reference.png"
+    (source / "before.png").rename(reference)
+    shutil.rmtree(source)
+    report = tmp_path / "check.json"
+    check = [
+        *command,
+        SCRIPT,
+        "--",
+        blend,
+        "--reference",
+        reference,
+        "--device",
+        "cpu",
+        "--report",
+        report,
+    ]
+    subprocess.run(check, check=True, timeout=120)
+    result = json.loads(report.read_text())
+    assert result["verified"] and result["packed_images"] == ["//textures/swatch.png"]
+    assert result["actions_after_open"] == 1 and result["opening_frame"] == 1
+    assert result["start_in_master"] == 24 and result["verified_views"] > 0
+    assert result["comparison"]["maximum"] <= 1 and result["texts"] == 2
+    assert list(moved.iterdir()) == [blend]
+    Image.new("RGB", (36, 64), (255, 255, 255)).save(reference)
+    assert subprocess.run(check, timeout=120).returncode != 0
+    assert json.loads(report.read_text())["verified"] is False

@@ -52,6 +52,12 @@ def parser():
     review = sub.add_parser("verify", help="Decode a finished movie and inspect its picture and sound")
     review.add_argument("movie", type=Path)
     review.add_argument("--output", type=Path)
+    review.add_argument(
+        "--proof-scale",
+        type=int,
+        metavar="PERCENT",
+        help="Check a full-length preview at this smaller scale. Never marks it as a master.",
+    )
     return p
 
 
@@ -98,7 +104,7 @@ def run(a):
     if a.cmd == "verify":
         from .verify import verify
 
-        verify(ep, a.movie, a.output)
+        verify(ep, a.movie, a.output, proof_scale=a.proof_scale)
         return
     shots = ep.select(a.shots)
     need(a.samples is None or a.samples > 0, "Samples must be positive")

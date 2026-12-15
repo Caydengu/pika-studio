@@ -255,7 +255,7 @@ def _passenger_pilot(batch):
     batch.rod(base+Vector((0,.476,.193)),base+Vector((0,.444,.012)),.024,headset,10)
 
 
-def build_airliner(name='Transport', flying=False):
+def build_airliner(name='Transport', flying=False, occupied=False):
     """Create a complete mesh assembly. Rotate props about their local Y axes.
 
     The returned empty is the single placement handle. With flying=False its
@@ -513,7 +513,7 @@ def build_airliner(name='Transport', flying=False):
     trim.rod((-.719,7.84,.139),(.719,7.84,.139),.164,black,16)
     trim.rod((-.79,7.759,.271),(.79,7.759,.271),.046,seal,12)
     skin_shell()
-    if flying:
+    if flying or occupied:
         _passenger_pilot(trim)
     # A continuous cambered section with a strong centre panel and thinner,
     # swept outer wings. All hinge seams follow the same loft as the skin.

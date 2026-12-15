@@ -84,7 +84,7 @@ def cut(ep, shots, scale, samples, output=None, clean=False, silent=False, crf=1
             "-c:a",
             "aac",
             "-b:a",
-            "256k",
+            "384k",
             "-ar",
             str(ep.sr),
         ]
@@ -94,7 +94,10 @@ def cut(ep, shots, scale, samples, output=None, clean=False, silent=False, crf=1
         "-filter_threads",
         "2",
         "-vf",
-        "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,setsar=1,format=yuv420p",
+        # FFmpeg 8's scaler can drop primaries and transfer set on the output.
+        # Stamp the display parameters after the actual RGB → YUV conversion.
+        "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,"
+        "setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
         "-color_primaries",
         "bt709",
         "-color_trc",

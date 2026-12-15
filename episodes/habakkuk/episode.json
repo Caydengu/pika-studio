@@ -16,10 +16,15 @@
       "purpose": "Let a familiar aircraft establish scale before we see its runway.",
       "kind": "proposal",
       "inputs": [
-        "scenes/airliner.py",
-        "scenes/steamer.py",
+        "scenes/scenic.py",
         "scenes/water.py",
+        "scenes/airliner.py",
         "scenes/carrier.py",
+        "scenes/apron.py",
+        "scenes/crew.py",
+        "scenes/portage.py",
+        "scenes/spindrift.py",
+        "scenes/swell",
         "assets/ocean"
       ],
       "samples": 64
@@ -32,10 +37,15 @@
       "purpose": "See the impossible flight deck against the moving sea.",
       "kind": "proposal",
       "inputs": [
-        "scenes/airliner.py",
-        "scenes/steamer.py",
+        "scenes/scenic.py",
         "scenes/water.py",
+        "scenes/airliner.py",
         "scenes/carrier.py",
+        "scenes/apron.py",
+        "scenes/crew.py",
+        "scenes/portage.py",
+        "scenes/spindrift.py",
+        "scenes/swell",
         "assets/ocean"
       ],
       "samples": 72
@@ -48,10 +58,12 @@
       "purpose": "Track a merchant ship as it crosses the North Atlantic.",
       "kind": "illustration",
       "inputs": [
-        "scenes/airliner.py",
-        "scenes/steamer.py",
+        "scenes/scenic.py",
         "scenes/water.py",
-        "scenes/carrier.py",
+        "scenes/passage.py",
+        "scenes/steamer.py",
+        "scenes/wash.py",
+        "scenes/swell",
         "assets/ocean"
       ],
       "samples": 64
@@ -64,10 +76,12 @@
       "purpose": "Start counting ships, then lose them in the empty water.",
       "kind": "illustration",
       "inputs": [
-        "scenes/airliner.py",
-        "scenes/steamer.py",
+        "scenes/scenic.py",
         "scenes/water.py",
-        "scenes/carrier.py",
+        "scenes/passage.py",
+        "scenes/steamer.py",
+        "scenes/wash.py",
+        "scenes/swell",
         "assets/ocean"
       ],
       "samples": 48
@@ -100,10 +114,15 @@
       "purpose": "The little aeroplane measures the proposed runway.",
       "kind": "proposal",
       "inputs": [
-        "scenes/airliner.py",
-        "scenes/steamer.py",
+        "scenes/scenic.py",
         "scenes/water.py",
+        "scenes/airliner.py",
         "scenes/carrier.py",
+        "scenes/apron.py",
+        "scenes/crew.py",
+        "scenes/portage.py",
+        "scenes/spindrift.py",
+        "scenes/swell",
         "assets/ocean"
       ],
       "samples": 64
@@ -116,10 +135,15 @@
       "purpose": "Set the leading corner and horizon for the next shot.",
       "kind": "proposal",
       "inputs": [
-        "scenes/airliner.py",
-        "scenes/steamer.py",
+        "scenes/scenic.py",
         "scenes/water.py",
+        "scenes/airliner.py",
         "scenes/carrier.py",
+        "scenes/apron.py",
+        "scenes/crew.py",
+        "scenes/portage.py",
+        "scenes/spindrift.py",
+        "scenes/swell",
         "assets/ocean"
       ],
       "samples": 72
@@ -156,10 +180,13 @@
       "purpose": "Trade the imaginary runway for a long flight through open sky.",
       "kind": "illustration",
       "inputs": [
-        "scenes/airliner.py",
-        "scenes/steamer.py",
+        "scenes/scenic.py",
         "scenes/water.py",
-        "scenes/carrier.py",
+        "scenes/airliner.py",
+        "scenes/apron.py",
+        "scenes/crew.py",
+        "scenes/portage.py",
+        "scenes/cloudbank.py",
         "assets/ocean"
       ],
       "samples": 72

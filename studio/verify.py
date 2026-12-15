@@ -14,7 +14,8 @@ from .project import digest, executable, ff, need, write
 from .sound import true_peak
 
 
-def measure_picture(movie, ep):
+def measure_picture(movie, ep, expected_size=None):
+    w, h = expected_size or ep.size(100)
     capture = cv2.VideoCapture(str(movie))
     need(capture.isOpened(), "The picture cannot be decoded")
     prev = None
@@ -26,7 +27,7 @@ def measure_picture(movie, ep):
         ok, frame = capture.read()
         if not ok:
             break
-        need(frame.shape[:2] == (ep.height, ep.width), f"Bad dimensions at {n}")
+        need(frame.shape[:2] == (h, w), f"Bad dimensions at {n}")
         light.push(frame)
         small = cv2.resize(frame, (126, 224), interpolation=cv2.INTER_AREA)
         y = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
@@ -51,7 +52,10 @@ def measure_picture(movie, ep):
     )
 
 
-def verify(ep, movie, out=None):
+def verify(ep, movie, out=None, *, proof_scale=None):
+    if proof_scale is not None:
+        need(0 < proof_scale < 100, "Preview scale must be between 0 and 100 percent, exclusive")
+    expected = ep.size(proof_scale or 100)
     movie = Path(movie).resolve()
     probe = json.loads(
         subprocess.check_output(
@@ -71,6 +75,7 @@ def verify(ep, movie, out=None):
     sounds = [s for s in probe["streams"] if s["codec_type"] == "audio"]
     need(len(videos) == len(sounds) == 1, "Expected one video and one audio stream")
     v, a = videos[0], sounds[0]
+    need((v["width"], v["height"]) == expected, f"Expected {expected[0]} × {expected[1]}")
     need(
         int(v["nb_frames"]) == ep.total
         and Fraction(v["avg_frame_rate"]) == ep.fps
@@ -78,11 +83,19 @@ def verify(ep, movie, out=None):
         "Check picture clock",
     )
     need((v["codec_name"], v["pix_fmt"], a["codec_name"]) == ("h264", "yuv420p", "aac"), "Check codecs")
-    need(v.get("color_space") == "bt709" and v.get("color_range") == "tv", "Check color signaling")
+    need(
+        all(v.get(tag) == "bt709" for tag in ("color_space", "color_primaries", "color_transfer"))
+        and v.get("color_range") == "tv",
+        "Check color signaling",
+    )
+    need(v.get("field_order") == "progressive", "Expected progressive picture")
+    need(v.get("sample_aspect_ratio") == "1:1", "Check pixel aspect")
+    for stream in [v, a]:
+        need(abs(float(stream["start_time"])) < 0.001, "A stream starts off the common clock")
     need((int(a["sample_rate"]), a["channels"]) == (ep.sr, 2), "Stereo sample rate mismatch")
     for stream in [v, a, probe["format"]]:
         need(abs(float(stream["duration"]) - ep.seconds) < 0.002, "Duration mismatch")
-    picture = measure_picture(movie, ep)
+    picture = measure_picture(movie, ep, expected)
     samples = ff("-i", movie, "-map", "0:a:0", "-f", "f32le", "-", stdout=subprocess.PIPE).stdout
     x = np.frombuffer(samples, dtype="<f4").reshape(-1, 2)
     need(
@@ -101,6 +114,8 @@ def verify(ep, movie, out=None):
     )
     report = dict(
         file=movie.name,
+        kind="preview" if proof_scale else "master",
+        percentage=proof_scale or 100,
         bytes=movie.stat().st_size,
         sha256=digest(movie),
         duration=ep.seconds,
