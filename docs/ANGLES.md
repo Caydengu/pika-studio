@@ -164,3 +164,17 @@ The [four footfalls](../review/DECK.md#find-the-footfall) should land one per me
 Copy the JSON outside the source tree. Every `eye`, `aim` or optional `focus` path holds three vectors in metres. The first two are endpoints. The third is the offset from the straight line at the midpoint. A value of `[0, 0, -0.53]` drops the camera 53 centimetres before it recovers. `roll` takes start, end and middle deviation in degrees. `ease` blends constant travel at zero with a smooth step at one. `shift` is the two-axis Blender lens shift, with horizontal sensor fit and a 36 mm sensor. The optional focus runs on its own easing curve. The signed distance along the optical axis sets the focus plane.
 
 Use `"preset": "none"` for another Pika motion package and match its source name, frame count and fps. The optional [wet deck](../episodes/habakkuk/art/wet_deck.py) adds compressed rubber, a shallow reflective patch, animated ripples, droplets and a local bounce light. It is specific to the Habakkuk approach. The angle list contains data only. It cannot select an arbitrary Python module.
+
+## Hand the sound to an editor
+
+The widescreen study has no speech. In **Habakkuk-runway-sound.zip**, play the 24-bit master by itself or mute it and bring in the five 32-bit float tracks together. Every file starts with the first picture. The small sounds follow the action, including when the camera changes from `wing` to `ground`. **Cues.csv** gives film frames from zero, Blender frames from one and audio positions from sample zero. In the supplied cut the second heel plant falls at film frame 70.544, about 23 milliseconds after that cut. Do not repeat the previous step at the new angle.
+
+To pack a fresh mix, point this command at the output of `episodes.habakkuk.art.tide` from the six-camera exercise. Use `--plan path/to/edit.json` on both commands when changing the trims.
+
+```sh
+python -m episodes.habakkuk.art.tracks build/habakkuk/wide/sound \
+  --out build/Habakkuk-runway-sound.zip
+python -m studio.archive --check build/Habakkuk-runway-sound.zip
+```
+
+The [packager](../episodes/habakkuk/art/tracks.py) compares the edit, animation cues, file hashes and sample counts. It adds the five tracks and checks the result against the master. The peak difference on the supplied mix was 1.16 steps or less at 24 bits. **Sum.json** identifies the sample of maximum difference. The six WAVs also matched a separate render byte for byte in the production environment. The ZIP includes instrument credits and hashes. See [the contact review](../review/DECK.md#find-the-footfall) to compare the scheduled and visible events.
