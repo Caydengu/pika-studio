@@ -185,3 +185,19 @@ def test_float_prints_store_samples_without_a_clock(tmp_path):
     np.testing.assert_array_equal(x.astype(np.float32), y)
     print_track(b, x * 0.95, 48000, master=True)
     assert sf.info(b).subtype == "PCM_24"
+
+
+@pytest.mark.parametrize("hold", [26, 29, 35, 41, 65])
+def test_lake_air_ends_in_order_after_an_earlier_dive(hold):
+    from episodes.habakkuk.edit.foley import roof_wind
+
+    lake = 949 / 24
+    duration, curve = roof_wind(lake, (949 + hold) / 24)
+    assert duration == pytest.approx(hold / 24 + 0.15)
+    assert curve[0] == (0, 0) and curve[-1] == (duration, 0)
+    times = [p[0] for p in curve]
+    assert np.min(np.diff(times)) >= 0.179
+    if hold >= 41:
+        assert curve[1:3] == [(0.3, 0.19), (1.6, 0.14)]
+    with pytest.raises(ValueError, match="creak"):
+        roof_wind(0, 25 / 24)

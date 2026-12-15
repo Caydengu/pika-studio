@@ -8,6 +8,16 @@ import numpy as np
 from scipy import signal
 
 
+def roof_wind(lake, dive):
+    """Let the roof creak end before the dive, even on the shorter cut."""
+    hold = dive - lake
+    if hold < 1.06:
+        raise ValueError("Leave 1.06 s for the roof creak before the dive")
+    length = hold + 0.15
+    fade = min(1.6, length - 0.18)
+    return length, [(0, 0), (0.3, 0.19), (fade, 0.14), (length, 0)]
+
+
 def render(sr, n, at):
     """Return the stereo cue. The editor supplies the event times in seconds."""
     crack, pulp, runway, roof = (at[name] for name in ("ice_break", "pulp_reveal", "runway", "roof"))
@@ -521,7 +531,7 @@ def render(sr, n, at):
             (lake - aircraft + 0.67, 0),
         ],
     )
-    air(lake - 0.08, dive - lake + 0.15, [(0, 0), (0.3, 0.19), (1.6, 0.14), (dive - lake + 0.15, 0)])
+    air(lake - 0.08, *roof_wind(lake, dive))
     creak(lake + 0.17, 0.89, 149, 0.16)
     # A dark underwater preview below the fading lap just before the dive.
     t = clock(0.932)

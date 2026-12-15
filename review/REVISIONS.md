@@ -367,3 +367,7 @@ The two workers read at phone size. At print size a folded rim, distinct curled 
 ## 82 · Listen to a word before trusting the alignment
 
 The alternate reading numbered 51 put the wrong stress on “divers.” It sounded like “diverse” even though its time marks and script agreed. The [listening test](../docs/VOICE.md#compare-a-few-words-without-seeing-the-provider) compares matched-level excerpts from up to four takes. A first level adjustment capped peaks separately and left a 0.74 LU difference. The common target now follows the most restrictive peak. Browser playback, input, switching and the downloaded notes passed in an offline Chrome test.
+
+## 83 · Put the time jump on the wreck
+
+In the 45-second comparison a [muted screening](TEMPO.md#three-cuts-with-the-same-pictures) made a problem clear. Putting “Decades later” above the half-submerged roof implies the model floated for decades. We moved the dive 12 frames earlier and gave that caption a guard on the underwater shot. The wind envelope adapts to the shorter surface shot with the roof creak intact. Separate local adjustments on the two shorter edits reduce repeated breaths and protect the ice fracture line.
