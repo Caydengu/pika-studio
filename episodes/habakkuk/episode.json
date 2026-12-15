@@ -10,7 +10,7 @@
   "shots": [
     {
       "id": "threshold",
-      "module": "framing",
+      "module": "sea_light",
       "start": 0,
       "end": 54,
       "purpose": "Cross the water toward a runway spanning a manufactured ice island.",
@@ -33,13 +33,20 @@
         "scenes/offing.py",
         "scenes/floe.py",
         "scenes/crest_marks.py",
-        "scenes/spindrift.py"
+        "scenes/spindrift.py",
+        "scenes/framing.py",
+        "scenes/deck_life.py",
+        "scenes/luggage.py",
+        "scenes/cabin_wear.py",
+        "scenes/wardrobe.py",
+        "scenes/surface_wear.py",
+        "scenes/marine_layer.py"
       ],
       "samples": 108
     },
     {
       "id": "island",
-      "module": "island_view",
+      "module": "deck_life",
       "start": 54,
       "end": 121,
       "purpose": "Leave the walking figures and moving propellers and see the sea hit the ice.",
@@ -61,7 +68,12 @@
         "scenes/shift.py",
         "scenes/glaze.py",
         "scenes/framing.py",
-        "scenes/offing.py"
+        "scenes/offing.py",
+        "scenes/island_view.py",
+        "scenes/luggage.py",
+        "scenes/cabin_wear.py",
+        "scenes/wardrobe.py",
+        "scenes/surface_wear.py"
       ],
       "samples": 132,
       "sync": [
@@ -293,11 +305,52 @@
     "wide": {
       "threshold": {
         "id": "establish",
-        "purpose": "Protect the whole outline in an aerial approach."
+        "purpose": "Protect the whole outline in an aerial approach.",
+        "module": "framing",
+        "inputs": [
+          "scenes/scenic.py",
+          "scenes/water.py",
+          "scenes/airliner.py",
+          "scenes/carrier.py",
+          "scenes/apron.py",
+          "scenes/crew.py",
+          "scenes/portage.py",
+          "scenes/swell",
+          "assets/ocean",
+          "scenes/camera.py",
+          "scenes/ramp.py",
+          "scenes/veil.py",
+          "scenes/ocean.py",
+          "scenes/shift.py",
+          "scenes/offing.py",
+          "scenes/floe.py",
+          "scenes/crest_marks.py",
+          "scenes/spindrift.py"
+        ]
       },
       "island": {
         "id": "flyover",
-        "purpose": "Hold the deck a little longer before revealing the side."
+        "purpose": "Hold the deck a little longer before revealing the side.",
+        "module": "island_view",
+        "inputs": [
+          "scenes/scenic.py",
+          "scenes/water.py",
+          "scenes/airliner.py",
+          "scenes/carrier.py",
+          "scenes/apron.py",
+          "scenes/crew.py",
+          "scenes/portage.py",
+          "scenes/swell",
+          "assets/ocean",
+          "scenes/camera.py",
+          "scenes/ramp.py",
+          "scenes/breakers.py",
+          "scenes/ocean.py",
+          "scenes/shift.py",
+          "scenes/glaze.py",
+          "scenes/framing.py",
+          "scenes/offing.py"
+        ]
       }
     }
   },

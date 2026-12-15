@@ -204,23 +204,31 @@ def ice(sea, *, seed=1283):
     return obj
 
 
-def approach(amount=1.0, width=1.0, moving=False):
+def approach(amount=1.0, width=1.0, moving=False, *, spume=None):
     """Add the short impacts during the two-second approach, using the swell clock."""
     from crest_marks import Crests
 
     crests = Crests(amount, width)
+    # The thin mist and the dense droplets share a take and a clock.
+    # Each effect registers its mesh for the native animation bake, even
+    # when it has zero opacity during the sampling frames.
+    layers = [(crests.obj, crests.update)]
+    if spume is not None:
+        layers.append(spume())
     if moving:
         source = next(h for h in bpy.app.handlers.frame_change_pre if hasattr(h, "swell"))
         _, surface, epoch = source.swell
         if abs(epoch - 3.2) > 0.001:
             raise ValueError("Retime the crest marks for this ocean take")
-        surface.motion_meshes.append(crests.obj)
+        surface.motion_meshes.extend(obj for obj, _ in layers)
 
         def update(scene, depsgraph=None):
             if source not in bpy.app.handlers.frame_change_pre:
                 bpy.app.handlers.frame_change_pre.remove(update)
             elif not surface.prop_sample(scene):
-                crests.update((scene.frame_current_final - 1) * scene.render.fps_base / scene.render.fps)
+                elapsed = (scene.frame_current_final - 1) * scene.render.fps_base / scene.render.fps
+                for _, draw in layers:
+                    draw(elapsed)
 
         bpy.app.handlers.frame_change_pre.append(update)
     return crests.obj

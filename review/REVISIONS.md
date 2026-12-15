@@ -259,3 +259,11 @@ In a disposable edit an earlier PNG replaced the last frame before assembly, and
 A switch at the same timestamp makes a shorter edit look like a different shot. In the offline [review player](README.md) the new [comparison exporter](../studio/compare_edits.py) requires both release reports, cut receipts, movie hashes, parent episode revision and picture rate. It maps a frame by original shot, recipe, offset and PNG digest. Repeated stills can now be distinguished, and a removed frame pauses the switch. The elapsed-time mode remains useful for assessing pace.
 
 The standalone browser trials covered both loading orders, the two hashing paths, changed and duplicate files, isolated review notes, mobile widths down to 320 CSS pixels and a decoded color check at different timestamps. The integrated suite passed 393 tests with Blender enabled. A paired production export will need its own release records.
+
+## 56 · Give the wet runway a history
+
+A matte footpath exposed the parked figures and repeated paint. Four isolated [paired studies](DECK.md) changed the clothing folds on 16 garment meshes, the loading of canvas bags on a wooden cart, the reflection from each cabin pane, and the rain film. Five previous heel contacts left fixed sole impressions. A trial that raised their edges was rejected. The first combined gallery still drew criticism for a stiff stride and a raised arm that disappears at phone scale. These become the next pose tests.
+
+## 57 · Make the spray survive reopening
+
+The low haze and whitecaps now break at different scales in the [wide test](DECK.md#air-between-camera-and-water). A separate frame callback prevented the wind-driven spray from joining the portable animation. The approach now registers the falling drops and lifting mist together, even when a layer is invisible at the sampled frame. Two new archives were extracted and reopened with automatic scripts disabled. They reproduced 870 and 639 exact integer field checks. The full test run passed 393 cases.
