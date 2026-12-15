@@ -48,19 +48,20 @@ The profile stores the spoken words, character description, language and samplin
 
 For a selected full reading, copy the chosen `take.flac` and `take.json` into the new episode's voice folder. [Align the dry recording](align.md) using the matching `spoken.txt`. Work through [the transcript and timing review](VOICE.md) before changing the mix, captions or camera. Keep a speaker's identity, the rights to voice recordings and the disclosure decision in your production notes.
 
-## Repeating both performances
+## Repeating the performances
 
 On 15 December 2026 we regenerated the complete readings using their saved profiles. Each new FLAC had the same SHA-256 as the take in the edit. The check used the environment above. Other GPU or package combinations may change the result.
 
 | Profile | 24 kHz mono samples | Seconds | FLAC SHA-256 |
 | --- | ---: | ---: | --- |
 | [Habakkuk](../episodes/habakkuk/voice/take.json) | 1,562,880 | 65.12 | `10d4e1110f43cf67d203572d3e3ff1b0455addee51475bca20c0aebd4dbd1c99` |
+| [Habakkuk · 45 s](../episodes/habakkuk/edits/short/voice/take.json) | 1,244,160 | 51.84 | `1aa13c2a440a1d429592b6dd1266fa61354dd8c5b9dcccb7eac3f1771caa8a76` |
 | [Greenwich](../episodes/greenwich/voice/take.json) | 362,880 | 15.12 | `9c3ebbb425b798eca394556816ff6dd18efded9d87be1a1856fccee886b105b0` |
 
 Each duration refers to the recording. Pause edits and the surrounding mix set the film's duration.
 
 ```sh
-for film in habakkuk greenwich; do
+for film in habakkuk habakkuk/edits/short greenwich; do
   python -m studio.voice_design --model-dir "$PIKA_VOICE_MODEL" \
     --profile "episodes/$film/voice/take.json" --out "build/replay/$film" &&
   cmp "episodes/$film/voice/take.flac" "build/replay/$film/take.flac" || exit 1

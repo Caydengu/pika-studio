@@ -1,0 +1,15 @@
+{
+  "name": "jules",
+  "seed": 309525,
+  "text": "Britain planned an aircraft carrier... made of ice. In nineteen forty-two, some Atlantic convoys lost air cover when patrol planes turned back. What if you put a runway here? Ice looked cheap. But ice cracks. Wood pulp made it less brittle. They called it pie-crete. Project Habakuk's runway would stretch nearly two thousand feet. What actually floated? A sixty-foot model on Canada's Patricia Lake. They tested cooling pipes in ordinary lake ice. The model lasted all summer. But a steel ship could cost less, and longer-range planes were closing the gap. The carrier was never built. Decades later, divers found those pipes on the lake bed.",
+  "instruct": "A 32 year old American man with a lightly textured mid voice speaking quickly, spontaneously and softly telling one friend a story of a peculiar discovery. Let the occasional word catch and the pace vary. Give the big number plenty of time and tell the rest in flowing conversational phrases. Clear, clean recording, few breaths.",
+  "language": "English",
+  "max_new_tokens": 1190,
+  "temperature": 0.84,
+  "subtalker_temperature": 0.88,
+  "seconds": 51.84,
+  "sample_rate": 24000,
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+}

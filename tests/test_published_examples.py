@@ -28,7 +28,11 @@ def test_local_reading_table_matches_recorded_takes():
         assert f"{info.frames:,}" == count and f"{info.duration:.2f}" == duration
         assert flac == "`" + digest(voice) + "`"
         seen.add(path.relative_to(ROOT).as_posix())
-    assert {"episodes/habakkuk/voice/take.json", "episodes/greenwich/voice/take.json"} <= seen
+    assert {
+        "episodes/habakkuk/edits/short/voice/take.json",
+        "episodes/habakkuk/voice/take.json",
+        "episodes/greenwich/voice/take.json",
+    } <= seen
 
 
 def test_director_table_and_excerpt_clock():
@@ -62,3 +66,15 @@ def test_measurement_example_uses_the_active_anchors():
         assert samples[0]["locators"][key] == shot["locators"][key]
     frames = [ep.data["events"][graphic[k]] for k in ("start", "full", "end")]
     assert shot["start"] <= frames[0] < frames[1] < frames[2] <= shot["end"]
+
+
+def test_short_pilot_keeps_the_time_jump_underwater():
+    ep = Episode("habakkuk@short")
+    assert ep.total == 1080 and ep.fps == 24 and ep.mix_samples == 2160000
+    cards = read(ep.home / "edit/captions.json")
+    assert len(cards) == 28 and len(ep.shots) == 15
+    dive = ep.select("wreck")[0].start
+    assert next(start for start, _, s in cards if s == "Decades later,") == dive == 978
+    assert ep.select("lake_end")[0].end == dive
+    assert not any(a < dive and b > 949 for a, b, _ in cards)
+    assert [s.id for s in ep.shots] == [s.id for s in ep.parent.shots]

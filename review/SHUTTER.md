@@ -56,3 +56,14 @@ Same OptiX resolution, samples and visit order. The source simulation, including
 | Side | 0.29702 | 3 | 1.684 | 26 | 0.0104726 |
 
 Of 518,400 pixels, one changed by more than two levels on returning to the approach. None did on returning to the side view. The largest individual changes between live and recorded motion remain much higher. The film uses the live simulation. The archive provides editable animation with sampled ocean movement.
+
+## Final side view and flyover
+
+Reopen the recorded shots after updating the two workers on deck and the receding light on the airfield. Sample the side at 42, 1, 67, 22, 23, 24 and 42. Sample the full length at 57, 1, 114, 34, 35, 36 and 57. The instrument settings are unchanged from the ninth approach. Values are in channel levels out of 255.
+
+| Shot | Peak frame mean vs live | Worst frame P99 | Worst tile mean | Largest channel difference | Mean on repeat |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Side | 0.28742 | 3 | 1.299 | 20 | 0.0102070 |
+| Flyover | 0.00789 | 0 | 0.082 | 9 | 0.0068911 |
+
+On the repeat, the side changed by at most one level. Six pixels in the flyover changed by more than two. The live flyover comparison used the saved PNGs before retroactive source-frame approval. The artist files reproduce the sampled images closely at this proof scale. These tests exclude the separate long-lens camera set.

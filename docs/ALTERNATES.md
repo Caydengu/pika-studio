@@ -2,9 +2,20 @@
 
 Use `--episode habakkuk@short` for an edit with its own clock, script, audio and subtitles. Keep a same-duration replacement opening on the existing `--variant` workflow. A named edit takes its pictures from the base episode only.
 
-## Author the edit
+## The 45-second edition
 
-Put this example in `episodes/habakkuk/edits/short/episode.json`. Supply the corresponding narration files before mixing.
+[The short edit](../episodes/habakkuk/edits/short/episode.json) uses all fifteen source shots, a dedicated voice performance and 28 caption cues. It runs for 1,080 frames. A quiet view of the roof separates the decision from the dive. “Decades later” starts on the first underwater frame. For a half-resolution rebuild after the [episode render](../README.md#build-the-entire-proof), run
+
+```sh
+python -m studio --episode habakkuk@short mix
+python -m studio --episode habakkuk@short cut --scale 50 --samples 24 \
+  --output build/habakkuk/edits/short/proof.mp4
+python -m studio --episode habakkuk@short verify build/habakkuk/edits/short/proof.mp4 --proof-scale 50
+```
+
+## Author another edit
+
+Put this example in `episodes/habakkuk/edits/crack/episode.json`. Supply the corresponding narration files before mixing.
 
 ```json
 {

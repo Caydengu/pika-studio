@@ -8,6 +8,8 @@ An independent production kit for short 3D documentaries. The pilot follows **Pr
 
 **For a first build, try [The Woman Who Sold Time](episodes/greenwich/README.md).** This 16-second exercise uses one desk, two period objects and a separate narrator. You can reframe the four cameras, listen for the moment the ticking changes and reuse the edit with a new story. It needs no ocean simulation or asset downloads after setup.
 
+The [45-second edition](docs/ALTERNATES.md#the-45-second-edition) and the 57-second source cut share all fifteen Blender shots. Each has its own narration, captions and mix. The [listening and picture notes](review/TEMPO.md) explain the cuts.
+
 ## Inspect a story before rendering it
 
 Use Python 3.11 or 3.12. The locked setup uses uv. The pilot includes its dry fictional narration, word times, pause edits, original music and sound code. No API key is needed.
