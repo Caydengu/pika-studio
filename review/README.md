@@ -12,6 +12,25 @@ Open **index.html** in a desktop browser and drop one MP4 on the window, or choo
 
 **Phone guides** shade the outer 7% on the left, 17% on the right, 11% at the top and 23% at the bottom of the displayed image. These are working margins for a vertical edit. Check captions against the intended platform's live controls before publishing. Toggling guides or markers never changes the movie.
 
+## Compare the same picture in two editions
+
+The ordinary player compares elapsed time. To follow a shot after a trim or reorder, generate a separate player for two complete releases from the same source episode revision and frame rate.
+
+```sh
+python -m studio.compare_edits FIRST.mp4 SECOND.mp4 --out compare.html
+```
+
+Keep each movie beside its matching `.cut.json` and `.checks.json` while exporting. For example, `FIRST.mp4` needs `FIRST.cut.json` and `FIRST.checks.json`. Run the [release check](../docs/DELIVERY.md) on each edition first. Technical checks and previews are insufficient for this export. The command checks the release results, movie bytes, receipt digests, clocks, approved image records and shot ranges. It uses the saved verification snapshots. To recheck the original render cache, include `--check-frames` during release verification.
+
+Open `compare.html` offline. Choose either MP4, then press **B** and choose the other. The page needs only the two films for playback. It contains the two file IDs, frame counts, rate and shared ranges, without media, filenames, local paths or notes. The full movie digests must match in either slot order. If an earlier review used another frame rate, switch to that slot and select the indicated rate first.
+
+- **Elapsed time** starts selected. **B** switches at the same elapsed time and clamps at the other film's end.
+- **S** toggles **Source frame**. Press **B** or choose the other slot to pause at the matching picture. The readout shows the shot, one-based render number and the other cut's zero-based review frame. A match requires the same shot ID, render recipe, original local frame and PNG digest. Sound, captions and final encoding can differ.
+- If the frame was trimmed or its source changed, switching pauses on the current frame. Step to a shared frame or press **S** for elapsed time. Replacing a film returns to elapsed time.
+- Each film keeps its own notes, pins and history. Source matching changes navigation only. Copying notes between films still uses elapsed time. Export notes before changing HTML files because local browser storage can be scoped to a page.
+
+The map provides review coordinates. Browser seeks can land on a neighboring picture. Use decoded frames to settle exact timing questions. Checksums detect changes, and authorship still depends on the source of the files.
+
 ## Point to a detail
 
 - **Pin detail** outlines the picture in amber. Choose one spot, describe it and save the note. A normal click on the movie still plays or pauses. Escape or **Cancel** above the picture leaves placement without changing the draft.
@@ -42,6 +61,7 @@ Creation, edits, resolution, reopening, import and copying to another cut each a
 | G / M | Toggle phone guides or timeline markers |
 | V | Mute or unmute |
 | B | Add or switch the comparison cut |
+| S | Toggle time and source matching in a generated comparison |
 | ? | Open the shortcut sheet |
 
 While typing or using a menu, ordinary keys stay with that control. Escape leaves the note field while preserving text. Space on a focused button activates that button. On small screens, **Notes** jumps to the list below the picture.

@@ -1,0 +1,225 @@
+"""A two-second conform with reordered ranges, checked by the ordinary release path."""
+
+import json
+import os
+import shutil
+
+import numpy as np
+from PIL import Image
+import pytest
+import soundfile as sf
+
+from studio import compare_edits as compare, finish, frame_manifest, project, renderer, sound
+from studio.project import Episode, digest, fingerprint, read, write
+from studio.verify import verify
+
+
+@pytest.fixture(scope="module")
+def releases(tmp_path_factory):
+    if not all(shutil.which(os.getenv(cmd.upper(), cmd)) for cmd in ("ffmpeg", "ffprobe")):
+        pytest.skip("Local playback fixtures need FFmpeg and FFprobe")
+    root = tmp_path_factory.mktemp("editions")
+    home = root / "episodes/demo"
+    (home / "scenes").mkdir(parents=True)
+    driver = home / "scenes/plate.py"
+    driver.write_text("# test plates")
+    write(
+        home / "source/claims.json",
+        dict(
+            claims={"fact": dict(basis="test", sources=["ref"])},
+            references={"ref": dict(url="https://example.org", locator="page")},
+        ),
+    )
+    common = dict(
+        title="Private title </script>", mix={}, narration=[dict(id="one", text="Sea", claims=["fact"])]
+    )
+    write(
+        home / "episode.json",
+        dict(
+            **common,
+            size=[216, 384],
+            audio_rate=48000,
+            fps=24,
+            frames=48,
+            shots=[
+                dict(
+                    id=name,
+                    start=start,
+                    end=start + 24,
+                    module="plate",
+                    kind="illustration",
+                    purpose="Test",
+                    inputs=[],
+                )
+                for name, start in [("sea", 0), ("sky", 24)]
+            ],
+        ),
+    )
+    write(
+        home / "edits/short/episode.json",
+        dict(**common, shots=[{"id": "sky", "in": 4, "out": 22}, {"id": "sea", "in": 2, "out": 20}]),
+    )
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(project, "ROOT", root)
+        patch.setattr(renderer, "ROOT", root)
+        patch.setattr(renderer, "DRIVER", driver)
+        base, short = Episode("demo"), Episode("demo@short")
+        for shot in base.shots:
+            stage = renderer.folder(base, shot, 100)
+            write(stage / "recipe.json", renderer.recipe(base, shot, 100))
+            for n in shot.frames("all"):
+                # Deliberately repeat some pictures across different source positions.
+                image = Image.new("RGB", base.size(100), (36 + (n % 10) * 5, 75 + shot.start, 120))
+                image.save(stage / f"{n:04d}.png")
+            frame_manifest.approve_existing(base, shot)
+        movies = []
+        for ep in (base, short):
+            write(ep.home / "edit/captions.json", [[0, ep.total, "Sea"]])
+            write(ep.home / "voice/edits.json", [[0, ep.seconds, 0]])
+            sf.write(ep.home / "voice/take.flac", 0.1 * np.sin(np.arange(ep.mix_samples) * 0.1), ep.sr)
+            sound.mix(ep)
+            movie = finish.cut(ep, ep.shots, 100, None)
+            verify(ep, movie, release="captioned", check_frames=True)
+            movies.append(movie)
+    return movies
+
+
+@pytest.fixture
+def pair(releases, tmp_path):
+    # A renamed local delivery contains no project sources.
+    movies = []
+    for path, name in zip(releases, ("one", "two"), strict=True):
+        movie = tmp_path / (name + ".mp4")
+        for ext in (".mp4", ".cut.json", ".checks.json"):
+            shutil.copyfile(path.with_suffix(ext), movie.with_suffix(ext))
+        movies.append(movie)
+    return movies
+
+
+def test_checked_pair_and_export(pair, tmp_path):
+    a, b = pair
+    info = compare.comparison(a, b)
+    assert info == dict(
+        fps=24,
+        films=[dict(sha256=digest(a), frames=48), dict(sha256=digest(b), frames=36)],
+        runs=[[2, 18, 18, "sea", 3], [28, 0, 18, "sky", 5]],
+    )
+    assert compare.comparison(b, a)["runs"] == [[0, 28, 18, "sky", 5], [18, 2, 18, "sea", 3]]
+    out = tmp_path / "pair.html"
+    compare.main([str(a), str(b), "--out", str(out)])
+    html = out.read_text()
+    original = compare.PLAYER.read_text()
+    body = html.split('<script id="editionMap" type="application/json">')[1].split("</script>")[0]
+    assert json.loads(body) == info and len(body) < 512
+    assert (
+        original.replace(
+            compare.MARKER, f'<script id="editionMap" type="application/json">{body}</script>'
+        )
+        == html
+    )
+    for private in (
+        str(tmp_path),
+        a.name,
+        b.name,
+        "Private title",
+        read(a.with_suffix(".cut.json"))["png_sha256"][2],
+    ):
+        assert private not in html
+    assert "connect-src 'none'" in html and "media-src blob:" in html
+    with pytest.raises(ValueError, match="separate"):
+        compare.export(a, b, compare.PLAYER)
+
+
+def mutate(path, change):
+    receipt = path.with_suffix(".cut.json")
+    data = read(receipt)
+    data.pop("receipt_sha256")
+    change(data)
+    write(receipt, data | dict(receipt_sha256=fingerprint(data)))
+    checks = path.with_suffix(".checks.json")
+    write(checks, read(checks) | dict(cut_receipt_sha256=digest(receipt)))
+
+
+def test_changed_png_and_recipe_never_match(pair):
+    a, b = pair
+
+    def rerender(data):
+        data["png_sha256"][1] = data["source_frames"][1][0] = fingerprint("different")
+        data["inputs"]["shots"][1]["recipe_sha256"] = fingerprint("another take")
+
+    mutate(b, rerender)
+    assert compare.comparison(a, b)["runs"] == [[28, 0, 1, "sky", 5], [30, 2, 16, "sky", 7]]
+    mutate(b, lambda d: d["inputs"]["shots"][0].update(recipe_sha256=fingerprint("other")))
+    with pytest.raises(ValueError, match="No shared"):
+        compare.comparison(a, b)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda d: d["inputs"]["shots"][0].update(source_in=-1, source_out=17),
+        lambda d: d["inputs"]["shots"][0].update(source_in=True),
+        lambda d: d["inputs"]["shots"][0].update(source_in=7, source_out=25),
+        lambda d: d["inputs"]["shots"][0].update(source_out=23),
+        lambda d: d["inputs"]["shots"][1].update(id="sky"),
+        lambda d: d["inputs"]["shots"][1].update(start=17),
+        lambda d: d["inputs"]["shots"][1].update(id="</script>"),
+        lambda d: d["inputs"].update(source_episode_file_sha256=fingerprint("other")),
+        lambda d: d["inputs"].update(fps=25),
+        lambda d: d["inputs"].update(scale=50),
+        lambda d: d["inputs"]["audio"].update(kind="external"),
+        lambda d: d["source_frames"].pop(),
+        lambda d: d["source_frames"][0].__setitem__(2, "unknown"),
+        lambda d: d["png_sha256"].reverse(),
+    ],
+)
+def test_malformed_resealed_receipts(pair, change):
+    a, b = pair
+    mutate(b, change)
+    with pytest.raises(ValueError):
+        compare.comparison(a, b)
+
+
+@pytest.mark.parametrize(
+    "update",
+    [
+        dict(scope="technical"),
+        dict(delivery_verified=1),
+        dict(kind="preview"),
+        dict(decoded_frames=35),
+        dict(sha256="x"),
+        dict(cut_receipt_sha256="x"),
+        dict(release="graphics-only"),
+    ],
+)
+def test_release_report_drift(pair, update):
+    a, b = pair
+    checks = b.with_suffix(".checks.json")
+    write(checks, read(checks) | update)
+    with pytest.raises(ValueError):
+        compare.comparison(a, b)
+
+
+def test_wrong_files_cannot_replace_existing_page(pair, tmp_path):
+    a, b = pair
+    out = tmp_path / "report.html"
+    out.write_text("keep")
+    with pytest.raises(ValueError, match="distinct"):
+        compare.export(a, a, out)
+    b.write_bytes(b.read_bytes()[::-1])
+    with pytest.raises(ValueError, match="Movie differs"):
+        compare.export(a, b, out)
+    b.with_suffix(".cut.json").unlink()
+    with pytest.raises(FileNotFoundError):
+        compare.export(a, b, out)
+    assert out.read_text() == "keep"
+
+
+def test_receipt_checksum_still_checked_when_report_rebound(pair):
+    a, b = pair
+    receipt = b.with_suffix(".cut.json")
+    checks = b.with_suffix(".checks.json")
+    write(receipt, read(receipt) | dict(receipt_sha256="0" * 64))
+    write(checks, read(checks) | dict(cut_receipt_sha256=digest(receipt)))
+    with pytest.raises(ValueError, match="Damaged cut"):
+        compare.comparison(a, b)

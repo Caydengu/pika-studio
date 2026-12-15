@@ -253,3 +253,9 @@ A shorter reading needs a new edit decision list. Each selected interval has its
 ## 54 · Trace images back to their rendering
 
 In a disposable edit an earlier PNG replaced the last frame before assembly, and the assembly receipt accepted those new bytes. Successful renders now record a per-frame digest and any matching projection under the source recipe. An older stage gets an explicit review and approval step. Release checks require the recorded rows. The stricter caption comparison checks that both encodes come from the same cut. We also reproduced two accidental write hazards with linked files, moved sound and JSON writes to unique temporary files, and preserved the parent’s transcript policy, context rules and graphic clearances. The new cue report shows how trimming moved the original event against the new sound clock. All 368 tests passed including Blender. Both full and half-size shot addresses remained stable.
+
+## 55 · Keep a frame fixed while switching lengths
+
+A switch at the same timestamp makes a shorter edit look like a different shot. In the offline [review player](README.md) the new [comparison exporter](../studio/compare_edits.py) requires both release reports, cut receipts, movie hashes, parent episode revision and picture rate. It maps a frame by original shot, recipe, offset and PNG digest. Repeated stills can now be distinguished, and a removed frame pauses the switch. The elapsed-time mode remains useful for assessing pace.
+
+The standalone browser trials covered both loading orders, the two hashing paths, changed and duplicate files, isolated review notes, mobile widths down to 320 CSS pixels and a decoded color check at different timestamps. The integrated suite passed 393 tests with Blender enabled. A paired production export will need its own release records.

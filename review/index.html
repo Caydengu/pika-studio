@@ -156,6 +156,12 @@ article .actions .history{color:var(--dim);font-variant-numeric:tabular-nums}
 .timeline .wording{border-left:2px solid #55565d;padding-left:10px}
 #earlier{margin-top:10px;color:var(--accent)}
 @media(max-width:590px){article .actions button{min-height:33px}#historyDialog{padding:16px}}
+#alignment{gap:12px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+#alignment .row{gap:1px;padding:2px;background:var(--well);border:1px solid var(--line);border-radius:8px;flex:none}
+#alignment button{min-height:29px;padding:4px 10px;font-size:12px}
+#matchInfo{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#matchInfo[data-gap=true]{color:var(--accent)}
+@media(max-width:590px){#alignment{display:grid;gap:5px;justify-items:center;padding-bottom:6px;margin-bottom:6px}#matchInfo{font-size:11px;margin:0;text-align:center}#alignment button{padding-inline:8px}}
 </style>
 </head>
 <body>
@@ -201,6 +207,13 @@ article .actions .history{color:var(--dim);font-variant-numeric:tabular-nums}
     <div id="drop" hidden>Release to open film</div>
   </div>
   <div id="transport">
+    <div id="alignment" class="row" hidden>
+      <div class="row" role="group" aria-label="Align cuts when switching" aria-keyshortcuts="S">
+        <button id="elapsed" aria-pressed="true" title="Switch at the same elapsed time (S)">Elapsed time</button>
+        <button id="sourceFrame" aria-pressed="false" title="Pause on the same source frame (S)" disabled>Source frame</button>
+      </div>
+      <span id="matchInfo" class="small dim" title="Shot and source frame → destination cut and review frame"></span>
+    </div>
     <div id="controls">
       <div id="counter" class="row">
         <span id="position" aria-label="Timecode">00:00:00:00</span>
@@ -266,7 +279,7 @@ article .actions .history{color:var(--dim);font-variant-numeric:tabular-nums}
 <div id="toast" role="status" class="row" hidden><span id="message"></span><button id="undo" hidden>Undo</button></div>
 <dialog id="shortcuts" aria-labelledby="keysTitle">
   <div class="row"><h2 id="keysTitle">Keyboard shortcuts</h2><button class="end" id="close">Close</button></div>
-  <dl><dt><kbd>Space</kbd></dt><dd>Play or pause</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step one frame</dd><dt><kbd>Shift</kbd> + arrows</dt><dd>Move one second</dd><dt><kbd>N</kbd></dt><dd>Pause and mark a frame</dd><dt><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + Enter</dt><dd>Save note</dd><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next note</dd><dt><kbd>G</kbd> / <kbd>M</kbd></dt><dd>Phone guides / markers</dd><dt><kbd>V</kbd></dt><dd>Toggle sound</dd><dt><kbd>B</kbd></dt><dd>Compare cuts at the same time</dd><dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd></dl>
+  <dl><dt><kbd>Space</kbd></dt><dd>Play or pause</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step one frame</dd><dt><kbd>Shift</kbd> + arrows</dt><dd>Move one second</dd><dt><kbd>N</kbd></dt><dd>Pause and mark a frame</dd><dt><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + Enter</dt><dd>Save note</dd><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next note</dd><dt><kbd>G</kbd> / <kbd>M</kbd></dt><dd>Phone guides / markers</dd><dt><kbd>V</kbd></dt><dd>Toggle sound</dd><dt><kbd>B</kbd></dt><dd id="compareHelp">Compare cuts at the same time</dd><dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd></dl>
   <p><kbd>P</kbd> pauses for a pin. Click a detail or use arrows and Enter. Shift moves ten pixels. Escape cancels. Use the eye to hide pins.</p>
   <p>Set the review rate to match the movie. Frame numbers start at zero. Browser seeking is approximate. Check phone guides against the live platform.</p>
 </dialog>
@@ -286,6 +299,7 @@ article .actions .history{color:var(--dim);font-variant-numeric:tabular-nums}
   <p id="confirmText"></p>
   <div class="row"><button class="end" id="no">Cancel</button><button class="primary" id="yes">Merge notes</button></div>
 </dialog>
+<!-- pika-edition-map -->
 <script>
 'use strict';
 const $=id=>document.getElementById(id), icon={
@@ -312,7 +326,9 @@ const tint=n=>n.resolved?'#86bc9e':({Note:'#9cbddd',Fix:'#f6b57a',Blocker:'#ff8e
 const cuts={A:null,B:null},cache=new Map(),stage=$('stage'),screenBox=$('screen');
 let active='A',pending='A',clip=null,rate=24,frame=0,last=0,lock=null,editing=null,muted=false,loading=0,toastTimer,undoAction;
 let draftPin=null,selectedId=null,aimPoint=null;
-let viewEpoch=0,defaultFps=24,importEpoch;
+const editions=JSON.parse($('editionMap')?.textContent||'null');
+let viewEpoch=0,defaultFps=editions?.fps||24,importEpoch;
+let bySource=false;
 const pinnedFrames=new Map();
 const hasDraft=()=>!!(draftPin||$('text').value.trim());
 const pad=(n,k=2)=>String(n).padStart(k,'0');
@@ -539,6 +555,7 @@ function showIdentity(){
  $('identity').disabled=c.checking;
  $('identity').title=c.sha256?'Cut ID · SHA-256 · '+c.sha256:'Cut identity';
  $('recover').hidden=!c.legacy;
+ if(editions)updateAlignment();
  for(const id of ['A','B']){
   const v=cuts[id];
   if(v)$(id).title=id+' · '+v.name+' · '+(v.sha256?.slice(0,10)||(v.checking?'Checking':'Unverified'));
@@ -650,6 +667,7 @@ function playing(){
 }
 function refresh(f){
  frame=f;$('seek').value=f;$('seek').setAttribute('aria-valuetext',tc(f)+' frame '+f);
+ if(editions)updateAlignment();
  $('position').textContent=tc(f);$('frame').textContent='F '+pad(f,4);
  $('scrubber').style.setProperty('--pct',(last?f/last*100:0)+'%');
  $('stamp').textContent=lock===null?tc(f):tc(fAt(lock));
@@ -669,7 +687,8 @@ function seek(f,pause=true){
 function setTimebase(){
  rate=clip.data.fps;$('fps').value=rate;
  const d=clip.video.duration;
- last=Math.max(0,Math.ceil(d*rate-.0001)-1);$('seek').max=last;
+ const known=editions?.films.find(f=>f.sha256===clip.sha256&&rate===editions.fps&&Math.abs(f.frames-d*rate)<.5);
+ last=known?known.frames-1:Math.max(0,Math.ceil(d*rate-.0001)-1);$('seek').max=last;
  const parts=d>=12?4:2;
  $('ruler').replaceChildren();
  for(let i=0;i<=parts;i++){
@@ -748,15 +767,72 @@ function loadFilm(file,id){
    if(!Number.isFinite(video.duration)||video.duration<=0||!video.videoWidth){dispose(next);notice('This movie has no usable video track.');return}
    if(unbacked(cuts[id])||document.querySelector('dialog[open]')){dispose(next);notice('Finish reviewing the open cut first.');return}
    const old=cuts[id],at=id===active?0:frame/rate;
+   if(bySource){bySource=false;notice('Film replaced. Comparing by elapsed time.')}
    cuts[id]=next;changeCut(id,at);dispose(old);identify(next,file);
  };
  video.src=url;
+}
+// The map is bound to the files, independent of slot order and names.
+function alignmentIssue(){
+ for(const id of ['A','B']){
+  const c=cuts[id];
+  if(!c)return id==='A'?'Open either release first':'Press B to open the other release';
+  if(c.checking)return 'Checking cut '+id+'…';
+  const film=editions.films.find(x=>x.sha256===c.sha256);
+  if(!film)return 'Cut '+id+' · '+(c.sha256?'Different file':'Unverified file');
+  if(c.data.fps!==editions.fps)return 'Set '+id+' to '+editions.fps+' fps';
+  if(Math.abs(film.frames-c.video.duration*editions.fps)>=.5)return 'Cut '+id+' · Duration mismatch';
+ }
+ return cuts.A.sha256===cuts.B.sha256?'Same file twice · Open the other release':'';
+}
+function counterpart(f){
+ const i=editions.films[0].sha256===clip.sha256?0:1;
+ const run=editions.runs.find(r=>r[i]<=f&&f<r[i]+r[2]);
+ if(!run)return null;
+ const delta=f-run[i];
+ return {frame:run[1-i]+delta,shot:run[3],local:run[4]+delta};
+}
+function updateAlignment(){
+ const issue=alignmentIssue();
+ const hit=issue?null:counterpart(frame),other=active==='A'?'B':'A';
+ $('sourceFrame').disabled=!!issue;
+ $('sourceFrame').setAttribute('aria-pressed',String(bySource));
+ $('elapsed').setAttribute('aria-pressed',String(!bySource));
+ if(clip)$('fps').disabled=clip.checking||bySource;
+ const status=$('matchInfo');
+ status.dataset.gap=String(!issue&&!hit);
+ const label=issue||(!hit?'No shared frame in '+other:bySource?
+  hit.shot+' · '+pad(hit.local,3)+'  →  '+other+' F '+pad(hit.frame,4):'Pair matched · S for source');
+ if(status.textContent!==label)status.textContent=label;
+}
+function alignment(useSource){
+ const issue=alignmentIssue();
+ if(useSource&&issue){notice(issue);return}
+ bySource=useSource;updateAlignment();
+}
+if(editions){
+ $('alignment').hidden=false;
+ $('elapsed').onclick=()=>alignment(false);
+ $('sourceFrame').onclick=()=>alignment(true);
+ $('compareHelp').textContent='Switch cuts';
+ const shortcut=item('dt','','');shortcut.append(item('kbd','','S'));
+ $('compareHelp').after(shortcut,item('dd','','Toggle elapsed time and source frame'));
+ $('welcome').querySelector('h2').textContent='Compare two edits';
+ $('welcome').querySelector('p').textContent='Open either film, then press B for the other. The two file IDs start with '+editions.films.map(f=>f.sha256.slice(0,10)).join(' and ')+'.';
+ updateAlignment();
 }
 function compare(id=active==='A'?'B':'A'){
  if(id===active||!clip)return;
  if(hasDraft()){notice('Save or cancel the current note before switching cuts.');return}
  if(!cuts[id]){pick(id);return}
- loading++;changeCut(id,clip.video.paused?frame/rate:clip.video.currentTime,!clip.video.paused);
+ loading++;
+ if(bySource){
+  const issue=alignmentIssue();
+  if(issue){notice(issue);return}
+  const f=clip.video.paused?frame:fAt(clip.video.currentTime),hit=counterpart(f);
+  if(!hit){seek(f);notice('No shared source frame here. Step to a match or press S for elapsed time.');return}
+  changeCut(id,hit.frame/editions.fps);
+ }else changeCut(id,clip.video.paused?frame/rate:clip.video.currentTime,!clip.video.paused);
 }
 $('A').onclick=()=>compare('A');$('B').onclick=()=>compare('B');
 for(const t of ['dragenter','dragover'])document.addEventListener(t,e=>{
@@ -1032,6 +1108,7 @@ document.addEventListener('keydown',e=>{
  const shift=e.shiftKey?rate:1;
  if(key==='arrowleft'||key==='arrowright'){e.preventDefault();seek(frame+(key==='arrowleft'?-shift:shift));return}
  if(e.repeat)return;
+ if(editions&&key==='s'){e.preventDefault();alignment(!bySource);return}
  const actions={' ':toggle,n:mark,p:()=>startPin(true),g:()=>$('safe').click(),m:()=>$('pins').click(),v:()=>$('mute').click(),b:()=>compare()};
  if(Object.hasOwn(actions,key)){e.preventDefault();actions[key]();return}
  if(key==='['||key===']'){
