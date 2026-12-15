@@ -22,6 +22,25 @@ The recorder discovers registered surfaces, scans for other changing meshes and 
 
 Use `python -m studio render --shots island --frames none --blend --scale 200` for a much smaller workshop snapshot. Its ocean is a single sample. The ordinary packed delivery is also the normal choice for native animations such as the model on the lake, where there are no ocean callbacks.
 
+## Compare rendered pictures after a move
+
+Start with an extracted archive. Keep its folder name and all files together. These commands compare the decoded RGB against the same shot built from source. Select the same Blender version, ocean backend and device for both steps. The example uses the island shot and its local Blender frame numbers.
+
+```sh
+python -m studio render --shots island --scale 50 --samples 24 \
+  --device cpu --frames 1,22,42,67
+python -m studio.motion_samples build/edit/island --frames 42,1,67,22,42 \
+  --scale 50 --samples 24 --device cpu
+```
+
+The second step rechecks the package, binds the source inputs to the full-resolution recipe and the requested proof, then opens the packed scene with scripts disabled. It renders into a temporary directory. Digests of the worker, package, selected references and render recipes travel in a small JSON report in `build/habakkuk/replay/island/`. No report is put in the package. Only the requested frames need to be rendered. A reference without a frame index entry gets the status `unindexed`. Use [source verification](FRAME_APPROVAL.md) before delivery.
+
+Read three results separately.
+
+- **Repeatability.** Does frame 42 give the same decoded RGB after a jump back to 1 and a trip to the end? If a frame occurs just once it supplies no repeat test. An order with no repeats has a null repeat result.
+- **Difference from live.** Compare mean absolute channel error, the 99th percentile of channel errors, the maximum and the worst 32 × 32 tile. Units run from 0 to 255. Tiles include partial rows and columns. Coordinates are measured in pixels from the top left. A broad tint change and an isolated missing object show up differently.
+- **Acceptance.** Inspect the area of largest disagreement at adjacent frames, particularly near spray. A successful invocation writes the measurements. Add `--exact` to return an error for any RGB difference after writing the report. Use a separately recorded editorial judgment for the film.
+
 ## Build contract
 
 Call the writer inside a fresh Blender 4.2 background process after constructing the scene, preparing the artist workspace and packing other assets. Blender's bundled Python can import the module directly from `studio/`.

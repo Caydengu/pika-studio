@@ -21,6 +21,31 @@ python -m studio.sync_report --episode greenwich --movie build/clock.mp4
 
 To open a scene in Blender without rendering the whole film, use `python -m studio --episode greenwich render --shots seconds --frames none --blend`. Open the file in the printed directory. All shapes, type on the objects, lights and movements are native. No model download or runtime scripts are needed to move the hands.
 
+## Reproduce the finished short
+
+After the transcript, evidence, captions and mix steps above, omit the proof options to build the 1080 × 1920 version. Use a directory with room for the 384 frames. Run the verification commands before archiving the frames.
+
+```sh
+python -m studio --episode greenwich render --scale 100 --blend
+python -m studio --episode greenwich cut --output build/Greenwich.mp4
+python -m studio --episode greenwich cut --graphics-only --output build/Greenwich-graphics.mp4
+python -m studio --episode greenwich verify build/Greenwich.mp4 --release captioned --check-frames
+python -m studio --episode greenwich verify build/Greenwich-graphics.mp4 --release graphics-only --check-frames
+python -m studio.caption_parity build/Greenwich.mp4 build/Greenwich-graphics.mp4 \
+  --episode greenwich --require-receipts --out build/greenwich/parity.json
+```
+
+The release pair runs 16.00 seconds. The captioned file measured −15.75 LUFS integrated and about −1.89 dBTP after decoding. The [caption comparison](../../docs/CAPTION_CHECK.md) checked every frame and found no flagged rows. The mix has 768,000 samples per channel. To use a separate subtitle track, pair `Greenwich-graphics.mp4` with `Greenwich.srt`. There are no added editorial labels in this exercise.
+
+The editable pack contains four independently opened Blender files. They are set to double resolution so that you can crop the watch and still read the moving seconds. For another copy of the pack, build the scenes without rendering pictures and follow [the packing instructions](../../docs/DELIVERY.md).
+
+```sh
+python -m studio --episode greenwich render --scale 200 --frames none --blend --device cpu
+mkdir -p build/delivery
+python -m studio.archive --episode greenwich --native --out build/delivery/Greenwich-native.zip
+python -m studio.archive --episode greenwich --stems --out build/delivery/Greenwich-sound.zip
+```
+
 ## The four cuts
 
 | Frames | Picture | Cue |
