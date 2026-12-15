@@ -10,6 +10,7 @@ import numpy as np
 import pyloudnorm as pyln
 
 from .brightness import BrightnessAudit
+from .motion_audit import MotionAudit
 from .project import digest, executable, ff, need, write
 from .sound import true_peak
 from .provenance import check_release
@@ -23,6 +24,7 @@ def measure_picture(movie, ep, expected_size=None):
     levels, mad, still = [], [], []
     n = 0
     cv2.setNumThreads(2)
+    motion = MotionAudit(ep)
     light = BrightnessAudit(ep.fps, cuts=[s.start for s in ep.shots[1:]])
     while True:
         ok, frame = capture.read()
@@ -31,6 +33,7 @@ def measure_picture(movie, ep, expected_size=None):
         need(frame.shape[:2] == (h, w), f"Bad dimensions at {n}")
         light.push(frame)
         small = cv2.resize(frame, (126, 224), interpolation=cv2.INTER_AREA)
+        motion.push(small)
         y = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
         levels.append(float(y.mean()))
         if prev is not None:
@@ -47,6 +50,7 @@ def measure_picture(movie, ep, expected_size=None):
     return dict(
         decoded_frames=n,
         brightness=light.summary(),
+        motion=motion.summary(),
         luma_means=[round(min(levels), 2), round(max(levels), 2)],
         near_static=still,
         cut_differences=cuts,

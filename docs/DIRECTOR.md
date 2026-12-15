@@ -19,10 +19,10 @@ For Habakkuk, ask **what actually floated?** A runway seen beside an aircraft an
 - Establish why a runway at sea seemed useful, then show how little of the proposal reached the water.
 - Feel air moving past metal before the eye can measure the deck.
 - Hold a leading corner through a cut from runway to roof. Let the distant mountains and smaller waves change the sense of scale.
-- Keep the 45-second vertical edit at 1080 × 1920, 24 fps and 48 kHz. Preserve the locked read and source notes. Test at half resolution before authorizing a full render.
+- Keep the 54.5-second vertical edit at 1080 × 1920, 24 fps and 48 kHz. Preserve the locked read and source notes. Test at half resolution before authorizing a full render.
 - Ask what was built. An answer that puts an operational ice carrier in the Atlantic sends the cut back to the edit.
 
-The open choice is whether the first six seconds work better close to the plane or far enough away to see the runway immediately.
+The open choice is whether the first five seconds work better close to the plane or far enough away to see the runway immediately.
 
 ## 3 · Check the script against the picture
 
@@ -54,7 +54,7 @@ python -m studio --build-root build/audition01 --variant wide render --shots est
 python -m studio --build-root build/audition01 --variant wide cut --shots establish,flyover --scale 50 --samples 16 --output build/audition01/wide.mp4
 ```
 
-Both pairs have 54 frames followed by 90 frames. The next shot, `convoy`, starts at frame 144 in either edit. In [Review](../review/index.html), load the near cut in A and the wide cut in B. Use **V** for mute, **G** for the phone margins and **B** to switch at the same elapsed time. These controls are for judging the cut. Confirm any suspected frame offset against decoded frames.
+Both pairs have 54 frames followed by 67 frames. The next shot, `convoy`, starts at frame 121 in either edit. In [Review](../review/index.html), load the near cut in A and the wide cut in B. Use **V** for mute, **G** for the phone margins and **B** to switch at the same elapsed time. These controls are for judging the cut. Confirm any suspected frame offset against decoded frames.
 
 ## 5 · Direct a three-dimensional shot
 
@@ -75,9 +75,9 @@ python -m studio --build-root build/audition01 render --shots ice,pulp --scale 5
 python -m studio --build-root build/audition01 cut --shots ice,pulp --scale 50 --samples 16 --output build/audition01/blocks.mp4
 ```
 
-**First comparison** · Global frames 359 and 360 are `ice` local 72 and `pulp` local 1. The pose should persist as the visible interior changes. In the seven-second excerpt, this edit is at **3 seconds**. Add 288 to a zero-based excerpt frame to locate it in the film.
+**First comparison** · Global frames 465 and 466 are `ice` local 58 and `pulp` local 1. The pose should persist as the visible interior changes. In the 176-frame excerpt, this edit is at **2.417 seconds**. Add 408 to a zero-based excerpt frame to locate it in the film.
 
-**Second comparison** · At frames 599 and 600, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `match,lake` pair and listen for the change from open ocean to enclosed water. In that excerpt the roof arrives at **2.25 seconds**.
+**Second comparison** · At frames 684 and 685, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `long,match,lake` sequence and listen for the change from open ocean to enclosed water. In that excerpt the roof arrives at **4.208 seconds** and the water-level shot starts at **6.042 seconds**.
 
 ## 7 · Give picture and sound the same clock
 
@@ -87,16 +87,18 @@ Global frames start at zero. Blender starts at one for each shot. Ends are exclu
 
 | Event | Global frame | Shot and local frame | Seconds | First sample per channel |
 |---|---:|---|---:|---:|
-| ice_break | 319 | ice 32 | 13.2917 | 638,000 |
-| pulp_reveal | 360 | pulp 1 | 15 | 720,000 |
-| runway | 456 | long 1 | 19 | 912,000 |
-| roof | 600 | lake 1 | 25 | 1,200,000 |
-| ledger | 744 | cost 1 | 31 | 1,488,000 |
-| aircraft | 840 | flight 1 | 35 | 1,680,000 |
-| lake_return | 948 | lake_end 1 | 39.5 | 1,896,000 |
-| dive | 996 | wreck 1 | 41.5 | 1,992,000 |
+| ice_break | 445 | ice 38 | 18.5417 | 890,000 |
+| pulp_reveal | 466 | pulp 1 | 19.4167 | 932,000 |
+| runway | 584 | long 1 | 24.3333 | 1,168,000 |
+| roof_top | 685 | match 1 | 28.5417 | 1,370,000 |
+| roof | 729 | lake 1 | 30.3750 | 1,458,000 |
+| cooling | 835 | pipes 1 | 34.7917 | 1,670,000 |
+| ledger | 944 | cost 1 | 39.3333 | 1,888,000 |
+| aircraft | 1030 | flight 1 | 42.9167 | 2,060,000 |
+| lake_return | 1128 | lake_end 1 | 47 | 2,256,000 |
+| dive | 1190 | wreck 1 | 49.5833 | 2,380,000 |
 
-These are editorial targets. A lap that starts 0.1 s before the roof begins at sample 1,195,200. Keep that offset if it helps the viewer anticipate the new space. The 45-second programme ends just before sample 2,160,000.
+These are editorial targets. A lap that starts 0.1 s before the aerial roof reveal begins at sample 1,365,200. Keep that offset if it helps the viewer anticipate the new space. The 54.5-second programme ends just before sample 2,616,000. Run `python -m studio events` after any recut and review [voice and Foley together](SYNC.md).
 
 ## 8 · Review, repair and hand off
 

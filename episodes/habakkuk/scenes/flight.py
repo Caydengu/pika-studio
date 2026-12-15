@@ -1,6 +1,6 @@
 """Long range. A civilian transport clears a layer of scud above a merchant crossing.
 
-For the 108-frame tracking shot, as a replacement for ocean.wings(sc).
+For the 112-frame tracking shot.
 Placement and weather are illustrative. Distances are metres.
 """
 
@@ -48,16 +48,17 @@ def _track(sc):
                 -atan2(dx, 321),
             )
         )
-        # Start low astern, climb past the wing and look down through the
-        # break. The fuselage shifts up as the lead ship clears the captions.
-        diff = V((32, -58, 12)).lerp(V((41, -42, 69)), u) + V((3, -2, 3)) * sin(pi * u)
+        # A climbing chase, with a little sideways separation through the
+        # cloud. Leave some sky early and let the convoy enter below the wing.
+        diff = V((32, -58, 12.0)).lerp(V((41, -48, 61)), u)
+        diff += V((3, -1, 5.1)) * sin(pi * u)
         cam = p + diff
         cam.z += 0.23 * sin(11 * u) + 0.09 * cos(18 * u)
         forward = (p - cam).normalized()
         right = forward.cross(V((0, 0, 1))).normalized()
         up = right.cross(forward)
-        y = 0.47 - 0.175 * u * u * (3 - 2 * u)
-        x = -0.028 + 0.065 * u
+        y = 0.483 - 0.185 * u * u * (3 - 2 * u) - 0.013 * sin(2.9 * pi * u)
+        x = -0.038 + 0.084 * sin(1.04 * pi * u) + 0.009 * sin(4.25 * pi * u)
         looks.append(p + ((y - 0.5) * up - 0.5625 * x * right) * diff.length * 36 / 40)
         cameras.append(cam)
         tilts.append(radians(-1.1 + 2.4 * sin(1.37 * pi * u)))
@@ -102,20 +103,23 @@ def _aerial(fleet):
     lace = g.noise(g.vec("MULTIPLY", waves, (0.81, 1.44, 1)), 1.11, 2, 0.59)
     bands = g.noise(g.vec("MULTIPLY", p, (0.52, 1.98, 1)), 0.014, 2.5, 0.56)
     upwind = g.range(bands, 0.32, 0.65)
-    # Follow all four hulls. Preserve the broken stern wash in each lane
-    # while letting the intervening whitecaps take a quieter, patchier tone.
+    # Let the turbulent wake break into islands of foam as it ages. The
+    # noise drifts with the surface while the envelope follows the stern.
+    cross = g.noise(g.vec("MULTIPLY", waves, (1.6, 0.72, 1)), 0.045, 3.4, 0.6, 0.55)
+    rip = g.range(g.add(cross, g.mul(0.53, bands)), 0.666, 0.90, 0.05, 1.0)
     lane = 0
-    for ship in fleet:
+    for ship, length, peak in zip(fleet, (132, 225, 140, 190), (0.70, 0.78, 0.73, 0.91)):
         tc = g.node("TexCoord")
         tc.object = ship
         x, y, _ = g.xyz(tc.outputs["Object"])
         r = g.range(y, 55, -353, 12, 46)
         crest = g.range(g.ab(x), g.mul(0.78, r), g.mul(1.46, r), 1, 0)
         gate = g.mul(g.range(y, 75, 52), g.range(y, -367, -228))
-        lane = g.mx(lane, g.mul(crest, gate))
+        fresh = g.range(y, -length, -67, 0.0, peak)
+        lane = g.mx(lane, g.mul(g.mul(crest, gate), fresh))
     seafoam = g.attribute("foam")
-    patch = g.range(bands, 0.36, 0.67, 0.32, 0.70)
-    foam = g.mul(seafoam, g.add(patch, g.mul(lane, g.sub(0.91, patch))))
+    patch = g.mul(g.range(bands, 0.36, 0.67, 0.30, 0.78), g.add(0.16, rip))
+    foam = g.mul(seafoam, g.add(patch, g.mul(lane, g.sub(0.99, patch))))
     bubbles = g.add(g.mul(chop, 0.50), g.mul(lace, 0.50))
     foam = g.mul(foam, g.range(bubbles, 0.29, 0.69, 0.10, 1.16))
     foam = g.range(foam, 0.056, 0.74)
@@ -127,39 +131,60 @@ def _aerial(fleet):
     return g.finish()
 
 
+def _livery(ship, i):
+    # Object material slots keep the steelwork and rigging instanced. At this
+    # height it's mainly the deck, hatch covers and bridge roofs we can read.
+    if i == 0:
+        return
+    tints = {
+        "salt paint": ((0.7, 0.74, 0.79), (1.22, 1.14, 0.92), (1.31, 1.35, 1.42)),
+        "oiled canvas": ((0.5, 0.71, 0.8), (1.66, 1.35, 1.21), (1.53, 0.73, 0.51)),
+        "weathered deck": ((0.71, 0.8, 0.85), (1.28, 1.24, 1.1), (0.68, 0.79, 0.96)),
+        "yellow ochre": ((0.65, 0.71, 1.0), (0.5, 0.67, 0.88), (1.15, 0.65, 0.64)),
+    }
+    for slot in ship.children[0].material_slots:
+        label = slot.material.name.removeprefix("Merchant • ")
+        if label not in tints:
+            continue
+        variant = slot.material.copy()
+        ramp = next(n for n in variant.node_tree.nodes if n.type == "VALTORGB")
+        for key in ramp.color_ramp.elements:
+            key.color = (*[v * d for v, d in zip(key.color, tints[label][i - 1])], 1.0)
+        slot.link = "OBJECT"
+        slot.material = variant
+
+
 def _crossing(sc, resolution):
     fleet = []
     for i, (x, y, angle, size) in enumerate(
         (
-            (89.76, 287.84, -3, 1.085),
-            (-178.35, 406.37, -1, 0.93),
-            (-114.21, 668.08, -5, 0.88),
-            (276.82, 194.54, -1, 0.99),
+            (100.76, 360.84, -8.5, 1.085),
+            (-126.35, 315.37, 6.6, 0.93),
+            (-398.21, 596.08, -9.4, 0.835),
+            (261.82, 239.54, 7.4, 0.99),
         )
     ):
         ship = build_steamer(f"Crossing {i + 1:02d}")
+        _livery(ship, i)
         ship.scale = (size,) * 3
         yaw = ship.rotation_euler.z = radians(angle)
-        speed = V((-sin(yaw), cos(yaw), 0)) * 5.54
+        speed = V((-sin(yaw), cos(yaw), 0)) * (5.7, 5.35, 5.45, 5.86)[i]
         for k in (-1, sc.frame_end + 2):
-            ship.location = V((x, y, 0)) + speed * (
-                (k - 1) * sc.render.fps_base / sc.render.fps
-            )
+            ship.location = V((x, y, 0)) + speed * ((k - 1) * sc.render.fps_base / sc.render.fps)
             ship.keyframe_insert("location", frame=k)
         linear(ship)
+        # The plume is parented. Rotate the apparent wind into hull space.
         plume = passage.plume(
             f"Coal haze {i:02d}",
             ship,
-            strength=0.44,
-            wind=(10.5, 2.4),
+            strength=(0.50, 0.31, 0.68, 0.43)[i],
+            wind=(8.7 * cos(yaw) + 4.0 * sin(yaw), 4.0 * cos(yaw) - 8.7 * sin(yaw) - speed.length),
             scale=1.33 + 0.2 * cos(i),
             offset=31 * i + 89.0,
         )
         material = plume.active_material
         material.cycles.volume_step_rate = 1.65
-        smoke = next(
-            n for n in material.node_tree.nodes if n.type == "PRINCIPLED_VOLUME"
-        )
+        smoke = next(n for n in material.node_tree.nodes if n.type == "PRINCIPLED_VOLUME")
         smoke.inputs["Color"].default_value = (0.31, 0.32, 0.34, 1)
         smoke.inputs["Anisotropy"].default_value = 0.11
         fleet.append(ship)
@@ -173,9 +198,7 @@ def _crossing(sc, resolution):
         from swell import build_sea, couple_ship
         from wash import ship_wakes
 
-        sea = build_sea(
-            size=1850.0, resolution=resolution, height=2.87, start_time=33.91, wind=12.4
-        )
+        sea = build_sea(size=1850.0, resolution=resolution, height=2.87, start_time=33.91, wind=12.4)
         ship_wakes(sea, fleet)
         sea.data.materials.append(_aerial(fleet))
         # Keep the moving water. Subpixel surface motion during the exposure
@@ -194,9 +217,9 @@ def _crossing(sc, resolution):
         )
 
 
-def _mist():
-    # A denser, cooler strip between the camera and the solar reflection.
-    g = Shader("Cloud | Low haar")
+def _mist(tag, density):
+    # The scud screening the low sun has a denser core and cooler base.
+    g = Shader("Cloud | " + tag)
     g.t.nodes.remove(g.bs)
     x, y, z = g.xyz(g.node("TexCoord").outputs["Generated"])
     u, v = [g.sub(g.mul(2, a), 1) for a in (x, y)]
@@ -214,7 +237,7 @@ def _mist():
         g.mul(g.range(z, 0, 0.12), g.range(z, 0.8, 1, 1, 0)),
     )
     fog = g.node("VolumeScatter")
-    g.feed(fog, "Density", g.mul(g.mul(g.mul(edge, edge), fade), 0.028))
+    g.feed(fog, "Density", g.mul(g.mul(g.mul(edge, edge), fade), density))
     g.feed(fog, "Anisotropy", 0.28)
     g.feed(
         fog,
@@ -229,29 +252,27 @@ def _mist():
 
 
 def _weather(sc):
-    travel = (
-        V((8.7, 4.0, 0.0)) * (sc.frame_end - 1) * sc.render.fps_base / sc.render.fps
-    )
-    faces = [(0, 3, 2, 1), (4, 5, 6, 7)] + [
-        (i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)
-    ]
+    travel = V((8.7, 4.0, 0.0)) * (sc.frame_end - 1) * sc.render.fps_base / sc.render.fps
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7)] + [(i, (i + 1) % 4, (i + 1) % 4 + 4, i + 4) for i in range(4)]
     for tag, centre, radii, density, seed in (
         ("Shelf", (-520, 1140, 260), (690, 540, 278), 0.013, 1.31),
         ("Passage", (176, -35, 371), (147, 113, 67), 0.026, 2.91),
         ("Astern", (318, 243, 324), (77, 116, 74), 0.023, 4.99),
         ("Gust", (295, -94, 442), (76, 38, 36), 0.044, 2.39),
-        ("Fray", (309, -20, 468), (66, 39, 24), 0.043, 5.86),
+        # Up-sun of the aircraft. Its shadow crosses the wings in the
+        # middle of the climb, opening back into warm light by the cut.
+        ("Fray", (70, 256, 481), (95, 61, 50), 0.066, None),
         ("Hollow", (14, 419, 287), (168, 140, 79), 0.017, 2.21),
         ("Shore", (241, 267, 394), (59, 77, 80), 0.014, 6.08),
-        ("Veil", (247, 99, 461), (45, 32, 32), 0.058, 7.84),
-        ("Low haar", (-266, 510, 324), (345, 326, 144), None, None),
+        ("Veil", (234, 86, 447), (39, 41, 34), 0.058, 7.84),
+        ("Low haar", (-266, 510, 324), (345, 326, 144), 0.028, None),
     ):
         verts = [
             (x * radii[0], y * radii[1], z * radii[2])
             for z in (-1, 1)
             for x, y in [(-1, -1), (1, -1), (1, 1), (-1, 1)]
         ]
-        mat = _mist() if density is None else cloudbank._vapour(tag, density, seed, 3.1)
+        mat = _mist(tag, density) if seed is None else cloudbank._vapour(tag, density, seed, 3.1)
         ob = xyz_mesh("Scud | " + tag, verts, faces, mat)
         ob.display_type = "WIRE"
         move(ob, "location", [centre, V(centre) + travel])

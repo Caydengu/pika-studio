@@ -1,6 +1,6 @@
 # An original reading
 
-The included performance is synthetic. The description specifies a fictional adult storyteller. No samples of an existing speaker, presenter or channel were used. This preserves a specific approved performance across machines. To substitute a human reader, place a mono FLAC here, record the source in and out points and the destination in seconds in edits.json, then realign the new words and captions.
+The included performance is synthetic. The description specifies a fictional adult storyteller. No samples of an existing speaker, presenter or channel were used. This preserves a specific approved performance across machines. The third edit uses a 58.24-second take conformed to a 54.5-second film. To substitute a human reader, follow the [take and receipt instructions](../../../docs/VOICE.md). Update timings, the pause edits, the caption sheet and the reviewed transcript before mixing.
 
 [Qwen3 TTS VoiceDesign, 1.7B, pinned revision](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/tree/5ecdb67327fd37bb2e042aab12ff7391903235d3) produced this take locally. Model card licence Apache 2.0. The take was made with Python 3.12.3, qwen-tts 0.1.1, PyTorch 2.8.0, CUDA 12.8, bfloat16 and SDPA. The settings and spoken input are in [take.json](take.json). A new synthesis can give another performance. The audio file is the editorial source.
 

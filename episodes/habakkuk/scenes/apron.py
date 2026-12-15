@@ -68,6 +68,9 @@ def equipment(p, z):
             (-37.84, -238, -81),
             (-35.5, -242, 9),
             (-39.0, -134, 14),
+            (-38.6, -152.67, -41),
+            (29.31, -134.52, 84),
+            (28.62, -136.17, 96),
             (-39.0, 88.0, 19),
             (39.4, 93, -64),
             (32.0, 94.0, 0),
@@ -124,6 +127,12 @@ def figures(z, clock):
         (37.0, 3.0, 159, "stand", 1),
         (-31.0, 53.0, 39, "walk", 2),
         (-32.4, 54.0, 39, "walk", 3),
+        (-37.6, -150.7, -14, "stand", 0),
+        (-36.5, -151, 87, "stand", 1),
+        (28.94, -132.6, 103, "stand", 4),
+        (28.01, -134.1, 76, "walk", 2),
+        (35.8, -202.64, -18, "carry", 2),
+        (-33.91, -235.8, 115, "stand", 4),
         (-35.3, 133.0, 107, "stand", 4),
         (34.3, 114.0, -15, "walk", 0),
     ]
@@ -139,6 +148,55 @@ def figures(z, clock):
             phase = 0.892
         person = build_person("Apron worker %02d" % (i + 1), variant, pose, phase=phase, offset=offset)
         place(person, x, y, z, h)
+
+
+def ground_haze(clock, z):
+    """Cold exhaust just after starting. Loose wisps cross under the wing."""
+    from scenic import Shader
+
+    sc = bpy.context.scene
+    for side in [-1, 1]:
+        g = Shader("Apron | condensation " + ("east" if side > 0 else "west"))
+        g.t.links.remove(g.out.inputs["Surface"].links[0])
+        flow = g.node("Value")
+        for n in (0, sc.frame_end + 1):
+            flow.outputs[0].default_value = (n - 1) / sc.render.fps + clock
+            flow.outputs[0].keyframe_insert("default_value", frame=n)
+        for curve in g.t.animation_data.action.fcurves:
+            for pt in curve.keyframe_points:
+                pt.interpolation = "LINEAR"
+        now = flow.outputs[0]
+        source = (4.334 * side, -213.572, z + 1.875)
+        x, y, h = g.xyz(g.vec("SUBTRACT", g.pos(), source))
+        down = g.mul(y, -1.0)
+        travel = g.add(y, g.mul(now, 5.71 if side > 0 else 6.25))
+        p = g.combine(g.mul(x, 1.22), g.mul(travel, 0.721), g.mul(h, 1.26))
+        wake = g.noise(p, 1.128, 4.1, 0.57, 0.75)
+        cloud = g.noise(p, 0.453, 3.22, 0.46, 0.36)
+        # The expanding stream is carried aft and drifts across the deck.
+        swirl = g.mul(g.sub(cloud, 0.46), g.mn(g.mul(down, 0.617), 3.11))
+        v = g.sub(h, g.add(g.mul(y, 0.059), g.mul(swirl, 0.714)))
+        drift = g.add(g.mul(y, 0.085), g.mul(swirl, 0.776))
+        u = g.sub(x, drift)
+        k = g.add(0.134, g.mul(down, 0.129))
+        rr = g.add(g.mul(u, u), g.mul(v, v))
+        bell = g.range(g.math("DIVIDE", rr, g.add(g.mul(k, k), 0.017)), 0.047, 1.0, 1.0, 0.0)
+        spread = g.range(down, 0.27, 12.56, 1.0, 0.0)
+        amount = g.mul(g.mul(g.range(down, -0.05, 0.257), bell), g.mul(spread, spread))
+        shape = g.range(g.add(g.mul(wake, 0.68), g.mul(cloud, 0.32)), 0.386, 0.647, 0.02, 1.0)
+        dx = g.range(g.ab(x), 2.14, 3.05, 1.0, 0.0)
+        limit = g.mul(dx, g.range(g.ab(h), 1.34, 1.726, 1.0, 0.0))
+        fog = g.node("VolumeScatter")
+        g.feed(fog, "Density", g.mul(g.mul(limit, amount), g.mul(shape, 0.356)))
+        g.feed(fog, "Anisotropy", 0.23)
+        g.feed(fog, "Color", (0.796, 0.866, 0.987))
+        g.feed(g.out, "Volume", fog.outputs[0])
+        m = g.finish()
+        m.cycles.volume_sampling = "DISTANCE"
+        m.cycles.volume_step_rate = 0.62
+        b = Batch()
+        b.box((source[0], source[1] - 6.35, source[2]), (6.2, 13.01, 3.51), m)
+        b.obj("Low condensation | " + str(side))
 
 
 def populate(p, z, clock=0.0, workers=True):
@@ -157,4 +215,5 @@ def populate(p, z, clock=0.0, workers=True):
     equipment(p, z)
     if workers:
         figures(z, clock)
+        ground_haze(clock, z)
     return lead

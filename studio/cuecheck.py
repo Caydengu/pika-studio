@@ -6,7 +6,7 @@ import unicodedata
 from .project import need
 
 
-def _words(text):
+def tokenize(text):
     text = unicodedata.normalize("NFC", text.casefold())
     text = re.sub(r"(?<=\w)['’](?=\w)|(?<=\d),(?=\d{3}\b)", "", text)
     return re.findall(r"\d+(?:\.\d+)+|[^\W_]+", text)
@@ -26,14 +26,14 @@ def check_guards(ep, cues):
 
     words, owners = [], []
     for i, cue in enumerate(cues):
-        tokens = _words(cue.text)
+        tokens = tokenize(cue.text)
         words.extend(tokens)
         owners.extend([i] * len(tokens))
 
     leaks = []
     for phrase, allowed in guards.items():
         label = f"caption_guards[{phrase!r}]"
-        key = _words(phrase)
+        key = tokenize(phrase)
         need(key, f"{label} needs at least one word")
         if isinstance(allowed, str):
             allowed = [allowed]

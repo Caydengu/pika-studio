@@ -18,11 +18,11 @@ def episode(tmp_path, variant=None):
 
 def test_clock_and_audio_marks(tmp_path):
     ep = episode(tmp_path)
-    assert (ep.fps, ep.total, ep.seconds, ep.mix_samples) == (24, 1296, 54, 2592000)
-    assert marks(ep)["ice_break"] == dict(frame=443, shot="ice", local=50, time=18.458333, sample=886000)
+    assert (ep.fps, ep.total, ep.seconds, ep.mix_samples) == (24, 1308, 54.5, 2616000)
+    assert marks(ep)["ice_break"] == dict(frame=445, shot="ice", local=38, time=18.541667, sample=890000)
     assert marks(ep)["roof"]["sample"] == 1458000
     assert marks(ep)["dive"]["local"] == 1
-    assert timestamp(ep.total, ep.fps) == "00:00:54,000"
+    assert timestamp(ep.total, ep.fps) == "00:00:54,500"
 
 
 def test_competing_hooks_leave_rest_fixed(tmp_path):
@@ -62,7 +62,7 @@ def test_bad_editorial_inputs_are_rejected(tmp_path, change):
 def test_frame_selection_and_cache(tmp_path):
     ep = episode(tmp_path)
     ice = ep.select("ice")[0]
-    assert ice.frames("bookends") == [1, 35, 70]
+    assert ice.frames("bookends") == [1, 29, 58]
     with pytest.raises(ValueError):
         ice.frames("0,1")
     assert folder(ep, ice, 50, 24) != folder(ep, ice, 100, 24)
@@ -98,7 +98,7 @@ def test_dry_speech_conform(tmp_path):
     meta = sf.info(str(f))
     assert meta.frames == ep.mix_samples and meta.channels == 1 and meta.samplerate == ep.sr
     words = read(f.with_suffix(".words.json"))
-    assert abs(next(w["start"] for w in words if w["word"] == "cracked.") - 443 / 24) < 0.11
+    assert abs(next(w["start"] for w in words if w["word"] == "cracks.") - 445 / 24) < 0.11
     assert len(words) == len(json.loads((ep.home / "voice/take.json").read_text())["text"].split())
     assert spoken("1942,") == "NINETEEN FORTY TWO"
     assert spoken("2,000") == "TWO THOUSAND"

@@ -501,130 +501,300 @@ def bubbles(pulp):
 
 
 def fracture(n):
-    # Grow the fault by path distance, with daughter branches starting
-    # only once the main line reaches their junction. Four exposures are
-    # an editorial visualization of the event, not a physical simulation.
+    """A four-frame illustration of an opening fault, timed to the ice break."""
     onset = min(int(bpy.context.scene.get("beat_ice_break", 32)), max(1, n - 4))
-    stages = [[], [], [], []]
-    ice_dust = [[], [], [], []]
-    dust_rng = Random(8317)
+    advance = 0.298
     r = Random(218)
-    m = Surface("Fault planes", (0.91, 0.973, 1), 0.138, 0.135, 0.881, 1.17)
-    m.bump(m.tex(47, 2), 0.11, 0.003)
-    s = Surface("Raking glint", (0.86, 0.94, 1), 0.34, 0.31, 0.48)
-    pos = s.node("NewGeometry").outputs["Position"]
-    sep = s.node("SeparateXYZ", Vector=pos)
-    d = s.op("ADD", sep.outputs[2], s.op("MULTIPLY", sep.outputs[0], 0.36))
+    stages = [[], [], [], []]
+    verts, scatter, travel = [], [], []
+    specks = [[] for _ in stages]
+    dust = Random(8317)
+    # The paired faces look into a thin air gap. A ray in the ice hits
+    # the back of the first face, as it does at the trapped bubbles.
+    s = Surface("Split ice / air", (0.978, 0.994, 1), 0.07, 0, 0.991, 1.313)
+    rim = s.node("Attribute")
+    rim.attribute_name = "Crushed edge"
+    path = s.node("Attribute")
+    path.attribute_name = "Front distance"
+    grain = s.tex(93, 2, 0.62)
+    s.bump(s.tex(38, 3), 0.09, 0.004)
+    mist = s.op("MULTIPLY", rim.outputs["Fac"], s.ramp(grain, [(0.29, 0.08), (0.67, 1)]))
+    s.set(s.b, "Roughness", s.op("ADD", 0.033, s.op("MULTIPLY", mist, 0.23)))
+    s.set(s.b, "Transmission Weight", s.op("SUBTRACT", 0.996, s.op("MULTIPLY", mist, 0.51)))
+    # Brief raking light on rough facets trails the advancing front.
     key = s.node("Value").outputs[0]
-    for frame, v in [
-        (onset - 1, 1.124),
-        (onset, 0.819),
-        (onset + 1, 0.681),
-        (onset + 2, 0.515),
-        (onset + 3, 0.361),
-        (onset + 7, 0.079),
-        (onset + 11, -0.235),
-    ]:
+    for frame, v in [(onset - 1, -0.08), (onset, 0.158), (onset + 3, 0.974), (onset + 6, 1.79)]:
         key.default_value = v
         key.keyframe_insert("default_value", frame=frame)
-    line = s.op("SUBTRACT", d, key)
-    line = s.op("MULTIPLY", line, line)
-    bright = s.op("DIVIDE", 0.019, s.op("ADD", line, 0.0037))
-    s.set(s.b, "Emission Color", (1, 0.9, 0.673, 1))
-    s.set(s.b, "Emission Strength", s.op("ADD", 0.27, bright))
-    verts = []
+    d = s.op("SUBTRACT", path.outputs["Fac"], key)
+    bright = s.op("DIVIDE", 0.064, s.op("ADD", s.op("MULTIPLY", d, d), 0.012))
+    s.set(s.b, "Emission Color", (0.954, 0.967, 1, 1))
+    s.set(s.b, "Emission Strength", s.op("MULTIPLY", mist, s.op("ADD", 1.55, bright)))
 
-    def branch(start, end, width, depth, offset=0):
-        start = V(start)
-        end = V(end)
-        diff = end - start
-        # Recursive midpoint split, with protected endpoints.
-        points = [start, end]
-        for count in range(6 if depth > 0 else 3):
-            pts = [points[0]]
-            for a, b in pairwise(points):
-                off = V((r.uniform(-1, 1), r.uniform(-0.7, 0.7), r.uniform(-1, 1)))
-                pts.extend([(a + b) * 0.5 + off * (b - a).length * 0.104, b])
-            points = pts
-        cross = V((-diff.z, 0, diff.x)).normalized()
-        rake = r.uniform(-0.57, 0.53)
-        deep = V((0, 1, 0)) + cross * rake
-        for i, p in enumerate(points):
-            frac = i / (len(points) - 1)
-            thick = (1 - 0.94 * frac) ** 0.73 * width
-            root = p + deep * 0.0017 * r.random()
-            sparkle = 0.001 + 0.0063 * r.random() ** 2
+    # Some parts of the two surfaces still touch. Clear islands leave
+    # the transmitted image of the bench intact between mirrored patches.
+    cloud = s.tex(13, 4, 0.64, 0.25, s.scale(s.coord, (1.42, 0.66, 1.77)))
+    contact = s.ramp(cloud, [(0.31, 0.02), (0.465, 0.09), (0.613, 0.41), (0.738, 1)])
+    mix = s.node("MixShader", Fac=s.op("MULTIPLY", contact, s.op("SUBTRACT", 1, rim.outputs["Fac"])))
+    s.set(mix, 1, s.b.outputs[0])
+    s.set(mix, 2, s.node("BsdfTransparent").outputs[0])
+    s.set(s.out, "Surface", mix.outputs[0])
+
+    def plane(guides, width, offset=0):
+        # Pairs of control points on the near and far edges of the fault.
+        # Both edges meander independently between the pinned junctions.
+        guides = [(V(a), V(a).lerp(V(b), 0.59)) for a, b in guides]
+        levels = 3
+        steps = 2**levels
+        rows = [guides[0]]
+        dist = [offset]
+        for (a, b), (c, d) in pairwise(guides):
+            section = [(a, b), (c, d)]
+            for _ in range(levels):
+                split = [section[0]]
+                for left, right in pairwise(section):
+                    mid = []
+                    for p, q in zip(left, right):
+                        jitter = V([r.uniform(-1, 1) for _ in range(3)])
+                        mid.append((p + q) * 0.5 + jitter * ((p - q).length * 0.101))
+                    split.extend([tuple(mid), right])
+                section = split
+            rows.extend(section[1:])
+            start = dist[-1]
+            dist.extend(start + (a - c).length * i / steps for i in range(1, steps + 1))
+
+        fractions = (0, 0.038, 0.125, 0.27, 0.48, 0.71, 0.927, 1)
+        whitening = (1, 0.57, 0.05, 0.018, 0, 0.006, 0.08, 0.46)
+        stride = 2 * len(fractions)
+        for i, (a, b) in enumerate(rows):
+            along = rows[min(i + 1, len(rows) - 1)][0] - rows[max(0, i - 1)][0]
+            normal = along.cross(b - a).normalized()
+            stage = min(3, int(dist[i] / advance))
+            if width > 0.00065 and dust.random() < 0.31:
+                center = a.lerp(b, dust.choice([0, 0.06, 0.78, 0.98]))
+                for _ in range(dust.randint(4, 15)):
+                    q = center + V([dust.gauss(0, 0.008) for _ in range(3)])
+                    q.z = min(0.903, max(0.024, q.z))
+                    size = dust.uniform(0.00058, 0.0026)
+                    specks[stage].append((*q, size, size * 0.61, size * dust.uniform(0.75, 1.88)))
             k = len(verts)
-            verts.extend(
-                [
-                    root[:],
-                    (root + cross * sparkle * (min(1, thick * 37)))[:],
-                    (root + deep * thick + cross * (thick * 0.054 * sin(17 * frac)))[:],
-                ]
-            )
-            if i:
-                distance = offset + frac * diff.length
-                stage = min(3, int(distance / 0.298))
-                stages[stage].extend(
-                    [
-                        ((k - 3, k - 2, k + 1, k), 1 if r.random() < 0.93 else 0),
-                        ((k - 2, k - 1, k + 2, k + 1), 0),
-                    ]
-                )
-                # Fine white inclusions at the edges of the fault. Keep them
-                # behind the wet surface. No outward burst of fragments.
-                if depth and dust_rng.random() < 0.53:
-                    for _ in range(dust_rng.randint(2, 7)):
-                        p0 = root + V(
-                            (
-                                dust_rng.gauss(0, 0.011),
-                                dust_rng.gauss(-0.006, 0.008),
-                                dust_rng.gauss(0, 0.013),
-                            )
-                        )
-                        size = 0.0005 + 0.00225 * dust_rng.random() ** 2
-                        ice_dust[stage].append(
-                            (*p0, size, size * 0.71, size * dust_rng.uniform(0.71, 1.9))
-                        )
-        if depth:
-            for count in range(7 if depth == 2 else 3):
-                i = r.randint(3, len(points) - 5)
-                a = points[i]
-                b = (
-                    a
-                    + diff * r.uniform(0.055, 0.198)
-                    + cross * r.choice([-1, 1]) * r.uniform(0.025, 0.132)
-                )
-                b.z = min(H - 0.036, max(0.05, b.z))
-                b.x = max(-0.56, min(0.56, b.x))
-                branch(
-                    a,
-                    b,
-                    width * r.uniform(0.08, 0.34),
-                    depth - 1,
-                    offset + diff.length * i / (len(points) - 1),
-                )
-        return points
+            craze = r.uniform(0.22, 1)
+            for j, t in enumerate(fractions):
+                p = a.lerp(b, t)
+                p += normal * (r.uniform(-0.0017, 0.0017) * sin(pi * t))
+                opening = width * (0.17 + sin(pi * t) ** 0.56) * (1 - 0.88 * i / (len(rows) - 1))
+                # The back of the sheet opens a fraction of a frame later.
+                distance = dist[i] + t * 0.064
+                for side in (-1, 1):
+                    verts.append((p + normal * (side * opening))[:])
+                    scatter.append(craze * whitening[j])
+                    travel.append(distance)
+                faces = stages[min(3, int(distance / advance))]
+                h = k + 2 * j
+                if j and i:
+                    faces.extend(
+                        [
+                            (h - stride - 2, h - 2, h, h - stride),
+                            (h - stride - 1, h - stride + 1, h + 1, h - 1),
+                        ]
+                    )
+                if i and j in (0, len(fractions) - 1):
+                    f = (h - stride, h - stride + 1, h + 1, h)
+                    faces.append(f if j == 0 else f[::-1])
+                if j and i in (0, len(rows) - 1):
+                    f = (h - 2, h, h + 1, h - 1)
+                    faces.append(f if i == 0 else f[::-1])
+        return [(a, b, d) for (a, b), d in zip(rows[::steps], dist[::steps])]
 
-    root = branch((0.28, -0.424, 0.91), (-0.29, -0.404, 0.033), 0.32, 2)
-    branch(root[14], (0.574, -0.412, 0.34), 0.15, 1, 0.229)
-    branch(root[27], (-0.555, -0.416, 0.635), 0.148, 1, 0.441)
-    branch(root[50], (-0.49, -0.38, 0.107), 0.059, 1, 0.816)
-    dust = flat("Internal ice crystals", (0.89, 0.966, 1), 0.31, 0.13, 0.27, 1.312)
-    for i, stage in enumerate(stages):
-        faces, idx = zip(*stage)
-        # Re-index to avoid unrelated vertices padding each object's bounds.
+    # The main split opens under the top corner and dives back into
+    # the block. The steep fork on the right turns toward the side face.
+    main = plane(
+        [
+            ((0.314, -0.397, 0.899), (0.24, 0.31, 0.895)),
+            ((0.215, -0.388, 0.787), (0.246, 0.041, 0.752)),
+            ((0.103, -0.431, 0.687), (0.09, -0.038, 0.589)),
+            ((0.051, -0.399, 0.562), (0.102, -0.108, 0.482)),
+            ((-0.084, -0.381, 0.462), (-0.128, 0.035, 0.356)),
+            ((-0.155, -0.354, 0.336), (-0.19, 0.084, 0.283)),
+            ((-0.259, -0.319, 0.23), (-0.239, -0.108, 0.152)),
+            ((-0.362, -0.337, 0.028), (-0.349, -0.265, 0.031)),
+        ],
+        0.0019,
+    )
+
+    def fork(at, reach, width, knots):
+        a, b, d = at
+        return plane([(a, a.lerp(b, reach)), *knots], width, d)
+
+    right = fork(
+        main[2],
+        0.69,
+        0.0013,
+        [
+            ((0.181, -0.346, 0.592), (0.152, -0.019, 0.434)),
+            ((0.242, -0.273, 0.51), (0.272, 0.034, 0.32)),
+            ((0.351, -0.264, 0.376), (0.406, 0.053, 0.201)),
+            ((0.483, -0.197, 0.299), (0.521, -0.046, 0.243)),
+            ((0.607, -0.111, 0.246), (0.618, -0.092, 0.239)),
+        ],
+    )
+    left = fork(
+        main[3],
+        0.55,
+        0.0011,
+        [
+            ((-0.116, -0.409, 0.602), (-0.078, -0.143, 0.641)),
+            ((-0.227, -0.423, 0.663), (-0.202, -0.212, 0.668)),
+            ((-0.387, -0.37, 0.618), (-0.401, -0.239, 0.609)),
+            ((-0.563, -0.316, 0.68), (-0.575, -0.309, 0.679)),
+        ],
+    )
+    fork(
+        main[5],
+        0.35,
+        0.0008,
+        [
+            ((-0.253, -0.35, 0.318), (-0.271, -0.102, 0.254)),
+            ((-0.408, -0.352, 0.223), (-0.475, -0.191, 0.119)),
+            ((-0.579, -0.32, 0.18), (-0.579, -0.297, 0.16)),
+        ],
+    )
+    fork(
+        right[2],
+        0.29,
+        0.0008,
+        [
+            ((0.338, -0.301, 0.487), (0.391, -0.173, 0.487)),
+            ((0.509, -0.363, 0.567), (0.511, -0.348, 0.568)),
+        ],
+    )
+    fork(
+        left[2],
+        0.4,
+        0.0007,
+        [
+            ((-0.274, -0.405, 0.753), (-0.281, -0.331, 0.777)),
+            ((-0.359, -0.355, 0.847), (-0.357, -0.343, 0.847)),
+        ],
+    )
+    fork(
+        main[4],
+        0.35,
+        0.0007,
+        [
+            ((-0.078, -0.235, 0.36), (-0.089, -0.078, 0.337)),
+            ((-0.089, -0.153, 0.234), (-0.061, -0.074, 0.259)),
+            ((0.055, -0.146, 0.092), (0.053, -0.135, 0.101)),
+        ],
+    )
+    fork(
+        main[1],
+        0.45,
+        0.0007,
+        [
+            ((0.267, -0.36, 0.73), (0.285, -0.181, 0.683)),
+            ((0.432, -0.336, 0.717), (0.437, -0.322, 0.714)),
+        ],
+    )
+    fork(
+        left[1],
+        0.23,
+        0.0007,
+        [
+            ((-0.193, -0.394, 0.507), (-0.213, -0.306, 0.473)),
+            ((-0.289, -0.407, 0.433), (-0.296, -0.398, 0.426)),
+        ],
+    )
+
+    # A second set of cleavage planes opens off the far edge.
+    def deep(at, knots):
+        a, b, d = at
+        plane([(a.lerp(b, 0.91), b), *knots], 0.00095, d + 0.068)
+
+    deep(
+        main[2],
+        [
+            ((0.035, -0.145, 0.642), (-0.113, 0.201, 0.564)),
+            ((-0.058, -0.146, 0.671), (-0.187, 0.177, 0.516)),
+            ((-0.249, -0.124, 0.788), (-0.257, -0.11, 0.794)),
+        ],
+    )
+    deep(
+        right[2],
+        [
+            ((0.339, -0.071, 0.417), (0.546, 0.157, 0.287)),
+            ((0.475, 0.057, 0.299), (0.553, 0.263, 0.136)),
+            ((0.614, 0.201, 0.131), (0.621, 0.235, 0.129)),
+        ],
+    )
+
+    # Filamentary splinters fan out at bends, some under the face,
+    # some branching off the rear of the gap.
+    for at, dx, dy, dz in [
+        (main[2], -0.21, 0.008, 0.065),
+        (main[3], 0.051, 0.11, -0.26),
+        (main[4], -0.162, -0.047, -0.021),
+        (main[6], -0.124, -0.011, -0.018),
+        (right[2], 0.025, -0.07, -0.176),
+        (right[3], 0.074, 0.031, -0.235),
+        (left[3], -0.071, 0.036, -0.124),
+        (left[2], -0.175, 0.017, 0.124),
+    ]:
+        a, b, d = at
+        aim = V((dx, dy, dz))
+        for j in range(3):
+            start = a.lerp(b, j * 0.36)
+            end = start + aim * (1 - 0.29 * j) + V([r.uniform(-0.02, 0.02) for _ in range(3)])
+            m = start.lerp(end, 0.46) + V([r.uniform(-0.017, 0.017) for _ in range(3)])
+            plane(
+                [
+                    (start, start.lerp(b, 0.16)),
+                    (m, m + V((0.009, 0.051, -0.008))),
+                    (end, end + V((0, 0.001, 0))),
+                ],
+                0.00034,
+                d + 0.021 * j,
+            )
+
+    # Return across the top and into the side visible in the dolly move.
+    fork(
+        main[0],
+        0.26,
+        0.0007,
+        [
+            ((0.283, -0.312, 0.894), (0.208, -0.136, 0.843)),
+            ((0.162, -0.245, 0.9), (0.124, -0.201, 0.852)),
+            ((0.036, -0.158, 0.907), (0.02, -0.132, 0.903)),
+        ],
+    )
+    fork(
+        right[3],
+        0.37,
+        0.00085,
+        [
+            ((0.505, -0.111, 0.421), (0.547, 0.056, 0.381)),
+            ((0.612, 0.076, 0.541), (0.627, 0.165, 0.517)),
+            ((0.634, 0.284, 0.523), (0.64, 0.328, 0.524)),
+        ],
+    )
+
+    fleck = Surface("Stress whitening", (0.94, 0.984, 1), 0.24, 0, 0.71, 1.313)
+    fleck.set(fleck.b, "Emission Color", (0.92, 0.964, 1, 1))
+    fleck.set(fleck.b, "Emission Strength", 0.43)
+    for i, faces in enumerate(stages):
         subset = sorted({v for face in faces for v in face})
         indices = {v: j for j, v in enumerate(subset)}
         layer = geo(
             "Internal fracture",
             [verts[k] for k in subset],
             [tuple(indices[k] for k in face) for face in faces],
-            [m.m, s.m],
-            idx,
+            s.m,
         )
-        flecks = beads("Stress whitening", ice_dust[i], dust, 6, 4)
-        for o in [layer, flecks]:
+        for name, values in [("Crushed edge", scatter), ("Front distance", travel)]:
+            attr = layer.data.attributes.new(name, "FLOAT", "POINT")
+            attr.data.foreach_set("value", [values[k] for k in subset])
+        dust_layer = beads("Inclusions", specks[i], fleck.m, 6, 4, invert=True)
+        for o in (layer, dust_layer):
             for f, hidden in [(onset + i - 1, True), (onset + i, False)]:
                 o.hide_render = hidden
                 o.keyframe_insert("hide_render", frame=f)

@@ -105,14 +105,14 @@ def ice_shader():
         0.0,
     )
     blue = g.range(g.add(g.mul(wet, 0.72), glass), 0.28, 1.37)
-    chalk = g.mix((0.128, 0.398, 0.54), (0.802, 0.933, 1.0), g.range(air, -0.48, 0.48))
+    chalk = g.mix((0.30, 0.574, 0.74), (0.893, 0.967, 1.0), g.range(air, -0.74, 0.33))
     core = g.mix(
         (0.037, 0.144, 0.237),
         (0.109, 0.588, 0.715),
         g.range(g.add(g.mul(trickle, 0.3), powder), 0.28, 1.05),
     )
-    ice = g.mix(chalk, core, g.mul(blue, 0.58))
-    ice = g.mix(ice, (0.045, 0.29, 0.43), g.range(seam, 0.13, 0.92, 0.0, 0.65))
+    ice = g.mix(chalk, core, g.mul(blue, 0.48))
+    ice = g.mix(ice, (0.045, 0.29, 0.43), g.range(seam, 0.125, 0.93, 0.0, 0.49))
     ice = g.mix(
         ice,
         (0.57, 0.807, 0.86),
@@ -121,19 +121,19 @@ def ice_shader():
     # Irregular seams of trapped air follow a few major layers.
     ice = g.mix(
         ice,
-        (0.053, 0.347, 0.533),
+        (0.066, 0.371, 0.702),
         g.mul(lamina, g.range(grain, 0.27, 0.68, 0.21, 0.67)),
     )
     # The slushy border has a dark, fluctuating wet line. Only the top
     # strata are dry enough for loose rime to persist in daylight.
-    bite = g.range(g.add(rise, g.mul(g.sub(n, 0.43), 0.94)), 0.16, 1.95, 0.76, 0)
+    bite = g.range(g.add(rise, g.mul(g.sub(n, 0.43), 0.94)), 0.03, 1.28, 0.42, 0)
     ice = g.mix(ice, (0.018, 0.099, 0.156), bite)
     dirt = g.noise(g.vec("MULTIPLY", p, (0.706, 0.706, 0.054)), 1.7, 4, 0.64, 0.17)
     rusty = g.mul(
         g.range(z, 6.28, 13.42),
         g.range(g.add(dirt, g.mul(n, 0.31)), 0.83, 1.02, 0.0, 0.52),
     )
-    ice = g.mix(ice, (0.28, 0.128, 0.072), rusty)
+    ice = g.mix(ice, (0.225, 0.14, 0.116), rusty)
     wall = g.image(
         "rock_face_03_disp_2k.jpg",
         g.vec("MULTIPLY", p, (0.116, 0.116, 0.146)),
@@ -146,25 +146,31 @@ def ice_shader():
         0.23,
         1.2,
     )
+    # Warm bounce falls on the skin. The blue fill penetrates the fissures.
+    crevice = g.range(seam, 0.1, 0.73)
+    ledge = g.mul(g.range(rise, -0.48, 2.64, 1.0, 0), g.range(stain, 0.23, 0.72, 0.31, 1.0))
+    light = g.add(g.mul(ledge, 0.53), g.add(g.mul(crevice, 0.305), 0.164))
+    g.set("Emission Color", g.mix((0.061, 0.241, 0.424), (0.034, 0.298, 0.578), crevice))
+    g.set("Emission Strength", g.mul(light, 0.278))
     g.set("Base Color", ice)
     g.set(
         "Roughness",
         g.range(g.add(clear, g.mul(g.sub(grain, 0.5), 0.57)), 0.0, 1.0, 0.426, 0.183),
     )
     g.set("IOR", 1.31)
-    g.set("Subsurface Weight", 0.249)
-    g.set("Subsurface Radius", (0.051, 0.17, 0.246))
+    g.set("Subsurface Weight", 0.471)
+    g.set("Subsurface Radius", (0.078, 0.272, 0.533))
     g.set("Subsurface Scale", 1.17)
     g.set("Coat Weight", g.range(clear, 0.15, 0.92, 0.05, 0.53))
     g.set("Coat Roughness", g.range(dirt, 0.3, 0.68, 0.09, 0.28))
     g.set("Coat IOR", 1.33)
     g.bump(
         g.add(
-            g.add(g.mul(wall, 0.17), g.mul(press, 0.28)),
-            g.add(g.mul(snow, 0.28), g.add(g.mul(grain, 0.33), g.mul(frost, 0.127))),
+            g.add(g.mul(wall, 0.14), g.mul(press, 0.122)),
+            g.add(g.mul(snow, 0.173), g.add(g.mul(grain, 0.146), g.mul(frost, 0.083))),
         ),
-        0.111,
-        0.48,
+        0.062,
+        0.41,
     )
     return g.finish()
 
@@ -312,11 +318,11 @@ def fractured_face():
     mask = np.clip(np.minimum((U - 13.0) / 8.0, (99.0 - U) / 11.0), 0.0, 1.0)
     cut = (
         U
-        + 0.12 * noise(U, t, 1.09, 1.74)
-        + 0.032 * noise(U, t, 0.321, 0.441)
-        + 0.202 * noise(U, t, 11.0, 5.6)
+        + 0.26 * noise(U, t, 1.09, 1.74)
+        + 0.054 * noise(U, t, 0.321, 0.441)
+        + 0.354 * noise(U, t, 11.0, 5.6)
     )
-    height = t + 0.053 * noise(U, t, 4.7, 1.12) + 0.061 * noise(U, t, 1.46, 0.672)
+    height = t + 0.172 * noise(U, t, 4.7, 1.12) + 0.082 * noise(U, t, 1.46, 0.672)
     quiet = 0.21 * tilt + 0.09 * noise(U, t, 8.6, 26.0) + 0.026 * noise(U, t, 3.18, 1.66)
     shade = np.zeros_like(U)
     removal = np.zeros_like(U)
@@ -349,19 +355,38 @@ def fractured_face():
     opening = np.clip(1.0 - narrow / (0.235 + 0.094 * noise(U, t, 1.8, 2.9)), 0.0, 1.0)
     rift = np.maximum(opening, 0.42 * cracks)
     drainage = (0.22 + 0.47 * noise(U, t, 13.1, 2.31)) * np.exp(-np.square((rise - 1.39) / 1.01))
-    sculpt = quiet - 0.932 * removal - 0.618 * opening + 0.066 * scratches - 0.48 * rimlight
-    sculpt += 0.08 * amplitude + 0.162 * spall + (0.16 + 0.39 * shade) * scratches
+    sculpt = quiet - 0.674 * removal - 0.794 * opening + 0.066 * scratches - 0.48 * rimlight
+    sculpt += 0.32 * amplitude + 0.372 * spall + (0.21 + 0.42 * shade) * scratches
     # Chips where intersecting creases dislodge grains from a weathered lip.
     chips = np.clip(0.72 + 0.62 * noise(U, t, 4.68, 1.52), 0.0, 1.0)
     sculpt += (
         (0.033 + 0.26 * shade) * chips * (noise(U, t, 0.305, 0.238) + 0.53 * noise(U, t, 0.81, 0.19))
     )
     lower = np.clip(1.46 - 0.537 * t, 0.0, 1.0)
-    sculpt += 0.19 * foot - 0.78 * undercut * lower - drainage + scuff * 0.38
+    sculpt += 0.254 * foot - 1.1 * undercut * lower - 1.44 * drainage + scuff * 0.54
     sculpt += 0.076 * np.clip(t - 10.0, 0.0, 3.0) * noise(U, t, 1.3, 4.64)
     sculpt += 0.052 * noise(U, t, 1.05, 0.29) * np.clip(t - 10.0, 0.0, 2.0)
+    # Scallop the lip along the tide line. On the higher face alternating
+    # hard and eroded layers form little ledges in the larger fractures.
+    brow = t - 1.42 - 0.325 * noise(U, t, 3.6, 4.2)
+    cant = np.clip(0.36 + 0.84 * noise(U, t, 9.1, 5.75), 0.0, 1.0)
+    sculpt -= np.exp(-np.square(brow / 0.435)) * (0.215 + 0.322 * cant)
+    sculpt += 0.101 * np.exp(-np.square((brow - 0.74) / 0.15))
+    cracking = np.clip((shade * 0.71 + cant * 0.55 + np.abs(scratches) * 0.87) - 0.161, 0.0, 1.0)
+    fracture = noise(U + 0.42 * stretch, bed, 2.63, 0.59) + 0.33 * noise(U, t, 0.83, 0.36)
+    sculpt -= cracking * 0.21 * np.clip((fracture - 0.165) * 4.3, 0.0, 1.0)
+    sculpt += 0.043 * cracking * np.tanh(noise(U, bed, 1.3, 0.782) * 7.0)
+    # Exposed corners detach in broad chips. Leave some of the upper
+    # lifts calm so the manufactured perimeter still reads at altitude.
+    exposure = np.clip((mass * 0.75 + 0.46 - rise * 0.031) + 0.29 * stretch, 0.088, 1.32)
+    frac = noise(X, slab, 3.81, 1.84)
+    shelf = np.maximum(0.0, np.tanh((frac + 0.55 * mass - 0.29) * 5.1))
+    ledge_lip = np.exp(-np.square((rise - 2.6 - 0.62 * tilt) / 0.42))
+    amplitude -= exposure * (0.55 * shelf + 0.28 * ledge_lip + 0.49 * depth + 0.25 * facets)
+    amplitude += exposure * (0.47 * scuff + 0.58 * foot + 0.17 * mass)
+    cracks *= np.clip(0.39 + 0.29 * frac + 0.19 * chip, 0.34, 0.69)
     amplitude = amplitude * (1.0 - mask) + sculpt * mask
-    cracks = cracks * (1.0 - mask) + mask * (0.485 * shade + 0.548 * rift)
+    cracks = cracks * (1.0 - mask) + mask * (0.57 * shade + 0.70 * rift + 0.2 * cracking)
     # A stronger colour band crosses more than one face, with its level
     # interrupted by the split. Finer air lines run roughly parallel to it.
     reach = np.clip((68.0 - U) * 0.068, 0, 1)
@@ -901,7 +926,8 @@ def edge_detail(p):
                 p["edge"],
                 (0, 0, phi),
             )
-    for y in np.arange(-276, 270.0, 9.4):
+    # Offset the row so the low tracking lens never crosses a lamp.
+    for y in np.arange(-272.35, 270.0, 9.4):
         for s in [-1, 1]:
             if y > 241.0:
                 continue

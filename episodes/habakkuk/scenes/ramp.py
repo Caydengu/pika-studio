@@ -48,10 +48,10 @@ def deck_shader():
 
     back = hollow(18.1, -220.2, 1.48, 3.42)
     front = hollow(23.24, -226.7, 1.23, 3.88)
-    dip = g.mx(g.mul(back, 0.137), g.mul(front, 0.11))
+    dip = g.mx(g.mul(back, 0.17), g.mul(front, 0.135))
     low = g.add(low, g.mul(dip, g.range(field(1.8, 1.07), 0.28, 0.72, 0.36, 1.18)))
     wet = g.range(low, 0.395, 0.61)
-    pool = g.range(low, 0.55, 0.581)
+    pool = g.range(low, 0.563, 0.607)
     uv = g.vec("MULTIPLY", pos, (0.097, 0.097, 0.097))
     gravel = g.image("asphalt_02_diff_2k.jpg", uv)
     rough = g.image("asphalt_02_rough_2k.jpg", uv, True)
@@ -59,7 +59,7 @@ def deck_shader():
     base = g.mix((0.064, 0.073, 0.078), (0.143, 0.122, 0.094), shoulder)
     base = g.mix(base, gravel, 0.52, "MULTIPLY")
     value = g.add(g.mul(repair, 0.35), g.mul(rub, 0.29))
-    value = g.sub(g.add(value, 0.84), g.mul(wet, 0.26))
+    value = g.sub(g.add(value, 0.84), g.mul(wet, 0.222))
     base = g.vec("MULTIPLY", base, value)
 
     # Rubber polished into the surface. Uneven runs, occasional oblique scuffs.
@@ -110,8 +110,8 @@ def deck_shader():
 
     film = g.add(g.mul(wet, 0.36), g.mul(pool, 0.64))
     film = g.mul(film, g.sub(1, snow))
-    finish = g.range(film, 0, 1, 0.439, 0.08)
-    finish = g.add(finish, g.mul(rough, 0.108))
+    finish = g.range(film, 0, 1, 0.441, 0.135)
+    finish = g.add(finish, g.mul(rough, 0.115))
     finish = g.add(finish, g.mul(g.sub(repair, 0.5), 0.056))
     texture = g.add(g.mul(g.sub(grain, 0.5), 0.36), g.mul(g.sub(rub, 0.5), 0.13))
     finish = g.add(finish, g.mul(texture, g.sub(1, pool)))
@@ -124,7 +124,7 @@ def deck_shader():
     normals.space = "OBJECT"
     g.feed(normals, "Strength", g.range(g.mx(film, snow), 0, 1, 0.49, 0.021))
     g.feed(normals, "Color", chips)
-    tooth = g.mul(g.add(rough, g.mul(grain, 0.54)), g.sub(1, g.mul(pool, 0.84)))
+    tooth = g.mul(g.add(rough, g.mul(grain, 0.54)), g.sub(1, g.mul(pool, 0.66)))
     bump = g.bump(g.sub(tooth, g.mul(seams, 0.51)), 0.032, 0.65)
     g.feed(bump, "Normal", normals.outputs[0])
     return g.finish()

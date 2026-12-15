@@ -174,3 +174,10 @@ def test_retired_endpoint_blocked(transport, tmp_path, monkeypatch):
     assert audition.main(["openai", "hook", "--submit", "--out", str(tmp_path / "try")]) == 1
     transport.assert_not_called()
     assert not list(tmp_path.iterdir())
+
+
+def test_auditions_quote_current_reading():
+    from studio.project import ROOT, read
+
+    text = read(ROOT / "episodes/habakkuk/voice/take.json")["text"]
+    assert all(phrase in text for phrase in audition.READS.values())

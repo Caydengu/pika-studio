@@ -96,12 +96,12 @@ class Wall:
 
 
 def line_time(q):
-    return q * 0.031 + 0.063 * np.sin(q * 0.62) + 0.029 * np.sin(1.48 * q)
+    return q * 0.034 + 0.082 * np.sin(q * 0.62) + 0.039 * np.sin(1.48 * q) + 0.017 * np.sin(q * 3.81)
 
 
 def impact_strength(q):
     return bell(q / 11.8) * (
-        1.0 + 0.117 * np.sin(0.76 * q) + 0.066 * np.sin(1.73 * q - 0.45) + 0.047 * np.sin(3.8 * q)
+        0.88 + 0.231 * np.sin(0.76 * q) + 0.125 * np.sin(1.73 * q - 0.45) + 0.089 * np.sin(3.8 * q)
     )
 
 
@@ -326,10 +326,10 @@ def wall_shader(obj, packet):
     up = g.mn(g.mx(0, dt), top)
     head = g.add(datum, g.mul(up, g.sub(velocity, g.mul(4.905, up))))
     fall = g.mx(0, g.sub(dt, top))
-    trail = g.sub(g.sub(head, g.mul(g.mul(fall, fall), 7.33)), z)
+    trail = g.sub(g.sub(head, g.mul(g.mul(fall, fall), 8.63)), z)
     alive = g.mul(g.range(velocity, 1.1, 3.3), g.range(dt, -0.11, 0.22))
     upwet = g.mul(alive, g.range(g.sub(head, z), -0.24, 0.38))
-    wet = g.mul(upwet, g.range(fall, 0.04, 2.77, 1.0, 0.0))
+    wet = g.mul(upwet, g.range(fall, 0.04, 1.765, 1.0, 0.0))
     water = g.mul(wet, g.mul(g.range(trail, -0.09, 0.43), g.range(dt, 0.22, 0.57)))
     flow = g.shift(g.pos(), (0.018, 0.032, -3.25))
     micro = g.noise(g.vec("MULTIPLY", flow, (0.27, 2.85, 0.75)), 2.7, 4, 0.63, 0.61)
@@ -338,8 +338,8 @@ def wall_shader(obj, packet):
     streak = g.add(g.mul(runoff, 0.48), g.add(g.mul(micro, 0.29), g.mul(lines, 0.23)))
     gravity = g.noise(g.vec("MULTIPLY", flow, (0.134, 0.398, 0.42)), 1.32, 3, 0.68, 0.33)
     crest = g.range(gravity, 0.35, 0.61, 0.11, 1.0)
-    beads = g.mul(g.mul(crest, water), g.range(streak, 0.438, 0.592))
-    alpha = g.mul(wet, g.range(lines, 0.35, 0.63, 0.38, 0.77))
+    beads = g.mul(g.mul(crest, water), g.range(streak, 0.457, 0.567))
+    alpha = g.mul(wet, g.range(lines, 0.36, 0.62, 0.07, 0.50))
     damp = g.mix((0.014, 0.054, 0.071), (0.76, 0.89, 0.91), beads)
     g.coat(g.mx(alpha, beads), damp, g.add(0.274, g.mul(0.18, beads)))
 
@@ -352,7 +352,7 @@ def bind_drainage(packet):
     speed = (
         6.46
         * np.sqrt(impact_strength(q))
-        * (1 + 0.093 * np.sin(q * 1.31) + 0.055 * np.sin(q * 3.68 + 0.29))
+        * (1 + 0.157 * np.sin(q * 1.31) + 0.12 * np.sin(q * 3.68 + 0.29))
     )
     samples = np.column_stack((line_time(q), speed, np.interp(q, packet.q, packet.z0)))
     field.reshape(-1, wall.nv, 3)[:, wall.a : wall.b, :] = samples
@@ -526,12 +526,12 @@ class Packet:
         dt = t - self.delay
         v = self.v
         speed = (
-            4.73
+            4.63
             * np.sqrt(np.maximum(0, self.reach))
-            * (1.0 + 0.083 * np.sin(q * 2.42) + 0.043 * np.sin(q * 4.41 + 0.28))
+            * (1.0 + 0.21 * np.sin(q * 2.42) + 0.093 * np.sin(q * 4.41 + 0.28))
         )
         time = np.maximum(dt, 0)
-        run = speed * time - 5.44 * time * time
+        run = speed * time - 5.95 * time * time
         activate = ease((dt + 0.12) / 0.22) * ease((self.reach - 0.08) / 0.25)
         want = np.maximum(run + 0.25 * (self.z0 - base), 0) * activate
         height = np.maximum(0, want + 0.125 * np.sin(q * 13.2 + dt * 4) * activate)

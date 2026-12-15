@@ -61,9 +61,14 @@ def reveal(sc, alternate=False):
     poses = [spline(eye, n) for n in times]
     if alternate:
         poses = [v + V((-1.72, 1.93, 2.74)) for v in poses]
+    else:
+        # Start low so the people clear the type. Carry the camera higher
+        # later to hold the wheels just above the rim during the ice reveal.
+        lift = [min(1.0, max(0.0, (n - 8.0) / 41.5)) for n in times]
+        poses = [v + V((-0.76, 0.83, 2.67)) * (a * a * (3.0 - 2.0 * a)) for v, a in zip(poses, lift)]
     looks = [spline(aim, n) for n in times]
     roll = [math.radians(0.271 - 1.45 * math.sin(math.pi * (n - 0.8) / 71)) for n in times]
-    return dolly("Following the rim", poses, looks, 32.7 if not alternate else 34.1, 4.8, bank=roll)
+    return dolly("Following the rim", poses, looks, 32.56 if not alternate else 34.1, 4.8, bank=roll)
 
 
 def approach(sc, wide=False):
@@ -73,9 +78,9 @@ def approach(sc, wide=False):
         lens, offset = 32.2, (-0.022, -0.115)
         start, end = 0.3, 1.65
     else:
-        a, b = (51, -512, 236), (55, -402, 124)
-        look0, look1 = (-6, -123, 10), (-20, -205, 5)
-        lens, offset = 29.8, (-0.031, -0.159)
+        a, b = (55.2, -516, 231), (46.3, -422, 137.0)
+        look0, look1 = (-6.7, -126.4, 8.72), (-11.8, -180, 5.6)
+        lens, offset = 30.41, (-0.029, -0.149)
         start, end = 0.2, 0.14
     path, looks, angle = [], [], []
     for f in range(sc.frame_end):
@@ -96,8 +101,8 @@ def measure(sc, time):
         "dEye": [-21, 51, 10],
         "dAim": [2, 12, -1],
         "dBank": -2.2,
-        "origin": [-125.3, -459.3, 451],
-        "slope": 0.267,
+        "origin": [-117.87, -466.8, 451.85],
+        "slope": 0.257,
     }
     eye, aim, lens, bank, dx, dy = c["cam"]
     de, da, db = V(c["dEye"]), V(c["dAim"]), c["dBank"]
@@ -114,7 +119,7 @@ def measure(sc, time):
     move(
         plane,
         "rotation_euler",
-        [(0.033, -0.114, a - 0.012), (0.015, 0.034, a), (0.025, 0.066, a + 0.007)],
+        [(0.033, -0.158, a - 0.012), (0.015, 0.034, a), (0.025, 0.066, a + 0.007)],
     )
     apron.turn_props(plane, time, 0.149)
     path = []

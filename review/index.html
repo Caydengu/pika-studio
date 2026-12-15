@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; media-src blob:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Pika Studio · Review</title>
 <style>
 :root{color-scheme:dark;--bg:#131416;--well:#0d0e10;--panel:#191a1d;--line:#303136;--type:#f1f1ee;--dim:#aaadb4;--accent:#f5b37d;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--type);background:var(--bg)}
@@ -115,7 +115,14 @@ article.done .resolve{color:#8ad1ae}
 .tag{font-size:12px;color:var(--hue);display:flex;align-items:center;gap:5px}
 .tag::before{content:'';border-radius:50%;width:6px;height:6px;background:currentColor}
 footer{font-size:12px;color:var(--dim);padding:13px 18px;border-top:1px solid var(--line)}
-footer svg{width:14px;height:14px}
+footer svg{width:14px;height:14px;flex:none}
+footer.row{gap:6px;flex-wrap:wrap}
+footer button{padding:2px 4px;min-height:24px;font-size:12px}
+#recover,.source{color:var(--accent)}
+#identity{font:12px var(--mono);color:var(--dim);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#62646a}
+#digest{overflow-wrap:anywhere;display:block;user-select:all;margin:14px 0}
+#cutName{overflow-wrap:anywhere;margin-top:8px}
+.source{font-size:12px;display:block;margin-top:4px}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid #525359;border-radius:7px;background:#282a30;max-width:min(90vw,540px);box-shadow:0 4px 22px #0007;z-index:5}
 #undo{color:var(--accent)}
 dialog{width:min(430px,93vw);border:1px solid #45464c;padding:22px;background:var(--panel);border-radius:11px;color:var(--type)}
@@ -124,7 +131,7 @@ dialog h2{font-size:18px;font-weight:550}
 dialog dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px}
 dialog dd{margin:0}
 dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
-#confirm p{margin:18px 0}
+#confirm p{margin:18px 0;overflow-wrap:anywhere}
 @media(max-width:1100px){#controls{grid-template-columns:auto auto auto}#controls .row{gap:3px}#duration{display:none}#tools .label{display:none}#transport{padding-inline:12px}#controls .pict{width:32px}}
 @media(max-width:880px){body{height:auto;display:block}main{display:block}#viewer{height:calc(100dvh - 59px);min-height:495px}aside{border:0;border-top:1px solid var(--line)}#feed{overflow:visible}#duration{display:block}#ledger{padding-block:13px}#tools .label{display:inline}#controls .row{gap:7px}#notesJump{display:inline-flex!important}#toast{top:7px;bottom:auto;left:12px;right:12px;transform:none;max-width:none;width:fit-content;margin:auto}textarea{font-size:16px}}
 @media(max-width:590px){header{padding:9px 11px}header .end{gap:3px}.brand span,.label,#tools .label{display:none}.brand{font-size:16px;gap:6px}#tools{padding:5px 10px}#tools .end{gap:0}#filename{margin:0 4px}#viewer{height:calc(100dvh - 54px);min-height:520px}#controls{grid-template-columns:1fr auto;gap:5px}#counter{grid-column:1/-1;justify-content:space-between}#transport{padding:9px 12px}#controls .row{gap:5px}#controls select{padding:3px;font-size:12px}#controls .pict{width:35px}#scrubber{margin-top:1px}#duration{display:block}#welcome{gap:8px;padding:14px}#welcome .film{height:60px;margin:0}header button{padding-inline:8px}#ruler{font-size:10px}}
@@ -133,6 +140,22 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
 @media(max-width:460px){#tools .end button{padding-inline:7px}#tools{padding-inline:6px}#pinHint{font-size:12px}#notesJump svg{display:none}}
 @media(max-width:370px){#versions:not([hidden])+#filename,#place svg{display:none}header .end button{padding-inline:5px}.brand{white-space:nowrap;font-size:15px}#pinLocation{font-size:10px}}
 @media(max-height:490px) and (min-width:881px){aside{overflow:auto}#feed{flex:none;overflow:visible}}
+article .actions .history{color:var(--dim);font-variant-numeric:tabular-nums}
+#historyDialog[open]{display:flex;flex-direction:column;max-height:85dvh}
+#historyBody{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:6px;margin-top:12px}
+#historyBody .wording{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--type);font-size:14px;margin:5px 0}
+.timeline{list-style:none;margin:18px 0 0;padding:0 0 0 5px}
+.timeline li{position:relative;padding:0 0 16px 16px;border-left:1px solid #48494e}
+.timeline li:last-child{border-color:transparent}
+.timeline li::before{content:'';position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:#8f9299;box-shadow:0 0 0 3px var(--panel)}
+.timeline li:first-child::before{background:var(--accent)}
+.timeline .row{flex-wrap:wrap;gap:2px 10px;margin-bottom:3px}
+.timeline strong{font-weight:550;font-size:13px}
+.timeline time{font-family:inherit;font-size:11px}
+.timeline li .small{color:var(--dim);overflow-wrap:anywhere}
+.timeline .wording{border-left:2px solid #55565d;padding-left:10px}
+#earlier{margin-top:10px;color:var(--accent)}
+@media(max-width:590px){article .actions button{min-height:33px}#historyDialog{padding:16px}}
 </style>
 </head>
 <body>
@@ -141,7 +164,7 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
   <nav class="row end" aria-label="Review files">
     <button id="open" class="line" title="Open a local movie" aria-label="Open film" data-icon="folder"><span class="label">Open film</span></button>
     <button id="load" aria-label="Import notes" title="Import notes from JSON" data-icon="import" disabled><span class="label">Import</span></button>
-    <button id="export" class="line" aria-label="Export notes" title="Export notes to JSON" data-icon="export" disabled>Export<span class="label">notes</span></button>
+    <button id="export" class="line" aria-label="Export notes" title="Export notes and their history to JSON" data-icon="export" disabled>Export<span class="label">notes</span></button>
     <button class="pict" id="help" aria-label="Keyboard shortcuts and tips" title="Keyboard shortcuts (?)" data-icon="help"></button>
   </nav>
 </header>
@@ -232,7 +255,10 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
     <p id="blank">Open a film to start. Choose a frame, then add a note to place a marker on the timeline.</p>
     <div id="notes"></div>
   </div>
-  <footer class="row" data-icon="lock"><span id="storage">Local review · No uploads</span></footer>
+  <footer class="row" data-icon="lock"><span id="storage">Local review · No uploads</span>
+    <button id="recover" title="Review older browser notes" hidden>Recover</button>
+    <button id="identity" class="end" aria-label="View movie SHA-256" hidden></button>
+  </footer>
 </aside>
 </main>
 <input id="movie" type="file" accept="video/mp4,.mp4,.m4v" hidden>
@@ -243,6 +269,17 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
   <dl><dt><kbd>Space</kbd></dt><dd>Play or pause</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step one frame</dd><dt><kbd>Shift</kbd> + arrows</dt><dd>Move one second</dd><dt><kbd>N</kbd></dt><dd>Pause and mark a frame</dd><dt><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + Enter</dt><dd>Save note</dd><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next note</dd><dt><kbd>G</kbd> / <kbd>M</kbd></dt><dd>Phone guides / markers</dd><dt><kbd>V</kbd></dt><dd>Toggle sound</dd><dt><kbd>B</kbd></dt><dd>Compare cuts at the same time</dd><dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd></dl>
   <p><kbd>P</kbd> pauses for a pin. Click a detail or use arrows and Enter. Shift moves ten pixels. Escape cancels. Use the eye to hide pins.</p>
   <p>Set the review rate to match the movie. Frame numbers start at zero. Browser seeking is approximate. Check phone guides against the live platform.</p>
+</dialog>
+<dialog id="historyDialog" aria-labelledby="historyTitle">
+  <div class="row"><h2 id="historyTitle">Note history</h2><button id="closeHistory" class="end">Close</button></div>
+  <div id="historyBody" tabindex="0"></div>
+  <button id="earlier" hidden>Show earlier activity</button>
+</dialog>
+<dialog id="cutInfo" aria-labelledby="cutTitle">
+  <div class="row"><h2 id="cutTitle">Movie SHA-256</h2><button class="end" id="closeCut">Close</button></div>
+  <p id="cutName"></p>
+  <code id="digest"></code>
+  <p id="cutDetail"></p>
 </dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle">
   <h2 id="confirmTitle">Check this import</h2>
@@ -275,6 +312,7 @@ const tint=n=>n.resolved?'#86bc9e':({Note:'#9cbddd',Fix:'#f6b57a',Blocker:'#ff8e
 const cuts={A:null,B:null},cache=new Map(),stage=$('stage'),screenBox=$('screen');
 let active='A',pending='A',clip=null,rate=24,frame=0,last=0,lock=null,editing=null,muted=false,loading=0,toastTimer,undoAction;
 let draftPin=null,selectedId=null,aimPoint=null;
+let viewEpoch=0,defaultFps=24,importEpoch;
 const pinnedFrames=new Map();
 const hasDraft=()=>!!(draftPin||$('text').value.trim());
 const pad=(n,k=2)=>String(n).padStart(k,'0');
@@ -282,7 +320,7 @@ const tc=f=>[Math.floor(f/rate/3600),Math.floor(f/rate/60)%60,Math.floor(f/rate)
 const short=t=>(t>=3600?pad(Math.floor(t/3600))+':':'')+pad(Math.floor(t/60)%60)+':'+pad(Math.floor(t)%60);
 const fAt=t=>Math.max(0,Math.min(last,Math.floor(t*rate+.0001)));
 const stamp=n=>tc(fAt(n.time));
-const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const item=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
 const btn=(cls,text,action)=>{const e=item('button',cls,text);e.type='button';e.onclick=action;return e};
 function notice(msg,undo){
@@ -291,38 +329,229 @@ function notice(msg,undo){
  toastTimer=setTimeout(()=>{$('toast').hidden=true;undoAction=null},undo?9000:4800);
 }
 $('undo').onclick=()=>{const fn=undoAction;$('toast').hidden=true;undoAction=null;fn?.()};
-function okay(message,label,fn){
+function okay(message,label,fn,title='Check this import'){
+ if($('confirm').open)return;
+ $('confirmTitle').textContent=title;
  $('confirmText').textContent=message;$('yes').textContent=label;
  $('yes').onclick=()=>{$('confirm').close();fn()};$('confirm').showModal();$('no').focus();
 }
 $('no').onclick=()=>$('confirm').close();
+$('confirm').onclose=()=>{if(!$('confirm').open)$('yes').onclick=null};
 function validNote(n){
  return n&&typeof n.id==='string'&&n.id.length>0&&n.id.length<=100&&typeof n.text==='string'&&n.text.trim().length>0&&n.text.length<=4000&&Number.isFinite(n.time)&&n.time>=0&&categories.includes(n.category)&&severities.includes(n.severity)&&typeof n.resolved==='boolean';
 }
 const fraction=v=>Number.isFinite(v)&&v>=0&&v<=1;
 const validPin=p=>p&&fraction(p.x)&&fraction(p.y);
+// The note holds its current value. Each edit keeps only the fields it replaced.
+const labels={create:'Created',edit:'Edited',resolve:'Resolved',reopen:'Reopened',copy:'Copied for recheck',import:'Imported'};
+const fields=['text','category','severity','time','pin'];
+const hasKeys=(obj,...keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+function validBefore(b){
+ if(!b||typeof b!=='object'||Array.isArray(b))return false;
+ const keys=Object.keys(b);
+ return keys.length>0&&keys.every(k=>{
+  const v=b[k];
+  if(k==='text')return typeof v==='string'&&v.length<=4000&&!!v.trim();
+  if(k==='category')return categories.includes(v);
+  if(k==='severity')return severities.includes(v);
+  if(k==='time')return Number.isFinite(v)&&v>=0&&v<Number.MAX_SAFE_INTEGER;
+  if(k==='pin')return v===null||(hasKeys(v,'x','y')&&validPin(v));
+  return false;
+ });
+}
+function validHistory(n){
+ if(n.history===undefined)return true;
+ return Array.isArray(n.history)&&n.history.every((e,i)=>{
+  if(typeof e?.at!=='string'||e.at.length!==24||!Number.isFinite(Date.parse(e.at))||new Date(e.at).toISOString()!==e.at)return false;
+  switch(e.action){
+   case 'create':return i===0&&hasKeys(e,'action','at');
+   case 'resolve':case 'reopen':return hasKeys(e,'action','at');
+   case 'edit':return hasKeys(e,'action','at','before')&&validBefore(e.before);
+   case 'copy':case 'import':
+    return hasKeys(e,'action','at','sourceSha256','wasResolved')&&typeof e.wasResolved==='boolean'&&
+     (validHash(e.sourceSha256)||(e.action==='import'&&e.sourceSha256===null));
+   default:return false;
+  }
+ });
+}
+function record(n,action,extra={}){
+ (n.history??=[]).push({action,at:new Date().toISOString(),...extra});
+}
+function recordEdit(n,old){
+ if(!old){record(n,'create');return}
+ if(old.history)n.history=old.history.slice();
+ const before={};
+ for(const key of fields){
+  const same=key==='pin'?old.pin?.x===n.pin?.x&&old.pin?.y===n.pin?.y:old[key]===n[key];
+  if(!same)before[key]=old[key]??null;
+ }
+ if(Object.keys(before).length)record(n,'edit',{before});
+}
 function clean(n){
  const note={id:n.id,time:n.time,text:n.text,category:n.category,severity:n.severity,resolved:n.resolved};
  if(validPin(n.pin))note.pin={x:n.pin.x,y:n.pin.y};
+ if(n.sourceSha256!==undefined)note.sourceSha256=n.sourceSha256;
+ if(n.history?.length)note.history=n.history.slice();
  return note;
 }
 const availableFps=n=>[24,25,30,48,50,60].includes(n);
-function recall(key,duration){
- if(cache.has(key))return cache.get(key);
- let data={notes:[],fps:rate};
+// Large films stay off the UI thread. Each read contains whole 64-byte blocks
+// except the final slice. Only the last block(s) need a separate padding buffer.
+function shaWorker(){
+ const k=new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+ ]);
+ const state=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+ const w=new Uint32Array(64);
+ const rot=(x,n)=>(x>>>n)|(x<<(32-n));
+ function compress(view,offset){
+  for(let i=0;i<16;i++)w[i]=view.getUint32(offset+i*4);
+  for(let i=16;i<64;i++){
+   const x=w[i-15],y=w[i-2];
+   w[i]=w[i-16]+(rot(x,7)^rot(x,18)^(x>>>3))+w[i-7]+(rot(y,17)^rot(y,19)^(y>>>10));
+  }
+  let a=state[0],b=state[1],c=state[2],d=state[3],e=state[4],f=state[5],g=state[6],h=state[7];
+  for(let i=0;i<64;i++){
+   const t1=h+(rot(e,6)^rot(e,11)^rot(e,25))+((e&f)^(~e&g))+k[i]+w[i];
+   const t2=(rot(a,2)^rot(a,13)^rot(a,22))+((a&b)^(b&c)^(a&c));
+   h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+  }
+  state[0]+=a;state[1]+=b;state[2]+=c;state[3]+=d;
+  state[4]+=e;state[5]+=f;state[6]+=g;state[7]+=h;
+ }
+ self.onmessage=async({data:file})=>{
+  try{
+   const size=file.size,step=2*1024*1024,tail=size%64;
+   const pad=new DataView(new ArrayBuffer(tail>=56?128:64));
+   let progress=0;
+   for(let start=0;start<size;start+=step){
+    const end=Math.min(start+step,size),buf=await file.slice(start,end).arrayBuffer();
+    if(buf.byteLength!==end-start)throw Error();
+    const view=new DataView(buf),full=buf.byteLength-buf.byteLength%64;
+    for(let j=0;j<full;j+=64)compress(view,j);
+    if(end===size)new Uint8Array(pad.buffer).set(new Uint8Array(buf,full));
+    const pct=Math.floor(100*end/size);
+    if(pct>progress&&pct<100)self.postMessage({progress:pct});
+    progress=pct;
+   }
+   pad.setUint8(tail,128);
+   pad.setUint32(pad.byteLength-8,Math.floor(size/0x20000000));
+   pad.setUint32(pad.byteLength-4,size*8);
+   for(let j=0;j<pad.byteLength;j+=64)compress(pad,j);
+   self.postMessage({sha256:Array.from(state,x=>x.toString(16).padStart(8,'0')).join('')});
+  }catch{self.postMessage({failed:true})}
+ };
+}
+const validHash=s=>typeof s==='string'&&/^[0-9a-f]{64}$/i.test(s);
+async function identify(owner,file){
+ const current=()=>cuts[owner.slot]===owner;
  try{
-   const old=JSON.parse(localStorage.getItem(key)||'null');
-   if(old&&availableFps(old.fps)&&Array.isArray(old.notes))data={fps:old.fps,notes:old.notes.filter(n=>validNote(n)&&n.time<duration).map(clean)};
- }catch{}
+  // Web Crypto requires a contiguous buffer. Keep that path strictly bounded.
+  if(file.size<=8*1024*1024&&globalThis.crypto?.subtle){
+   const bytes=await file.arrayBuffer();
+   if(bytes.byteLength!==file.size)throw Error();
+   const sum=await crypto.subtle.digest('SHA-256',bytes);
+   if(current())finishIdentity(owner,Array.from(new Uint8Array(sum),v=>pad(v.toString(16))).join(''));
+   return;
+  }
+  const src=URL.createObjectURL(new Blob(['(',shaWorker.toString(),')()'],{type:'text/javascript'}));
+  let worker;
+  try{worker=new Worker(src)}finally{URL.revokeObjectURL(src)}
+  owner.worker=worker;
+  worker.onmessage=({data})=>{
+   if(!current()||!owner.checking)return;
+   if(data.progress){owner.progress=data.progress;if(owner===clip)showIdentity()}
+   else finishIdentity(owner,data.sha256);
+  };
+  worker.onerror=worker.onmessageerror=()=>{if(current())finishIdentity(owner)};
+  worker.postMessage(file);
+ }catch{if(current())finishIdentity(owner)}
+}
+const emptyReview=()=>({notes:[],fps:defaultFps,dirty:false,base:null});
+const validSource=n=>n.sourceSha256===undefined||n.sourceSha256===null||validHash(n.sourceSha256);
+function recall(owner){
+ const {key,sha256,video}=owner;
+ if(cache.has(key))return cache.get(key);
+ const data=emptyReview();
+ try{
+  const raw=localStorage.getItem(key);
+  if(raw!==null){
+   const old=JSON.parse(raw);
+   // Preserve any unreadable or inconsistent record. A later edit must never overwrite it.
+   if(old?.sha256!==sha256||!availableFps(old.fps)||!Array.isArray(old.notes)||
+     !old.notes.every(n=>validNote(n)&&validSource(n)&&validHistory(n)&&(n.pin===undefined||validPin(n.pin))&&n.time<video.duration))throw Error();
+   data.base=raw;data.fps=old.fps;data.notes=old.notes.map(clean);
+  }
+ }catch{data.blocked=true}
  cache.set(key,data);return data;
 }
 function persist(owner=clip){
  if(!owner)return;
- try{
-   localStorage.setItem(owner.key,JSON.stringify(owner.data));
-   if(clip.data===owner.data)$('storage').textContent='Notes saved in this browser';
- }catch{if(clip.data===owner.data)$('storage').textContent='Session only · Export before closing'}
+ const d=owner.data;
+ d.dirty=true;d.exported=false;
+ if(owner.key&&!d.blocked){
+  try{
+   const raw=JSON.stringify({sha256:owner.sha256,fps:d.fps,notes:d.notes});
+   if(localStorage.getItem(owner.key)!==d.base)d.blocked=true;
+   else{localStorage.setItem(owner.key,raw);d.base=raw;d.dirty=false}
+  }catch{}
+ }
+ if(clip.data===d)showIdentity();
 }
+function finishIdentity(owner,hash){
+ if(!owner.checking)return;
+ owner.worker?.terminate();owner.worker=null;owner.checking=false;
+ if(validHash(hash)){
+  owner.sha256=hash.toLowerCase();owner.key='pika.review.v2:'+owner.sha256;
+  const pending=owner.data;
+  owner.data=recall(owner);
+  // Only freshly created notes exist before identification. Import and FPS are locked.
+  if(pending.notes.length){
+   owner.data.notes.push(...pending.notes);
+   persist(owner);
+  }
+  try{
+   const old=JSON.parse(localStorage.getItem(owner.legacyKey));
+   if(old?.notes?.length)owner.legacy=old;
+  }catch{}
+ }
+ if(clip===owner){
+  const t=frame/rate;
+  setTimebase();refresh(fAt(t));renderNotes();
+ }else if(clip.data===owner.data)renderNotes();
+ showIdentity();
+}
+function showIdentity(){
+ const c=clip,d=c.data;
+ const checking='Checking cut '+c.progress+'%';
+ $('load').disabled=$('export').disabled=$('fps').disabled=c.checking;
+ $('filename').textContent=c.checking?checking+' · '+c.name:c.name;
+ $('storage').textContent=c.checking?checking:!c.sha256?'Unverified · Export before closing':
+  d.blocked||d.dirty?'Session only · Export before closing':d.base?'Saved locally':'Local review';
+ $('identity').textContent=c.sha256?c.sha256.slice(0,10):c.checking?'SHA-256':'No ID';
+ $('identity').disabled=c.checking;
+ $('identity').title=c.sha256?'Cut ID · SHA-256 · '+c.sha256:'Cut identity';
+ $('recover').hidden=!c.legacy;
+ for(const id of ['A','B']){
+  const v=cuts[id];
+  if(v)$(id).title=id+' · '+v.name+' · '+(v.sha256?.slice(0,10)||(v.checking?'Checking':'Unverified'));
+ }
+}
+$('identity').onclick=()=>{
+ $('cutName').textContent=clip.name;
+ $('digest').textContent=clip.sha256||'Could not calculate a cut ID. Browser recall and autosave are off. Export unverified notes before closing.';
+ $('cutDetail').textContent=clip.data.blocked?'Browser storage is unavailable, has changed, or could not be read safely. Existing records are untouched. Export this review.':
+  clip.sha256?'Identical files share notes, even across A and B. Any change to the movie bytes creates a separate review.':'Try reopening the movie in a browser that permits local workers.';
+ $('cutInfo').showModal();
+};
+$('closeCut').onclick=()=>$('cutInfo').close();
 function sizeVideo(){
  if(!clip)return;
  const v=clip.video,k=Math.min(stage.clientWidth/v.videoWidth,stage.clientHeight/v.videoHeight);
@@ -471,32 +700,35 @@ function pick(target){
 $('open').onclick=()=>pick(active);
 $('choose').onclick=()=>pick('A');
 $('movie').onchange=()=>{if($('movie').files.length)loadFilm($('movie').files[0],pending)};
-function dispose(c){if(c){c.video.pause();c.video.removeAttribute('src');c.video.load();URL.revokeObjectURL(c.url)}}
+const unbacked=c=>c?.data.dirty&&!c.data.exported;
+function dispose(c){if(c){c.worker?.terminate();c.video.pause();c.video.removeAttribute('src');c.video.load();URL.revokeObjectURL(c.url)}}
 function changeCut(id,at,play=false){
  const next=cuts[id];if(!next)return;
  clip?.video.pause();clip?.video.remove();clearDraft();
- clip=next;active=id;
+ clip=next;active=id;viewEpoch++;
+ $('identity').hidden=false;showIdentity();
  const v=clip.video;
  screenBox.prepend(v);screenBox.hidden=false;$('welcome').hidden=true;$('versions').hidden=false;
- $('filename').textContent=clip.name;$('filename').title=clip.name+' · '+v.videoWidth+' × '+v.videoHeight;
+ $('filename').title=clip.name+' · '+v.videoWidth+' × '+v.videoHeight;
  for(const c of ['A','B']){
    $(c).textContent=cuts[c]?c:'+ '+c;$(c).setAttribute('aria-pressed',String(active===c));
-   $(c).title=cuts[c]?c+' · '+cuts[c].name:'Add alternate cut';
+   if(!cuts[c])$(c).title='Add alternate cut';
    $(c).setAttribute('aria-label',cuts[c]?'View cut '+c:'Add alternate cut');
  }
- for(const id of ['play','prev','next','mute','seek','anchor','text','place','load','export'])$(id).disabled=false;
+ for(const id of ['play','prev','next','mute','seek','anchor','text','place'])$(id).disabled=false;
  v.muted=muted;v.playbackRate=Number($('speed').value);
- setTimebase();seek(fAt(at));sizeVideo();playing();$('filter').selectedIndex=0;renderNotes();persist();
+ setTimebase();seek(fAt(at));sizeVideo();playing();$('filter').selectedIndex=0;renderNotes();
  if(play&&frame<last)toggle();
 }
 function loadFilm(file,id){
  if(!file||!file.name.match(/\.(mp4|m4v)$/i)&&file.type!=='video/mp4'){notice('Choose a local MP4 movie.');return}
  if(hasDraft()){notice('Save or cancel the current note first.');return}
+ if(unbacked(cuts[id])){notice(cuts[id].checking?'Wait for this cut to finish checking.':'Export your notes before replacing this film.');return}
  const ticket=++loading;
  const video=document.createElement('video'),url=URL.createObjectURL(file);
  video.preload='auto';video.playsInline=true;video.disableRemotePlayback=true;video.setAttribute('aria-label','Local film');video.onclick=toggle;
- const key='pika.review.v1:'+JSON.stringify([file.name,file.size,file.lastModified]);
- const next={video,url,key,name:file.name,size:file.size};
+ const legacyKey='pika.review.v1:'+JSON.stringify([file.name,file.size,file.lastModified]);
+ const next={video,url,legacyKey,slot:id,name:file.name,size:file.size,data:emptyReview(),checking:true,progress:0};
  video.onplay=()=>{if(clip?.video===video){playing();follow(video)}};
  video.onpause=()=>{
   if(clip?.video!==video)return;
@@ -514,9 +746,9 @@ function loadFilm(file,id){
    video.onloadedmetadata=null;
    if(ticket!==loading||hasDraft()){dispose(next);return}
    if(!Number.isFinite(video.duration)||video.duration<=0||!video.videoWidth){dispose(next);notice('This movie has no usable video track.');return}
-   next.data=recall(key,video.duration);
+   if(unbacked(cuts[id])||document.querySelector('dialog[open]')){dispose(next);notice('Finish reviewing the open cut first.');return}
    const old=cuts[id],at=id===active?0:frame/rate;
-   cuts[id]=next;changeCut(id,at);dispose(old);
+   cuts[id]=next;changeCut(id,at);dispose(old);identify(next,file);
  };
  video.src=url;
 }
@@ -524,7 +756,7 @@ function compare(id=active==='A'?'B':'A'){
  if(id===active||!clip)return;
  if(hasDraft()){notice('Save or cancel the current note before switching cuts.');return}
  if(!cuts[id]){pick(id);return}
- changeCut(id,clip.video.paused?frame/rate:clip.video.currentTime,!clip.video.paused);
+ loading++;changeCut(id,clip.video.paused?frame/rate:clip.video.currentTime,!clip.video.paused);
 }
 $('A').onclick=()=>compare('A');$('B').onclick=()=>compare('B');
 for(const t of ['dragenter','dragover'])document.addEventListener(t,e=>{
@@ -541,7 +773,9 @@ $('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
 $('seek').oninput=e=>seek(Number(e.target.value));
 $('speed').onchange=()=>{if(clip)clip.video.playbackRate=Number($('speed').value)};
 $('fps').onchange=()=>{
+ if(clip?.checking)return;
  const t=frame/rate;rate=Number($('fps').value);
+ if(!clip)defaultFps=rate;
  if(clip){clip.data.fps=rate;setTimebase();seek(fAt(t));renderNotes();persist()}
 };
 $('mute').onclick=()=>{
@@ -598,6 +832,51 @@ function editNote(n){
  $('text').value=n.text;$('category').value=n.category;$('severity').value=n.severity;
  $('save').textContent='Save edit';$('save').disabled=false;$('text').focus();
 }
+function showHistory(n){
+ clip.video.pause();
+ const body=$('historyBody'),events=n.history||[],state={...n};
+ const date=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'medium'});
+ const pin=p=>p?'Pin '+pinLabel(p):'No pin';
+ const value=(key,v)=>key==='time'?v.toFixed(3)+' s':key==='pin'?pin(v):v;
+ body.replaceChildren(item('div','small dim',[stamp(n),n.category,n.severity,n.resolved?'Resolved':'Open'].join(' · ')),item('p','wording',n.text));
+ if(n.pin)body.append(item('div','small dim',pin(n.pin)));
+ const timeline=item('ol','timeline','');
+ body.append(timeline);
+ let cursor=events.length;
+ function earlier(){
+  const stop=Math.max(0,cursor-20);
+  while(cursor>stop){
+   const e=events[--cursor],entry=item('li','','');
+   const heading=item('div','row',''),when=item('time','dim',date.format(new Date(e.at)));
+   when.dateTime=e.at;when.title=e.at;
+   heading.append(item('strong','',labels[e.action]),when);
+   entry.append(heading);
+   if(e.action==='edit'){
+    for(const key of fields)if(Object.hasOwn(e.before,key)){
+     const old=e.before[key];
+     if(key==='text'){
+      entry.append(item('div','small dim','Previous wording'),item('p','wording',old));
+     }else entry.append(item('div','small',value(key,old)+' → '+value(key,state[key])));
+     state[key]=old;
+    }
+   }else if(e.action==='import'||e.action==='copy'){
+    const source=e.sourceSha256?'From '+e.sourceSha256.slice(0,10):'Unverified source';
+    const change=e.wasResolved?(e.action==='copy'?'Resolved → Open':'Resolved'):'Open';
+    const detail=item('div','small',source+' · '+change);
+    if(e.sourceSha256)detail.title=e.sourceSha256;
+    entry.append(detail);
+   }
+   timeline.append(entry);
+  }
+  $('earlier').hidden=!cursor;
+  if(!cursor&&events[0]?.action!=='create')body.append(item('p','small dim','No earlier history was recorded.'));
+ }
+ $('earlier').onclick=earlier;earlier();
+ $('historyDialog').showModal();
+ body.scrollTop=0;
+}
+$('closeHistory').onclick=()=>$('historyDialog').close();
+$('historyDialog').onclose=()=>{$('historyBody').replaceChildren();$('earlier').onclick=null};
 function filtered(){
  const v=$('filter').value;
  return clip.data.notes.filter(n=>v==='All notes'||v===n.category||v===n.severity||v===(n.resolved?'Resolved':'Open'));
@@ -624,7 +903,10 @@ function renderNotes(){
      pinnedFrames.get(f).push(n);
    }
    row.append(jump,item('span','small dim',n.category),item('span','tag end',n.resolved?'Resolved':n.severity));
-   actions.append(btn('resolve',n.resolved?'Reopen':'Resolve',()=>{n.resolved=!n.resolved;commit()}),
+   actions.append(btn('resolve',n.resolved?'Reopen':'Resolve',()=>{
+       n.resolved=!n.resolved;record(n,n.resolved?'resolve':'reopen');commit();
+     }),
+     btn('history','History'+(n.history?.length?' · '+n.history.length:''),()=>showHistory(n)),
      btn('end','Edit',()=>editNote(n)),btn('','Delete',()=>{
        if(editing===n.id)clearDraft();
        const owner=clip;
@@ -635,7 +917,13 @@ function renderNotes(){
          persist(owner);
        });
      }));
-   a.append(row,item('p','',n.text),actions);$('notes').append(a);
+   a.append(row);
+   if(n.sourceSha256!==undefined){
+    const source=item('span','source',n.sourceSha256?(n.resolved?'Checked':'Recheck')+' · From '+n.sourceSha256.slice(0,10):'Unverified source');
+    source.title=n.sourceSha256||'Imported without a movie SHA-256';
+    a.append(source);
+   }
+   a.append(item('p','',n.text),actions);$('notes').append(a);
    if(!groups.has(f))groups.set(f,[]);
    groups.get(f).push(n);
  }
@@ -652,45 +940,84 @@ $('noteForm').onsubmit=e=>{
  e.preventDefault();const text=$('text').value.trim();if(!clip||!text)return;
  const old=clip.data.notes.find(n=>n.id===editing);
  const n={id:old?.id||uid(),time:lock??frame/rate,text,category:$('category').value,severity:$('severity').value,resolved:old?.resolved||false};
+ if(old?.sourceSha256!==undefined)n.sourceSha256=old.sourceSha256;
  if(draftPin)n.pin=draftPin;
+ recordEdit(n,old);
  if(old)clip.data.notes[clip.data.notes.indexOf(old)]=n;else clip.data.notes.push(n);
  clearDraft();$('text').blur();$('filter').selectedIndex=0;commit();selectNote(n);
 };
 $('export').onclick=()=>{
+ if(!clip||clip.checking)return;
  if(hasDraft()){notice('Save or cancel the current note before exporting.');return}
- const review={format:'pika-review',version:1,film:{name:clip.name,bytes:clip.size,duration:clip.video.duration},fps:rate,
+ const owner=clip;
+ const download=()=>{
+  if(owner!==clip)return;
+  const film={name:clip.name,bytes:clip.size,duration:clip.video.duration};
+  if(clip.sha256)film.sha256=clip.sha256;
+  const review={format:'pika-review',version:clip.sha256?2:1,film,fps:rate,
    notes:clip.data.notes.map(n=>({...clean(n),frame:fAt(n.time),timecode:stamp(n)}))};
- const link=document.createElement('a');
- link.href=URL.createObjectURL(new Blob([JSON.stringify(review,null,2)],{type:'application/json'}));
- link.download=clip.name.replace(/\.[^.]*$/,'')+'.review.json';
- document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(review,null,2)],{type:'application/json'}));
+  link.download=clip.name.replace(/\.[^.]*$/,'')+'.'+(clip.sha256?.slice(0,10)||'unverified')+'.review.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+  clip.data.exported=true;
+ };
+ if(clip.sha256)download();
+ else okay('The movie could not be identified. This backup will have no cut ID. Verify the film yourself before importing it.','Export unverified',download,'Unverified backup');
 };
-$('load').onclick=()=>{$('json').value='';$('json').click()};
+function mergeReview(r,local=false){
+ const target=clip;
+ if(!target||target.checking)return;
+ const invalid=()=>notice('Invalid review. Check the version, cut ID and note fields.');
+ if(!availableFps(r?.fps)||!Array.isArray(r.notes)||!r.notes.every(n=>validNote(n)&&validSource(n)))return invalid();
+ if(!r.notes.every(validHistory)){notice('Invalid note history. No notes were imported.');return}
+ if(r.notes.some(n=>n.pin!==undefined&&!validPin(n.pin))){notice('Invalid pin. Each x and y must be a number from 0 to 1. No notes were imported.');return}
+ const hash=local?r.sha256:r.film.sha256;
+ if((hash!==undefined||r.version===2)&&!validHash(hash))return invalid();
+ const source=hash?.toLowerCase(),different=source&&source!==target.sha256;
+ if(source&&!target.sha256){notice('This review has a cut ID. Reopen the film with SHA-256 available before importing.');return}
+ const seen=new Set(target.data.notes.map(n=>n.id));
+ const added=[];
+ for(const n of r.notes)if(!seen.has(n.id)&&n.time<target.video.duration){seen.add(n.id);added.push(clean(n))}
+ const skipped=r.notes.length-added.length;
+ if(!added.length){notice('No new notes in range. Existing notes were kept.');return}
+ const merge=()=>{
+  if(clip!==target)return;
+  for(const n of added){
+   record(n,different?'copy':'import',{sourceSha256:source??null,wasResolved:n.resolved});
+   if(different){n.resolved=false;n.sourceSha256=source}
+   else if(!source&&n.sourceSha256===undefined)n.sourceSha256=null;
+  }
+  target.data.notes.push(...added);$('filter').selectedIndex=0;commit();
+  notice('Added '+added.length+' · Skipped '+skipped+' duplicate or out-of-range notes.');
+ };
+ const summary='Add '+added.length+' by elapsed time and skip '+skipped+' duplicate or out-of-range notes? Existing notes stay unchanged.';
+ const fps=r.fps!==rate?' Review rates differ ('+r.fps+' vs '+rate+' fps).':'';
+ if(different){
+  okay('The review belongs to '+source.slice(0,10)+'. This cut is '+target.sha256.slice(0,10)+'. Copies will reopen. Check every time and pin against this edit.'+fps+' '+summary,'Copy for recheck',merge,'Different cut');
+ }else if(!source||local){
+  const origin=local?'Older browser notes match this file’s name, size and date.':'The review for “'+r.film.name+'” has no cut ID. This film is “'+target.name+'”.';
+  okay(origin+' Verify the source movie yourself. Resolution states will be kept.'+fps+' '+summary,'Merge notes',merge,'Unverified review');
+ }else if(fps||r.film.bytes!==target.size||Math.abs(r.film.duration-target.video.duration)>.001){
+  okay('The review settings or movie details differ.'+fps+' '+summary,'Merge notes',merge);
+ }else merge();
+}
+$('recover').onclick=()=>mergeReview(clip.legacy,true);
+$('load').onclick=()=>{importEpoch=viewEpoch;$('json').value='';$('json').click()};
 $('json').onchange=async()=>{
- const file=$('json').files[0],target=clip;$('json').value='';if(!file)return;
+ const file=$('json').files[0],target=clip,epoch=importEpoch??viewEpoch;
+ importEpoch=undefined;$('json').value='';
+ if(!file||!target||target.checking||epoch!==viewEpoch)return;
  try{
-   if(file.size>8*1024*1024)throw Error();
-   const r=JSON.parse(await file.text());
-   if(target!==clip)return;
-   if(r.format!=='pika-review'||r.version!==1||!availableFps(r.fps)||typeof r.film?.name!=='string'||!Number.isFinite(r.film.duration)||!Array.isArray(r.notes)||r.notes.length>5000||!r.notes.every(validNote))throw Error();
-   if(r.notes.some(n=>n.pin!==undefined&&!validPin(n.pin))){notice('Invalid pin. Each x and y must be a number from 0 to 1. No notes were imported.');return}
-   const seen=new Set(clip.data.notes.map(n=>n.id));
-   const added=[];
-   for(const n of r.notes)if(!seen.has(n.id)&&n.time<clip.video.duration){seen.add(n.id);added.push(clean(n))}
-   const skipped=r.notes.length-added.length;
-   const mismatch=r.film.name!==clip.name||r.film.bytes!==clip.size||Math.abs(r.film.duration-clip.video.duration)>.001||r.fps!==rate;
-   if(!added.length){notice('No new notes in range. Existing notes were kept.');return}
-   const merge=()=>{
-     if(clip!==target)return;
-     clip.data.notes.push(...added);$('filter').selectedIndex=0;commit();
-     notice('Added '+added.length+' · Skipped '+skipped+' duplicate or out-of-range notes.');
-   };
-   if(mismatch)okay('The film or frame rate differs. Merge '+added.length+' notes by elapsed time? Existing notes stay unchanged. '+skipped+' duplicate or out-of-range notes will be skipped.','Merge notes',merge);
-   else merge();
- }catch{notice('Invalid review. Choose a Pika review JSON file up to 8 MB with at most 5,000 notes.')}
+  if(file.size>8*1024*1024)throw Error();
+  const r=JSON.parse(await file.text());
+  if(epoch!==viewEpoch||target!==clip)return;
+  if(r.format!=='pika-review'||![1,2].includes(r.version)||typeof r.film?.name!=='string'||!Number.isFinite(r.film.duration)||!Array.isArray(r.notes)||r.notes.length>5000)throw Error();
+  mergeReview(r);
+ }catch{if(epoch===viewEpoch)notice('Invalid review. Choose a Pika review JSON file up to 8 MB with at most 5,000 notes.')}
 };
 document.addEventListener('keydown',e=>{
- if($('shortcuts').open||$('confirm').open)return;
+ if(document.querySelector('dialog[open]'))return;
  const key=e.key.toLowerCase();
  if(key==='escape'&&!$('aim').hidden){e.preventDefault();placing(false);$('place').focus({preventScroll:true});return}
  if(e.target===$('text')){
@@ -713,7 +1040,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail>0&&b===document.activeElement)b.blur()});
-window.addEventListener('beforeunload',e=>{if(hasDraft()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(hasDraft()||Object.values(cuts).some(unbacked)){e.preventDefault();e.returnValue=''}});
 </script>
 </body>
 </html>

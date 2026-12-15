@@ -17,11 +17,8 @@ from pathlib import Path
 # Fixed public copy only. No reading from a project, microphone or user-supplied file.
 READS = {
     "hook": "Britain once planned to build an aircraft carrier... out of ice.",
-    "names": (
-        "They called it pie-crete. Project Habakuk would put a runway nearly "
-        "two thousand feet long in that gap."
-    ),
-    "ending": "The ice melted. Divers found the wreck at the bottom of Patricia Lake.",
+    "names": "They called it pie-crete. Project Habakuk's runway would stretch nearly two thousand feet.",
+    "ending": "The model's ice melted. Decades later, divers found its cooling pipes on the lake bed.",
 }
 EFFECTS = {
     "crack": (

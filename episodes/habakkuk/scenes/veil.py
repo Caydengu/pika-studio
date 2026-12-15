@@ -42,11 +42,7 @@ def veil_material(density, spray=False):
     # including its alpha and distance for the separate atmosphere composite.
     # Adjust for a warm low sun and forward-scattering angles.
     sun = next(
-        (
-            ob
-            for ob in bpy.context.scene.objects
-            if ob.type == "LIGHT" and ob.data.type == "SUN"
-        ),
+        (ob for ob in bpy.context.scene.objects if ob.type == "LIGHT" and ob.data.type == "SUN"),
         None,
     )
     if sun is not None:
@@ -96,9 +92,7 @@ class Sheet:
         mesh.loops.add(loops.size)
         mesh.polygons.add(loops.size // 4)
         mesh.loops.foreach_set("vertex_index", loops.ravel())
-        mesh.polygons.foreach_set(
-            "loop_start", np.arange(0, loops.size, 4, dtype=np.int32)
-        )
+        mesh.polygons.foreach_set("loop_start", np.arange(0, loops.size, 4, dtype=np.int32))
         mesh.attributes.new("curl", "FLOAT_VECTOR", "POINT")
         mesh.attributes.new("mass", "FLOAT", "POINT")
         self.mesh = mesh
@@ -109,12 +103,8 @@ class Sheet:
     def submit(self, xy, z, mass, q):
         co = np.column_stack((xy.reshape(-1, 2), z.ravel())).astype(np.float32)
         self.mesh.vertices.foreach_set("co", co.ravel())
-        self.mesh.attributes["curl"].data.foreach_set(
-            "vector", np.asarray(q, np.float32).ravel()
-        )
-        self.mesh.attributes["mass"].data.foreach_set(
-            "value", np.asarray(mass, np.float32).ravel()
-        )
+        self.mesh.attributes["curl"].data.foreach_set("vector", np.asarray(q, np.float32).ravel())
+        self.mesh.attributes["mass"].data.foreach_set("value", np.asarray(mass, np.float32).ravel())
         self.mesh.update(calc_edges=self.first)
         self.first = False
 
@@ -137,12 +127,8 @@ class Smoke(Sheet):
     )
 
     def __init__(self, root, density):
-        super().__init__(
-            root, "Air | sea smoke", len(self.patches), 65, 25, veil_material(density)
-        )
-        x, y, self.length, self.width, self.z, self.coat = np.array(self.patches).T[
-            :, :, None, None
-        ]
+        super().__init__(root, "Air | sea smoke", len(self.patches), 65, 25, veil_material(density))
+        x, y, self.length, self.width, self.z, self.coat = np.array(self.patches).T[:, :, None, None]
         self.center = np.stack((x, y), axis=-1)
 
     def update(self, t):
@@ -195,15 +181,11 @@ def events(surf, epoch, now, duration):
             xx, yy, zz = x[ii], y[ii], z[ii]
             score = surf.foam[ii] * zz
             for xmin, xmax, ymin, ymax in bands:
-                choices = np.flatnonzero(
-                    (xx > xmin) & (xx < xmax) & (yy > ymin) & (yy < ymax)
-                )
+                choices = np.flatnonzero((xx > xmin) & (xx < xmax) & (yy > ymin) & (yy < ymax))
                 if len(choices) < 3:
                     continue
                 for cx, cy, _, _, _, _ in result:
-                    choices = choices[
-                        (xx[choices] - cx) ** 2 + (yy[choices] - cy) ** 2 > 18**2
-                    ]
+                    choices = choices[(xx[choices] - cx) ** 2 + (yy[choices] - cy) ** 2 > 18**2]
                 if not len(choices):
                     continue
                 i = choices[np.argmax(score[choices])]
@@ -223,9 +205,7 @@ def events(surf, epoch, now, duration):
                 axis = 0.58 * axis + 0.42 * CROSS
                 axis /= np.linalg.norm(axis)
                 half = np.clip(np.sqrt(vals[1]) * 1.89, 3.12, 8.4)
-                result.append(
-                    (float(xx[i]), float(yy[i]), float(zz[i]), time, axis, half)
-                )
+                result.append((float(xx[i]), float(yy[i]), float(zz[i]), time, axis, half))
     finally:
         surf.sample(now)
     return result
@@ -243,9 +223,9 @@ class Spume(Sheet):
         )
         self.origin = np.array([p[:2] for p in peaks])[:, None, None, :]
         self.axis = np.array([p[4] for p in peaks])[:, None, None, :]
-        self.z, self.t0, self.half = np.array(
-            [[p[i] for i in (2, 3, 5)] for p in peaks]
-        ).T[:, :, None, None]
+        self.z, self.t0, self.half = np.array([[p[i] for i in (2, 3, 5)] for p in peaks]).T[
+            :, :, None, None
+        ]
         self.seed = rng.uniform(0.0, 30.0, self.z.shape)
         self.speed = rng.uniform(8.7, 11.8, self.z.shape)
         self.t0 += rng.uniform(-0.155, 0.155, self.z.shape)
@@ -265,21 +245,10 @@ class Spume(Sheet):
         tip = 1.06 + 0.16 * tear
         flight = s * tip
         along = self.speed * flight + 1.9 * (age - flight) + 0.16 * tear
-        across = (
-            v * (self.half + 1.36 * flight)
-            + 0.11 * np.cos(v * 6.8 + self.seed + 1.7 * s) * s
-        )
+        across = v * (self.half + 1.36 * flight) + 0.11 * np.cos(v * 6.8 + self.seed + 1.7 * s) * s
         xy = self.origin + along[..., None] * WIND + across[..., None] * self.axis
-        z = (
-            self.z
-            - 0.49 * v * v
-            + 0.09 * tear
-            + (4.44 + tear * 0.57) * flight
-            - 4.41 * flight**2
-        )
-        envelope = ramp((age - flight + 0.34) / 0.52) * ramp(
-            (flight + 0.73 - age) / 0.61
-        )
+        z = self.z - 0.49 * v * v + 0.09 * tear + (4.44 + tear * 0.57) * flight - 4.41 * flight**2
+        envelope = ramp((age - flight + 0.34) / 0.52) * ramp((flight + 0.73 - age) / 0.61)
         strength = np.clip(self.z / 1.55, 0.63, 1.2)
         mass = (
             3.14
@@ -311,11 +280,7 @@ def build(sea, *, density=0.86, spray=0.86, seed=61):
     is an empty parenting the two meshes. Frame handlers require a live script.
     """
     source = next(
-        (
-            h
-            for h in bpy.app.handlers.frame_change_pre
-            if hasattr(h, "swell") and h.swell[0] == sea
-        ),
+        (h for h in bpy.app.handlers.frame_change_pre if hasattr(h, "swell") and h.swell[0] == sea),
         None,
     )
     if source is None:
@@ -328,9 +293,7 @@ def build(sea, *, density=0.86, spray=0.86, seed=61):
     if density > 0:
         layers.append(Smoke(root, density))
     if spray > 0:
-        peaks = events(
-            surf, epoch, epoch + (sc.frame_current_final - 1) / fps, sc.frame_end / fps
-        )
+        peaks = events(surf, epoch, epoch + (sc.frame_current_final - 1) / fps, sc.frame_end / fps)
         if peaks:
             layers.append(Spume(root, peaks, spray, np.random.default_rng(seed)))
 

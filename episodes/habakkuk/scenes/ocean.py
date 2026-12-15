@@ -52,20 +52,20 @@ def proposal(sc, kind):
     opening = kind in {"threshold", "establish"}
     close = kind in {"flyover", "island"}
     az, alt, power, fill = (
-        (87.0, 9.0, 3.12, 0.421)
+        (85.9, 9.3, 3.124, 0.415)
         if opening
-        else (73.0, 9.7, 3.07, 0.44)
+        else (67.15, 10.69, 3.46, 0.451)
         if close
         else (74.0, 9.0, 3.39, 0.395)
     )
-    sc.render.motion_blur_shutter = 0.357 if close else 0.368
+    sc.render.motion_blur_shutter = 0.321 if close else 0.368
     mist = 0.735
     sun = water.horizon(
         sc, sky="dusk", az=az, altitude=alt, strength=power, fill=fill, marine_light=mist
     )
-    water.air(sc, depth=6550, glow=0.08)
+    water.air(sc, depth=6150, glow=0.08)
     sea = water.atlantic(
-        ice=True, t=3.2 + t0, size=2390, height=2.28, resolution=1260 if close else 1220, engine=engine
+        ice=True, t=3.2 + t0, size=2390, height=2.43, resolution=1260 if close else 1220, engine=engine
     )
     carrier.build(clock=t0, workers=close or opening)
     if engine == "swell":
@@ -76,7 +76,7 @@ def proposal(sc, kind):
         else:
             import veil
 
-            veil.build(sea, density=0.49 if opening else 0.46, spray=0.79, seed=61)
+            veil.build(sea, density=0.613 if opening else 0.524, spray=0.955, seed=61)
     if opening:
         camera.approach(sc, kind == "establish")
     elif close:

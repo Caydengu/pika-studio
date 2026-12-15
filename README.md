@@ -1,7 +1,56 @@
 # Pika Studio
 
-A production toolkit for short, source-led 3D documentaries. The first film explores **Project Habakkuk**, a proposed floating airfield of ice.
+An independent production kit for short 3D documentaries. The pilot follows **Project Habakkuk** from a proposed runway on the Atlantic to a roof on a Canadian lake and the pipes still beneath it.
 
-The project keeps an explicit distinction between documented events, interpretation and illustrative reconstruction. Each film starts with sources and a question, then moves through timed narration, Blender cinematography, sound, phone-size review and an export check.
+[Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Review player](review/README.md) · [Revision log](review/REVISIONS.md)
 
-The film, scripts, source notes and visual studies are being developed here. Third-party inspiration footage stays with its original publishers.
+## Inspect a story before rendering it
+
+Use Python 3.11 or 3.12. The locked setup uses uv. The pilot includes its dry fictional narration, word times, pause edits, original music and sound code. No API key is needed.
+
+```sh
+uv sync --frozen --extra dev
+source .venv/bin/activate
+python -m studio plan
+python -m studio transcript
+python -m studio evidence
+python -m studio captions
+python -m studio mix
+python -m studio.sync_report
+```
+
+Open `build/habakkuk/evidence.md` for the timed script and citations, then `build/habakkuk/sync.html` to compare speech, effects and planned cuts. A reference can be followed to every card and shot it affects. The [source index](docs/EVIDENCE.md) and the [sync report](docs/SYNC.md) also work with alternate edits.
+
+## See five seconds in motion
+
+The reference machine uses Blender 4.2.9 LTS with Cycles and OptiX on Linux, FFmpeg with libx264 and AAC, FFprobe, and g++ with C++17 and OpenMP. Put the executables on PATH or set `BLENDER`, `FFMPEG`, `FFPROBE` and `CXX` to executable paths. Blender’s Python builds the scenes. Linux compiles the [spectral ocean](episodes/habakkuk/scenes/swell/) into a private build cache. Other operating systems select Blender’s native sea, which changes the picture. Device support depends on the installed Blender build.
+
+```sh
+python -m studio doctor
+python -m studio render --shots threshold,island --scale 50 --samples 24
+python -m studio cut --shots threshold,island --scale 50 --samples 24 --output build/opening.mp4
+```
+
+Open [review/index.html](review/index.html) locally and drop the MP4 onto it. Press **G** for the phone guides, **P** to pin a note, and **B** to switch between two loaded edits. Export your notes. The player keeps a local history and checks the file’s SHA-256 before restoring feedback.
+
+## Build the entire proof
+
+```sh
+python -m studio render --scale 50 --samples 24
+python -m studio cut --scale 50 --samples 24 --output build/proof.mp4
+python -m studio cut --scale 50 --samples 24 --graphics-only --output build/graphics.mp4
+python -m studio verify build/proof.mp4 --proof-scale 50
+python -m studio.caption_parity build/proof.mp4 build/graphics.mp4 --out build/subtitles.json
+```
+
+A proof is half resolution. Use the same flags throughout. A repeat render resumes from complete frames whose recipe still matches. The script, shot list, assumptions and alternate opening are in [episode.json](episodes/habakkuk/episode.json). The third edit has 1,308 frames at 24 fps and a 48 kHz mix. One frame spans 2,000 samples per channel.
+
+| Job | Read |
+|---|---|
+| Plan the next episode | [Six pitches](research/NEXT_FILMS.md) and [production workflow](research/WORKFLOWS.md) |
+| Audit the script or change the performance | [Source guide](docs/EVIDENCE.md), [voice](docs/VOICE.md) and [alignment](docs/align.md) |
+| Set type and draw a length | [House style](assets/styles/documentary.json), [caption timing](docs/CUES.md) and [projected graphics](docs/MEASUREMENT.md) |
+| Review actual encoded frames | [Light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md) and [caption parity](docs/CAPTION_CHECK.md) |
+| Prepare a master | [Delivery checks](docs/DELIVERY.md) and [Blender motion](docs/MESH_BAKE.md) |
+
+Run `python -m pytest -q` and `ruff check studio tests episodes`. Add `PIKA_TEST_BLENDER=1` for the Blender fixtures. Keep raw reference footage and private credentials outside the checkout. Nothing here posts a film or buys a service automatically.

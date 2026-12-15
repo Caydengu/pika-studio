@@ -131,6 +131,9 @@ def run_blender(cmd, env, log, affected):
             # Per-object sync messages make a single long shot's log hundreds of MB.
             if b"Synchronizing object |" not in line:
                 sink.write(line)
+            if line.startswith(b"PIKA "):
+                print(line.decode(errors="replace").rstrip(), flush=True)
+                sink.flush()
             if fault is None and fatal_render_message(line):
                 fault = line.strip().decode(errors="replace")
                 proc.terminate()

@@ -13,6 +13,8 @@ Start with the [director’s notebook](DIRECTION.md) for the launch-film study, 
 | What do the Astra demonstrations actually show? | [Four creator films and YouTube leads](channels/astra-youtube.md) |
 | How do the two alternative production workflows hold up? | [woodxbt and isagi1000x](WORKFLOWS.md) |
 | Which UI and motion ideas deserve screen time? | [Avery, Kapoor and the eleven projects](MOTION.md) |
+| What can we use from OpenCreator and the design tools on X? | [Twenty-two pinned repositories](OPEN_TOOLS.md) |
+| Can a motion graphics engine improve the edit without rendering the film? | [Huashu Motion and a timing test](HUASHU.md) |
 | How do light, water, hair and sound give a scene weight? | [Kevin Ngo’s breakdown](CRAFT.md) |
 | What makes an independent example worth revisiting? | [Five more short films from X](channels/astra-films.md) |
 

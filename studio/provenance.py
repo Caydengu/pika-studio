@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 from . import titles
+from .style import role_hashes
 from .graphics import track
 from .project import ROOT, digest, fingerprint, need, read, write
 from .renderer import recipe, sequence
@@ -62,7 +63,7 @@ def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
     captions, graphics = LAYERS[mode]
     engine = ["finish.py", "provenance.py", "project.py", "renderer.py"]
     if captions or graphics:
-        engine.extend(["titles.py", "graphics.py"])
+        engine.extend(["titles.py", "graphics.py", "style.py"])
     if captions:
         engine.append("cuecheck.py")
     timeline = []
@@ -82,6 +83,8 @@ def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
         variant=ep.variant,
         title=ep.data["title"],
         edit_sha256=fingerprint(ep.data),
+        claims_sha256=digest(ep.home / "source/claims.json"),
+        style=role_hashes(captions, graphics),
         episode_file_sha256=digest(ep.home / "episode.json"),
         fps=ep.fps,
         sample_rate=ep.sr,

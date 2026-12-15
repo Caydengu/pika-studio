@@ -2,13 +2,16 @@
 
 from pathlib import Path
 
-from .project import need, ff, write
+from .project import NAME, need, ff, write
 
 
 def marks(ep):
     result = {}
     for key, n in ep.data["events"].items():
-        need(isinstance(n, int) and 0 <= n < ep.total, f"Out-of-range event {key}")
+        need(
+            NAME.fullmatch(key) and type(n) is int and 0 <= n < ep.total,
+            f"Out-of-range event or invalid name {key}",
+        )
         shot = next(s for s in ep.shots if s.start <= n < s.end)
         result[key] = dict(
             frame=n,
@@ -20,15 +23,25 @@ def marks(ep):
     return result
 
 
+def moments(ep):
+    """One excerpt per time, retaining the cut and every simultaneous event."""
+    by_frame = {}
+    for shot in ep.shots[1:]:
+        by_frame[shot.start] = dict(cut=shot.id, events=[])
+    for key, item in marks(ep).items():
+        at = by_frame.setdefault(item["frame"], dict(cut=None, events=[]))
+        at["events"].append(key)
+    return {n: by_frame[n] for n in sorted(by_frame)}
+
+
 def windows(ep, movie, span):
-    """Re-encode diagnostic excerpts after decoding the actual master from frame zero."""
+    """Re-encode diagnostic excerpts on the original frame and sample clock."""
     need(0 < span <= ep.fps * 5, "Choose at most five seconds on either side")
     root = ep.path("windows", Path(movie).stem)
     root.mkdir(parents=True, exist_ok=True)
-    cuts = {s.start: s.id for s in ep.shots[1:]}
-    cuts.update({item["frame"]: key for key, item in marks(ep).items()})
     index = []
-    for n, name in sorted(cuts.items()):
+    for n, record in moments(ep).items():
+        name = record["cut"] or record["events"][0]
         first, limit = max(0, n - span), min(ep.total, n + span)
         path = root / f"{n:04d}-{name}.mp4"
         # Seek just before the requested frame, then trim on the source timebase.
@@ -60,6 +73,6 @@ def windows(ep, movie, span):
             "+faststart",
             path,
         )
-        index.append(dict(frame=n, id=name, first=first, stop=limit, movie=path.name))
+        index.append(dict(frame=n, id=name, first=first, stop=limit, movie=path.name, **record))
     write(root / "index.json", index)
     return root

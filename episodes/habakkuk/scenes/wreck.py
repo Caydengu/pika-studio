@@ -172,7 +172,9 @@ def silted(kind):
             (0.72, (0.424, 0.397, 0.294)),
         ],
     )
-    cover = s.ramp(s.add(s.mul(up, 0.38), s.mul(dust, 0.62)), [(0.427, 0.036), (0.558, 0.582), (0.711, 0.94)])
+    cover = s.ramp(
+        s.add(s.mul(up, 0.38), s.mul(dust, 0.62)), [(0.427, 0.036), (0.558, 0.582), (0.711, 0.94)]
+    )
     if kind == "Iron":
         # Large islands of intact coating, black pits and local ochre scale.
         # Keep the brightest oxide at edges reached by the moving lamp.
@@ -208,7 +210,11 @@ def silted(kind):
         seal = s.ramp(s.add(s.mul(lap, 0.73), s.mul(pits, 0.439)), [(0.52, 0.0), (0.682, 0.93)])
         binder = s.ramp(
             flakes,
-            [(0.26, (0.014, 0.012, 0.012)), (0.59, (0.045, 0.033, 0.024)), (0.70, (0.121, 0.073, 0.044))],
+            [
+                (0.26, (0.014, 0.012, 0.012)),
+                (0.59, (0.045, 0.033, 0.024)),
+                (0.70, (0.121, 0.073, 0.044)),
+            ],
         )
         scale = s.ramp(
             s.add(s.mul(pits, 0.68), s.mul(flakes, 0.32)),
@@ -245,7 +251,9 @@ def silted(kind):
         )
         remnants = s.mix(cut, disturbed, (0.224, 0.167, 0.123))
         rich = s.mix(sediment, s.vector("MULTIPLY", remnants, grain), mud)
-        edge = s.ramp(pits, [(0.331, 0.18), (0.407, 0.27), (0.475, 0.723), (0.494, 0.74), (0.621, 0.876)])
+        edge = s.ramp(
+            pits, [(0.331, 0.18), (0.407, 0.27), (0.475, 0.723), (0.494, 0.74), (0.621, 0.876)]
+        )
         relief = s.add(s.mul(edge, 0.56), s.add(s.mul(flakes, 0.18), s.mul(grains, 0.113)))
         rough = s.mix(
             sediment, s.ramp(flakes, [(0.214, 0.26), (0.535, 0.486), (0.7, 0.721)]), (0.88, 0.88, 0.88)
@@ -259,7 +267,11 @@ def silted(kind):
         grain = s.noise(13, 5, 0.64, 0.34, v)
         wood = s.ramp(
             grain,
-            [(0.33, (0.017, 0.018, 0.011)), (0.54, (0.084, 0.057, 0.026)), (0.68, (0.228, 0.158, 0.078))],
+            [
+                (0.33, (0.017, 0.018, 0.011)),
+                (0.54, (0.084, 0.057, 0.026)),
+                (0.68, (0.228, 0.158, 0.078)),
+            ],
         )
         decay = s.ramp(soil, [(0.284, 0.17), (0.412, 0.46), (0.534, 0.73), (0.687, 1.18)])
         boards = s.vector("MULTIPLY", wood, decay)
@@ -300,7 +312,8 @@ def silted(kind):
 
     elif kind == "Patina":
         c = s.ramp(
-            dust, [(0.26, (0.033, 0.043, 0.021)), (0.52, (0.12, 0.153, 0.059)), (0.72, (0.326, 0.296, 0.128))]
+            dust,
+            [(0.26, (0.033, 0.043, 0.021)), (0.52, (0.12, 0.153, 0.059)), (0.72, (0.326, 0.296, 0.128))],
         )
         s.surface(c, s.add(grit, soil), 0.01, 0.93, 0.61, 0.011)
     return s.m
@@ -364,7 +377,11 @@ def plank(name, a, b, width, depth, mat, r):
             if i in (0, 7):
                 z += r.uniform(-0.13, 0.13)
             shape.append(
-                (width * x * 0.5 + r.uniform(-0.013, 0.013), depth * y * 0.5 + r.uniform(-0.021, 0.017), z)
+                (
+                    width * x * 0.5 + r.uniform(-0.013, 0.013),
+                    depth * y * 0.5 + r.uniform(-0.021, 0.017),
+                    z,
+                )
             )
         if i:
             for j in range(4):
@@ -423,7 +440,9 @@ def timbers(tar, wood):
         plank("Stud", wall(x, -0.73), wall(x, h), 0.14, 0.135, wood, r)
     for j in range(7):
         z = 0.03 + j * 0.228
-        plank("Broken wall", wall(-3.8, z), wall(-1.42 + r.uniform(-0.34, 0.52), z), 0.09, 0.228, wood, r)
+        plank(
+            "Broken wall", wall(-3.8, z), wall(-1.42 + r.uniform(-0.34, 0.52), z), 0.09, 0.228, wood, r
+        )
         plank("Broken wall", wall(0.09 + r.uniform(-0.31, 0.69), z), wall(3.59, z), 0.096, 0.23, wood, r)
     plank("Cross beam", wall(-1.04, 1.91), wall(2.85, 1.727), 0.168, 0.15, wood, r)
     plank("Tilted wall plate", wall(-3.1, 1.18), wall(-0.54, 0.09), 0.14, 0.16, wood, r)
@@ -544,7 +563,9 @@ def elbow(iron, deposits):
     def section(a, b, n):
         return [a + (b - a) * i / n for i in range(n)]
 
-    rings = section(-0.934, 0, 164) + section(0, 1, 75) + section(1, 1.68, 51) + section(1.68, 2, 52) + [2.0]
+    rings = (
+        section(-0.934, 0, 164) + section(0, 1, 75) + section(1, 1.68, 51) + section(1.68, 2, 52) + [2.0]
+    )
     m = 166
     pts = []
     faces = []
@@ -588,7 +609,9 @@ def elbow(iron, deposits):
             if t < -0.6:
                 q.x -= 0.182 * ((t + 0.6) / 0.334) ** 2
             pts.append(q)
-            joint = max(exp(-(((dz - 1.746) / 0.061) ** 4)), exp(-(((t + 0.241) / 0.027) ** 4)), 0.7 * lap)
+            joint = max(
+                exp(-(((dz - 1.746) / 0.061) ** 4)), exp(-(((t + 0.241) / 0.027) ** 4)), 0.7 * lap
+            )
             laps.append(min(1, max(0, joint + 0.152 * patch + 0.1 * scale)))
             wear.append(
                 min(
@@ -606,12 +629,12 @@ def elbow(iron, deposits):
             )
             if j:
                 k = (j - 1) * m + i
-                l = (j - 1) * m + (i + 1) % m
+                adjacent = (j - 1) * m + (i + 1) % m
                 if (t > 1.96 and 0.7 * scale + 0.36 * fine + 0.49 * notch > 0.424) or (
                     t > 1.83 and patch + 0.49 * scale + 0.13 * fine > 0.618
                 ):
                     continue
-                faces.append((k, l, l + m, k + m))
+                faces.append((k, adjacent, adjacent + m, k + m))
                 # Tiny broken crusts cling to lifted edges and the upper faces.
                 probability = 0.113 + 0.28 * max(0.0, n.z) + 0.61 * wear[-1]
                 if r.random() < probability and patch + 0.49 * scale > -0.066:
@@ -734,14 +757,27 @@ def ducts(iron, bed, algae):
             0.076,
         ),
         (
-            [(1.735, -0.349, 0.861), (1.461, 0.513, 0.764), (1.432, 0.897, 0.216), (1.773, 1.038, 0.092)],
+            [
+                (1.735, -0.349, 0.861),
+                (1.461, 0.513, 0.764),
+                (1.432, 0.897, 0.216),
+                (1.773, 1.038, 0.092),
+            ],
             0.134,
         ),
         (
-            [(0.073, 1.492, 0.237), (-0.574, 1.605, 0.643), (-1.47, 1.561, 1.173), (-1.827, 1.48, 2.014)],
+            [
+                (0.073, 1.492, 0.237),
+                (-0.574, 1.605, 0.643),
+                (-1.47, 1.561, 1.173),
+                (-1.827, 1.48, 2.014),
+            ],
             0.083,
         ),
-        ([(1.64, 0.286, 0.185), (0.855, 0.745, 0.305), (0.163, 1.384, 0.591), (-0.127, 2.211, 0.455)], 0.081),
+        (
+            [(1.64, 0.286, 0.185), (0.855, 0.745, 0.305), (0.163, 1.384, 0.591), (-0.127, 2.211, 0.455)],
+            0.081,
+        ),
         ([(-1.86, 1.42, 1.064), (-0.974, 1.56, 0.89), (0.124, 1.764, 0.87), (0.65, 1.91, 0.72)], 0.102),
     ]:
         pipe("Displaced duct", profile, radius, iron, r)
@@ -849,7 +885,9 @@ def camera(sc):
         p, aim = placement(t)
         cam.location = p
         bank = 0.026 * sin(4 * t - 0.85)
-        cam.rotation_euler = ((aim - p).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), bank)).to_euler()
+        cam.rotation_euler = (
+            (aim - p).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), bank)
+        ).to_euler()
         data.dof.focus_distance = (p - V((-0.14, 0.09, 1.462))).length - 0.095
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_euler", frame=f)
@@ -895,7 +933,9 @@ def sediments(silt, tar, algae):
         y = r.uniform(-2.8, 2.44)
         z = mantle(x, y)
         size = r.uniform(0.00076, 0.0044) + 0.0104 * r.random() ** 6
-        stones.append(((x, y, z + 0.0007), (size, size * 0.85, size * 0.41), r.choice([0, 0, 0, 0, 0, 1, 2])))
+        stones.append(
+            ((x, y, z + 0.0007), (size, size * 0.85, size * 0.41), r.choice([0, 0, 0, 0, 0, 1, 2]))
+        )
     for i in range(127):
         x = r.uniform(-1.3, 1.18)
         y = r.uniform(-1.93, -0.13)
@@ -904,7 +944,9 @@ def sediments(silt, tar, algae):
             dy = y + r.gauss(0, 0.039)
             z = mantle(dx, dy)
             size = r.uniform(0.0018, 0.0073)
-            stones.append(((dx, dy, z + 0.002), (size, size * 0.78, size * 0.36), r.choice([0, 0, 0, 1, 2])))
+            stones.append(
+                ((dx, dy, z + 0.002), (size, size * 0.78, size * 0.36), r.choice([0, 0, 0, 1, 2]))
+            )
     scatter("Grit on the glacial till", stones, [silt, tar, algae])
 
 
@@ -929,7 +971,9 @@ def drift(n, torch):
         radius = s.node("VectorMath")
         radius.operation = "LENGTH"
         s.set(radius, 0, local)
-        falloff = s.ramp(radius.outputs["Value"], [(0.23, 1.0), (1.23, 0.91), (2.3, 0.51), (4.79, 0.072)])
+        falloff = s.ramp(
+            radius.outputs["Value"], [(0.23, 1.0), (1.23, 0.91), (2.3, 0.51), (4.79, 0.072)]
+        )
         illuminated = s.mul(cone, falloff)
         colour = s.mix(illuminated, (0.521, 0.791, 0.693), (0.961, 0.938, 0.784))
         intensity = s.mul(power, s.add(0.821, s.mul(illuminated, 3.27)))
@@ -993,8 +1037,8 @@ def sediment_chips(silt, tar, wood):
                     pz = mantle(px, py) + height + 0.0032 * sin(n * 0.61) + rnd.uniform(-0.0006, 0.0012)
                     points.append((px, py, pz))
                 if n:
-                    l = k + 2 * n
-                    faces.append((l - 2, l, l + 1, l - 1))
+                    far = k + 2 * n
+                    faces.append((far - 2, far, far + 1, far - 1))
                     ids.append(dim)
     flakes = mesh("Fragments in the drift", points, faces, [silt, tar, wood], False, ids)
     flakes.modifiers.new("Fragments • thin edges", "SOLIDIFY").thickness = 0.0017

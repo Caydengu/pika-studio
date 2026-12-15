@@ -5,7 +5,7 @@
     1080,
     1920
   ],
-  "frames": 1296,
+  "frames": 1308,
   "audio_rate": 48000,
   "shots": [
     {
@@ -79,7 +79,7 @@
       "id": "gap",
       "module": "chart_coda",
       "start": 196,
-      "end": 394,
+      "end": 408,
       "purpose": "Two model planes turn away. The ship keeps moving until someone supplies a runway.",
       "kind": "illustration",
       "inputs": [
@@ -96,8 +96,8 @@
     {
       "id": "ice",
       "module": "fibres",
-      "start": 394,
-      "end": 464,
+      "start": 408,
+      "end": 466,
       "purpose": "The flaw races through a sample of plain ice.",
       "kind": "illustration",
       "inputs": [],
@@ -109,7 +109,7 @@
     {
       "id": "pulp",
       "module": "fibres",
-      "start": 464,
+      "start": 466,
       "end": 584,
       "purpose": "From a bench sample to individual fibres and a bead of meltwater.",
       "kind": "illustration",
@@ -179,7 +179,7 @@
     {
       "id": "pipes",
       "start": 835,
-      "end": 930,
+      "end": 944,
       "purpose": "Follow cold air between blocks of plain lake ice in the roofed experiment.",
       "samples": 128,
       "module": "coldroom",
@@ -189,8 +189,8 @@
     {
       "id": "cost",
       "module": "ledger",
-      "start": 930,
-      "end": 1023,
+      "start": 944,
+      "end": 1030,
       "purpose": "A study on a draughting table as the estimated cost changes the picture.",
       "kind": "illustration",
       "inputs": [
@@ -201,8 +201,8 @@
     {
       "id": "flight",
       "module": "ocean",
-      "start": 1023,
-      "end": 1135,
+      "start": 1030,
+      "end": 1128,
       "purpose": "Climb above the cloud to see the transport and a convoy together.",
       "kind": "illustration",
       "inputs": [
@@ -225,8 +225,8 @@
     {
       "id": "lake_end",
       "module": "patricia",
-      "start": 1135,
-      "end": 1186,
+      "start": 1128,
+      "end": 1190,
       "purpose": "Return to a wet, unlit roof sitting lower on its moorings.",
       "kind": "reconstruction",
       "inputs": [
@@ -237,8 +237,8 @@
     {
       "id": "wreck",
       "module": "wreck",
-      "start": 1186,
-      "end": 1296,
+      "start": 1190,
+      "end": 1308,
       "purpose": "The elbow we saw under the roof echoes in a tangle of pipes below the lake.",
       "kind": "reconstruction",
       "inputs": [],
@@ -269,19 +269,22 @@
       "flyover"
     ],
     "The planes turned back": "gap",
-    "The ships kept going": "gap",
-    "Ice seemed cheap": "ice",
-    "it cracked": "ice",
+    "The ships sailed on without air cover": "gap",
+    "One problem": "ice",
+    "Ice cracks": "ice",
     "pykrete": "pulp",
     "Project Habakkuk’s": "long",
     "nearly 2,000 feet": "long",
     "What actually floated": "match",
     "60-foot test model": "lake",
     "ordinary lake ice": "pipes",
-    "steel might": "cost",
-    "The carrier was never built": "flight",
-    "The ice melted": "lake_end",
-    "the cooling pipes": "wreck"
+    "steel ship": "cost",
+    "The carrier was never built": [
+      "flight",
+      "lake_end"
+    ],
+    "The model’s ice melted": "lake_end",
+    "its cooling pipes": "wreck"
   },
   "narration": [
     {
@@ -293,7 +296,7 @@
     },
     {
       "id": "gap",
-      "text": "In 1942, patrol planes could only follow Atlantic convoys so far. The planes turned back. The ships kept going.",
+      "text": "In 1942, patrol planes could only follow Atlantic convoys so far. The planes turned back. The ships sailed on without air cover.",
       "claims": [
         "distance"
       ]
@@ -308,15 +311,14 @@
     },
     {
       "id": "crack",
-      "text": "Ice seemed cheap. But it cracked.",
+      "text": "One problem. Ice cracks.",
       "claims": [
-        "cheap",
         "material"
       ]
     },
     {
       "id": "fibres",
-      "text": "Freezing wood pulp into it made it much less brittle. They called it pykrete.",
+      "text": "Ice mixed with wood pulp was much less brittle. They called it pykrete.",
       "claims": [
         "material"
       ]
@@ -338,7 +340,7 @@
     },
     {
       "id": "pipes",
-      "text": "Under that roof, pipes carried cold air to keep ordinary lake ice frozen.",
+      "text": "But the model used ordinary lake ice. Pipes carried cold air to keep it frozen.",
       "claims": [
         "cooling",
         "model"
@@ -346,7 +348,7 @@
     },
     {
       "id": "bill",
-      "text": "Then came the estimates. Steel might actually be cheaper.",
+      "text": "Then came the estimates. A steel ship could cost less.",
       "claims": [
         "comparison",
         "expense"
@@ -369,7 +371,7 @@
     },
     {
       "id": "end",
-      "text": "The ice melted. Decades later, divers found the cooling pipes on the lake bed.",
+      "text": "The model’s ice melted. Decades later, divers found its cooling pipes on the lake bed.",
       "claims": [
         "wreck",
         "cooling"
@@ -384,11 +386,11 @@
     "chart": 196,
     "turn": 265,
     "sailing": 304,
-    "touch": 363,
-    "ice": 394,
-    "ice_break": 443,
-    "pulp_reveal": 464,
-    "macro": 524,
+    "touch": 380,
+    "ice": 408,
+    "ice_break": 445,
+    "pulp_reveal": 466,
+    "macro": 525,
     "runway": 584,
     "draw": 621,
     "span": 640,
@@ -396,12 +398,12 @@
     "roof_top": 685,
     "roof": 729,
     "cooling": 835,
-    "ledger": 930,
-    "steel": 972,
-    "aircraft": 1023,
-    "lake_return": 1135,
-    "dive": 1186,
-    "pipe": 1249
+    "ledger": 944,
+    "steel": 989,
+    "aircraft": 1030,
+    "lake_return": 1128,
+    "dive": 1190,
+    "pipe": 1252
   },
   "measurements": [
     {
@@ -654,5 +656,17 @@
     "pronunciations": {
       "Habakkuk’s": "Habakuk's"
     }
-  }
+  },
+  "editorial_labels": [
+    {
+      "first": 0,
+      "stop": "convoy",
+      "text": "Proposed design"
+    },
+    {
+      "first": "lake_return",
+      "stop": 1308,
+      "text": "Reconstruction"
+    }
+  ]
 }

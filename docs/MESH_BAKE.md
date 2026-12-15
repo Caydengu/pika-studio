@@ -1,0 +1,45 @@
+# Portable mesh animation in Blender 4.2
+
+Keep the entire `cache/` folder beside the shot's `.blend`. Open the scene with automatic script execution disabled. Scrub the timeline or render normally. The **Recorded motion** modifier plays the stored mesh samples, and the editable base mesh opens at frame 1. The shot's native transforms, camera keys and downstream modifiers continue to evaluate.
+
+Keep a copy before editing the cache or node group. Deleting a bake removes its animation. To change wave timing, rebuild from the original simulation and create a new delivery. A cache can reference earlier frames for topology and unchanged arrays, so individual blobs cannot be trimmed safely.
+
+## Build contract
+
+Call the writer inside a fresh Blender 4.2 background process after constructing the scene, preparing the artist workspace and packing other assets. Blender's bundled Python can import the module directly from `studio/`.
+
+```python
+from pathlib import Path
+from mesh_bake import install_and_bake
+
+destination = Path("/absolute/path/to/empty-folder/shot.blend")
+rows = install_and_bake(scene, [sea, spray], destination)
+```
+
+- Start the active scene at frame 1 with normal time mapping. The destination must be an absolute `.blend` path in an existing empty directory. Use a new directory for each attempt. A failed bake can leave partial cache files.
+- Pass every mesh updated by the simulation, once each. In this isolated process all registered `frame_change_pre` callbacks must belong to the simulation. The writer preserves their registration order and identity while recording and removes them after successful cache checks. Other handler lists stay intact.
+- Use local single-user meshes with faces and fixed vertex indices, connectivity, materials and smooth shading. Callbacks can animate position and named point attributes of type `FLOAT` or `FLOAT_VECTOR`. They must evaluate the two handle frames as well as the shot. Keep a single optional UV layer static. The writer rejects unsupported attributes, vertex groups, custom split normals, shape keys, animation on mesh datablocks and pre-existing Geometry Nodes modifiers.
+- Each mesh must be selectable in the active view layer. The writer temporarily mutes ordinary viewport visibility keys and restores them after recording. Render visibility keys remain active. Hidden meshes can return stale geometry in viewport tests. Temporarily enable them in the validator process before sampling.
+
+A shared Geometry Nodes simulation zone receives current input geometry at both initialization and update. This records independent samples for all selected objects in one timeline pass. Every modifier owns its own relative directory under `//cache/`. Blender writes topology once and can share unchanged data. Animated XYZ, foam and a three-component vector cost up to 28 bytes per vertex per sample for those fields alone. At 1.5 million vertices over 67 frames plus two handles that is about 2.90 GB before topology, metadata, other meshes and the scene file.
+
+The return value is a JSON-compatible list in input order. Each row gives `name`, `mesh`, `vertices`, `edges`, `loops`, `polygons`, `attributes` (name to type, excluding position), `modifier`, `bake_id`, `directory`, `first` and `last`. The shared node tree can give several objects the same bake ID. Resolve each row using both directory and ID. Blender 4.2's `bpy.utils.blend_paths()` can omit these external caches.
+
+## Timing and verification
+
+The scene retains its original fps and shot length. Samples run from 0 through `scene.frame_end + 1` inclusive to cover shutter evaluations within one frame of either end. Blender linearly interpolates the neighboring samples for subframes. A quadratic trajectory with height `t²` evaluates to 2.5 at frame 1.5 in the cache versus 2.25 in the solver. Inspect fast spray and impacts if matching rendered motion blur is important.
+
+Run the fixture with `BLENDER` pointing to a Blender 4.2 executable.
+
+```bash
+PIKA_TEST_BLENDER=1 pytest -q tests/test_mesh_bake.py
+```
+
+The fixture moves the entire directory before reopening it with scripts disabled. It checks integer, fractional, out-of-order and handle samples, visibility, material assignments, UVs and a downstream displacement. It also tests rejection of an unsupported point type, a callback exception and a face winding change. These checks measure evaluated geometry. Rendered comparisons require a separate shot review.
+
+For an integrity check on Linux, run the first command inside the finished delivery directory and the second inside its relocated copy.
+
+```bash
+find shot.blend cache -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+sha256sum -c SHA256SUMS
+```

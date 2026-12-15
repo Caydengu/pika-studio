@@ -87,3 +87,23 @@ A listener can miss a small change in a familiar voice. The audit found that a r
 ## 17 · Separate a playable review copy from a checked release
 
 A technical decode passed for a synthetic short fixture made with an unrelated mix. A second test left a zero-byte Blender package in an otherwise healthy frame directory. Preserve superseded artist files, hash the scene before reusing it, and distinguish the native ocean from the compiled solver. The [delivery check](../docs/DELIVERY.md) can now bind each finished movie to the complete timeline, actual picture hashes, sample budgets, editorial graphics, font, script and sound. A fresh source checkout can check a release with the matching audio package. Add `--check-frames` on a machine that still has the renders.
+
+## 18 · Show what was proposed and what was built
+
+In a silent screening, the first ocean image could be mistaken for an actual voyage. A second viewer wondered if the roof enclosed pykrete. The third cut begins with “Britain once planned” and a top-left **Proposed design** credit until the convoy. It says the model used ordinary lake ice and names the model again at the melt. The final lake and submerged scenes carry **Reconstruction**. Of three treatments, the short rule with mixed case left the most open water. A heavy strip competed with the aircraft. Smaller capitals suffered at phone size. Test the first frame and the first frame after every time jump on mute.
+
+## 19 · Remove the repeated ice cuts and the lamp flare
+
+Across six ice and ocean passes the repeating triangular cuts gave away the hull. Break the lip in different directions, let slush collect in patches, interrupt the deck reflections and space the lamp row so the camera never passes through a large hot light. The macro ice now has internal fractures and trapped bubbles. The cold chamber has frosted clamps and a bend that reappears underwater. The bend is invented. The aircraft shadow now moves over a convoy with different headings and speeds. Check a close crop, the first two frames after the cut and a moving proof. A single poster frame hid the lamp problem.
+
+## 20 · Keep the question quiet and give the lake the last word
+
+The orchestral version made the cut to the small test model land. Keep the strings through the cancellation, then pull them below the water. A pitched wire and air moving through pipes connect the chamber to the submerged remains. Keep the separation between the first ice knock and the fracture. Listeners split over four additional readings. They agreed on the importance of the word “ordinary” and the space before “Decades later”. Take 17 keeps those, qualifies the steel estimate and removes the distracting “Ice seemed cheap”. The third edit runs 54½ seconds with a breath of room after “lake bed”.
+
+## 21 · Keep the ice cue and the wave in the same review
+
+A [source reading of Huashu Motion](../research/HUASHU.md) led to a test of our own excerpt index. Frame 99 has a word and a crest. Frame 729 is a cut and the roof cue. Overwriting the key hid the earlier label. Store all 38 labels at 24 moments. Use the [voice and Foley report](../docs/SYNC.md) to hear which attacks should lead the cut. A 95 ms lag to the strongest sound in the ice break is consistent with the layered fracture. Aligning all peaks automatically would spoil the double sound. The [picture check](../docs/MOTION_CHECK.md) now separates planned cuts from possible stray frames.
+
+## 22 · Follow a correction all the way to the picture
+
+The [OpenCreator and UI study](../research/OPEN_TOOLS.md) exposed an editorial hole. Changing a page locator could escape review. Map each reference to its claims, spoken lines, displayed cards and shots. Pin the source register in the cut receipt. Keep the image cache reusable. Compare every encoded caption against an export with the same graphics and no captions. Share [type and colour roles](../assets/styles/documentary.json). In the [review room](README.md) bind feedback to the actual movie bytes and carry note history through edits, reopens and explicit transfers. A matching filename alone was unsafe.

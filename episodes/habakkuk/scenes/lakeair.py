@@ -91,7 +91,9 @@ def water(sc):
     swells = g.noise(move((0.103, -0.169, 0.052), (0.494, 1.913, 1)), 1, 2, 0.468, 0.26)
     heave = g.noise(move((-0.077, -0.283, 0.015), (0.239, 0.493, 0.062)), 1, 2, 0.41, 0.478)
     pattern = g.math(
-        "ADD", g.math("MULTIPLY", heave, 1.789), g.math("ADD", swells, g.math("MULTIPLY", flashes, 0.382))
+        "ADD",
+        g.math("MULTIPLY", heave, 1.789),
+        g.math("ADD", swells, g.math("MULTIPLY", flashes, 0.382)),
     )
     bump = g.bump(pattern, 0.137, 1)
     g.feed(bump, "Strength", g.range(wind, 0.281, 0.693, 0.313, 1))
@@ -263,7 +265,13 @@ def skiff(sc):
     lake.keys(ob, "rotation_euler", angles, sc.frame_end)
     lake.linear(ob)
     lake.light(
-        "Tender • open skylight", "AREA", -X * 10 - Y * 1 + Z * 6, 497, (0.89, 0.936, 1), X * 0.438 - Z, 6.4
+        "Tender • open skylight",
+        "AREA",
+        -X * 10 - Y * 1 + Z * 6,
+        497,
+        (0.89, 0.936, 1),
+        X * 0.438 - Z,
+        6.4,
     ).visible_glossy = False
 
 
@@ -272,7 +280,10 @@ def banks():
     # Shore at the side of the boom. Keep the model in open water.
     u, v = np.meshgrid(np.linspace(13, 64, 234, dtype="f"), np.linspace(-76, 76, 508, dtype="f"))
     coast = (
-        20.84 + 2.701 * np.sin(v * 0.117) - 2.4 * np.cos(v * 0.057) + 1.94 * lake.noise2(u / 12, v / 6.7, 24)
+        20.84
+        + 2.701 * np.sin(v * 0.117)
+        - 2.4 * np.cos(v * 0.057)
+        + 1.94 * lake.noise2(u / 12, v / 6.7, 24)
     )
     z = (
         (u - coast) * 0.214

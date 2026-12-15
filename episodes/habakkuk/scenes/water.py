@@ -238,19 +238,34 @@ def waves(ships, ice, distant=False, width=2200.0):
             front = g.range(y, 238.0, 305.0)
             edge = rectangle(g, x, y, g.sub(45.4, g.mul(20.0, g.mul(front, front))), 304.0, 11.0)
             # A broad, submerged shelf pushes the local colour toward glacial green.
-            tide = g.add(edge, g.mul(g.sub(folds, 0.5), 15.5))
+            tide = g.add(edge, g.mul(g.sub(folds, 0.5), 21.5))
             bright = g.mul(
-                g.range(tide, 1.0, 19.5, 1.0, 0.0),
-                g.range(bands, 0.32, 0.67, 0.097, 0.858),
+                g.range(tide, 1.3, 15.45, 1.0, 0.0),
+                g.range(bands, 0.32, 0.67, 0.072, 0.766),
             )
-            base = g.mix(base, (0.024, 0.194, 0.189), bright)
+            base = g.mix(base, (0.022, 0.196, 0.241), bright)
+            # Scatter from the lip just beneath the surface.
+            bounce = g.mul(g.range(tide, -0.3, 7.4, 1.0, 0.0), g.range(folds, 0.24, 0.77, 0.083, 0.81))
+            g.set("Emission Color", (0.003, 0.225, 0.336))
+            g.set("Emission Strength", g.mul(bounce, 0.081))
             # Broken ribbons of spent foam. A rising crest leaves fresh
             # bubbles next to a few recesses while other stretches remain dark.
             height = g.add(g.mul(z, 1.52), g.mul(g.sub(bands, 0.47), 5.3))
-            line = g.range(g.sub(tide, height), -1.6, 5.6, 1.0, 0.0)
+            line = g.range(g.sub(tide, height), -0.8, 6.27, 1.0, 0.0)
             remnant = g.add(g.mul(z, 0.125), g.add(g.mul(folds, 0.55), g.mul(curl, 0.45)))
-            pieces = g.range(remnant, 0.23, 0.745, 0.048, 1.07)
-            foam = g.mx(foam, g.mul(line, pieces))
+            pieces = g.range(remnant, 0.23, 0.745, 0.09, 1.18)
+            scum = g.mul(line, pieces)
+            # The winter fringe breaks into irregular rafts. Each front
+            # advances up a different relative slope of the spectral mesh.
+            lobe = g.noise(g.vec("MULTIPLY", fragments, (0.96, 1.31, 0.42)), 0.033, 4.6, 0.62, 0.25)
+            shoal = g.range(g.add(lobe, g.mul(bands, 0.45)), 0.44, 0.92, 0.0, 1.0)
+            fall = g.mul(
+                g.range(g.sub(tide, height), 0.03, 10.65, 1.0, 0.0),
+                g.range(folds, 0.182, 0.76, 0.53, 2.18),
+            )
+            scallop = g.mul(g.range(g.add(g.mul(z, 0.209), shoal), 0.32, 0.86, 0.03, 1.15), fall)
+            irregular = g.mx(g.mul(scum, 1.81), scallop)
+            foam = g.mx(foam, irregular)
             # Short crossing ripples break the wall reflection. The finer
             # field is anisotropic, with a different fetch from the swell.
             offset = g.shift(p, (-0.417, 0.637, 0.1))
@@ -261,19 +276,24 @@ def waves(ships, ice, distant=False, width=2200.0):
                 g.mul(ez, 0.24),
             )
             cap = g.noise(v, 2.96, 3.42, 0.54, 0.31)
-            ripples = g.add(ripples, g.mul(cap, g.range(bands, 0.27, 0.69, 0.19, 1.31)))
+            ripples = g.add(ripples, g.mul(cap, g.range(bands, 0.27, 0.69, 0.47, 1.38)))
         if ships:
             # One local high-frequency bow wash. Broad, distant wakes ride the mesh.
             foam = g.mx(foam, merchant_wake(g, ships[0], folds, grain))
         # A porous outer edge, with fewer bubbles as the foam dissipates.
         flecks = g.add(g.mul(folds, 0.52), g.mul(grain, 0.48))
-        foam = g.mul(foam, g.range(g.add(flecks, g.mul(foam, 0.13)), 0.48, 0.67, 0.02, 1.0))
+        foam = g.mul(
+            foam,
+            g.range(g.add(flecks, g.mul(foam, 0.116)), 0.46, 0.70, 0.012, 1.0)
+            if ice
+            else g.range(g.add(flecks, g.mul(foam, 0.13)), 0.48, 0.67, 0.02, 1.0),
+        )
         foam = g.range(foam, 0.022, 0.78)
         base = g.mix(base, (0.76, 0.86, 0.88), foam)
         ripples = g.add(ripples, g.mul(foam, grain))
     g.set("Base Color", base)
     g.set("Roughness", g.add(g.range(bands, 0.35, 0.65, 0.05, 0.105), g.mul(foam, 0.39)))
-    g.bump(ripples, 0.109, 0.72)
+    g.bump(ripples, 0.124 if ice else 0.109, 0.72)
     return g.finish()
 
 

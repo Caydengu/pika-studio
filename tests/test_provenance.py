@@ -127,6 +127,7 @@ def test_drift(ep, monkeypatch):
     for path, message in [
         (ep.home / "episode.json", "episode_file"),
         (ep.home / "edit/captions.json", "captions_sha256"),
+        (ep.home / "source/claims.json", "claims_sha256"),
         (ep.home / "scenes/scene.py", "shots"),
         (ep.path("audio/master.json"), "audio"),
         (ep.path("audio/master.wav"), "Master bytes"),

@@ -191,7 +191,9 @@ class Batch:
             pts = [V(c) + mat @ V(v) for v in pts]
         else:
             pts = [(c[0] + a, c[1] + b, c[2] + e) for a, b, e in pts]
-        self.add(pts, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], m)
+        self.add(
+            pts, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], m
+        )
 
     def rod(self, a, b, r, m, r2=None, n=7):
         d = (V(b) - V(a)).normalized()
@@ -217,7 +219,9 @@ class Batch:
             a = j * TAU / n - pi / 2
             for i in range(n):
                 t = i * TAU / n
-                vs.append(V(c) + mat @ V((r[0] * cos(a) * cos(t), r[1] * cos(a) * sin(t), r[2] * sin(a))))
+                vs.append(
+                    V(c) + mat @ V((r[0] * cos(a) * cos(t), r[1] * cos(a) * sin(t), r[2] * sin(a)))
+                )
                 if j < n // 2:
                     s = j * n + i
                     u = j * n + (i + 1) % n
@@ -287,11 +291,25 @@ def sky(sc, late=False):
     sc.world = g.finish()
     if late:
         light(
-            "Break in rain", "SUN", (0, 0, 150), 1.856, (0.971, 0.909, 0.811), (-0.694, -0.531, -0.457), 0.307
+            "Break in rain",
+            "SUN",
+            (0, 0, 150),
+            1.856,
+            (0.971, 0.909, 0.811),
+            (-0.694, -0.531, -0.457),
+            0.307,
         )
         light("Skylight in the gable", "AREA", (-4, -16, 11), 1620, (0.78, 0.866, 1), (2.5, 6, -7), 16)
         return
-    light("Last sun through the pass", "SUN", (0, 0, 150), 4.0, (1, 0.71, 0.485), (-0.89, 0.32, -0.38), 0.037)
+    light(
+        "Last sun through the pass",
+        "SUN",
+        (0, 0, 150),
+        4.0,
+        (1, 0.71, 0.485),
+        (-0.89, 0.32, -0.38),
+        0.037,
+    )
     light("Lake fill", "AREA", (3, -15, 11), 890, (0.60, 0.79, 1), (-3, 10, -10), 12)
 
 
@@ -306,7 +324,9 @@ def timber(name, base, axis=0, late=False):
     vp = g.vec("ADD", p, g.vec("MULTIPLY", warp, (0.028, 0.023, 0.026)))
     grain = g.noise(g.vec("MULTIPLY", vp, scales), 1, 3, 0.56, 0.28)
     age = g.noise(g.vec("MULTIPLY", p, (2.2, 2.2, 0.32)), 1.3, 4, 0.55, 0.48)
-    graincol = g.mix(tuple(k * 0.35 for k in base), tuple(k * 1.55 for k in base), g.range(grain, 0.27, 0.73))
+    graincol = g.mix(
+        tuple(k * 0.35 for k in base), tuple(k * 1.55 for k in base), g.range(grain, 0.27, 0.73)
+    )
     wash = g.mix(graincol, (0.28, 0.255, 0.216), g.range(age, 0.4, 0.75, 0, 0.48))
     # Capillary rise and old water stains follow the boat. Only the lower
     # meniscus is attached to the moving lake surface.
@@ -317,7 +337,9 @@ def timber(name, base, axis=0, late=False):
     pockets = g.noise(g.vec("MULTIPLY", p, (6.5, 6.5, 1.1)), 1, 5, 0.51, 0.57)
     streak = g.range(pockets, 0.52, 0.759, 0, 0.58)
     stain = g.mix(wash, (0.055, 0.052, 0.038), streak)
-    knots = g.noise(g.vec("MULTIPLY", vp, [4.6 if j == axis else 11.1 for j in range(3)]), 1.1, 2, 0.51, 0.22)
+    knots = g.noise(
+        g.vec("MULTIPLY", vp, [4.6 if j == axis else 11.1 for j in range(3)]), 1.1, 2, 0.51, 0.22
+    )
     gouge = g.math("ADD", grain, g.math("MULTIPLY", knots, 0.66))
     weather = g.range(gouge, 0.985, 1.161, 0, 0.84)
     stain = g.mix(stain, (0.049, 0.031, 0.015), weather)
@@ -363,7 +385,9 @@ def tin(level, late=False):
     sheet = g.mix(sheet, (0.101, 0.078, 0.062), g.range(condition, 0.53, 0.757, 0, 0.741))
     if late:
         scale = g.noise(g.vec("MULTIPLY", p, (0.266, 2.214, 0.284)), 1.038, 5, 0.624, 0.468)
-        oxide = g.range(g.math("ADD", scale, g.math("MULTIPLY", oxidation, 0.62)), 0.821, 1.095, 0, 0.946)
+        oxide = g.range(
+            g.math("ADD", scale, g.math("MULTIPLY", oxidation, 0.62)), 0.821, 1.095, 0, 0.946
+        )
         sheet = g.mix(sheet, (0.158, 0.055, 0.018), oxide)
         sheet = g.mix(sheet, (0.049, 0.051, 0.045), g.range(threads, 0.47, 0.678, 0, 0.566))
         z = g.xyz(g.node("NewGeometry").outputs["Position"])[2]
@@ -387,7 +411,9 @@ def tin(level, late=False):
     g.feed(
         g.bs,
         "Roughness",
-        g.range(edge, 0.01, 0.185, 0.108, 0.428) if late else g.range(oxidation, 0.29, 0.72, 0.296, 0.838),
+        g.range(edge, 0.01, 0.185, 0.108, 0.428)
+        if late
+        else g.range(oxidation, 0.29, 0.72, 0.296, 0.838),
     )
     g.bump(g.math("ADD", g.math("MULTIPLY", oxidation, 0.75), threads), 0.007, 0.33)
     return g.finish()
@@ -514,7 +540,9 @@ def weathered_joins(b, small, xwood, iron, rope):
 
 def sag(pt):
     x, y, z = pt
-    dip = (0.124 + 0.027 * sin(0.854 * y + 0.219 * x) + 0.014 * cos(1.914 * y)) * max(0, 1 - (y * 0.106) ** 2)
+    dip = (0.124 + 0.027 * sin(0.854 * y + 0.219 * x) + 0.014 * cos(1.914 * y)) * max(
+        0, 1 - (y * 0.106) ** 2
+    )
     return x, y, z - dip
 
 
@@ -613,7 +641,9 @@ def boathouse(sc, late=False):
     ]:
         for s in (-1, 1):
             b.box(
-                (x + s * (w / 2 + 0.029), -9.062, (low + high) / 2), (0.076, 0.095, high - low + 0.08), trim
+                (x + s * (w / 2 + 0.029), -9.062, (low + high) / 2),
+                (0.076, 0.095, high - low + 0.08),
+                trim,
             )
         for z in (low, high):
             b.box((x, -9.066, z), (w + 0.178, 0.135, 0.084), xwood[1])
@@ -702,7 +732,12 @@ def boathouse(sc, late=False):
                 )
             small.line(pts, 0.012, rope)
         small.line(
-            [(1.56, -9.798, 1.651), (1.613, -9.851, 1.121), (1.579, -9.828, 0.94), (1.602, -9.778, 0.769)],
+            [
+                (1.56, -9.798, 1.651),
+                (1.613, -9.851, 1.121),
+                (1.579, -9.828, 0.94),
+                (1.602, -9.778, 0.769),
+            ],
             0.011,
             rope,
         )
@@ -734,7 +769,10 @@ def boathouse(sc, late=False):
     # The two short boards across the edge of the tin are visible in JYMA 84.32.252.
     for i, (y, length, off) in enumerate(((-6.714, 5.43, 0), (-0.462, 5.79, -0.087))):
         roof.box(
-            (4.692 + off, y, 1.843 - off * 0.558), (0.094, length, 0.041), ywood[i + 1], (0.005, angle, 0.008)
+            (4.692 + off, y, 1.843 - off * 0.558),
+            (0.094, length, 0.041),
+            ywood[i + 1],
+            (0.005, angle, 0.008),
         )
     # Sagging tie at the eave, a lower hatch and the blackened edges of the transom.
     for y in (-7.12, -6.31):
@@ -779,7 +817,10 @@ def boathouse(sc, late=False):
             small.rod((4.599, y, z), (4.621, y, z), 0.019, iron)
     if late:
         roof.line(
-            [(0, y, 4.409 + 0.017 * sin(y * 2.103)) for y in np.linspace(-9.48, 9.48, 61)], 0.076, edge, n=12
+            [(0, y, 4.409 + 0.017 * sin(y * 2.103)) for y in np.linspace(-9.48, 9.48, 61)],
+            0.076,
+            edge,
+            n=12,
         )
         weathered_joins(b, small, xwood, iron, rope)
         roof.verts = [sag(p) for p in roof.verts]
@@ -796,7 +837,9 @@ def boathouse(sc, late=False):
     if late:
         # A second observation after the equipment is gone. This is already
         # the settled position. There is no accelerated sinking within the shot.
-        phase = [i * (sc.frame_end - 1) * sc.render.fps_base / sc.render.fps for i in np.linspace(0, 1, 16)]
+        phase = [
+            i * (sc.frame_end - 1) * sc.render.fps_base / sc.render.fps for i in np.linspace(0, 1, 16)
+        ]
         keys(
             boat,
             "location",
@@ -1153,7 +1196,9 @@ def pine_mesh(name, seed, mats, near):
         for j in range(cnt):
             angle = a0 + TAU * j / cnt
             span = r * rnd.uniform(0.54, 1.08) * (1 if j % 2 else 0.78)
-            points.append((bent * h + cos(angle) * span, sin(angle) * span, h + r * rnd.uniform(-0.51, 0.24)))
+            points.append(
+                (bent * h + cos(angle) * span, sin(angle) * span, h + r * rnd.uniform(-0.51, 0.24))
+            )
             faces.append((0, j + 1, (j + 1) % cnt + 1))
         m.add(points, faces, rnd.choice([base, base, top]) if t < 0.68 else top)
         if near:
@@ -1168,7 +1213,8 @@ def pine_mesh(name, seed, mats, near):
                 for ia in range(4):
                     branch_base = o.lerp(p, 0.28 + 0.179 * ia)
                     fg = (
-                        dr * rnd.uniform(0.02, 0.3) + side * rnd.choice([1, -1]) * rnd.uniform(0.09, 0.24)
+                        dr * rnd.uniform(0.02, 0.3)
+                        + side * rnd.choice([1, -1]) * rnd.uniform(0.09, 0.24)
                     ) * r
                     stop = branch_base + fg + V((0, 0, -rnd.uniform(0.063, 0.37) * r))
                     m.add(
@@ -1309,7 +1355,10 @@ def willow_types(rng):
                 centre = p + V((rng.gauss(0, 0.087), rng.gauss(0, 0.087), rng.gauss(0, 0.123)))
                 radius = rng.uniform(0.029, 0.079)
                 b.ball(
-                    centre, (radius, 1.08 * radius, 0.95 * radius), rng.choice(greens[mid - 1 : mid + 2]), n=6
+                    centre,
+                    (radius, 1.08 * radius, 0.95 * radius),
+                    rng.choice(greens[mid - 1 : mid + 2]),
+                    n=6,
                 )
         for v in b.verts:
             v.x += rng.gauss(0, 0.019)
@@ -1351,7 +1400,9 @@ def shoreline(x, y, z, patch):
             pts.append((u + rnd.gauss(0, 0.28), v + rnd.gauss(0, 0.26), w - 0.092 * height))
             scales.append((size, size, height))
             lean.append((rnd.gauss(0, 0.153), rnd.gauss(0, 0.147), rnd.random() * TAU))
-        scatter("Stones at the waterline" if rock else "Aspen • willow • alder", types, pts, scales, lean)
+        scatter(
+            "Stones at the waterline" if rock else "Aspen • willow • alder", types, pts, scales, lean
+        )
     drift = Batch()
     log = pine_mat("Silvered driftwood", (0.185, 0.154, 0.124))
     for x0 in range(-155, 155, 15):
@@ -1377,12 +1428,16 @@ def woods(domain):
             ]
         ]
         types = [
-            pine_mesh(("Spruce" if near else "Pine") + str(i), 89 + i * 151, mats, near) for i in range(5)
+            pine_mesh(("Spruce" if near else "Pine") + str(i), 89 + i * 151, mats, near)
+            for i in range(5)
         ]
         if near:
             x, y = np.meshgrid(np.linspace(-245, 245, 691), np.linspace(202, 451, 325))
             shore = (
-                275 + 29 * np.sin(0.017 * x) + 51 * np.exp(-((x / 50) ** 2)) + 16 * noise2(x / 78, y / 70, 11)
+                275
+                + 29 * np.sin(0.017 * x)
+                + 51 * np.exp(-((x / 50) ** 2))
+                + 16 * noise2(x / 78, y / 70, 11)
             )
             z = (y - shore) * 0.099 + 1.5 * noise2(x / 19, y / 24, 42) + 0.52 * noise2(x / 5, y / 8, 45)
             z += 9 * noise2(x / 81, y / 92, 4) * np.clip((y - shore) / 66, 0, 1)

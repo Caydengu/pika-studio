@@ -1,0 +1,32 @@
+{
+  "reference_width": 1080,
+  "caption": {
+    "size": 77,
+    "weight": 655,
+    "line_step": 83,
+    "center": 0.47,
+    "baseline": 0.746,
+    "line_limit": 0.714,
+    "ink": "#FBF8EF",
+    "shadow": "#080c11",
+    "edge_blur": 4,
+    "soft_blur": 14,
+    "local_blur": 35
+  },
+  "label": {
+    "size": 55,
+    "weight": 637,
+    "left": 0.079,
+    "center_y": 0.125,
+    "ink": "#FCF9F0",
+    "shadow": "#090F16",
+    "rule": "#FCCF80",
+    "rule_width": 69,
+    "rule_height": 5
+  },
+  "measurement": {
+    "ink": "#FCCF80",
+    "thickness": 4.7,
+    "terminal": 17.82
+  }
+}

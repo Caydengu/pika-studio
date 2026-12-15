@@ -1,0 +1,234 @@
+"""Trace sources through claims, dialogue, adjacent or split cards and active shots.
+
+This is an editorial index. A card points to every claim in the lines it overlaps.
+Only a reader of the source can decide how well it supports the pictures and words.
+"""
+
+from itertools import zip_longest
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.parse import quote
+
+from .cuecheck import tokenize
+from .project import need, read, write
+from .titles import load, timestamp
+
+SCHEMA = "pika-evidence-v1"
+
+
+def _owners(items):
+    for key, text in items:
+        tokens = tokenize(text)
+        need(tokens, f"No words to match in {key}")
+        for token in tokens:
+            yield token, key
+
+
+def link_cards(lines, cues):
+    """Join on position and word. A repeated word is never searched globally."""
+    script = _owners((line["id"], line["text"]) for line in lines)
+    subtitles = _owners((i, cue.text) for i, cue in enumerate(cues, 1))
+    groups = {line["id"]: [] for line in lines}
+    for n, (a, b) in enumerate(zip_longest(script, subtitles), 1):
+        need(a and b and a[0] == b[0], f"Card mismatch at word {n}. Script {a}, card {b}")
+        cards = groups[a[1]]
+        if not cards or b[1] != cards[-1]:
+            cards.append(b[1])
+    return groups
+
+
+def build(ep):
+    cues = load(ep)
+    groups = link_cards(ep.lines, cues)
+    files = ("episode.json", "source/claims.json", "edit/captions.json")
+    blobs = [(ep.home / name).read_bytes() for name in files]
+    # Keep the receipt about the script we read, even in a busy shared edit.
+    need(
+        ep.data == json.loads(blobs[0])
+        and ep.sources == json.loads(blobs[1])
+        and [[c.start, c.end, c.text] for c in cues] == json.loads(blobs[2]),
+        "Edit changed while indexing. Reload the episode.",
+    )
+    inputs = {name: hashlib.sha256(blob).hexdigest() for name, blob in zip(files, blobs, strict=True)}
+    refs, claims = (ep.sources[k] for k in ("references", "claims"))
+    for key, claim in claims.items():
+        need(
+            claim.get("basis") and claim.get("sources") and set(claim["sources"]) <= refs.keys(),
+            f"Unresolved source in claim {key}",
+        )
+    shots = {s.id: dict(start=s.start, end=s.end, kind=s.kind, purpose=s.purpose) for s in ep.shots}
+    cards = {
+        str(i): dict(
+            start=c.start,
+            end=c.end,
+            text=c.text,
+            shots=[s.id for s in ep.shots if s.start < c.end and s.end > c.start],
+        )
+        for i, c in enumerate(cues, 1)
+    }
+    lines = {}
+    for line in ep.lines:
+        key = line["id"]
+        numbers = [str(n) for n in groups[key]]
+        lines[key] = dict(
+            text=line["text"],
+            claims=line["claims"],
+            cards=numbers,
+            shots=list(dict.fromkeys(s for n in numbers for s in cards[n]["shots"])),
+        )
+    review = {}
+    for key, ref in refs.items():
+        need(
+            re.fullmatch(r"[a-z0-9_-]+", key),
+            f"Use lowercase source IDs for reliable links. Found {key}",
+        )
+        need(
+            ref.get("locator") and ref.get("url", "").startswith("https://"),
+            f"Missing URL or locator for {key}",
+        )
+        topics = [c for c, claim in claims.items() if key in claim["sources"]]
+        affected = [k for k, line in lines.items() if set(line["claims"]).intersection(topics)]
+        review[key] = dict(
+            claims=topics,
+            lines=affected,
+            cards=list(dict.fromkeys(n for k in affected for n in lines[k]["cards"])),
+            shots=list(dict.fromkeys(s for k in affected for s in lines[k]["shots"])),
+        )
+    return dict(
+        schema=SCHEMA,
+        episode=ep.name,
+        title=ep.data["title"],
+        variant=ep.variant,
+        fps=ep.fps,
+        frames=ep.total,
+        inputs=inputs,
+        references=refs,
+        claims=claims,
+        lines=lines,
+        cards=cards,
+        shots=shots,
+        review=review,
+    )
+
+
+def changes(old, new):
+    """Preserve both sides. Deleted or reassigned claims must remain discoverable."""
+    need(
+        isinstance(old, dict) and old.get("schema") == SCHEMA and old.get("episode") == new["episode"],
+        "Expected a prior evidence index for this episode",
+    )
+    groups = ("claims", "lines", "cards", "shots")
+    for key in (*groups, "review", "references"):
+        need(isinstance(old.get(key), dict), f"Invalid prior index at {key}")
+    result = {}
+    for ref in sorted(old["review"].keys() | new["review"].keys()):
+        before, after = old["review"].get(ref), new["review"].get(ref)
+        reason = []
+        if before is None or after is None:
+            reason = ["added" if before is None else "removed"]
+        else:
+            if old["references"].get(ref) != new["references"][ref]:
+                reason.append("reference")
+            for kind in groups:
+                keys = before.get(kind) if isinstance(before, dict) else None
+                need(
+                    isinstance(keys, list) and all(isinstance(k, str) and k in old[kind] for k in keys),
+                    f"Invalid prior {kind} for {ref}",
+                )
+                if keys != after[kind] or any(old[kind][k] != new[kind].get(k) for k in keys):
+                    reason.append(kind)
+            if new["fps"] != old.get("fps") and after["cards"]:
+                reason.append("fps")
+        if reason:
+            result[ref] = dict(changed=reason, before=before, after=after)
+    return result
+
+
+def _safe(text):
+    return re.sub(r"([\\`*_{}\[\]<>|])", r"\\\1", " ".join(text.split()))
+
+
+def markdown(data, focus=None):
+    """Readable, source-linked script on the same frame clock as a screening."""
+    refs, targets, lines, cards = (data[k] for k in ("references", "review", "lines", "cards"))
+    fps = data["fps"]
+
+    def span(a, b):
+        return " – ".join(timestamp(x, fps).replace(",", ".") for x in (a, b))
+
+    need(not focus or focus in targets, f"Unknown source {focus}")
+    keys = [focus] if focus else list(targets)
+    chosen = targets[focus]["lines"] if focus else list(lines)
+    out = [
+        f"# {_safe(data['title'])}",
+        "",
+        f"**Script and sources** · {_safe(data['variant'] or 'main')} · {fps} fps · {data['frames']} frames",
+        "",
+        "Times cover each line’s visible captions. A shared card appears with both lines. "
+        "The end frame is exclusive. Picture descriptions state how each scene was made. "
+        "A reference supports a reported claim and may leave details of the image unknown.",
+        "",
+    ]
+    if not chosen:
+        out += ["Background reading only. This source has no line in the active script.", ""]
+    for k in chosen:
+        line = lines[k]
+        a, b = cards[line["cards"][0]]["start"], cards[line["cards"][-1]]["end"]
+        out += [f"## {span(a, b)} · {_safe(k)}", "", f"> {_safe(line['text'])}", ""]
+        for topic in line["claims"]:
+            claim = data["claims"][topic]
+            cite = ", ".join(f"[{_safe(s)}](#ref-{s})" for s in claim["sources"])
+            out += [f"{_safe(claim['basis'])} ({cite})", ""]
+            keys += [s for s in claim["sources"] if s not in keys]
+        for shot in line["shots"]:
+            info = data["shots"][shot]
+            out.append(f"- **{_safe(shot)}** · {_safe(info['kind'])} · {_safe(info['purpose'])}")
+        out += ["", "Cards " + ", ".join(line["cards"]), ""]
+    out += ["## Reading list", ""]
+    for k in keys:
+        ref = refs[k]
+        url = quote(ref["url"], safe=":/?=&%#.+-~,_")
+        out += [
+            f"### ref-{k}",
+            "",
+            f"[{_safe(ref.get('title', k))}]({url})",
+            "",
+            _safe(ref["locator"]),
+            "",
+            "Check " + ", ".join(targets[k]["shots"]) if targets[k]["shots"] else "Background only.",
+            "",
+        ]
+    out += ["## Input checksums", "", "SHA-256", ""]
+    out += [f"- `{p}` · `{h}`" for p, h in data["inputs"].items()]
+    return "\n".join(out) + "\n"
+
+
+def export(ep, focus=None, against=None):
+    data = build(ep)
+    label = "evidence" + ("-" + ep.variant if ep.variant else "")
+    need(re.fullmatch(r"[a-zA-Z0-9_-]+", label), "Unsafe edit name")
+    base = ep.path(label)
+    output = base.with_suffix(".json")
+    page = markdown(data, focus)
+    if against is not None:
+        need(
+            Path(against).resolve()
+            not in {output.resolve(), base.with_suffix(".changes.json").resolve()},
+            "Save a copy of the prior JSON before comparing",
+        )
+        delta = changes(read(against), data)
+        print(f"{len(delta)} source entries to recheck")
+        for key, item in delta.items():
+            print(f"{key} · {', '.join(item['changed'])}")
+        write(base.with_suffix(".changes.json"), delta)
+    if focus:
+        need(re.fullmatch(r"[a-zA-Z0-9_-]+", focus), "Unsafe source ID")
+        for key, vals in data["review"][focus].items():
+            print(key, ", ".join(vals) or "—")
+        label += "-" + focus
+    write(output, data)
+    book = ep.path(label + ".md")
+    book.write_text(page, encoding="utf-8")
+    return output, book
