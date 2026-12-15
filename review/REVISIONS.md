@@ -181,3 +181,11 @@ A cold start on a second story made a technically valid MP4 with a level tone an
 ## 36 · Trace the frame independently of the subtitle
 
 A source change used to reach a picture only when a related line was visible. That missed props, silent inserts and an image whose explanation comes after the cut. Each of the fifteen shots and both alternate opening shots now has a link to the relevant claims and a separate note on interpretation. The source report follows the active version and includes the full shot interval. The test case assigns a visual reference to a shot with no corresponding spoken claim and changes the frame rate without changing the script.
+
+## 37 · Give the rain somewhere to collect
+
+The first wet apron study was attractive at ankle height. From above the large dark puddles looked painted on. The next pass kept abrasions and subtle shifts in roughness across the whole deck. A shallow depression by the crew now catches just their reflections. Before accepting any surface, compare the same material from both working distances and in the direction of the light. The final tests checked three approach frames, four views with people and the moving 600 m bracket. All three water recordings reopened away from the render directory.
+
+## 38 · Look between the foam and the ship
+
+A fresh reviewer spotted daylight between a band of churn and the side of the leading merchant ship. In close view the contact itself was an unbroken line. A fine sheet now follows the displaced sea and rises against the moving paint. The first attempt produced regularly spaced teeth. The second varies their phase with the passing water and sheds short groups of droplets. The new layer is keyed natively in the low view. The higher flight uses its own treatment for old foam. Compare the two sides of the bow in the early trough and the rising swell near the end.

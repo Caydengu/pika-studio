@@ -59,7 +59,7 @@
     },
     {
       "id": "convoy",
-      "module": "ocean",
+      "module": "bow_wave",
       "start": 121,
       "end": 175,
       "purpose": "Stay close to a low ship crossing the open North Atlantic.",
@@ -68,6 +68,7 @@
         "scenes/scenic.py",
         "scenes/water.py",
         "scenes/passage.py",
+        "scenes/ocean.py",
         "scenes/steamer.py",
         "scenes/wash.py",
         "scenes/swell",

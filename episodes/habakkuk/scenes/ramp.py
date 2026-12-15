@@ -46,12 +46,23 @@ def deck_shader():
         u, v = g.mul(g.sub(x, cx), 1 / dx), g.mul(g.sub(y, cy), 1 / dy)
         return g.range(g.add(g.mul(u, u), g.mul(v, v)), 0, 1, 1, 0)
 
-    back = hollow(18.1, -220.2, 1.48, 3.42)
-    front = hollow(23.24, -226.7, 1.23, 3.88)
-    dip = g.mx(g.mul(back, 0.17), g.mul(front, 0.135))
+    back = hollow(18.1, -220.2, 1.68, 3.84)
+    front = hollow(23.24, -226.7, 1.38, 3.95)
+    dip = g.mx(g.mul(back, 0.194), g.mul(front, 0.15))
     low = g.add(low, g.mul(dip, g.range(field(1.8, 1.07), 0.28, 0.72, 0.36, 1.18)))
-    wet = g.range(low, 0.392, 0.649)
-    pool = g.range(low, 0.562, 0.622)
+    # Wind-driven film peels off in patches large enough to read from the air.
+    # Tie the roughness to the damp colour instead of painting a highlight.
+    crosswind = g.combine(g.add(x, g.mul(y, -0.21)), y)
+    groundswell = g.noise(g.vec("MULTIPLY", crosswind, (0.035, 0.010, 1)), 1, 4, 0.59, 0.3)
+    windward = g.noise(g.vec("MULTIPLY", crosswind, (0.146, 0.029, 1)), 1, 3, 0.64)
+    air = g.add(g.mul(g.sub(groundswell, 0.525), 0.412), g.mul(g.sub(windward, 0.5), 0.147))
+    # Water left in the lower part of the forecourt. Pool edges break
+    # along the tooling lines and reflect the feet as they move overhead.
+    grade = hollow(18.67, -223.6, 11.16, 17.71)
+    bed = g.mul(grade, g.range(trough, 0.33, 0.625, 0.011, 0.045))
+    low = g.add(low, g.add(air, bed))
+    wet = g.range(low, 0.355, 0.658)
+    pool = g.range(low, 0.552, 0.668)
     uv = g.vec("MULTIPLY", pos, (0.097, 0.097, 0.097))
     gravel = g.image("asphalt_02_diff_2k.jpg", uv)
     rough = g.image("asphalt_02_rough_2k.jpg", uv, True)
@@ -59,7 +70,7 @@ def deck_shader():
     base = g.mix((0.064, 0.073, 0.078), (0.143, 0.122, 0.094), shoulder)
     base = g.mix(base, gravel, 0.52, "MULTIPLY")
     value = g.add(g.mul(repair, 0.35), g.mul(rub, 0.29))
-    value = g.sub(g.add(value, 0.84), g.mul(wet, 0.222))
+    value = g.sub(g.add(value, 0.84), g.mul(wet, 0.31))
     base = g.vec("MULTIPLY", base, value)
 
     # Rubber polished into the surface. Uneven runs, occasional oblique scuffs.
@@ -69,6 +80,13 @@ def deck_shader():
     cross = g.combine(g.add(x, g.mul(y, 0.26)), y)
     scuff = g.noise(g.vec("MULTIPLY", cross, (5.1, 0.19, 1)), 1, 2)
     tracks = g.mx(tracks, g.mul(g.range(scuff, 0.572, 0.736), g.range(swath, 0.43, 0.66)))
+    # The centre receives several overlapping, irregular streaks. Leave
+    # isolated dry stretches and a less abraded far half in the glare.
+    centre = g.range(g.ab(g.sub(X, 4.63)), 1.4, 5.28, 1, 0)
+    reach = g.mul(g.range(y, -291, -234), g.range(y, 101.0, -123, 0, 1))
+    bands = g.noise(g.vec("MULTIPLY", pos, (1.02, 0.014, 1)), 1, 3, 0.74)
+    skid = g.mul(centre, g.mul(reach, g.range(g.add(g.mul(rub, 0.3), bands), 0.44, 0.8)))
+    tracks = g.add(tracks, g.mul(skid, 0.563))
     # A pair of fading tire rubs from a cart turning across the foreground.
     wheel_path = g.node("VectorMath")
     wheel_path.operation = "DISTANCE"
@@ -106,17 +124,22 @@ def deck_shader():
     drift = g.add(g.mul(g.sub(field(0.38, 0.25), 0.55), 13.0), g.mul(g.sub(grain, 0.5), 4.5))
     snow = g.range(g.add(g.mx(X, g.sub(Y, 261.0)), drift), 41.85, 43.58)
     ice_grain = g.image("snow_02_diff_2k.jpg", g.vec("MULTIPLY", pos, (0.08, 0.08, 0.08)))
+    # Interrupted bruised slush at the inside margin of the cleared strip.
+    shoulder_wind = g.range(g.add(X, g.add(g.mul(air, 31.0), drift)), 32.0, 41.0)
+    thaw = g.range(g.add(field(0.68, 0.122), g.mul(field(3.61, 0.87), 0.47)), 0.694, 0.842)
+    cloudy = g.mul(g.mul(shoulder_wind, thaw), 0.327)
+    snow = g.mx(snow, cloudy)
     g.set("Base Color", g.mix(base, ice_grain, snow))
 
     film = g.add(g.mul(wet, 0.36), g.mul(pool, 0.64))
     film = g.mul(film, g.sub(1, snow))
-    finish = g.range(film, 0, 1, 0.441, 0.179)
+    finish = g.range(film, 0, 1, 0.46, 0.158)
     finish = g.add(finish, g.mul(rough, 0.115))
     finish = g.add(finish, g.mul(g.sub(repair, 0.5), 0.056))
     texture = g.add(g.mul(g.sub(grain, 0.5), 0.36), g.mul(g.sub(rub, 0.5), 0.13))
     finish = g.add(finish, g.mul(texture, g.sub(1, pool)))
     g.set("Roughness", g.add(g.add(finish, g.mul(snow, 0.29)), g.mul(tracks, -0.08)))
-    g.set("Coat Weight", g.mul(film, 0.25))
+    g.set("Coat Weight", g.mul(film, 0.307))
     g.set("Coat Roughness", 0.128)
     g.set("Coat IOR", 1.333)
     chips = g.image("asphalt_02_nor_gl_2k.jpg", uv, True)
