@@ -20,10 +20,11 @@ TEMPLATE = Path(__file__).with_suffix(".html")
 TEST = "pika-first-look-v1"
 ANSWER = "pika-first-look-answer-v1"
 KEY = "pika-first-look-key-v1"
+THROUGH_KEY = "pika-first-look-key-v2"
 OPTIONS = ("continue", "unsure", "leave")
 
 
-def source(movie, before):
+def source(movie, before=None, *, through=None):
     """Allow checked proofs without promoting them to approved release status."""
     movie = Path(movie)
     need(movie.suffix.lower() == ".mp4" and movie.is_file(), "Choose a local MP4")
@@ -86,6 +87,17 @@ def source(movie, before):
     hashes = cut["png_sha256"]
     need(len(hashes) == count and all(_sha(png) for png in hashes), "Incomplete source frame record")
     sig, _ = _timeline(edit, hashes)
+    need((before is None) != (through is None), "Choose either a first excluded or a last included shot")
+    if through is not None:
+        need(
+            isinstance(through, str) and NAME.fullmatch(through),
+            "Supply the ID of the last included shot",
+        )
+        # _timeline checked unique names and contiguous spans. Keep the next
+        # shot in the private key even when the edits diverge at that point.
+        following = [b["id"] for a, b in zip(edit["shots"], edit["shots"][1:]) if a["id"] == through]
+        need(len(following) == 1, "Choose a shared shot followed by another shot in every cut")
+        before = following[0]
     need(isinstance(before, str) and NAME.fullmatch(before), "Supply the ID of the first excluded shot")
     starts = [s["start"] for s in edit["shots"] if s["id"] == before]
     need(
@@ -113,12 +125,15 @@ def source(movie, before):
         movie=cut["movie_sha256"],
         cut=sha256(raw).hexdigest(),
         report=sha256(check_raw).hexdigest(),
+        **({"through": through} if through is not None else {}),
     )
 
 
 def match(items):
     need(2 <= len(items) <= 6, "Test two to six openings")
-    same = ("source", "revision", "stage", "width", "height", "fps", "rate", "before")
+    marker = "through" if "through" in items[0] else "before"
+    need(all(("through" in i) == (marker == "through") for i in items), "Match the end marker type")
+    same = ("source", "revision", "stage", "width", "height", "fps", "rate", marker)
     need(
         all(len({item[k] for item in items}) == 1 for k in same),
         "Match story, source revision, stage, dimensions, frame rate and end marker",
@@ -247,11 +262,11 @@ def _page(clips, study):
     return re.sub("|".join(map(re.escape, block)), lambda m: block[m.group()], template)
 
 
-def export(movies, before, out):
+def export(movies, before, out, *, through=None):
     root = Path(out).absolute()
     need(not root.exists() and not root.is_symlink(), "Choose a new folder for the test and key")
     movies = [Path(m).resolve(strict=True) for m in movies]
-    items = [source(p, before) for p in movies]
+    items = [source(p, before, through=through) for p in movies]
     match(items)
     root.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="first-look-", dir=root.parent) as folder:
@@ -271,12 +286,21 @@ def export(movies, before, out):
         study = bind(key, template)
         viewer = output / "first-look.html"
         viewer.write_text(_page(public, study), encoding="utf-8")
-        record = dict(schema=KEY, study=study, clips=key, page=digest(viewer), template=template)
+        record = dict(
+            schema=THROUGH_KEY if through is not None else KEY,
+            study=study,
+            clips=key,
+            page=digest(viewer),
+            template=template,
+        )
         record["receipt_sha256"] = fingerprint(record)
         check_key(record)
         need(presentation() == template, "The questions or typography changed during export")
         write(output / "key.json", record)
-        need(items == [source(p, before) for p in movies], "A source changed while making the test")
+        need(
+            items == [source(p, before, through=through) for p in movies],
+            "A source changed while making the test",
+        )
         need(not root.exists() and not root.is_symlink(), "Destination was taken during export")
         output.rename(root)
     return record
@@ -286,7 +310,7 @@ def check_key(key):
     need(
         isinstance(key, dict)
         and set(key) == {"schema", "study", "clips", "page", "template", "receipt_sha256"}
-        and key["schema"] == KEY
+        and key["schema"] in (KEY, THROUGH_KEY)
         and _sha(key["template"])
         and key["receipt_sha256"] == fingerprint({k: v for k, v in key.items() if k != "receipt_sha256"})
         and isinstance(key.get("clips"), dict)
@@ -295,6 +319,7 @@ def check_key(key):
         and key["study"] == bind(key["clips"], key["template"]),
         "Choose the matching private key",
     )
+    extended = key["schema"] == THROUGH_KEY
     for row in key["clips"].values():
         need(
             isinstance(row, dict)
@@ -316,6 +341,15 @@ def check_key(key):
                 "cut",
                 "report",
             }
+            | ({"through"} if extended else set())
+            and (
+                not extended
+                or (
+                    isinstance(row["through"], str)
+                    and NAME.fullmatch(row["through"])
+                    and row["through"] != row["before"]
+                )
+            )
             and all(_sha(row[f]) for f in ("movie", "cut", "report", "revision"))
             and all(isinstance(row[f], str) and NAME.fullmatch(row[f]) for f in ("source", "before"))
             and isinstance(row["episode"], str)
@@ -429,7 +463,11 @@ def main(argv=None):
     actions = p.add_subparsers(dest="action", required=True)
     make = actions.add_parser("build", help="Export the viewer and a separate editorial key")
     make.add_argument("movies", type=Path, nargs="+")
-    make.add_argument("--before", required=True, help="Stop before this shot in each edit")
+    marker = make.add_mutually_exclusive_group(required=True)
+    marker.add_argument("--before", help="Stop before this shot in each edit")
+    marker.add_argument(
+        "--through", help="Keep this entire shot even if the next shot differs between edits"
+    )
     make.add_argument("--out", type=Path, required=True)
     combine = actions.add_parser("read", help="Check answers and print a JSON summary to stdout")
     combine.add_argument("key", type=Path)
@@ -437,7 +475,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     try:
         if a.action == "build":
-            report = export(a.movies, a.before, a.out)
+            report = export(a.movies, a.before, a.out, through=a.through)
             print(f"{a.out / 'first-look.html'} · {len(report['clips'])} openings")
             print("Keep key.json separate from the test.")
         else:

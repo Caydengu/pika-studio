@@ -1,6 +1,6 @@
 # How much did the first shot promise?
 
-Show one opening before asking anyone to compare edits. In the Habakkuk test the camera starts over a proposed runway. A cut to ships at sea begins the explanation. Stop on the last frame *before* that cut. When someone tells you what they expect next, listen for the promise the film actually keeps.
+Show one opening before asking anyone to compare edits. In the Habakkuk test the camera starts over a proposed runway. One version goes to a 1942 convoy photograph. The other goes straight to the moving ships. Stop at the end of the ice wall shot, before either version gives the explanation. When someone tells you what they expect next, listen for the promise the film actually keeps.
 
 ## Try it
 
@@ -38,3 +38,19 @@ python -m studio.firstlook build build/proof.mp4 \
 The exporter decodes and trims at the exact frame and corresponding sample. It makes a phone-size H.264/AAC excerpt, retains the film's audio level, strips source metadata and checks the decoded frame count and duration. Listen to the final syllable before sharing. An AAC boundary that measures correctly can still clip speech. The test page checks its embedded clips locally. The separate key binds them to the sources, their technical reports, the question template and the type assets. Keep both original files to interpret earlier results.
 
 **Interpretation.** An answer measures a stated intention after forced exposure. Participants cannot swipe in the middle of this test. Self-selection, device familiarity, playing sound and phrasing can all influence the result. The browser checks used synthetic answers. They provide no evidence about a real audience. For observed drop-off, compare a published cut to its own [retention report](RETENTION.md).
+
+## When the edits part company
+
+**Habakkuk-Two-Openings.html** compares the two release hooks. The first asks how far Britain got. The second announces what Britain planned. A test that stopped both edits before the moving convoy would reveal a photograph, a year and part of the next line only in the longer clip. Use the *last shared shot* as the endpoint instead.
+
+```sh
+p=build/habakkuk/edits
+python -m studio.firstlook build \
+  "$p/feature/masters/Habakkuk/Habakkuk.mp4" \
+  "$p/short/masters/Habakkuk-45/Habakkuk-45.mp4" \
+  --through island --out build/two-openings
+```
+
+The two clips show 118 and 97 frames, respectively. They include the entire last shot as trimmed in each edit. `--through` requires a following shot and keeps its identity in the private key. The end must fall between one and twelve seconds from the start. The alternative `--before` still works for a shared first excluded shot. Both options preserve the original edit order and audio timing.
+
+Keep **Habakkuk-Two-Openings-key.json** with this pair. The answers from the older four-way viewing use a different key. To compare the two hooks with cold viewers, assign two fresh people to each sound condition, one per edit, then repeat in blocks. Ask what they expected *before* showing the other version. Check whether they ask what actually floated or assume Britain built the ship. Keep those answers alongside the yes/no decision. A misleading hook can win the latter.

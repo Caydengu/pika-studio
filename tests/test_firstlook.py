@@ -278,3 +278,46 @@ def test_actual_opening_clock(tmp_path):
             look.excerpt(source, dict(stop=frames, fps=24, rate=48000, width=270), dest)
             == dest.read_bytes()
         )
+
+
+def test_last_included_shot_can_precede_different_material(tmp_path, clips):
+    # Only one cut includes an archival insert after the common opening.
+    b = clips[1]
+    record = read(b.with_suffix(".cut.json"))
+    record["inputs"]["shots"][1]["id"] = "archive"
+    del record["receipt_sha256"]
+    write(b.with_suffix(".cut.json"), record | {"receipt_sha256": fingerprint(record)})
+    with pytest.raises(ValueError, match="1 to 12"):
+        look.export(clips, "next", tmp_path / "wrong")
+    accepted = look.export(clips, None, tmp_path / "right", through="cold")
+    assert accepted["schema"] == look.THROUGH_KEY
+    assert {(r["through"], r["before"], r["stop"]) for r in accepted["clips"].values()} == {
+        ("cold", "next", 24),
+        ("cold", "archive", 30),
+    }
+    assert len(look.tally(accepted, [response(accepted)])["all_answers"]) == 1
+    first, second = list(accepted["clips"].values())
+    with pytest.raises(ValueError, match="marker"):
+        look.match([first, look.source(b, "archive")])
+    with pytest.raises(ValueError, match="marker"):
+        look.match([first, second | {"through": "different"}])
+    private = (tmp_path / "right/first-look.html").read_text()
+    assert '"through":' not in private and '"before":' not in private
+
+
+@pytest.mark.parametrize(
+    "before,through",
+    [(None, None), ("next", "cold"), (None, "next"), (None, "bad name"), (None, "lost")],
+)
+def test_unambiguous_first_look_end_point(films, before, through):
+    with pytest.raises(ValueError):
+        look.source(films[0], before, through=through)
+
+
+def test_old_key_cannot_hide_a_changed_boundary(tmp_path, clips):
+    key = look.export(clips, None, tmp_path / "test", through="cold")
+    key["schema"] = look.KEY
+    del key["receipt_sha256"]
+    key["receipt_sha256"] = fingerprint(key)
+    with pytest.raises(ValueError, match="metadata"):
+        look.check_key(key)

@@ -228,3 +228,22 @@ c0a126845453a2d43c46316364a83c19d23e7576eb6fb8da0b0e22b78c9636b1  Arc-mix.mp4
 ```
 
 </details>
+
+## What comes through on a poor connection?
+
+The photo and lake edit and the 45-second cut went through a second H.264 encode from 540 × 960 to 270 × 480. We used a 280 kbit/s picture target with a 420 kbit/s cap, a mono mix at 56 kbit/s AAC and filters at 250 Hz and 6.5 kHz. This is an intentionally small listening and reading copy. No platform encoding behaviour was assumed.
+
+One new model reviewer saw the long version at two frames a second with sound off. They recalled the reason for the proposal, the 2,000-to-60-foot change, the different ice, the summer result, the 1942 photo and the open end of a rusted pipe. The words “through it” needed the cutaway to show which ice the air passed through. The reviewer wondered when the question about the project name would pay off. That concern also came up in a previous story screening. Watch the [actual retention window](../docs/RETENTION.md) at 20–23 seconds before assuming a name helps or hurts. A pause that is too long on mute can let a speaker say a difficult name clearly.
+
+A second reviewer heard both versions without pictures and preferred the long one. They heard the change from a surface wash to a hollow low sound before the word “divers.” In the shorter film the same turn sounded like a jump in time. The listener wanted to see the spellings of pykrete and Habakkuk. Both are on screen. The phrase “under that roof” relies on the picture, which shows the roof on approach. The compressed copy retained the two measurements and the location in the narration. Neither screening measures audience behaviour.
+
+The [two-hook comparison](../docs/FIRST_LOOK.md#when-the-edits-part-company) stops both films before the historical explanation. Ask a fresh viewer to name the question the picture leaves open. The 58-second film asks for the distance between intention and reality. The 45-second version leads with the idea itself.
+
+<details><summary>Mobile rehearsal files</summary>
+
+```
+6d6fb4146c6cff5f3ecfc729d027c68cb308fd1933e6af93bbfeecff45bae2f7  build/habakkuk/edits/feature/small/mobile.mp4
+2411c8ad524cf91f8b74f942f5a051b987ade79c37f9654a7d1666bbf398e84c  build/habakkuk/edits/short/small/mobile.mp4
+```
+
+</details>
