@@ -555,3 +555,7 @@ The separate film, caption and sound files made a small timing change feel like 
 ## 128 · Give the picture editor the source of the print
 
 The historical claim, catalogue URL and rights were already in the notes, the native scene package and the viewing programme. A person working with just the editable film could miss them. [The editorial package](../docs/TIMELINE.md) now includes the credit and treatment in the Blender readme and a record with the catalogue locator, link, original file hash and terms in Picture/Records. Only the edited picture travels on the timeline. The 58-second cut carries 80-G-2411. The 45-second and Greenwich edits leave the record out. A film-only permission test omits the original photograph and catches a changed hash.
+
+## 129 · Print the shot that answers the question
+
+A reader of the first [field guide](../examples/field_guide/README.md) saw a highlight where the ordinary ice should have cracked. The selected frame was early. Moving from 370 to 380 exposed the fracture. Page 8 now shows the first frame of the lake. Page 9 enlarges both pipe views and gives the return its own time. The cover labels the unbuilt proposal even when detached and the listening prompt keeps the ending a surprise. The revised proof printed twice from the same film, photographs, sound and pinned type environment with identical bytes. The check found 16 pages, 21 pictures, 37 internal jumps and 40 web links. We also inspected the rendered sheets.
