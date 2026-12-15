@@ -1,0 +1,970 @@
+{
+  "title": "How far did Britain get with an aircraft carrier made of ice?",
+  "shots": [
+    {
+      "id": "threshold",
+      "in": 0,
+      "out": 54
+    },
+    {
+      "id": "island",
+      "in": 0,
+      "out": 64
+    },
+    {
+      "id": "brooklyn",
+      "in": 3,
+      "out": 46
+    },
+    {
+      "id": "convoy",
+      "in": 6,
+      "out": 52
+    },
+    {
+      "id": "gap",
+      "in": 77,
+      "out": 208
+    },
+    {
+      "id": "ice",
+      "in": 0,
+      "out": 58
+    },
+    {
+      "id": "pulp",
+      "in": 0,
+      "out": 118
+    },
+    {
+      "id": "long",
+      "in": 0,
+      "out": 114
+    },
+    {
+      "id": "afterspan",
+      "in": 114,
+      "out": 154
+    },
+    {
+      "id": "match",
+      "in": 0,
+      "out": 39
+    },
+    {
+      "id": "lake",
+      "in": 0,
+      "out": 113
+    },
+    {
+      "id": "pipes",
+      "in": 0,
+      "out": 128
+    },
+    {
+      "id": "summer",
+      "in": 0,
+      "out": 52
+    },
+    {
+      "id": "cost",
+      "in": 0,
+      "out": 52
+    },
+    {
+      "id": "reach",
+      "in": 0,
+      "out": 44
+    },
+    {
+      "id": "flight",
+      "in": 0,
+      "out": 106
+    },
+    {
+      "id": "lake_end",
+      "in": 0,
+      "out": 65
+    },
+    {
+      "id": "wreck",
+      "in": 0,
+      "out": 115
+    },
+    {
+      "id": "linger",
+      "in": 0,
+      "out": 11
+    }
+  ],
+  "narration": [
+    {
+      "id": "hook",
+      "text": "How far did Britain get with an aircraft carrier… made of ice?",
+      "claims": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "gap",
+      "text": "In 1942, some Atlantic convoys sailed beyond the reach of planes from shore.",
+      "claims": [
+        "distance"
+      ]
+    },
+    {
+      "id": "question",
+      "text": "What if you put a runway here?",
+      "claims": [
+        "distance",
+        "proposal"
+      ]
+    },
+    {
+      "id": "economy",
+      "text": "Ice looked cheap.",
+      "claims": [
+        "cheap"
+      ]
+    },
+    {
+      "id": "crack",
+      "text": "But it cracks.",
+      "claims": [
+        "material"
+      ]
+    },
+    {
+      "id": "fibres",
+      "text": "Wood pulp made it harder to break. They called it pykrete.",
+      "claims": [
+        "proposal",
+        "material"
+      ]
+    },
+    {
+      "id": "airfield",
+      "text": "The plan? Project Habakkuk. A runway nearly 2,000 feet long.",
+      "claims": [
+        "runway",
+        "proposal"
+      ]
+    },
+    {
+      "id": "lake",
+      "text": "So what actually floated? A 60-foot test model on Canada’s Patricia Lake.",
+      "claims": [
+        "model"
+      ]
+    },
+    {
+      "id": "pipes",
+      "text": "Under that roof, they used plain lake ice instead of pykrete. Pipes carried cold air through it. The model survived the summer.",
+      "claims": [
+        "cooling",
+        "model",
+        "summer"
+      ]
+    },
+    {
+      "id": "bill",
+      "text": "But keeping a whole ship frozen would be expensive.",
+      "claims": [
+        "expense",
+        "cheap"
+      ]
+    },
+    {
+      "id": "range",
+      "text": "And longer-range planes were reaching the convoys.",
+      "claims": [
+        "range"
+      ]
+    },
+    {
+      "id": "decision",
+      "text": "The carrier was never built.",
+      "claims": [
+        "proposal",
+        "expense"
+      ]
+    },
+    {
+      "id": "end",
+      "text": "Without cooling, the model’s ice melted. Decades later, divers found those same pipes on the lake bed.",
+      "claims": [
+        "wreck",
+        "cooling",
+        "model"
+      ]
+    }
+  ],
+  "events": {
+    "deck": 54,
+    "ice_word": 95,
+    "crest": 99,
+    "photo": 118,
+    "convoy": 118,
+    "chart": 207,
+    "turn": 218,
+    "sailing": 253,
+    "touch": 324,
+    "ice": 338,
+    "ice_break": 375,
+    "pulp_reveal": 396,
+    "stress": 444,
+    "macro": 455,
+    "pykrete": 494,
+    "runway": 514,
+    "name": 530,
+    "draw": 556,
+    "span": 586,
+    "clear": 613,
+    "question_hold": 628,
+    "roof_top": 668,
+    "roof": 707,
+    "section": 770,
+    "cooling": 820,
+    "duct": 870,
+    "summer": 948,
+    "ledger": 1000,
+    "steel": 1005,
+    "return_chart": 1052,
+    "aircraft": 1096,
+    "lake_return": 1202,
+    "dive": 1267,
+    "pipe": 1325,
+    "rest": 1382,
+    "ships": 161
+  },
+  "measurements": [
+    {
+      "shot": "long",
+      "a": "aft",
+      "b": "fore",
+      "metres": 600,
+      "start": "draw",
+      "full": "span",
+      "end": "clear"
+    }
+  ],
+  "editorial_labels": [
+    {
+      "first": 0,
+      "stop": "photo",
+      "text": "The proposal"
+    },
+    {
+      "first": "photo",
+      "stop": "ships",
+      "text": "1942 convoy photo"
+    },
+    {
+      "first": "ships",
+      "stop": "chart",
+      "text": "3D illustration"
+    },
+    {
+      "first": "ice",
+      "stop": "runway",
+      "text": "3D illustration"
+    },
+    {
+      "first": "runway",
+      "stop": "roof_top",
+      "text": "The proposal"
+    },
+    {
+      "first": "roof_top",
+      "stop": "section",
+      "text": "Reconstruction"
+    },
+    {
+      "first": "section",
+      "stop": "summer",
+      "text": "Cooling test · cutaway"
+    },
+    {
+      "first": "summer",
+      "stop": "ledger",
+      "text": "Reconstruction"
+    },
+    {
+      "first": "ledger",
+      "stop": "return_chart",
+      "text": "3D illustration"
+    },
+    {
+      "first": "aircraft",
+      "stop": "lake_return",
+      "text": "3D illustration"
+    },
+    {
+      "first": "lake_return",
+      "stop": 1393,
+      "text": "Reconstruction"
+    }
+  ],
+  "caption_guards": {
+    "Wood pulp": "pulp",
+    "nearly 2,000 feet": "long",
+    "What actually floated": [
+      "long",
+      "afterspan"
+    ],
+    "Canada’s Patricia Lake": "lake",
+    "The model survived the summer": "summer",
+    "longer-range planes": [
+      "reach",
+      "flight"
+    ],
+    "The carrier was never built": "flight",
+    "Decades later": "wreck",
+    "divers found": "wreck",
+    "60-foot test model": "match",
+    "the model’s ice melted": "lake_end",
+    "Ice looked cheap": [
+      "gap",
+      "ice"
+    ],
+    "Pipes carried cold air through it": "pipes",
+    "Without cooling": "lake_end",
+    "made of ice": "island",
+    "What if you put a runway here": "gap",
+    "Under that roof": "lake",
+    "keeping a whole ship": [
+      "summer",
+      "cost"
+    ],
+    "reaching the convoys": [
+      "reach",
+      "flight"
+    ],
+    "plain lake ice instead": [
+      "lake",
+      "pipes"
+    ],
+    "But it cracks": "ice",
+    "Atlantic convoys": [
+      "brooklyn",
+      "convoy"
+    ],
+    "instead of pykrete": "pipes",
+    "They called it pykrete": "pulp",
+    "on the lake bed": [
+      "wreck",
+      "linger"
+    ],
+    "Project Habakkuk": "long",
+    "of planes from shore": "gap"
+  },
+  "context_rules": {
+    "proposal": "The proposal",
+    "reconstruction": "Reconstruction",
+    "archive": "1942 convoy photo",
+    "illustration": "3D illustration"
+  },
+  "label_clearance": {
+    "long": {
+      "bow": 0.021,
+      "bow_left": 0.021,
+      "bow_right": 0.021
+    }
+  },
+  "transcript": {
+    "required": true,
+    "pronunciations": {
+      "Habakkuk": "Habakuk",
+      "Habakkuk’s": "Habakuk's"
+    }
+  },
+  "mix": {
+    "score": [
+      -22.5,
+      6.5
+    ],
+    "wire": [
+      -22.5,
+      6.5
+    ],
+    "foley": [
+      -25.1,
+      5
+    ]
+  },
+  "level_rides": {
+    "score": [
+      [
+        0,
+        0,
+        -0.65
+      ],
+      [
+        "deck",
+        0.06,
+        -0.55
+      ],
+      [
+        "convoy",
+        -0.45,
+        -0.35
+      ],
+      [
+        "chart",
+        -0.13,
+        -0.5
+      ],
+      [
+        "touch",
+        0.33,
+        -0.44
+      ],
+      [
+        "ice",
+        0.09,
+        -0.51
+      ],
+      [
+        "pulp_reveal",
+        0.2,
+        -1.68
+      ],
+      [
+        "macro",
+        -0.2,
+        -2.36
+      ],
+      [
+        "pykrete",
+        -0.1,
+        -2.64
+      ],
+      [
+        "runway",
+        -0.26,
+        -4.7
+      ],
+      [
+        "name",
+        0.08,
+        -8.45
+      ],
+      [
+        "name",
+        0.96,
+        -7.47
+      ],
+      [
+        "draw",
+        0.21,
+        -1.85
+      ],
+      [
+        "span",
+        0.05,
+        -1.51
+      ],
+      [
+        "roof_top",
+        0.31,
+        -2.76
+      ],
+      [
+        "roof",
+        0.72,
+        -3.85
+      ],
+      [
+        "cooling",
+        -0.2,
+        -3.55
+      ],
+      [
+        "steel",
+        -0.34,
+        -2.42
+      ],
+      [
+        "aircraft",
+        -0.31,
+        -1.75
+      ],
+      [
+        "aircraft",
+        1.25,
+        -2.25
+      ],
+      [
+        "aircraft",
+        2.34,
+        -3.7
+      ],
+      [
+        "lake_return",
+        0.25,
+        -1.15
+      ],
+      [
+        "dive",
+        0.08,
+        -6.52
+      ],
+      [
+        "pipe",
+        0.16,
+        -7.22
+      ]
+    ],
+    "wire": [
+      [
+        0,
+        0,
+        -8.55
+      ],
+      [
+        "deck",
+        0.58,
+        -9.55
+      ],
+      [
+        "convoy",
+        0.11,
+        -10.55
+      ],
+      [
+        "chart",
+        -0.4,
+        -14.55
+      ],
+      [
+        "turn",
+        -0.17,
+        -12.95
+      ],
+      [
+        "sailing",
+        0.53,
+        -12.65
+      ],
+      [
+        "touch",
+        0.11,
+        -10.5
+      ],
+      [
+        "ice",
+        0.38,
+        -10.05
+      ],
+      [
+        "macro",
+        0.05,
+        -4.79
+      ],
+      [
+        "pykrete",
+        -0.1,
+        -6.66
+      ],
+      [
+        "runway",
+        0.05,
+        -9.08
+      ],
+      [
+        "runway",
+        0.2,
+        -10.4
+      ],
+      [
+        "name",
+        0.12,
+        -11.76
+      ],
+      [
+        "draw",
+        0,
+        -10.05
+      ],
+      [
+        "span",
+        0.32,
+        -9.85
+      ],
+      [
+        "roof_top",
+        0.01,
+        -2.13
+      ],
+      [
+        "roof",
+        0.24,
+        -3.26
+      ],
+      [
+        "cooling",
+        0.06,
+        -4.37
+      ],
+      [
+        "ledger",
+        -0.72,
+        -3.61
+      ],
+      [
+        "steel",
+        -0.16,
+        -5.84
+      ],
+      [
+        "aircraft",
+        -0.27,
+        -3.88
+      ],
+      [
+        "aircraft",
+        1.57,
+        -1.96
+      ],
+      [
+        "lake_return",
+        0.14,
+        0.25
+      ],
+      [
+        "dive",
+        0.01,
+        -0.06
+      ],
+      [
+        "pipe",
+        0.16,
+        0.17
+      ]
+    ],
+    "dialogue": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        "deck",
+        0.46,
+        0
+      ],
+      [
+        "ice_word",
+        -0.31,
+        0.74
+      ],
+      [
+        "ice_word",
+        0.33,
+        0.28
+      ],
+      [
+        "convoy",
+        -0.01,
+        0.3
+      ],
+      [
+        "convoy",
+        0.46,
+        0.57
+      ],
+      [
+        "turn",
+        0.64,
+        0.94
+      ],
+      [
+        "sailing",
+        0.95,
+        0.76
+      ],
+      [
+        "sailing",
+        1.58,
+        -0.57
+      ],
+      [
+        "touch",
+        0,
+        -0.33
+      ],
+      [
+        "ice",
+        -0.28,
+        0.94
+      ],
+      [
+        "ice_break",
+        -0.51,
+        0.85
+      ],
+      [
+        "ice_break",
+        0.47,
+        0.36
+      ],
+      [
+        "pulp_reveal",
+        0.06,
+        0
+      ],
+      [
+        "stress",
+        -0.17,
+        0
+      ],
+      [
+        "stress",
+        0,
+        0
+      ],
+      [
+        "stress",
+        0.43,
+        0
+      ],
+      [
+        "stress",
+        0.86,
+        0
+      ],
+      [
+        "pykrete",
+        -0.17,
+        0.2
+      ],
+      [
+        "pykrete",
+        0.13,
+        0.07
+      ],
+      [
+        "pykrete",
+        0.64,
+        0
+      ],
+      [
+        "runway",
+        -0.12,
+        0
+      ],
+      [
+        "name",
+        -0.35,
+        1.18
+      ],
+      [
+        "name",
+        0.33,
+        1.08
+      ],
+      [
+        "draw",
+        0.25,
+        0.43
+      ],
+      [
+        "roof_top",
+        -0.27,
+        0
+      ],
+      [
+        "roof_top",
+        1.08,
+        0.15
+      ],
+      [
+        "roof",
+        0.01,
+        0.45
+      ],
+      [
+        "roof",
+        2.8,
+        0.46
+      ],
+      [
+        "cooling",
+        -1.24,
+        0
+      ],
+      [
+        "duct",
+        -0.24,
+        0.66
+      ],
+      [
+        "duct",
+        1.21,
+        0.7
+      ],
+      [
+        "summer",
+        -0.64,
+        0
+      ],
+      [
+        "summer",
+        0.76,
+        0
+      ],
+      [
+        "steel",
+        -0.48,
+        0.43
+      ],
+      [
+        "steel",
+        0.61,
+        0.54
+      ],
+      [
+        "aircraft",
+        -0.34,
+        0.22
+      ],
+      [
+        "aircraft",
+        0.23,
+        0.78
+      ],
+      [
+        "aircraft",
+        2.1,
+        0.43
+      ],
+      [
+        "aircraft",
+        2.67,
+        0.77
+      ],
+      [
+        "lake_return",
+        -0.23,
+        0.56
+      ],
+      [
+        "lake_return",
+        0.08,
+        0
+      ],
+      [
+        "dive",
+        -0.34,
+        0
+      ],
+      [
+        "dive",
+        0,
+        0
+      ],
+      [
+        "dive",
+        0.26,
+        -1.1
+      ],
+      [
+        "dive",
+        0.92,
+        -0.58
+      ],
+      [
+        "dive",
+        1.42,
+        0
+      ]
+    ],
+    "foley": [
+      [
+        "ice_break",
+        -0.24,
+        0
+      ],
+      [
+        "ice_break",
+        -0.022,
+        -0.5
+      ],
+      [
+        "ice_break",
+        0.26,
+        0.3
+      ],
+      [
+        "pulp_reveal",
+        -0.15,
+        0
+      ],
+      [
+        "runway",
+        -0.065,
+        0
+      ],
+      [
+        "name",
+        -0.31,
+        -5.1
+      ],
+      [
+        "name",
+        0.83,
+        -4.5
+      ],
+      [
+        "name",
+        1.4100000000000001,
+        0
+      ],
+      [
+        "aircraft",
+        -0.44,
+        0
+      ],
+      [
+        "aircraft",
+        -0.08,
+        -1.63
+      ],
+      [
+        "aircraft",
+        0.2,
+        -1.86
+      ],
+      [
+        "aircraft",
+        0.87,
+        -0.58
+      ],
+      [
+        "lake_return",
+        -0.19,
+        0.04
+      ],
+      [
+        "lake_return",
+        0,
+        -1.95
+      ],
+      [
+        "lake_return",
+        0.34,
+        -2.18
+      ],
+      [
+        "lake_return",
+        1.12,
+        0
+      ]
+    ]
+  },
+  "parent_stems": [
+    "foley",
+    "score",
+    "wire"
+  ]
+}

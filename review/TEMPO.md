@@ -200,3 +200,31 @@ aff65c199ce5c0c85cc4691359884fd4e902b7504fc4b85c189ce52561ab0f08  Opal.mp4
 ```
 
 </details>
+
+### Put the question, the answer and the evidence in order
+
+Three new model reviewers chose Arc (1,402 frames) over Belt (1,382). They received anonymous files. One listened to both mixes without the picture, one followed both stories with sound, and the third sampled the silent versions twice a second at 288 pixels across. The [selected edit](../episodes/habakkuk/edits/feature/episode.json) uses the Arc performance with nine frames trimmed at the tail, several pauses moved and labels revised. Its measured length is 1,393 frames at 24 fps.
+
+Belt made “made of ice?” sound more surprised. Its single sentence about the runway moved well. Arc had the clearer project name, the better contrast between the two measurements and the more settled last line. The first article in “beyond the reach” is reduced in Arc. The alignment score was low for that word. Two listens found a weak syllable and no clear omission. Compare the [complete recording](../episodes/habakkuk/edits/feature/voice/take.flac) before trying to punch in a single word.
+
+| Film time in the selected edit | Editorial decision | Check |
+| --- | --- | --- |
+| 4.92–8.63 s | Switch the source label as well as the image. | The historical photo runs for 43 frames. The next scene is an imagined convoy. |
+| 21.42–27.83 s | Give the name its own beat. Keep “nearly” on the same card as the figure. | See both ends of the gold line. Let “floated?” finish before showing the little boat. |
+| 27.83 s | Match the diagonal deck to the roof. | The question ended 10.48 frames earlier. The first syllable of the answer and its card arrive at the cut to within a frame. |
+| 32.08–39.50 s | Name the cooling test in the cutaway. | This is the link between the plain ice and the summer result. See [the construction account](../episodes/habakkuk/source/NOTES.md#what-floated-on-patricia-lake). |
+| 39.50 s | Move the summer result onto the outdoor shot. | The first card and the sunlit roof now appear together. The reading starts two frames before the cut. |
+| 52.79–58.04 s | Clear “melted” as the camera goes under. | The words “Decades later” appear five frames into the dive. The final 18.44 frames after the last word leave the pipe in view. |
+
+The timing [checklist](../episodes/habakkuk/edits/feature/edit/holds.json) covers three of those moments. Test the full edit with effects and in silence. The numbers alone say little about the listener’s appetite for the answer.
+
+<details><summary>Fourth screening file identities</summary>
+
+```
+c0a126845453a2d43c46316364a83c19d23e7576eb6fb8da0b0e22b78c9636b1  Arc-mix.mp4
+31672c12cc12dbe647303e50dde16c6075c40f8ec18c2406b64ad105b6045b1f  Arc.mp4
+7281339a9caacceb1a8dcc27aff2035f559efc812558434df56599eb89b9d747  Belt-mix.mp4
+9c3d7d41524cff5559b820e2992ad2c74d2e90458f14116aba73298888d5d86e  Belt.mp4
+```
+
+</details>

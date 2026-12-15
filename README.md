@@ -10,6 +10,8 @@ An independent production kit for short 3D documentaries. The pilot follows **Pr
 
 To start your own film, [turn a sourced brief into an episode](docs/START.md). The worked example follows a lighthouse on its way to meet the keeper’s house.
 
+Start with the [58-second documentary](docs/ALTERNATES.md#the-photo-and-the-lake). It combines the 1942 convoy photograph with original scenes of the proposed ship and the much smaller Canadian test. A complete [script and shot list](episodes/habakkuk/edits/feature/episode.json) and the [voice and caption checks](docs/CUES.md#keep-the-answer-behind-the-cut) travel with this edit.
+
 The [45-second edition](docs/ALTERNATES.md#the-45-second-edition) and the 57-second source cut share all fifteen Blender shots. Each has its own narration, captions and mix. The [listening and picture notes](review/TEMPO.md) explain the cuts. Use [the trim-aware render command](docs/ALTERNATES.md#ask-blender-for-the-frames-that-survive-the-edit) to produce just one edition.
 
 ## Inspect a story before rendering it

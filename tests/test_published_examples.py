@@ -30,6 +30,7 @@ def test_local_reading_table_matches_recorded_takes():
         seen.add(path.relative_to(ROOT).as_posix())
     assert {
         "episodes/habakkuk/edits/short/voice/take.json",
+        "episodes/habakkuk/edits/feature/voice/take.json",
         "episodes/habakkuk/voice/take.json",
         "episodes/greenwich/voice/take.json",
     } <= seen
@@ -79,3 +80,34 @@ def test_short_pilot_keeps_the_time_jump_underwater():
     assert ep.select("lake_end")[0].end == dive
     assert not any(a < dive and b > 949 for a, b, _ in cards)
     assert [s.id for s in ep.shots] == [s.id for s in ep.parent.shots]
+
+
+def test_photo_edit_distinguishes_image_sources_and_preserves_pauses(tmp_path):
+    from studio import holds, dialogue, titles
+    from studio.project import label_schedule
+
+    ep = Episode("habakkuk@feature", build_root=tmp_path)
+    assert (ep.total, ep.fps, ep.mix_samples) == (1393, 24, 2786000)
+    assert ep.total == sum(s.count for s in ep.shots)
+    assert len(ep.shots) == 19
+    timing = dialogue.lock(ep).with_suffix(".words.json")
+    cues = titles.load(ep)
+    assert len(cues) == 33
+    report = holds.assess(ep, read(ep.home / "edit/holds.json"), read(timing), cues)
+    assert [row["frame"] for row in report] == [668, 948, 1393]
+    assert [round(row["hold_frames"], 2) for row in report] == [10.48, 32.76, 18.44]
+    labels = label_schedule(ep)
+    assert (118, 161, "1942 convoy photo") in labels
+    assert (161, 207, "3D illustration") in labels
+    assert (514, 668, "The proposal") in labels
+    assert (770, 948, "Cooling test · cutaway") in labels
+    assert next(c.start for c in cues if "survived" in c.text) == ep.select("summer")[0].start
+    assert next(c.end for c in cues if "ice melted" in c.text) == ep.select("wreck")[0].start
+    assert any("nearly 2,000" in c.text for c in cues)
+    notes = (DOCS / "ALTERNATES.md").read_text(encoding="utf8")
+    for ident in ("brooklyn", "afterspan", "reach", "linger"):
+        shot = ep.select(ident)[0]
+        first, last = shot.start, shot.end - 1
+        assert (
+            f"| `{ident}` | {first}–{last} | {ep.local(shot, first)}–{ep.local(shot, last)} |" in notes
+        )

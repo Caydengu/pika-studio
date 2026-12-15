@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "narration_sha256": "006d26e316ea181cce9dd5e37bd184c0c27c728401d88304aecf21cbe76eaec3",
+  "profile_sha256": "9f23881cc8dd975d3dd0c85ffdbc7d041df92cc1734ad9237bbb208d48e82cb0",
+  "metadata_sha256": "2f58400aaa139281189401ddead9c97c491f68cdb5983174a26964041c65ee23",
+  "audio_sha256": "2f08c8b28e4b3c674e10e1bf56741d8087e61199e3b8ed2682f6d8e0b12b7870",
+  "timings_sha256": "2354ed35104d350fad5b94c666ba9bd210f9af45b5b5383bd33ca3abbf8d8aa0",
+  "sample_rate": 24000,
+  "frames": 1440000,
+  "tokens": 133
+}

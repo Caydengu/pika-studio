@@ -1,6 +1,33 @@
-# Cut a shorter edition from existing takes
+# Make another edition from existing takes
 
 Use `--episode habakkuk@short` for an edit with its own clock, script, audio and subtitles. Keep a same-duration replacement opening on the existing `--variant` workflow. A named edit takes its pictures from the base episode only.
+
+## The photo and the lake
+
+The recommended film is [habakkuk@feature](../episodes/habakkuk/edits/feature/episode.json). It has 1,393 frames at 24 fps, just over 58 seconds. Its 19 takes include the 15 original scenes. Use the full episode name for editing, audio and delivery. The base name `habakkuk` alone selects the earlier, 57-second source edit.
+
+```sh
+python -m studio --episode habakkuk@feature evidence
+python -m studio --episode habakkuk@feature mix
+python -m studio.holds --episode habakkuk@feature
+python -m studio.takes --episode habakkuk@feature --scale 50 --samples 24
+# Set the device to match your machine.
+python -m studio.takes --episode habakkuk@feature --scale 50 --samples 24 --render --device optix
+python -m studio --episode habakkuk@feature cut --scale 50 --samples 24 \
+  --output build/habakkuk/edits/feature/proof.mp4
+python -m studio --episode habakkuk@feature verify build/habakkuk/edits/feature/proof.mp4 --proof-scale 50
+```
+
+Four additional takes change how the investigation unfolds. Film frames begin at zero. Blender frames begin at one. Both ranges in this table include the last frame.
+
+| Take | Film frames | Blender frames | What to watch |
+| --- | ---: | ---: | --- |
+| `brooklyn` | 118–160 | 4–46 | The [1942 convoy print](../episodes/habakkuk/source/NOTES.md#the-convoy-print) precedes the 3D illustration. Only the print is archival. |
+| `afterspan` | 628–667 | 115–154 | The earlier pass ends at local frame 114. Continue its movement until the speaker has finished the question. |
+| `reach` | 1052–1095 | 1–44 | The aircraft reaches the ship on the chart. Compare this with the turn in the first map. |
+| `linger` | 1382–1392 | 1–11 | The debris keeps drifting after the camera stops. Leave time to see the same shape from the cutaway. |
+
+The submerged elbow is a visual rhyme. The reconstruction cannot establish the identity of one particular length of pipe. The [historical notes](../episodes/habakkuk/source/NOTES.md) distinguish the photographed remains from the choices in these shots.
 
 ## The 45-second edition
 

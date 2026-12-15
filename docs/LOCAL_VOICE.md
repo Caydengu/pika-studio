@@ -54,6 +54,7 @@ On 15 December 2026 we regenerated the complete readings using their saved profi
 
 | Profile | 24 kHz mono samples | Seconds | FLAC SHA-256 |
 | --- | ---: | ---: | --- |
+| [Habakkuk · photo and lake](../episodes/habakkuk/edits/feature/voice/take.json) | 1,440,000 | 60.00 | `2f08c8b28e4b3c674e10e1bf56741d8087e61199e3b8ed2682f6d8e0b12b7870` |
 | [Habakkuk](../episodes/habakkuk/voice/take.json) | 1,562,880 | 65.12 | `10d4e1110f43cf67d203572d3e3ff1b0455addee51475bca20c0aebd4dbd1c99` |
 | [Habakkuk · 45 s](../episodes/habakkuk/edits/short/voice/take.json) | 1,244,160 | 51.84 | `1aa13c2a440a1d429592b6dd1266fa61354dd8c5b9dcccb7eac3f1771caa8a76` |
 | [Greenwich](../episodes/greenwich/voice/take.json) | 362,880 | 15.12 | `9c3ebbb425b798eca394556816ff6dd18efded9d87be1a1856fccee886b105b0` |
@@ -61,7 +62,7 @@ On 15 December 2026 we regenerated the complete readings using their saved profi
 Each duration refers to the recording. Pause edits and the surrounding mix set the film's duration.
 
 ```sh
-for film in habakkuk habakkuk/edits/short greenwich; do
+for film in habakkuk habakkuk/edits/feature habakkuk/edits/short greenwich; do
   python -m studio.voice_design --model-dir "$PIKA_VOICE_MODEL" \
     --profile "episodes/$film/voice/take.json" --out "build/replay/$film" &&
   cmp "episodes/$film/voice/take.flac" "build/replay/$film/take.flac" || exit 1

@@ -23,6 +23,17 @@ sha256sum -c SHA256SUMS
 
 The name selects a fresh folder and the filename prefix. The command checks the approved source range and the audio receipt before encoding. It then decodes each movie, verifies the source images, compares the burned captions against the matching graphics export on every frame and generates the editorial reports. Any parity failure or review flag stops the handoff. See [caption comparison](CAPTION_CHECK.md) for the diagnostic command. Type and picture judgments still require screening.
 
+For the [photo and lake edit](ALTERNATES.md#the-photo-and-the-lake), use the following after the scenes and pickups have been approved.
+
+```sh
+python -m studio --episode habakkuk@feature mix
+python -m studio.holds --episode habakkuk@feature
+python -m studio.masters Habakkuk --episode habakkuk@feature --scale 200 --crf 14 --clean
+python -m studio.masters Habakkuk-4K --episode habakkuk@feature --scale 200 --native --crf 14
+```
+
+Each edit owns its own output directory. These files appear under `build/habakkuk/edits/feature/masters/`.
+
 For the 45-second film, render the source episode at double size, approve the frames and mix the short edition. From the repository root, the following commands use those same 2160 × 3840 images to make two independent sets. The first scales to HD before grading. The second keeps the original dimensions.
 
 ```sh
@@ -95,12 +106,14 @@ Each package stands on its own. The loop below makes a fresh [motion recording](
 
 ```sh
 python -m studio render --blend --scale 200 --device cpu --frames none \
-  --shots gap,ice,pulp,match,lake,pipes,summer,cost,lake_end,wreck
+  --shots gap,ice,pulp,match,lake,pipes,summer,cost,lake_end,wreck,brooklyn,reach,linger
 
 mkdir -p build/delivery
-python -m studio.archive --native --out build/delivery/Habakkuk-native.zip
+python -m studio.archive --native --pickups --out build/delivery/Habakkuk-native.zip
 python -m studio.archive --stems --out build/delivery/Habakkuk-sound.zip
-for shot in threshold island convoy long flight
+python -m studio.archive --episode habakkuk@feature --stems --out build/habakkuk/edits/feature/Habakkuk-feature-sound.zip
+python -m studio.archive --episode habakkuk@short --stems --out build/habakkuk/edits/short/Habakkuk-45-sound.zip
+for shot in threshold island convoy long flight afterspan
 do
   python -m studio.package_motion --shot "$shot" --output "build/habakkuk/motion/$shot"
   python -m studio.archive --motion "$shot" --out "build/delivery/Habakkuk-$shot.zip"
@@ -135,7 +148,8 @@ All audio files start on the first sample. Use the master on its own or sum the 
 Download every part of the same shot into one directory. In a checkout with the studio dependencies installed, run the following with the SHA-256 of the **whole ZIP** from the release. Replace the quoted placeholder.
 
 ```sh
-python -m studio.parts join Habakkuk-long.zip.001 "full SHA-256 from the release"
+python -m studio.parts join Habakkuk-long.zip.001 "full SHA-256 of long from the release"
+python -m studio.parts join Habakkuk-afterspan.zip.001 "full SHA-256 of afterspan from the release"
 ```
 
 The command checks the sequence, reconstructs a fresh ZIP, compares the entire file against the supplied digest and verifies each stream without extracting anything. Keep the parts until the scene plays. Ordinary binary concatenation in numeric order also works. On macOS or Linux, use a new directory and `cat Habakkuk-long.zip.[0-9][0-9][0-9] > Habakkuk-long.zip`. Compare `shasum -a 256 Habakkuk-long.zip` with the full digest before extraction. Leave enough free space for the parts, the ZIP and the extracted scene.

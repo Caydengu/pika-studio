@@ -511,3 +511,7 @@ The longer take that extends the runway starts with 114 frames a returning edito
 ## 117 · Check both routes to a premature reveal
 
 The image could arrive during the question even when the answer caption was correctly timed. Set [a pause on an individual cut](../docs/CUES.md#keep-the-answer-behind-the-cut) using the spoken words, the shot and the answer. Rebuild the edited word clock before measuring. Check the outgoing and incoming cards as well as the voice. Archive the measurements with the master and keep the chosen range an editorial decision. In the 1,402-frame trial the pause measured 10.48 frames. The last picture ran 18.44 frames beyond the final word.
+
+## 118 · Distinguish the photo, the illustration and the cooling test
+
+The [three final independent readings](TEMPO.md#put-the-question-the-answer-and-the-evidence-in-order) preferred the separate project name and the steadier ending. Reuse that performance. On the edit following the archival photo, explicitly label the 3D illustration. Name the cooling test when the roof opens and repeat the material the team omitted. Show the summer result on the exterior and clear “melted” at the underwater cut. Bake the longer overflight, open a relocated copy, verify the archive and rejoin the two uploaded parts against the whole-file digest. Test the documented frame ranges against the actual cuts.

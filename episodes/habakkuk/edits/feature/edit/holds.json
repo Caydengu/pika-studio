@@ -1,0 +1,23 @@
+[
+  {
+    "before": "What actually floated?",
+    "shot": "match",
+    "answer": "A 60-foot test model",
+    "min_frames": 8,
+    "max_frames": 18,
+    "tolerance_frames": 2
+  },
+  {
+    "before": "Pipes carried cold air through it.",
+    "shot": "summer",
+    "answer": "The model survived the summer.",
+    "min_frames": 18,
+    "max_frames": 36,
+    "tolerance_frames": 3
+  },
+  {
+    "before": "on the lake bed",
+    "min_frames": 12,
+    "max_frames": 24
+  }
+]
