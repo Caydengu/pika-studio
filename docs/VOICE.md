@@ -14,6 +14,8 @@ No external provider audio was generated or heard for this comparison. The optio
 
 [Direct a new voice locally](LOCAL_VOICE.md) with the same pinned model and a different written script. The optional program checks the model and tokenizer before loading them and keeps each new audition outside the source folder.
 
+For a finished cut, [compare the performance with the other layers](MIXROOM.md) in the local sound desk. It plays the original stereo master and can isolate the voice at its level in the mix.
+
 ## Compare a few words without seeing the provider
 
 In the Habakkuk trials, an alternate voice pronounced “divers” like “diverse.” The aligner matched all the words in its prompt. Check everyday words near a story's payoff along with names, numbers and specialist terms.

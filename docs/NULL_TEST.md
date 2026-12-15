@@ -2,6 +2,8 @@
 
 Start with the [sound ZIP](DELIVERY.md#pack-the-edit-sources) for the exact edit. Solo **master.wav**. That is the intended sound. To work on the tracks, mute the master and align each of the remaining WAVs at sample zero. Use their original stereo positions, unity gain and 48 kHz. Leave automatic normalization, time stretching and channel conversion off. Export the entire edit to a stereo float WAV with no extra effects.
 
+For a first pass before opening an editor, [audition the tracks on picture](MIXROOM.md) and check the spoken line in mono.
+
 ## Listen for a change
 
 In the photo and lake edit, listen for the crack just after “Ice looked cheap,” then the sound of water leaving the high frequencies as the camera dives. Switch between the original mix and your export. If the level drops, check the sum settings. If the picture and sound drift apart, check the sample rate and the length of the export first.

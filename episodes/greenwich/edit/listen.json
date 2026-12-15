@@ -1,0 +1,30 @@
+{
+  "title": "The Woman Who Sold Time",
+  "guide": "Listen without the picture. Can you tell when the technology changes?",
+  "scenes": [
+    [
+      0,
+      52,
+      "The offer",
+      "Listen to the voice by itself. Bring back the tick and ask what Ruth could be selling."
+    ],
+    [
+      51,
+      184,
+      "Keeping time",
+      "Solo the effects and follow their rhythm across the first two cuts. Restore the voice."
+    ],
+    [
+      182,
+      291,
+      "The change",
+      "With the picture hidden, listen for the move from a pocket watch to a public service. Does the change leave the year clear?"
+    ],
+    [
+      289,
+      384,
+      "The last beat",
+      "What continues after the final date? Check the last phrase in mono."
+    ]
+  ]
+}

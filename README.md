@@ -74,6 +74,7 @@ A proof is half resolution. Use the same flags throughout. A repeat render resum
 | Relate an audience report to the actual edit | [Offline retention and shot map](docs/RETENTION.md) |
 | Move a cut, change a caption or listen to the separate tracks | [Open the editable Blender timeline](docs/TIMELINE.md) |
 | Cut a new runtime and keep existing renders | [Alternate edits](docs/ALTERNATES.md) and [source frame approval](docs/FRAME_APPROVAL.md) |
+| Listen to the master, isolate sound or check in mono | [Offline listening desk](docs/MIXROOM.md) |
 | Inspect fleeting highlights in the finished picture | [Three-frame light study](docs/GLINTS.md) |
 | Estimate hours and disk space | [Measure one pass at the selected settings](docs/CAPACITY.md) |
 | Prepare a master | [One-command assembly and delivery checks](docs/DELIVERY.md#assemble-the-film-and-its-review-files) and [Blender motion](docs/MESH_BAKE.md) |
