@@ -535,3 +535,7 @@ Quoting a whole second render for an alternate length hid 1,057 reused pictures 
 ## 123 · Follow the clock in the actual viewing copy
 
 The [Sutro Baths study](../research/SUTRO.md) found 404 pool pictures inside a longer digital transfer, with a different rate from the catalogue note. A centred phone crop hid the chute’s exit. Review the full picture against a 9∶16 guide and sample with exact source timestamps. A variable-rate trial exposed negative skip counts on repeated samples. A one-second extract touched another picture for 1/3000 second. The [archive tool](../docs/ARCHIVE.md#trace-a-film-insert) now distinguishes complete omissions, repeated selections and partial edges, checks a second decode and keeps the source soundtrack out of the insert. The Habakkuk pilot uses its credited photograph only. This exercise adds no unrelated footage to it.
+
+## 124 · Compare the editor’s export with the approved mix
+
+Two clean environments reproduced the 58-second master, while the 3.11 build changed a few low bits in individual float tracks. A separate four-input export with normalization on lost 12.04 dB. Check the actual sample sum of a verified package, compare the full stereo export and report local rebuild differences separately from damaged files. The [worked comparison](../docs/NULL_TEST.md) covers the four sound packages and two export settings.

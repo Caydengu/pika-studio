@@ -156,7 +156,7 @@ This compares credits, membership and the saved receipts with the source files i
 
 Extract each scene package to a separate directory. Keep each motion cache next to its Blender file. Open with automatic script execution disabled. Check the first, middle and last frames after moving the directory. The source and cache manifests provide a way to diagnose differences after moving between machines. A second copy of a complete folder with the same checksums still needs to be opened to check playback on its destination device.
 
-All audio files start on the first sample. Use the master on its own or sum the stems at unity. Keep the SRT available for the graphics-only version. The captioned version already contains the words.
+All audio files start on the first sample. Use the master on its own or sum the stems at unity. [Compare an editor’s export against the print](NULL_TEST.md) before replacing audio. Keep the SRT available for the graphics-only version. The captioned version already contains the words.
 
 ## Large ocean shots on GitHub
 

@@ -143,3 +143,5 @@ The first command creates `episodes/habakkuk/edits/surfacing/`. It copies the vo
 The same command accepts any new parent layer with the ordinary `render(sr, n, at)` function. Use trusted source modules. The copy step does not run the layer. Mixing runs it as local Python. Supply a target in LUFS before ducking and a maximum speech-triggered reduction in dB. Check the measured level after mixing. For very short sounds the loudness gate can exclude much of the track.
 
 The sea effect has 0.69 seconds at the end and 0.48 at the start. It expects room between the first frame and `deck` and between `dive` and the last frame. Both file edges return to zero within 8 ms. Listen to the last line alone, the opening alone and a replay through the cut. Try a phone speaker as well as headphones.
+
+Use the [WAV comparison](NULL_TEST.md) to check gain and timing after exporting your edit or rebuilding from the local recording.

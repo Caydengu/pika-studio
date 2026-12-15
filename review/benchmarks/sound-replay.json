@@ -1,0 +1,423 @@
+{
+  "revision": "09ddc4a772d417534576170339b15c7c55f28295",
+  "platform": "Linux x86_64",
+  "tests": [
+    {
+      "python": "3.11.16",
+      "passed": 926
+    },
+    {
+      "python": "3.12.3",
+      "passed": 926
+    }
+  ],
+  "method": "Check delivered sound ZIP against the sources, sum the float stems, compare them with the 24-bit print. Rebuild the mix in the downloaded GitHub source with each locked Python environment. Compare WAV hashes and decoded samples.",
+  "mixes": [
+    {
+      "episode": "habakkuk@feature",
+      "archive_sha256": "80542a680e1667128f805963f7eb8c8ed89e825ad1d8df970d44fb67306a5b90",
+      "sample_rate": 48000,
+      "frames": 2786000,
+      "stems": [
+        "dialogue.wav",
+        "foley.wav",
+        "score.wav",
+        "wire.wav"
+      ],
+      "sum_minus_master": {
+        "differing_channel_samples": 5565061,
+        "peak_24bit_steps": 1.265625,
+        "peak_dbfs": -136.4276971075361,
+        "peak_position": {
+          "sample": 1299056,
+          "seconds": 27.063666666666666,
+          "channel": "L"
+        }
+      },
+      "rounding_bound_24bit_steps": 2.0,
+      "within_rounding_bound": true,
+      "comparison": {
+        "3.12.3": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "84f85f4716717e6711c8bd48d3d909766218e879abd1cb6820a17f07513e60e4",
+              "rebuilt": "84f85f4716717e6711c8bd48d3d909766218e879abd1cb6820a17f07513e60e4",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "score.wav": {
+              "delivered": "4183d841ad024eee85e26a9dabf094af2c4dbb6e54fdfe053a32f960da4f2c3c",
+              "rebuilt": "4183d841ad024eee85e26a9dabf094af2c4dbb6e54fdfe053a32f960da4f2c3c",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "wire.wav": {
+              "delivered": "b2fc0653322077464db34f758e86f587b82ad53540f3e4bf85eb3856d6e55575",
+              "rebuilt": "b2fc0653322077464db34f758e86f587b82ad53540f3e4bf85eb3856d6e55575",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "foley.wav": {
+              "delivered": "e32404ebd3945b304c7eede7a7215f0bd9453372e9a20d5304cd7009f5631964",
+              "rebuilt": "e32404ebd3945b304c7eede7a7215f0bd9453372e9a20d5304cd7009f5631964",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "master.wav": {
+              "delivered": "bee369ec98e9c28758a6f6ef2d0aa79012a02f1832c3ad5932a59d95b5089584",
+              "rebuilt": "bee369ec98e9c28758a6f6ef2d0aa79012a02f1832c3ad5932a59d95b5089584",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            }
+          },
+          "srt": "a3b724123e65bdb43e781bce5236e4a93b25468ced460d4a26938f0e532ee42a"
+        },
+        "3.11.16": {
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "84f85f4716717e6711c8bd48d3d909766218e879abd1cb6820a17f07513e60e4",
+              "rebuilt": "c818b5b8bd2e13f768b06fd3975709e4c00f1a5bdd7f752ac40504732f1f9b0d",
+              "differences": 2,
+              "peak_24bit_steps": 0.0009765625
+            },
+            "score.wav": {
+              "delivered": "4183d841ad024eee85e26a9dabf094af2c4dbb6e54fdfe053a32f960da4f2c3c",
+              "rebuilt": "522ff365d0b613558d4d779beb0e2a1b286913b462c8eddd09236693e794a241",
+              "differences": 1347,
+              "peak_24bit_steps": 0.015625
+            },
+            "wire.wav": {
+              "delivered": "b2fc0653322077464db34f758e86f587b82ad53540f3e4bf85eb3856d6e55575",
+              "rebuilt": "d5570d83626c67fdcb049e8e2739a2ec19bbb0e70e85bc47a088e0ee5fc3623e",
+              "differences": 135,
+              "peak_24bit_steps": 0.015625
+            },
+            "foley.wav": {
+              "delivered": "e32404ebd3945b304c7eede7a7215f0bd9453372e9a20d5304cd7009f5631964",
+              "rebuilt": "cf2ee2203c62a95cae9ed64dd79f9049a4938cd5e5fa57f9e2819cf0092c8c06",
+              "differences": 28,
+              "peak_24bit_steps": 0.03125
+            },
+            "master.wav": {
+              "delivered": "bee369ec98e9c28758a6f6ef2d0aa79012a02f1832c3ad5932a59d95b5089584",
+              "rebuilt": "bee369ec98e9c28758a6f6ef2d0aa79012a02f1832c3ad5932a59d95b5089584",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            }
+          },
+          "srt": "a3b724123e65bdb43e781bce5236e4a93b25468ced460d4a26938f0e532ee42a"
+        }
+      },
+      "package": "Habakkuk-feature-sound.zip"
+    },
+    {
+      "episode": "habakkuk@short",
+      "archive_sha256": "e8c8ba4ab94ace80f5bb5bd2dbc30a8f411c80c73c2876185a79c6767bd4472f",
+      "sample_rate": 48000,
+      "frames": 2160000,
+      "stems": [
+        "dialogue.wav",
+        "foley.wav",
+        "score.wav",
+        "wire.wav"
+      ],
+      "sum_minus_master": {
+        "differing_channel_samples": 4314776,
+        "peak_24bit_steps": 1.23828125,
+        "peak_dbfs": -136.61741206731332,
+        "peak_position": {
+          "sample": 282093,
+          "seconds": 5.8769375,
+          "channel": "R"
+        }
+      },
+      "rounding_bound_24bit_steps": 2.0,
+      "within_rounding_bound": true,
+      "comparison": {
+        "3.12.3": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "dca30921a4a239e8aa96d0d4ce55a3cfe8b1f2875d3edb738d65c513c788b14e",
+              "rebuilt": "dca30921a4a239e8aa96d0d4ce55a3cfe8b1f2875d3edb738d65c513c788b14e",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "score.wav": {
+              "delivered": "cace66052dd69782daa0d1b837dcd5a3d45bd09f44b1b963bffccd1c2a81883e",
+              "rebuilt": "cace66052dd69782daa0d1b837dcd5a3d45bd09f44b1b963bffccd1c2a81883e",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "wire.wav": {
+              "delivered": "b66cc787e99c68c9732adcaaf8157e262efdb0aac863c44384ce3cd6fd6b6df2",
+              "rebuilt": "b66cc787e99c68c9732adcaaf8157e262efdb0aac863c44384ce3cd6fd6b6df2",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "foley.wav": {
+              "delivered": "8055c157a5e9df1b7abba060f492b94ea06f3c700a5f1eb8ee067ca6b4abbab1",
+              "rebuilt": "8055c157a5e9df1b7abba060f492b94ea06f3c700a5f1eb8ee067ca6b4abbab1",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "master.wav": {
+              "delivered": "548d93fd828ff070ef6c4ea4c8d8e1ec1a9567816317e357a163c77d7fbab7ba",
+              "rebuilt": "548d93fd828ff070ef6c4ea4c8d8e1ec1a9567816317e357a163c77d7fbab7ba",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            }
+          },
+          "srt": "0288b576b68c6d6d4cf798ddce1e7e963d3b3dd80d24e3bfb5f73e17801ef842"
+        },
+        "3.11.16": {
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "dca30921a4a239e8aa96d0d4ce55a3cfe8b1f2875d3edb738d65c513c788b14e",
+              "rebuilt": "dca30921a4a239e8aa96d0d4ce55a3cfe8b1f2875d3edb738d65c513c788b14e",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "score.wav": {
+              "delivered": "cace66052dd69782daa0d1b837dcd5a3d45bd09f44b1b963bffccd1c2a81883e",
+              "rebuilt": "17aa2d9a8985d7529867fd009b66088521aa7c0aa6a6c950fae61033acd6b5c4",
+              "differences": 1321,
+              "peak_24bit_steps": 0.03125
+            },
+            "wire.wav": {
+              "delivered": "b66cc787e99c68c9732adcaaf8157e262efdb0aac863c44384ce3cd6fd6b6df2",
+              "rebuilt": "fc9ad0c6eefb3951e54162f298a124bf0aa6238b01345f7b62bbbcbc88877bee",
+              "differences": 107,
+              "peak_24bit_steps": 0.03125
+            },
+            "foley.wav": {
+              "delivered": "8055c157a5e9df1b7abba060f492b94ea06f3c700a5f1eb8ee067ca6b4abbab1",
+              "rebuilt": "78eba06ce41cc92c417c9af645d22f105b02c217cf7560597386e675e1291298",
+              "differences": 34,
+              "peak_24bit_steps": 0.03125
+            },
+            "master.wav": {
+              "delivered": "548d93fd828ff070ef6c4ea4c8d8e1ec1a9567816317e357a163c77d7fbab7ba",
+              "rebuilt": "548d93fd828ff070ef6c4ea4c8d8e1ec1a9567816317e357a163c77d7fbab7ba",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            }
+          },
+          "srt": "0288b576b68c6d6d4cf798ddce1e7e963d3b3dd80d24e3bfb5f73e17801ef842"
+        }
+      },
+      "package": "Habakkuk-45-sound.zip"
+    },
+    {
+      "episode": "habakkuk",
+      "archive_sha256": "a12c8995af660ac5615b4dfeb3b20ceb4030cddeb4f1275142ad217084c3aff7",
+      "sample_rate": 48000,
+      "frames": 2736000,
+      "stems": [
+        "dialogue.wav",
+        "foley.wav",
+        "score.wav",
+        "wire.wav"
+      ],
+      "sum_minus_master": {
+        "differing_channel_samples": 5465729,
+        "peak_24bit_steps": 1.24609375,
+        "peak_dbfs": -136.56278365052472,
+        "peak_position": {
+          "sample": 332793,
+          "seconds": 6.9331875,
+          "channel": "R"
+        }
+      },
+      "rounding_bound_24bit_steps": 2.0,
+      "within_rounding_bound": true,
+      "comparison": {
+        "3.12.3": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "94859f96500ec52a5d993bda6f1f9846f0dbfc8e7b0c1503983bddd3702b7ee7",
+              "rebuilt": "94859f96500ec52a5d993bda6f1f9846f0dbfc8e7b0c1503983bddd3702b7ee7",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "score.wav": {
+              "delivered": "e8b48afb3d35b8c11214b61ed570455e485e00ccee5da74feca2428016e2c3d8",
+              "rebuilt": "e8b48afb3d35b8c11214b61ed570455e485e00ccee5da74feca2428016e2c3d8",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "wire.wav": {
+              "delivered": "77e494fadc1e8ad29fe8ed10e175ee5477372a97113d49aa4c7e4ed096be4dbc",
+              "rebuilt": "77e494fadc1e8ad29fe8ed10e175ee5477372a97113d49aa4c7e4ed096be4dbc",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "foley.wav": {
+              "delivered": "1549a019d38a1c5ec7a585eb4b72f515fa16122156b6f8ca11599e263eefcda1",
+              "rebuilt": "1549a019d38a1c5ec7a585eb4b72f515fa16122156b6f8ca11599e263eefcda1",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "master.wav": {
+              "delivered": "5a8f23aed91a768ecf1f53ee7d064687fbfe00aeb2cdd4a44ea988e9f7e70015",
+              "rebuilt": "5a8f23aed91a768ecf1f53ee7d064687fbfe00aeb2cdd4a44ea988e9f7e70015",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            }
+          },
+          "srt": "9ea93ca40c26ffb7357e2db8e75ae75dfec5009e895ed4f66208c247e73b5223"
+        },
+        "3.11.16": {
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "94859f96500ec52a5d993bda6f1f9846f0dbfc8e7b0c1503983bddd3702b7ee7",
+              "rebuilt": "94859f96500ec52a5d993bda6f1f9846f0dbfc8e7b0c1503983bddd3702b7ee7",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "score.wav": {
+              "delivered": "e8b48afb3d35b8c11214b61ed570455e485e00ccee5da74feca2428016e2c3d8",
+              "rebuilt": "a2c6ced0f3a261c5bd109ad230d90dfa181c930fd0a1eb5040d6baa170145354",
+              "differences": 1330,
+              "peak_24bit_steps": 0.015625
+            },
+            "wire.wav": {
+              "delivered": "77e494fadc1e8ad29fe8ed10e175ee5477372a97113d49aa4c7e4ed096be4dbc",
+              "rebuilt": "e2f41dc7c0d956986742371c1c89ed0afa13081a4fab5b14530923078ce6ecd1",
+              "differences": 171,
+              "peak_24bit_steps": 0.03125
+            },
+            "foley.wav": {
+              "delivered": "1549a019d38a1c5ec7a585eb4b72f515fa16122156b6f8ca11599e263eefcda1",
+              "rebuilt": "44c8b403b86f0630355776adf54a398651277a4627bc9dc7665cf7dc22d904c3",
+              "differences": 30,
+              "peak_24bit_steps": 0.015625
+            },
+            "master.wav": {
+              "delivered": "5a8f23aed91a768ecf1f53ee7d064687fbfe00aeb2cdd4a44ea988e9f7e70015",
+              "rebuilt": "590686cad4d5a5b7a274bfadb1b576a59a366368e05790611cee3c326ae9356d",
+              "differences": 1,
+              "peak_24bit_steps": 1.0
+            }
+          },
+          "srt": "9ea93ca40c26ffb7357e2db8e75ae75dfec5009e895ed4f66208c247e73b5223"
+        }
+      },
+      "package": "Habakkuk-sound.zip"
+    },
+    {
+      "episode": "greenwich",
+      "archive_sha256": "6a6df8b3e406e0e976468bb127d44b63885c3f98af2b2da61be09d23b176619e",
+      "sample_rate": 48000,
+      "frames": 768000,
+      "stems": [
+        "dialogue.wav",
+        "foley.wav"
+      ],
+      "sum_minus_master": {
+        "differing_channel_samples": 1532252,
+        "peak_24bit_steps": 1.24609375,
+        "peak_dbfs": -136.56278365052472,
+        "peak_position": {
+          "sample": 61045,
+          "seconds": 1.2717708333333333,
+          "channel": "R"
+        }
+      },
+      "rounding_bound_24bit_steps": 1.5,
+      "within_rounding_bound": true,
+      "comparison": {
+        "3.12.3": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "bec2533798797d0d22cdf7eeb07303d2f9bdabcc9ef7ed8527eec8d8c741615f",
+              "rebuilt": "bec2533798797d0d22cdf7eeb07303d2f9bdabcc9ef7ed8527eec8d8c741615f",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "foley.wav": {
+              "delivered": "04ec109ac8e0212bcec94245ab652a09a840926b5e8e2378483c15485f6d4960",
+              "rebuilt": "04ec109ac8e0212bcec94245ab652a09a840926b5e8e2378483c15485f6d4960",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "master.wav": {
+              "delivered": "7ed398a6f75c3d14c63e53f2518e8e13f510f1e05d428b629d0d4dab876f3289",
+              "rebuilt": "7ed398a6f75c3d14c63e53f2518e8e13f510f1e05d428b629d0d4dab876f3289",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            }
+          },
+          "srt": "13ca0860db0fd9106d76ca0c88d911f6cdd2ea6773274451de85cfda222e24fc"
+        },
+        "3.11.16": {
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "files": {
+            "dialogue.wav": {
+              "delivered": "bec2533798797d0d22cdf7eeb07303d2f9bdabcc9ef7ed8527eec8d8c741615f",
+              "rebuilt": "bec2533798797d0d22cdf7eeb07303d2f9bdabcc9ef7ed8527eec8d8c741615f",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "foley.wav": {
+              "delivered": "04ec109ac8e0212bcec94245ab652a09a840926b5e8e2378483c15485f6d4960",
+              "rebuilt": "04ec109ac8e0212bcec94245ab652a09a840926b5e8e2378483c15485f6d4960",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            },
+            "master.wav": {
+              "delivered": "7ed398a6f75c3d14c63e53f2518e8e13f510f1e05d428b629d0d4dab876f3289",
+              "rebuilt": "7ed398a6f75c3d14c63e53f2518e8e13f510f1e05d428b629d0d4dab876f3289",
+              "differences": 0,
+              "peak_24bit_steps": 0.0
+            }
+          },
+          "srt": "13ca0860db0fd9106d76ca0c88d911f6cdd2ea6773274451de85cfda222e24fc"
+        }
+      },
+      "package": "Greenwich-sound.zip"
+    }
+  ],
+  "editor_export": {
+    "episode": "habakkuk@feature",
+    "ffmpeg": "n8.0.1-48-g0592be14ff-20260116",
+    "filters": {
+      "amix=inputs=4:normalize=0": {
+        "sha256": "b5c6beae0e470607953d64759877695ba942537cfce3a1bf9b33b28c69c9c777",
+        "differing_channel_samples": 5408327,
+        "peak_24bit_steps": 1.5,
+        "peak_dbfs": -134.95197282431772,
+        "peak_position": {
+          "sample": 24251,
+          "seconds": 0.5052291666666666,
+          "channel": "R"
+        }
+      },
+      "amix=inputs=4:normalize=1": {
+        "sha256": "dec2bf0840082972f5b9697ced3651f5f252addc832a3c5d56d9c3af3fce1411",
+        "differing_channel_samples": 5571997,
+        "peak_24bit_steps": 5026331.125,
+        "peak_dbfs": -4.448776091794862,
+        "peak_position": {
+          "sample": 344632,
+          "seconds": 7.179833333333334,
+          "channel": "R"
+        }
+      }
+    }
+  }
+}
