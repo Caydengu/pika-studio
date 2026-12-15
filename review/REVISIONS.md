@@ -439,3 +439,7 @@ A spoken sentence and the picture underneath can have different sources. The [of
 ## 100 · Ask how far Britain got
 
 A 50-second version won three of four independent [editorial comparisons](TEMPO.md#four-openings-one-question). One reviewer preferred the direct opening and a reference to the roof. On the winning cut the answer to the question comes at the change of scale. A complete sentence about ordinary lake ice holds across the cut to the pipes. The decision about the ship finishes on the plane. Let the picture and the voice agree on the object before returning to the model. For a follow-up try assigning the materials separately, testing the ocean sound on repeat and explaining why the ice finally melted. Leave the disputed date out.
+
+## 101 · Ask the first question before showing the other openings
+
+A side-by-side preference cannot recover the first impression. [First look](../docs/FIRST_LOOK.md) now plays one anonymous clip up to a shared story beat, locks the viewer’s expectation and keeps comparisons separate. The four cuts stop at 92, 100, 108 and 121 frames. Played and heard the exports, then checked rotation, a deliberate pause, muted viewing, review-only mode and response round trips in offline Chrome at widths from 320 to 1,280 pixels. The four simulated responses were interface tests. No audience response has been measured.

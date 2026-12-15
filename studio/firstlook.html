@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; font-src data:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>First look / Pika Studio</title>
+<style>
+@font-face{font-family:Source;src:url(data:font/ttf;base64,@@TYPE@@) format('truetype');font-weight:200 900;font-display:swap}
+:root{--ink:#17211e;--paper:#f5f3eb;--dim:#4a5852;--pen:#963f26;--rule:#bbc1b6;--gold:#ecb784;--serif:Georgia,"Iowan Old Style","Times New Roman",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.42 Source,system-ui,sans-serif;text-rendering:optimizeLegibility}
+button,textarea,input,a{font:inherit;color:inherit}
+button,a{cursor:pointer;text-underline-offset:4px}
+button{padding:0;border:0;text-align:left;background:transparent}
+button:disabled{opacity:.4;cursor:default}
+textarea,button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:5px}
+button:focus-visible,a:focus-visible,input:focus-visible,.group label:has(:focus-visible){outline:3px solid #10805c}
+h1,h2,p,fieldset{margin:0;padding:0}fieldset{border:0;min-width:0}
+h1,h2{font:normal clamp(44px,6.1vw,86px)/1.02 var(--serif);letter-spacing:-.047em;text-wrap:balance}
+h2{font-size:clamp(38px,4.7vw,66px)}
+h1:focus,h2:focus{outline:0}
+p{max-width:52ch}
+a:hover,.link:hover,summary:hover{color:var(--pen)}
+.small{font-size:15px;letter-spacing:.093em;font-weight:675;text-transform:uppercase;color:var(--pen)}
+.wrap{width:min(1010px,91%);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:78px;border-bottom:1px solid currentColor}
+.logo{display:inline-flex;gap:10px;align-items:center;font-size:26px;letter-spacing:-.045em;font-weight:765}
+.logo svg{width:30px;fill:var(--pen)}
+#mode{font-size:16px;color:var(--dim)}
+main{flex:1;display:grid;align-items:center;padding:clamp(46px,10svh,120px) 0}
+.panel{max-width:710px;width:100%;margin:0 auto}
+.tag{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.tag:before{content:"";height:2px;width:32px;background:currentColor}
+.deck{font-size:clamp(19px,2vw,23px);line-height:1.36;margin-top:20px;color:#35433d}
+.group{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.group legend,.question{font-size:18px;font-weight:645;margin-bottom:11px;display:block}
+.group input{position:absolute;width:1px;height:1px;opacity:0}
+.group label,.action{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:11px 23px 12px;border-radius:32px;border:1px solid #89958c;font-weight:615;font-size:18px;line-height:1.3}
+.group label:hover{border-color:var(--pen)}
+.group label:has(:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.action{border:1px solid var(--pen);background:var(--pen);color:white;gap:12px;padding:13px 28px;text-decoration:none}
+.action:not(:disabled):hover{background:#762b15;color:white}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:32px}
+.link{font-size:17px;text-decoration:underline;color:var(--dim)}
+.fine{font-size:16px;color:var(--dim);margin-top:18px;max-width:62ch}
+#start-form{display:flex;flex-wrap:wrap;column-gap:54px;margin-bottom:29px}
+.start-actions{flex:1 0 100%}
+#answer-form .group label{flex:1 1 auto}
+.question{margin-top:26px}
+textarea{display:block;width:100%;height:115px;resize:vertical;border:1px solid #86938b;background:#fffdf7;border-radius:4px;padding:13px;line-height:1.36}
+textarea:focus{outline:2px solid #377c65;outline-offset:2px}
+#summary{border-left:2px solid var(--pen);padding:5px 0 5px 17px;margin-top:27px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim)}
+footer{font-size:15px;color:var(--dim);padding:20px 0 25px;border-top:1px solid var(--rule);align-items:baseline}
+footer .link{font-size:15px;white-space:nowrap}
+dialog{background:var(--paper);border:1px solid var(--rule);width:min(570px,94vw);max-height:86svh;color:var(--ink);padding:26px;border-radius:5px}
+dialog::backdrop{background:#0b130f99}
+dialog pre{font:15px/1.45 Source,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog form{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}
+dialog p,dialog details{margin-top:14px;font-size:17px}
+summary{cursor:pointer;color:var(--pen);font-weight:610}
+#stage{position:fixed;inset:0;background:#101615;color:var(--paper);z-index:2;overflow:auto}
+#stage video{aspect-ratio:9/16;background:#0e1312;display:block;height:min(100dvh,177.7778vw);width:auto;max-width:100%;object-fit:contain}
+#screen{min-height:100dvh;display:grid;place-items:center}
+#stage.comparing{display:flex;align-items:center;justify-content:center;gap:clamp(30px,6vw,98px);padding:26px}
+.comparing #screen{min-height:0}
+#stage.comparing video{height:min(88svh,100vw);box-shadow:0 2px 30px #0003}
+#transport{max-width:400px}
+#transport h2{font-size:clamp(37px,4vw,62px)}
+#transport .small{color:var(--gold)}
+#transport .fine,#transport .link{color:#c1cdc7}
+#transport .link:hover{color:var(--gold)}
+#slots{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+#slots button{border:1px solid #64766d;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:650;width:52px;height:52px}
+#slots button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#slots button:hover{border-color:var(--gold)}
+#transport .action{background:var(--paper);color:var(--ink);border:0}
+#transport .action:hover{background:var(--gold)}
+#screen-note{position:absolute;left:50%;bottom:max(6%,25px);z-index:3;transform:translateX(-50%);background:#17211ef5;color:var(--paper);border:1px solid #cdcdc3;border-radius:42px;padding:11px 30px;white-space:nowrap}
+#issue{color:#852d17;margin:14px auto 5px;font-weight:630}
+@media(max-width:705px){
+ .wrap{width:90%}header{height:60px}.logo{font-size:21px;gap:8px}.logo svg{width:24px}#mode{font-size:15px}
+ main{padding:38px 0 44px}
+ .group{gap:8px;margin-top:24px}.group label{font-size:17px;padding:11px 19px}
+ #answer-form .group label{padding:10px 14px}
+ .action{font-size:17px;padding:13px 22px}.row{gap:21px;margin-top:28px}
+ #start-form{display:block;margin-bottom:18px}
+ .small{font-size:14px}.tag{margin-bottom:13px}.deck{margin-top:14px}
+ footer,footer .link{font-size:14px}.fine{font-size:16px}
+ #stage.comparing{flex-direction:column;justify-content:safe center;gap:17px;padding:16px 16px 24px}
+ #stage.comparing video{height:min(58svh,143vw)}
+ #transport{max-width:min(100%,420px);width:100%;text-align:center}
+ #transport .small{display:none}#transport h2{font-size:33px}
+ #slots{justify-content:center;margin-top:14px;gap:8px}
+ #slots button{width:44px;height:44px}
+ #transport .row{justify-content:center;gap:20px;margin-top:15px}
+ #transport .fine{margin-top:12px;font-size:15px}
+}
+@media(max-width:366px){#answer-form .group label{padding:9px 12px}.row{gap:16px}#mode{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="paper">
+<header>
+<div class="logo"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 22 12 2h7L9 22zm11-5 7.5-15h7L20 17zm9-4 5-10h4l-5 10z"/></svg>Pika Studio</div>
+<div id="mode">Screening room</div>
+</header>
+<main>
+<section id="welcome" class="panel">
+<div class="tag small">Opening test</div>
+<h1 tabindex="-1">First look</h1>
+<p class="deck">Watch the first few seconds of a short film once. Then tell us what you expect to happen next.</p>
+<form id="start-form" autocomplete="off">
+<fieldset class="group"><legend>Seen a cut of this film before?</legend>
+<label><input type="radio" required name="prior" value="no">No</label>
+<label><input type="radio" required name="prior" value="yes">Yes</label></fieldset>
+<fieldset class="group"><legend>How are you watching?</legend>
+<label><input type="radio" required name="audio" value="on" checked>Sound on</label>
+<label><input type="radio" required name="audio" value="off">Muted</label></fieldset>
+<div class="row start-actions"><button type="submit" disabled class="action" id="begin">Preparing…</button>
+<button type="button" class="link" id="bypass" disabled>Just compare the clips</button></div>
+</form>
+<p class="fine">One opening is chosen for you. Compare all versions after you answer. Nothing leaves this device unless you choose to share the file.</p>
+<noscript>Open in a browser with JavaScript enabled.</noscript>
+</section>
+<section id="reaction" class="panel" hidden>
+<div class="tag small">First impression</div>
+<h2 tabindex="-1">Would you keep watching?</h2>
+<form id="answer-form" autocomplete="off">
+<fieldset class="group" aria-label="Would you keep watching?">
+<label><input type="radio" name="decision" value="continue" required>Yes</label>
+<label><input type="radio" name="decision" value="unsure" required>Unsure</label>
+<label><input type="radio" name="decision" value="leave" required>No</label>
+</fieldset>
+<label class="question" for="expectation">What do you expect to find out?</label>
+<textarea id="expectation" maxlength="600" required placeholder="A sentence is enough."></textarea>
+<p class="fine">If you’re unsure, say so. Leave out names and personal details.</p>
+<p id="broken" class="fine" hidden>Playback was interrupted. Your note will be kept separately.</p>
+<div class="row"><button class="action" id="lock" type="submit">Finish</button><button class="link" type="button" id="skip">Skip to comparison</button></div>
+</form>
+</section>
+<section id="finished" class="panel" hidden>
+<div class="tag small">Your first impression</div>
+<h2 tabindex="-1">Ready to compare</h2>
+<p class="deck" id="choice"></p>
+<p id="summary"></p>
+<div class="row"><a id="save" class="action" download>Save response</a><button id="all" class="link">Compare the openings</button></div>
+<p class="fine">Save a copy before closing this page. The file contains your answer and viewing settings. You decide who sees it.</p>
+</section>
+<p id="issue" hidden role="alert"></p>
+</main>
+<footer><span>Offline screening</span><button class="link" id="more">About this test</button></footer>
+</div>
+<section id="stage" hidden aria-label="Film player">
+<div id="screen"><video playsinline preload="auto" id="show" aria-label="Opening clip"></video></div>
+<button id="screen-note" hidden>Resume</button>
+<div id="transport" hidden>
+<div class="tag small">Compare openings</div>
+<h2 id="clip-heading" tabindex="-1">Opening A</h2>
+<nav id="slots" aria-label="Select an opening"></nav>
+<div class="row"><button type="button" id="again" class="action">Play again</button><button type="button" class="link" id="return">Back to answer</button></div>
+<p id="compare-description" class="fine">The letters are local to this comparison. Sound and captions are part of each edit.</p>
+</div>
+</section>
+<dialog id="about">
+<form method="dialog"><span class="small">Pika Studio</span><button class="link" value="ok">Close</button></form>
+<p>This is a private editorial exercise with animated images and synthetic speech. Play your assigned clip once before comparing versions.</p>
+<p>A response records the film and clip identifiers, viewing order assignment, chosen sound setting, prior viewing, detected interruptions, a random response number and your answers. It contains no contact fields. Reloading clears your work.</p>
+<p>Only first impressions from viewers who report no previous viewing and have an uninterrupted play are counted together. The test measures stated interest. A platform’s audience data is a different source of evidence.</p>
+<details><summary>Source Sans 3 licence</summary><pre>@@TERMS@@</pre></details>
+</dialog>
+<script type="application/json" id="data">@@STUDY@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), screenFilm=$('show');
+const study=JSON.parse($('data').textContent);
+$('data').remove();
+const codes=Object.keys(study.clips).sort();
+const urls=[],choices=[];
+const letter=i=>String.fromCharCode(65+i);
+const hex=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+let phase='welcome', selected=-1, sound=true, familiar=false, interrupted=false, ready=false;
+let recording=null, pending=0, forceCompare=false;
+const rotation=location.hash===''?null:Number(location.hash.substring(1));
+function warn(message){
+  $('issue').hidden=!message;
+  $('issue').textContent=message;
+}
+function present(name){
+  phase=name;
+  const playing=name==='first'||name==='compare';
+  $('paper').hidden=playing;
+  $('stage').hidden=!playing;
+  $('stage').classList.toggle('comparing',name==='compare');
+  $('transport').hidden=name!=='compare';
+  $('screen-note').hidden=true;
+  for(const id of ['welcome','reaction','finished'])$(id).hidden=name!==id;
+  if(!playing){
+    window.scrollTo(0,0);
+    $(name).querySelector('h1,h2').focus({preventScroll:true});
+  }
+}
+function playFailure(message){
+  if(phase!=='first'&&phase!=='compare')return;
+  ++pending;
+  screenFilm.pause();
+  interrupted=true;
+  present(recording?'finished':'welcome');
+  warn(message);
+}
+function choice(index){
+  selected=index;
+  $('clip-heading').textContent='Opening '+letter(index);
+  choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+}
+async function play(index,first=false){
+  if(!ready)return;
+  const serial=++pending;
+  warn('');
+  choice(index);
+  present(first?'first':'compare');
+  screenFilm.controls=!first;
+  screenFilm.muted=!sound;
+  screenFilm.src=urls[index];
+  try{
+    await screenFilm.play();
+  }catch(e){
+    if(serial===pending)playFailure('Could not start the clip. Check this browser’s local MP4 support and playback settings.');
+  }
+}
+function compare(){
+  forceCompare=true;
+  sound=document.querySelector('input[name="audio"]:checked').value==='on';
+  $('return').textContent=recording?'Back to answer':'Done';
+  play(selected<0?0:selected);
+}
+$('start-form').onsubmit=e=>{
+  e.preventDefault();
+  if(!ready||phase!=='welcome'||recording||forceCompare)return;
+  const form=new FormData(e.currentTarget);
+  familiar=form.get('prior')==='yes';
+  sound=form.get('audio')==='on';
+  play(firstIndex,true);
+};
+$('bypass').onclick=compare;
+$('skip').onclick=compare;
+$('all').onclick=compare;
+$('again').onclick=()=>play(selected);
+$('return').onclick=()=>{
+  ++pending;
+  screenFilm.pause();
+  screenFilm.removeAttribute('src');
+  screenFilm.load();
+  if(!recording){
+    // A screening that exposed alternatives cannot supply a first impression.
+    $('start-form').querySelectorAll('fieldset').forEach(row=>row.hidden=true);
+    $('begin').hidden=true;
+    $('bypass').textContent='Compare again';
+    $('welcome').querySelector('.deck').textContent='Comparison finished. No first impression was saved.';
+    $('welcome').querySelector('.fine').textContent='Open a fresh copy for a new viewer.';
+  }
+  present(recording?'finished':'welcome');
+};
+screenFilm.onended=()=>{
+  if(phase!=='first'||!screenFilm.ended)return;
+  if(screenFilm.muted===sound||(sound&&screenFilm.volume===0))interrupted=true;
+  $('broken').hidden=!interrupted;
+  present('reaction');
+};
+screenFilm.onerror=()=>playFailure('This browser cannot decode the clip. Use a current browser with H.264 and AAC support.');
+function showResume(){
+  if(phase==='first'&&screenFilm.paused&&!screenFilm.ended){
+    interrupted=true;
+    $('screen-note').hidden=false;
+  }
+}
+screenFilm.onpause=showResume;
+screenFilm.onplaying=()=>{$('screen-note').hidden=true;};
+screenFilm.onwaiting=()=>{if(phase==='first'&&screenFilm.currentTime>0)interrupted=true;};
+screenFilm.onseeking=()=>{if(phase==='first')interrupted=true;};
+screenFilm.onvolumechange=()=>{if(phase==='first'&&(screenFilm.muted===sound||(sound&&screenFilm.volume===0)))interrupted=true;};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&phase==='first'){interrupted=true;screenFilm.pause();showResume();}
+  if(!document.hidden)showResume();
+});
+$('screen-note').onclick=()=>screenFilm.play().catch(()=>playFailure('Playback could not resume.'));
+$('expectation').oninput=e=>e.target.setCustomValidity('');
+$('answer-form').onsubmit=e=>{
+  e.preventDefault();
+  if(phase!=='reaction'||recording||forceCompare)return;
+  const note=$('expectation').value.trim();
+  if(!note){
+    $('expectation').setCustomValidity('Write a few words or choose Skip to comparison.');
+    $('expectation').reportValidity();return;
+  }
+  const response=hex(crypto.getRandomValues(new Uint8Array(16)));
+  const decision=new FormData(e.currentTarget).get('decision');
+  recording=Object.freeze({schema:study.answer,study:study.study,response,
+    clip:codes[firstIndex],sound,familiar,interrupted,decision,expectation:note,rotation});
+  const statement={continue:'You would keep watching.',unsure:'You were unsure.',leave:'You would move on.'};
+  $('choice').textContent='Opening '+letter(firstIndex)+' · '+statement[decision];
+  $('summary').textContent=note;
+  const save=$('save');
+  save.download='first-look-'+response.substring(0,12)+'.json';
+  save.href=URL.createObjectURL(new Blob([JSON.stringify(recording,null,2)+'\n'],{type:'application/json'}));
+  present('finished');
+};
+$('more').onclick=()=>$('about').showModal();
+function randomChoice(count){
+  const v=new Uint32Array(1);
+  const limit=Math.floor(4294967296/count)*count;
+  do{crypto.getRandomValues(v);}while(v[0]>=limit);
+  return v[0]%count;
+}
+let firstIndex;
+async function init(){
+  if(!globalThis.crypto?.subtle)throw Error('This browser can’t verify local video. Open this page in a current desktop browser.');
+  if(rotation!==null&&!/^#[1-9][0-9]{0,5}$/.test(location.hash))throw Error('Open the file without a fragment or supply a screening number from 1 to 999999.');
+  if(codes.length<2||codes.length>6)throw Error('This test has the wrong number of clips.');
+  firstIndex=rotation===null?randomChoice(codes.length):(rotation-1)%codes.length;
+  for(const [i,code] of codes.entries()){
+    const raw=atob(study.clips[code]);
+    const bytes=new Uint8Array(raw.length);
+    for(let n=0;n<raw.length;n++)bytes[n]=raw.charCodeAt(n);
+    delete study.clips[code];
+    if(hex(await crypto.subtle.digest('SHA-256',bytes))!==code)throw Error('A clip has changed. Obtain a fresh copy.');
+    urls.push(URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})));
+    const el=document.createElement('button');
+    el.type='button';el.textContent=letter(i);
+    el.setAttribute('aria-label','Opening '+letter(i));
+    el.onclick=()=>play(i);
+    $('slots').append(el);choices.push(el);
+  }
+  ready=true;
+  $('begin').disabled=$('bypass').disabled=false;
+  $('begin').textContent='Watch once';
+}
+init().catch(e=>{warn(e.message);$('begin').textContent='Unavailable';});
+</script>
+</body>
+</html>
