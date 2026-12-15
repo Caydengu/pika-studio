@@ -11,7 +11,7 @@ python -m studio.compare_renders --episode habakkuk --shots convoy,gap \
   --scale 200 --proof-scale 50 --proof-samples 24 --out build/habakkuk/chart-check
 ```
 
-Open `chart-check/index.html` locally. The pictures on the left are the rehearsal. The pictures on the right are the full pass, reduced for the review page. The page shows the first and last frame of each shot, the frame with the largest difference and up to three further frames for inspection. The heading retains the shot number in the source episode. The page works offline. Check the actual animation again before deciding.
+Open `chart-check/index.html` locally. The pictures on the left are the rehearsal. The pictures on the right are the full pass, reduced for the review page. The page shows the first and last frame of each shot, the frame with the largest difference and up to three further frames for inspection. The heading retains the shot number in the selected edit. The page works offline. Check the actual animation again before deciding.
 
 * **Position.** The two takes use the same scene sources and have distinct recipe hashes. Compare ungraded RGB at 90 pixels wide using a box filter and the episode aspect ratio. Per frame, the error is the mean absolute channel difference on an eight-bit scale. If the previous or next rehearsal image beats the intended instant by more than 0.25, the page directs attention to that frame. A moving specular highlight can be sufficient. The number is an editorial starting point.
 * **Motion.** A finishing frame identical to its predecessor on this small grid is marked for inspection. On locked shots, a repeated image may be intentional. Check for a repeated hold or an unmatched step in the actual image sequence.
@@ -19,6 +19,18 @@ Open `chart-check/index.html` locally. The pictures on the left are the rehearsa
 * **Files.** `comparison.json` contains both recipes' identifiers, local one-based frame indices, PNG and projection hashes, any existing approval status and measurement rows. A stale indexed file, a conflicting recorded byte count or a damaged projection interrupts the comparison. Missing timing rows and unindexed frames remain visible. The comparison writes no approval records. Stop writers while making the report. If either take subsequently changes, regenerate it.
 
 A shared camera mistake in both renders can pass all three visual comparisons. Use a source reference and a second viewer to check the staging. For a separate comparison between an editable motion package and a live calculation, see [motion recording](MESH_BAKE.md).
+
+### Check a shortened or reordered shot
+
+```sh
+python -m studio.compare_renders --episode habakkuk@feature --shots brooklyn,afterspan \
+  --scale 200 --proof-scale 50 --proof-samples 24 \
+  --out build/habakkuk/edits/feature/insert-check
+```
+
+For an alternate, keep the output under that edit’s build folder. The command reads both takes from the source cache. You can compare the visible frames even if the trimmed ends were never rendered. The convoy print spans film frames 118–160 and camera frames 4–46. The continued runway move spans film frames 628–667 and camera frames 115–154. These ranges include their endpoints. Neither a previous shot nor a discarded frame is used as the first frame’s neighbour.
+
+**Film** begins at zero. **Blender** begins at one in the original camera recording. In the JSON, each measurement includes both clocks. Its `local` field and the `inspect` and `worst` positions count from one within the selected passage. Each image record uses the camera number in its `local` field to match the PNG filename. The alternate report pins both episode files and stops if either changed. It never approves a source.
 
 ## Existing renders
 

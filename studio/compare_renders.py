@@ -115,21 +115,24 @@ def inspect_pair(previous, here, following, size):
 
 
 def compare(ep, shot, scale=200, samples=None, proof_scale=50, proof_samples=24):
-    ep.require_source()
-    a = Take(ep, shot, scale, samples)
-    b = Take(ep, shot, proof_scale, proof_samples)
+    source, skip = ep.take(shot)
+    owner = ep.parent or ep
+    a = Take(owner, source, scale, samples)
+    b = Take(owner, source, proof_scale, proof_samples)
     need(a.uid != b.uid, "Use independently rendered takes")
     grid = (90, max(1, round(90 * ep.height / ep.width)))
 
     def pair(f):
-        return f, a.get(f, grid), b.get(f, grid)
+        return f, a.get(f + skip, grid), b.get(f + skip, grid)
 
     previous = None
     current = pair(1)
     metrics = []
     for n in range(1, shot.count + 1):
         following = pair(n + 1) if n < shot.count else None
-        metrics.append(inspect_pair(previous, current, following, a.size))
+        metric = inspect_pair(previous, current, following, a.size)
+        metric.update(film=shot.start + n - 1, blender=n + skip)
+        metrics.append(metric)
         previous, current = current, following
     worst = max(metrics, key=lambda r: r["mae"])
     inspect = [r["local"] for r in metrics if r["neighbour"] or r["repeat"] or r["projection_px"] > 0.5]
@@ -137,6 +140,7 @@ def compare(ep, shot, scale=200, samples=None, proof_scale=50, proof_samples=24)
         shot=shot.id,
         frames=shot.count,
         first=shot.start,
+        first_blender_frame=skip + 1,
         fps=ep.fps,
         grid=grid,
         final=a.receipt(),
@@ -151,7 +155,8 @@ def compare(ep, shot, scale=200, samples=None, proof_scale=50, proof_samples=24)
 
 
 def comparison_still(ep, shot, take, n):
-    path = ep.path("frames", shot, take["recipe"][:16], f"{n:04d}.png")
+    frame = take["frames"][n - 1]["local"]
+    path = (ep.parent or ep).path("frames", shot, take["recipe"][:16], f"{frame:04d}.png")
     need(path.resolve() == path, "Use original frames")
     data = path.read_bytes()
     need(sha256(data).hexdigest() == take["frames"][n - 1]["png"], "Picture changed during review")
@@ -193,7 +198,7 @@ code,.nums{{font-variant-numeric:tabular-nums}}nav a:focus-visible{{outline:2px 
 Check the same instant at the start, the largest measured difference and the end of each shot.
 A change in fine detail is expected. Check camera travel, the timing of action and the position of the horizon.</p>
 <p>Measurements use small ungraded RGB images. The stills here are larger, compressed previews.
-Frame numbers restart at one for each shot. The sample budget is in samples per pixel (spp).</p></header>"""
+Film positions begin at zero. Blender numbers refer to the original camera, including any trimmed lead. Passages are compared only within the visible range. The sample budget is in samples per pixel (spp).</p></header>"""
     ]
     body.append(
         "<nav aria-label='Shots'>"
@@ -210,7 +215,7 @@ Frame numbers restart at one for each shot. The sample budget is in samples per 
             f'<section id="s{i}"><div class="over">SHOT {next(j for j, shot in enumerate(ep.shots, 1) if shot.id == r["shot"]):02}</div><h2>{label(r["shot"])}</h2>'
             f"<p>{escape(ep.select(r['shot'])[0].purpose)}</p>"
             f'<p class="nums">{count} frames at {r["fps"]} fps<br>{note("proof")} &nbsp;→&nbsp; {note("final")}</p>'
-            f"<p>Mean absolute difference {r['mean']:.2f} on a 0–255 scale. Peak {r['peak']:.2f} at frame {r['worst']}.</p>"
+            f"<p>Mean absolute difference {r['mean']:.2f} on a 0–255 scale. Peak {r['peak']:.2f} at film frame {r['first'] + r['worst'] - 1}.</p>"
         )
         if r["inspect"]:
             body.append(
@@ -222,7 +227,9 @@ Frame numbers restart at one for each shot. The sample budget is in samples per 
         for n in sorted({1, r["worst"], count, *r["inspect"][:3]}):
             metric = r["metrics"][n - 1]
             hit = " · peak" if n == r["worst"] else ""
-            body.append(f'<figure><figcaption>Frame {n}{hit}</figcaption><div class="pair">')
+            body.append(
+                f'<figure><figcaption>Film {metric["film"]} · Blender {metric["blender"]}{hit}</figcaption><div class="pair">'
+            )
             for tag in ("proof", "final"):
                 url = comparison_still(ep, r["shot"], r[tag], n)
                 body.append(
@@ -232,7 +239,9 @@ Frame numbers restart at one for each shot. The sample budget is in samples per 
             if metric["repeat"]:
                 body.append("<strong>Repeated preview</strong>")
             if metric["neighbour"]:
-                body.append(f"<strong>Closest to rehearsal {n + metric['neighbour']}</strong>")
+                body.append(
+                    f"<strong>Closest to Blender rehearsal {metric['blender'] + metric['neighbour']}</strong>"
+                )
             if metric["projection_px"] > 0.5:
                 body.append(f"<strong>Mark displaced {metric['projection_px']:.2f} px</strong>")
             body.append("</figure>")
@@ -244,14 +253,23 @@ Frame numbers restart at one for each shot. The sample budget is in samples per 
 
 
 def run(ep, shots, dest, **options):
-    dest = Path(dest).absolute()
+    dest = ep.output(Path(dest).absolute())
     need(
-        dest == dest.resolve() and not dest.exists() and not dest.is_relative_to(ep.path("frames")),
+        dest == dest.resolve()
+        and not dest.exists()
+        and not dest.is_relative_to((ep.parent or ep).path("frames"))
+        and not dest.is_relative_to(ep.path("frames")),
         "Choose an unused review folder outside the render cache",
     )
     names = ep.select(shots)
     need(len({s.id for s in names}) == len(names), "List each shot once")
     report = dict(schema="pika-takes-v1", episode=ep.name, variant=ep.variant, shots=[])
+    if ep.parent:
+        report.update(
+            source=ep.parent.name,
+            edit_sha256=digest(ep.home / "episode.json"),
+            source_sha256=digest(ep.parent.home / "episode.json"),
+        )
     for s in names:
         row = compare(ep, s, **options)
         print(
@@ -260,10 +278,12 @@ def run(ep, shots, dest, **options):
             s.count,
             "frames · peak",
             row["peak"],
-            "at",
-            row["worst"],
-            "· check",
-            row["inspect"],
+            "at film",
+            row["first"] + row["worst"] - 1,
+            "· Blender",
+            row["first_blender_frame"] + row["worst"] - 1,
+            "· check film frames",
+            [row["first"] + f - 1 for f in row["inspect"]],
             flush=True,
         )
         report["shots"].append(row)
@@ -273,6 +293,13 @@ def run(ep, shots, dest, **options):
         write(stage / "comparison.json", report)
         with atomic_output(stage / "index.html") as stream:
             stream.write(page(ep, report).encode())
+        if ep.parent:
+            for owner, key in ((ep, "edit_sha256"), (ep.parent, "source_sha256")):
+                path = owner.home / "episode.json"
+                need(
+                    read(path) == owner.data and digest(path) == report[key],
+                    "Episode changed during review",
+                )
         need(not dest.exists(), "The output directory is now occupied")
         stage.rename(dest)
     return dest / "index.html"

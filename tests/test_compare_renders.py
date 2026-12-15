@@ -118,3 +118,41 @@ def test_report_rejects_wrong_or_moved_picture(pair, tmp_path):
     with pytest.raises(ValueError, match="PNG"):
         review.run(pair, "two", dest, scale=100)
     assert not dest.exists()
+
+
+def test_reordered_trim_reads_only_the_visible_camera_range(pair):
+    from studio.project import Episode
+
+    brief = {
+        "title": "Try the trim",
+        "shots": [{"id": "two", "in": 2, "out": 8}, {"id": "one", "in": 7, "out": 13}],
+        "narration": pair.lines,
+        "mix": {},
+    }
+    path = pair.home / "edits/new/episode.json"
+    write(path, brief)
+    edit = Episode("fixture@new")
+    for scale, samples in [(100, None), (50, 24)]:
+        for sh in edit.shots:
+            camera, skip = edit.take(sh)
+            folder = renderer.folder(pair, camera, scale, samples)
+            for i in range(1, camera.count + 1):
+                if not skip < i <= skip + sh.count:
+                    (folder / f"{i:04d}.png").unlink()
+    dest = edit.path("check")
+    doc = review.run(edit, "all", dest, scale=100).read_text()
+    report = read(dest / "comparison.json")
+    assert report["episode"] == "fixture@new" and report["source"] == "fixture"
+    a, b = report["shots"]
+    assert a["shot"] == "two" and b["shot"] == "one"
+    assert (a["first_blender_frame"], b["first_blender_frame"]) == (3, 8)
+    assert a["inspect"] == b["inspect"] == []
+    assert [p["local"] for p in b["proof"]["frames"]] == list(range(8, 14))
+    assert [(m["film"], m["blender"]) for m in b["metrics"]] == [(6 + i, 8 + i) for i in range(6)]
+    assert "Film 0 · Blender 3" in doc and "Film 11 · Blender 13" in doc
+    with pytest.raises(ValueError, match="alternate outputs"):
+        review.run(edit, "all", pair.path("comparison"), scale=100)
+    write(path, dict(brief, title="Changed on disk"))
+    with pytest.raises(ValueError, match="changed during review"):
+        review.run(edit, "all", edit.path("stale"), scale=100)
+    assert not edit.path("stale").exists()
