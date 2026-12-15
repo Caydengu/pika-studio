@@ -1,5 +1,7 @@
 # The test that moved us off the runway
 
+Follow this with [the next camera test](APPROACH.md) to see how a change of height and position relative to the sun affected the first two seconds.
+
 Four independent GPT-6.3 Astra reviewers saw the same two candidate openings, under neutral labels, before any explanation of the story. All four chose the high view at sea. This is a production critique. There were no audience impressions, swipes or watch-time measurements.
 
 ## What they saw

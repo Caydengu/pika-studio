@@ -202,3 +202,25 @@ def ice(sea, *, seed=1283):
     animate(scene)
     bpy.app.handlers.frame_change_pre.append(animate)
     return obj
+
+
+def approach(amount=1.0, width=1.0, moving=False):
+    """Add the short impacts during the two-second approach, using the swell clock."""
+    from crest_marks import Crests
+
+    crests = Crests(amount, width)
+    if moving:
+        source = next(h for h in bpy.app.handlers.frame_change_pre if hasattr(h, "swell"))
+        _, surface, epoch = source.swell
+        if abs(epoch - 3.2) > 0.001:
+            raise ValueError("Retime the crest marks for this ocean take")
+        surface.motion_meshes.append(crests.obj)
+
+        def update(scene, depsgraph=None):
+            if source not in bpy.app.handlers.frame_change_pre:
+                bpy.app.handlers.frame_change_pre.remove(update)
+            elif not surface.prop_sample(scene):
+                crests.update((scene.frame_current_final - 1) * scene.render.fps_base / scene.render.fps)
+
+        bpy.app.handlers.frame_change_pre.append(update)
+    return crests.obj

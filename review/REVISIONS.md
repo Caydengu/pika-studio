@@ -193,3 +193,23 @@ A fresh reviewer spotted daylight between a band of churn and the side of the le
 ## 39 · Keep a direction that survives a second story
 
 The pilot mixed from a checked-in take, but a new script still depended on the original workstation's voice experiment. The [local voice tool](../docs/LOCAL_VOICE.md) verifies the tokenizer and model, accepts a fresh performance direction and writes a separate reading. A second film also exposed a date error. In a script, 1940 can be a year or a count. The editor now marks the years meant to be spoken as pairs. I regenerated the two original performances and compared all 1,432,320 and 370,560 dry samples. Both FLAC checksums matched on this machine. Save a chosen recording and listen again after every script change.
+
+## 40 · Keep the question in the blue edge
+
+[Three approaches](APPROACH.md) used the same six seconds of sound and the same frames after the first cut. Two reviewers preferred the shallow view. The third wanted to feel the height of the aircraft. The new approach starts a little higher than the shallow one and preserves a band of clear water for the captions. Keep the rejected camera in the editable set. The word alignment also moved “an aircraft carrier” two frames earlier. Test candidate openings on the same soundtrack and inspect the second before the cut as carefully as the first frame.
+
+## 41 · Give scale to the people in the aerial
+
+A pair of isolated figures could look like markers on a miniature. The signaler now stands beside a cart with a load and two wheel chocks. The person with the bag crosses the wet strip at an angle. Both shots refer to the same positions and animation clock. Check the walk from toe to toe, with the shadows and the reflection in the frame, then watch the cut. The staging test sampled the two adjoining shots and compared 56 transforms on the matching clock.
+
+## 42 · Break the pattern at two distances
+
+The distant wall had a repeated comb of deep notches. Large shelves now peel away on irregular planes, leaving the waterline and the close contact bay alone. In the close view the expanses between dark crevices were too uniform. Subtle grain and breaks in the horizontal layers give the runoff a different surface to cross. Test the illuminated and shadow faces side by side. On the next shot, look for a grid where horizontal grain crosses vertical melt tracks.
+
+## 43 · Give whitecaps a reason to move
+
+The cover view exposed isolated white ellipses, an abrupt horizon and false points of light high on the ice. The camera now sees more sea air in the distance. Wind streaks break up the near surface, and small splashes follow twelve groups of crests in the approach. These are animated ballistic droplets around selected marks on this specific take. Their timing needs to change if the wave clock changes. Collapse the drops in place at birth and death to keep the shutter from painting a streak. The film uses a separate breaking-wave treatment near the deck.
+
+## 44 · Move the file before trusting a second camera
+
+Two useful failures came from [the editable camera set](../docs/STILLS.md). A scene with no remaining users could disappear on save. A headless check could also read an inactive camera's unevaluated identity transform. Preserve each scene explicitly, retarget its compositor and check the evaluated pose after switching scenes. The delivery test builds two differently shaped views, moves the file to an empty folder and renders each in a fresh Blender process. The base file stays byte-identical.

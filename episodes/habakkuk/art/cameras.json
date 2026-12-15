@@ -1,0 +1,132 @@
+{
+  "title": "PROJECT HABAKKUK  /  The Atlantic proposal",
+  "shot": "threshold",
+  "notes": "An artist’s interpretation of an unbuilt airfield, with the proposed frozen material exposed. The aircraft, people, activity and weather are illustrative.\nThe ocean and spray are held at the first exposure in this file. For moving water use the separate threshold package with its Blender cache.\nThe film scene includes a second, steeper camera for comparison. Choose it as the scene camera to change the approach.",
+  "views": [
+    {
+      "id": "at_sea",
+      "title": "The Atlantic proposal",
+      "size": [
+        6144,
+        3012
+      ],
+      "eye": [
+        194,
+        -461,
+        61
+      ],
+      "target": [
+        0,
+        -147,
+        10
+      ],
+      "lens": 33,
+      "shift": [
+        0.012,
+        -0.02
+      ],
+      "fstop": 7.1,
+      "samples": 288
+    },
+    {
+      "id": "approach",
+      "title": "Above the runway",
+      "size": [
+        2160,
+        3840
+      ],
+      "eye": [
+        79,
+        -551,
+        163
+      ],
+      "target": [
+        0,
+        -171,
+        16
+      ],
+      "lens": 39,
+      "shift": [
+        -0.022,
+        -0.13
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "wash",
+      "title": "The exposed edge",
+      "size": [
+        4096,
+        2008
+      ],
+      "eye": [
+        104,
+        -403,
+        23
+      ],
+      "target": [
+        12,
+        -277,
+        5
+      ],
+      "lens": 48,
+      "shift": [
+        0.022,
+        0.052
+      ],
+      "fstop": 7.1,
+      "samples": 224
+    },
+    {
+      "id": "ground",
+      "title": "The handover",
+      "size": [
+        3840,
+        2160
+      ],
+      "eye": [
+        19.93,
+        -242,
+        17.34
+      ],
+      "target": [
+        10,
+        -215,
+        18.66
+      ],
+      "lens": 40,
+      "shift": [
+        0.015,
+        0.005
+      ],
+      "fstop": 7.1,
+      "samples": 192
+    },
+    {
+      "id": "aircraft",
+      "title": "Last light on the wing",
+      "size": [
+        3840,
+        2160
+      ],
+      "eye": [
+        32,
+        -209,
+        17.34
+      ],
+      "target": [
+        0,
+        -216,
+        18.65
+      ],
+      "lens": 50,
+      "shift": [
+        0,
+        0
+      ],
+      "fstop": 7.1,
+      "samples": 192
+    }
+  ]
+}

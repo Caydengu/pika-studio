@@ -10,7 +10,7 @@
   "shots": [
     {
       "id": "threshold",
-      "module": "ocean",
+      "module": "framing",
       "start": 0,
       "end": 54,
       "purpose": "Cross the water toward a runway spanning a manufactured ice island.",
@@ -27,13 +27,19 @@
         "assets/ocean",
         "scenes/camera.py",
         "scenes/ramp.py",
-        "scenes/veil.py"
+        "scenes/veil.py",
+        "scenes/ocean.py",
+        "scenes/shift.py",
+        "scenes/offing.py",
+        "scenes/floe.py",
+        "scenes/crest_marks.py",
+        "scenes/spindrift.py"
       ],
       "samples": 108
     },
     {
       "id": "island",
-      "module": "ocean",
+      "module": "framing",
       "start": 54,
       "end": 121,
       "purpose": "Leave the walking figures and moving propellers and see the sea hit the ice.",
@@ -50,7 +56,10 @@
         "assets/ocean",
         "scenes/camera.py",
         "scenes/ramp.py",
-        "scenes/breakers.py"
+        "scenes/breakers.py",
+        "scenes/ocean.py",
+        "scenes/shift.py",
+        "scenes/glaze.py"
       ],
       "samples": 132,
       "sync": [

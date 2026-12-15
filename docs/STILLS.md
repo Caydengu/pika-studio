@@ -1,0 +1,48 @@
+# Open the Atlantic set in Blender
+
+For an editable view of the whole unbuilt airfield, open **Habakkuk-carrier.blend**. Choose a scene in Blender's top bar. Press Numpad 0 for the active camera and F12 to render. Start at 25% resolution to judge the lighting. The graphic labels and captions live in the film editor, outside these cameras.
+
+| Scene | Render ID | Pixels | Look for |
+| --- | --- | --- | --- |
+| 01 · The Atlantic proposal | `at_sea` | 6144 × 3012 | The runway runs diagonally between two different bands of weather. Follow the scale from the wheels down to the spray. |
+| 02 · Above the runway | `approach` | 2160 × 3840 | A vertical composition with room for type in the water. |
+| 03 · The exposed edge | `wash` | 4096 × 2008 | Airborne water, recesses and the ice below the deck. |
+| 04 · The handover | `ground` | 3840 × 2160 | A worker carrying tools, a signal and a waiting cart. Watch their shadows on the wet surface. |
+| 05 · Last light on the wing | `aircraft` | 3840 × 2160 | The low angle separates the shapes of the wing, landing gear and people. |
+| 90 · Film camera | — | 2160 × 3840 | The moving approach, plus the earlier steeper camera in the Cameras collection. |
+
+These are separate camera scenes sharing the same objects, lights and materials. Changes to a shared material travel across views. Duplicate the file before experimenting. Each still has its own film gate, focus distance, lens shift and output. Motion blur is disabled in the stills. The print cameras hold frame 1. The film scene retains the camera path and native animation, with the procedural ocean and spray held at the first exposure. For the moving surface use the [separate ocean package](MESH_BAKE.md) for `threshold`.
+
+## Build the set
+
+The [camera list](../episodes/habakkuk/art/cameras.json) uses metres for eye and target and millimetres for focal length. The long side of the sensor is 36 mm. The [builder](../studio/still_cameras.py) can also take a list of 1–12 views for a different shot. Use a single packed scene produced by Pika, with a shot ID matching the list. The base scene is read only. Choose unused destination paths.
+
+From the repository root, after [setup](../README.md), on Bash with `BLENDER` pointing to the Blender 4.2 executable, run
+
+```bash
+python -m studio render --shots threshold --scale 200 --frames none --blend --device cpu
+packed=$(python - <<'PY'
+from studio.project import Episode
+from studio.renderer import folder
+ep = Episode("habakkuk")
+print(folder(ep, ep.select("threshold")[0], 200) / "threshold.blend")
+PY
+)
+camera_set() {
+  "$BLENDER" -b --factory-startup --disable-autoexec --python-exit-code 11 \
+    -P studio/still_cameras.py -- "$@"
+}
+camera_set "$packed" --build episodes/habakkuk/art/cameras.json \
+  --output build/Set.blend
+camera_set build/Set.blend --inspect
+camera_set build/Set.blend --render at_sea --device cpu --scale 25 --samples 16 \
+  --output build/Atlantic-proof.png
+```
+
+For the full 16-bit PNG, omit `--scale` and `--samples`. On a compatible NVIDIA system choose `--device optix`. The Linux generator uses [Swell](../episodes/habakkuk/scenes/swell) for the original sea state. Other generators can fall back to Blender's native ocean. Opening the packed file lets an artist work with the original geometry directly.
+
+## Verify a copy
+
+Move the result to an empty directory and run `camera_set /path/to/Set.blend --inspect`. The tool reopens the file with scripts disabled. It checks the opening scene, packed assets, shared objects and all camera settings. It switches the active scene and checks the evaluated camera transform. Reading an inactive camera's stored world matrix in a headless session can give the identity transform before evaluation. The tests also open the file outside the source tree and render its two test cameras in different aspect ratios. The checks describe the original handoff. An artist's edited version can legitimately differ.
+
+The re-creation is an artistic explanation of a proposed project. The exposed side, aircraft, ground activity, structure and weather are illustrative. See the [visual sources and editorial limits](../episodes/habakkuk/source/claims.json).

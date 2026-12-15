@@ -116,3 +116,89 @@ def test_move_without_source_folder(tmp_path):
     Image.new("RGB", (36, 64), (255, 255, 255)).save(reference)
     assert subprocess.run(check, timeout=120).returncode != 0
     assert json.loads(report.read_text())["verified"] is False
+
+
+@pytest.mark.skipif(os.getenv("PIKA_TEST_BLENDER") != "1", reason="Opt in to Blender subprocesses")
+def test_angular_coverage_survives_a_move(tmp_path):
+    """Keep the two orientations, the photo composition and the film lens independent."""
+    blender = shutil.which(os.getenv("BLENDER", "blender"))
+    assert blender
+    camera_script = SCRIPT.with_name("still_cameras.py")
+    command = [
+        blender,
+        "-b",
+        "--factory-startup",
+        "--disable-autoexec",
+        "-t",
+        "2",
+        "--python-exit-code",
+        "1",
+        "-P",
+    ]
+
+    source = tmp_path / "source"
+    source.mkdir()
+    Image.new("RGB", (8, 8), (192, 84, 33)).save(source / "swatch.png")
+    (source / "build.py").write_text(BUILD, encoding="utf8")
+    subprocess.run([*command, source / "build.py", "--", SCRIPT.parent], check=True, timeout=120)
+    view = dict(
+        id="wide",
+        title="Full view",
+        size=[96, 64],
+        eye=[1, -1, 3],
+        target=[0, 0, 0],
+        lens=44,
+        shift=[0, 0],
+        fstop=8,
+        samples=2,
+    )
+    alternate = dict(
+        view,
+        id="portrait",
+        title="Tighter",
+        size=[48, 72],
+        eye=[1, -1, 1.5],
+        lens=61,
+        shift=[0.04, 0.025],
+    )
+    config = dict(title="A model", shot="test", notes="Use the two views.", views=[view, alternate])
+    config_path = source / "poses.json"
+    config_path.write_text(json.dumps(config))
+    gallery = source / "views.blend"
+    before = (source / "test.blend").read_bytes()
+    build = [
+        *command,
+        camera_script,
+        "--",
+        source / "test.blend",
+        "--build",
+        config_path,
+        "--output",
+        gallery,
+    ]
+    subprocess.run(build, check=True, timeout=120)
+    assert before == (source / "test.blend").read_bytes()
+    assert subprocess.run(build, timeout=120).returncode != 0
+    book = tmp_path / "relocated.blend"
+    gallery.rename(book)
+    shutil.rmtree(source)
+    inspect = [*command, camera_script, "--", book]
+    report = subprocess.run([*inspect, "--inspect"], text=True, capture_output=True, timeout=120)
+    assert report.returncode == 0, report.stdout + report.stderr
+    note = next(line for line in report.stdout.splitlines() if line.startswith("PIKA STILLS "))
+    assert json.loads(note.removeprefix("PIKA STILLS "))["views"] == config
+    for camera in config["views"]:
+        photo = tmp_path / (camera["id"] + ".png")
+        cmd = [*inspect, "--render", camera["id"], "--device", "cpu", "--output", photo]
+        subprocess.run(cmd, check=True, timeout=120)
+        with Image.open(photo) as im:
+            assert im.size == tuple(camera["size"])
+            assert im.convert("L").getextrema()[1] > 10
+        assert photo.read_bytes()[24] == 16
+    assert (
+        subprocess.run(
+            [*inspect, "--render", "unknown", "--output", tmp_path / "lost.png"], timeout=120
+        ).returncode
+        != 0
+    )
+    assert not (tmp_path / "lost.png").exists()

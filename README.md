@@ -2,7 +2,7 @@
 
 An independent production kit for short 3D documentaries. The pilot follows **Project Habakkuk** from a proposed runway on the Atlantic to a roof on a Canadian lake and the pipes still beneath it.
 
-[Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Review player](review/README.md) · [Revision log](review/REVISIONS.md)
+[Research library](research/README.md) · [Director’s exercises](docs/DIRECTOR.md) · [Historical notes](episodes/habakkuk/source/NOTES.md) · [Blender camera set](docs/STILLS.md) · [Review player](review/README.md) · [Revision log](review/REVISIONS.md)
 
 **For a first build, try [The Woman Who Sold Time](episodes/greenwich/README.md).** This 16-second exercise uses one desk, two period objects and a separate narrator. You can reframe the four cameras, listen for the moment the ticking changes and reuse the edit with a new story. It needs no ocean simulation or asset downloads after setup.
 
