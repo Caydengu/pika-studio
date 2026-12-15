@@ -1,7 +1,9 @@
 """The first picture of a different evidentiary status should say so."""
 
+import cv2
+import numpy as np
 import pytest
-from studio.graphics import label_schedule
+from studio.graphics import context_label, label_schedule
 from studio.project import Episode
 
 
@@ -61,3 +63,23 @@ def test_cutaway_stays_identified_at_both_scales():
         assert [t for first, stop, t in windows if first <= frame < stop] == ["Illustrative cutaway"]
     for frame in (marks["section"] - 1, marks["summer"]):
         assert [t for first, stop, t in windows if first <= frame < stop] == ["Reconstruction"]
+
+
+@pytest.mark.parametrize("width", [540, 1080, 2160])
+@pytest.mark.parametrize("label", ["Proposed design", "Illustrative cutaway", "Reconstruction"])
+def test_local_shadow_fades_away_and_survives_reduction(width, label):
+    x, y, transmittance, tint = context_label(label, width, round(width * 16 / 9))
+    assert x > 0 and y > 0
+    assert np.isfinite(tint).all() and 0 <= transmittance.min() <= transmittance.max() <= 1
+    # Check the shadow over pale sky. A straight visible boundary at the
+    # edge of the little compositor tile would look like a rectangle.
+    tile = 255 * transmittance + tint
+    assert np.min(tile[[0, -1]]) > 252 and np.min(tile[:, [0, -1]]) > 252
+    tiny = cv2.resize(
+        tile,
+        (round(270 * tile.shape[1] / width), round(270 * tile.shape[0] / width)),
+        interpolation=cv2.INTER_AREA,
+    )
+    assert np.count_nonzero(tiny.mean(axis=2) < 144) > 360
+    # The same letters must supply bright pixels over black water.
+    assert np.count_nonzero(tint.mean(axis=2) > 214) > (width / 1080) ** 2 * 1850

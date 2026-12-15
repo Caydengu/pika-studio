@@ -42,6 +42,7 @@ python -m studio render --scale 50 --samples 24
 python -m studio cut --scale 50 --samples 24 --output build/proof.mp4
 python -m studio cut --scale 50 --samples 24 --graphics-only --output build/graphics.mp4
 python -m studio verify build/proof.mp4 --proof-scale 50
+python -m studio.typeproof --episode habakkuk --movie build/proof.mp4 --out build/type.html
 python -m studio.caption_parity build/proof.mp4 build/graphics.mp4 --episode habakkuk --out build/subtitles.json
 ```
 
@@ -52,7 +53,7 @@ A proof is half resolution. Use the same flags throughout. A repeat render resum
 | Plan the next episode | [Six pitches](research/NEXT_FILMS.md) and [production workflow](research/WORKFLOWS.md) |
 | Audit the script or change the performance | [Source guide](docs/EVIDENCE.md), [voice](docs/VOICE.md), [local auditions](docs/LOCAL_VOICE.md) and [alignment](docs/align.md) |
 | Set type and draw a length | [House style](assets/styles/documentary.json), [caption timing](docs/CUES.md) and [projected graphics](docs/MEASUREMENT.md) |
-| Review actual encoded frames | [Finishing](docs/FINISH.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md) and [caption parity](docs/CAPTION_CHECK.md) |
+| Review actual encoded frames | [Finishing](docs/FINISH.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md), [phone-size type](docs/TYPEPROOF.md) and [caption parity](docs/CAPTION_CHECK.md) |
 | Cut a new runtime and keep existing renders | [Alternate edits](docs/ALTERNATES.md) and [source frame approval](docs/FRAME_APPROVAL.md) |
 | Prepare a master | [Delivery checks](docs/DELIVERY.md) and [Blender motion](docs/MESH_BAKE.md) |
 

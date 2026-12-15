@@ -15,20 +15,23 @@ def base():
 
 
 def test_all_cards_and_links(base):
-    assert (len(base["lines"]), len(base["cards"]), len(base["shots"])) == (13, 35, 15)
+    assert (len(base["lines"]), len(base["cards"]), len(base["shots"])) == (13, 33, 15)
     review = base["review"]
     assert set(base["cards"]) == {n for entry in review.values() for n in entry["cards"]}
     assert set(base["shots"]) == {s for entry in review.values() for s in entry["shots"]}
-    assert review["stacey"] == dict(claims=["comparison"], lines=["bill"], cards=["27"], shots=["cost"])
+    assert review["stacey"] == dict(claims=["comparison"], lines=["bill"], cards=["26"], shots=["cost"])
     assert review["divers"]["shots"] == ["lake_end", "wreck"]
     assert review["nrc"]["lines"] == []
     assert base["cards"]["5"]["shots"] == ["convoy", "gap"]
+    assert base["cards"]["20"]["shots"] == ["lake"]
     assert base["cards"]["21"]["shots"] == ["lake"]
-    assert base["cards"]["22"]["shots"] == ["lake"]
-    assert base["cards"]["23"]["shots"] == ["lake", "pipes"]
+    assert base["cards"]["22"]["shots"] == ["lake", "pipes"]
+    assert base["cards"]["23"]["shots"] == ["pipes"]
     assert base["cards"]["24"]["shots"] == ["pipes"]
-    assert base["cards"]["25"]["shots"] == ["pipes"]
-    assert base["cards"]["26"]["shots"] == ["summer"]
+    assert base["cards"]["25"]["shots"] == ["summer"]
+    assert base["cards"]["8"]["text"].splitlines() == ["The ships sailed on", "without air cover."]
+    assert base["cards"]["31"]["text"].splitlines() == ["Decades later,", "divers found"]
+    assert base["cards"]["31"]["shots"] == ["wreck"]
     assert "economy" in review["perutz"]["claims"]
     assert "summer" in review["mcevoy"]["claims"]
 
@@ -54,7 +57,7 @@ def test_edition_change_and_reading_copy(base):
     assert delta["perutz"]["after"]["shots"][:2] == ["establish", "flyover"]
     assert set(delta) == {"perutz", "museum"}
     page = markdown(base, "stacey")
-    assert "steel ship" in page and "Cards 27" in page and "### ref-stacey" in page
+    assert "steel ship" in page and "Cards 26" in page and "### ref-stacey" in page
     assert "Britain once planned" not in page
     assert all(f"### ref-{k}" in page for k in ("mcevoy", "stacey"))
     assert "Background reading only" in markdown(base, "nrc")

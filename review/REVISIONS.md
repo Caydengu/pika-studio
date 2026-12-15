@@ -311,3 +311,7 @@ White gravel tracked every pipe through the cutaway. [A fourth trial](plates/in-
 ## 68 · Leave dark water between the hits
 
 The low tracking shot looked like a cliff in heavy surf. The general edge wash and the local impact material were both painting white water. [Four matched moments](plates/hits.jpg) compare the edited wash with the earlier view. Keep this adjustment local to the side view. Check the visible wave pattern and measure whether camera and motion inputs actually changed.
+
+## 69 · Read each hold over its weakest background
+
+Two reviewers found a faint label over bright sky. One preferred a compact treatment and one wanted a heavier shadow. Both saw the halo around the darkest version. The [selected lettering](../docs/TYPEPROOF.md) uses an intermediate size, leaves the main caption scale alone and combines two pairs of short cues. A new report scans the decoded movie and presents the most difficult moment of each label and caption for review.
