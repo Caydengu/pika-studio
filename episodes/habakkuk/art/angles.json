@@ -3,7 +3,7 @@
   "fps": 24,
   "frames": 54,
   "title": "The Atlantic proposal",
-  "note": "Illustrative views of an unbuilt design. The exposed ice, light, aircraft and ground activity are imagined.",
+  "note": "Illustrative views of an unbuilt design. The exposed ice, light, aircraft and ground activity are imagined. Keep the Blender point clouds when exporting spray. The hot reflection on the runway is controlled by a sun light linked only to the puddle.",
   "preset": "wet_deck",
   "angles": [
     {

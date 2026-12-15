@@ -157,7 +157,18 @@ def writers(plan):
         paths += [base / "scenes" / "scenic.py"]
         paths += [
             base / "art" / (name + ".py")
-            for name in ("wet_deck", "portraits", "head_finish", "glove_finish", "costume_finish")
+            for name in (
+                "wet_deck",
+                "rain_light",
+                "portraits",
+                "head_finish",
+                "glove_finish",
+                "costume_finish",
+                "drop_finish",
+                "ice_finish",
+                "near_sea",
+                "short_waves",
+            )
         ]
     return {p.name: digest(p) for p in paths}
 

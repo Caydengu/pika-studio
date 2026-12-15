@@ -375,3 +375,15 @@ In the 45-second comparison a [muted screening](TEMPO.md#three-cuts-with-the-sam
 ## 84 · Check the shader log before releasing a print
 
 One foam test produced a valid file with black water. Cycles ran out of room for the material and exited successfully. Our film renderer already rejected this diagnostic, but the hand-rendered stills followed a different path. [The print command](../studio/prints.py) now uses the same diagnostic check, verifies the scene and camera settings, and publishes a metadata-stripped 16-bit PNG with a receipt. Tests cover a real Blender render as well as altered and failed inputs.
+
+## 85 · Test each layer of close water at print size
+
+Two reviewers found faceted spray at the wall. Isolated trials identified three causes. We replaced the folded splash with soft mist, split the airborne marks into irregular droplets, and added a small area of shorter waves with a [pinned edge and a boundary test](DECK.md#the-crest-by-the-wall). Two fresh reviewers picked the same balance of mist and droplets. Both still saw a smooth crest. The selected pass adds a short, broken ridge under the crosswind. The final scene passed 59 geometry checks including a repeated visit.
+
+## 86 · Keep the brightest wet highlights small
+
+Increasing roughness broadened the white patch by the wheel. A separate [linked sunlight for the puddle](../docs/ANGLES.md#control-the-hot-reflection) and two local bounces brought back the surface and tread. Compare shadows at the point of contact and the highlight on the ripple before accepting a different exposure.
+
+## 87 · Finish the cost sentence on the plans
+
+In one timing trial, the last words about refrigeration remained over the plane. A viewer reading without sound could attach the expense to the aircraft. The revised trial delays that cut nine frames. “Would be expensive” has a single allowed shot, and at the start of the next sentence the audience can see the plane. Preserve the first underwater frame when making up the difference.

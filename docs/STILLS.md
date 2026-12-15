@@ -33,7 +33,7 @@ camera_set() {
   "$BLENDER" -b --factory-startup --disable-autoexec --python-exit-code 11 \
     -P studio/still_cameras.py -- "$@"
 }
-camera_set "$packed" --build episodes/habakkuk/art/cameras.json --close-crew \
+camera_set "$packed" --build episodes/habakkuk/art/cameras.json --close-crew --waterline \
   --output build/Set.blend
 camera_set build/Set.blend --inspect
 python -m studio.prints build/Set.blend at_sea build/Atlantic-proof.png \
@@ -41,6 +41,8 @@ python -m studio.prints build/Set.blend at_sea build/Atlantic-proof.png \
 ```
 
 The optional `--close-crew` pass refines the two people nearest the runway camera before linking the print views. It is specific to this set. Omit it for the film's lighter background figures or a different episode. The [matched tests](../review/DECK.md#two-figures-at-print-size) show what changes. The inspection checks their recorded mesh counts on reopening.
+
+The optional `--waterline` pass is specific to the original 1,220-interval Swell grid. It gives the near surface shorter waves, adds lather at the top of a break, resolves the frozen wall and replaces the nearest spray with native point clouds. Keep point components when exporting. You can run the [edge and centre check](ANGLES.md#check-the-waterline) with your still set in place of the moving file. It tests frame 1. The [comparison](../review/DECK.md#the-crest-by-the-wall) shows the same portion of the original and revised low view.
 
 For the full 16-bit PNG, omit `--scale` and `--samples`. On a compatible NVIDIA system choose `--device optix`. The Linux generator uses [Swell](../episodes/habakkuk/scenes/swell) for the original sea state. Other generators can fall back to Blender's native ocean. Opening the packed file lets an artist work with the original geometry directly.
 

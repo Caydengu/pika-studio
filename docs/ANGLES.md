@@ -43,6 +43,17 @@ The pilot’s `wet_deck` preset gives the two people under the wing [extra detai
 
 This test compares the rigid mesh triangles at integer frames. It excludes the grip on the bag and the hand held to the head. Check those poses by eye. Also watch the rendered exposure for any visible problems between frames.
 
+## Check the waterline
+
+The low camera is close enough to reveal individual faces on the water and the shape of a splash. [This finishing pass](../episodes/habakkuk/art/near_sea.py) adds short waves to a fixed area of the recorded sea. It keeps the coast, rig, base mesh and recording in place. The falling spray and wall mist become point clouds. A mesh-only conversion can leave the spray empty. Render in Cycles first.
+
+```sh
+"$BLENDER" -b --factory-startup --disable-autoexec "$unit/Views.blend" \
+  --python-exit-code 11 -P episodes/habakkuk/art/check_waterline.py -- --all
+```
+
+The [test](../episodes/habakkuk/art/check_waterline.py) compares the fine patch boundary with the original moving grid and the centroid of each group of seven drops with the centre of the recorded parcel. It checks whether the original inactive marks stay inactive and whether a repeated seek gives the same coordinates and radii. Removing `--all` gives a shorter set of probes. This in-memory diagnostic toggles modifiers and changes frames. It does not save the file. It covers geometry, leaving the check of skin, foam and reflections to [picture review](../review/DECK.md#the-crest-by-the-wall).
+
 ## Send a copy to another artist
 
 ```sh
@@ -57,6 +68,25 @@ The export reopens the scene, matches the recording, its clock and the camera sc
 ![Two views of a too-bright wing followed by the same views with the bounce restricted to the tyre](../review/plates/local-light.jpg)
 
 The same two camera positions appear in each row at 448 pixels and 12 samples. Look at the underside of the near wing in the top row. The rubber needed a bounce light to separate it from the wet deck. With the light enabled across the set, it also painted a bright stripe on the aircraft. The lower row shows the light linked to the rubber alone. Check the reloaded file from **every** camera whenever a new prop or source of light is installed.
+
+## Control the hot reflection
+
+![Two renders of the rain close-up with the same framing and exposure. The puddle retains more detail at right.](../review/plates/rain-return.jpg)
+
+At left the wheel and its reflection blend together. In a material trial the white streak on the wet deck spread as roughness increased. At right a [linked sun](../episodes/habakkuk/art/rain_light.py) reaches the puddle at 12% of its original strength and two local sources lift the shoulder and the reflection. Leave the brightest core and the dark point of contact. Puddle light linking is an artistic adjustment to this scene.
+
+These are 960 × 480 CPU trials of frame 8 at 32 samples before finishing. We measured the original PNGs prior to resizing for this page.
+
+| Area measured | Original | Revised |
+| --- | ---: | ---: |
+| Display luma ≤4, share of pixels | 20.1% | 7.7% |
+| All three channels at 255 | 5.3% | 0.7% |
+| Mean luma at contact | 0.6 | 0.8 |
+| Mean luma in the reflection | 1.7 | 8.1 |
+| Mean luma on the warm rim | 86.6 | 85.8 |
+| Mean luma at the ripple | 111.1 | 110.1 |
+
+That comparison holds for one exposure. Replay the full camera move and look up under the wing in the reverse shot before making a final choice.
 
 ## Cut a ten-second study
 

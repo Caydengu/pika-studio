@@ -201,3 +201,17 @@ def test_archive_rejects_changed_camera_recording(unit):
     (unit / "cache" / "0000" / "193" / "ocean").write_bytes(b"replaced")
     with pytest.raises(ValueError, match="Changed or missing"):
         views(Episode("habakkuk"), unit)
+
+
+def test_near_views_capture_all_background_art_sources(plan):
+    expected = {
+        "portraits.py",
+        "ice_finish.py",
+        "short_waves.py",
+        "near_sea.py",
+        "drop_finish.py",
+        "rain_light.py",
+        "scenic.py",
+    }
+    assert expected <= set(a.writers(plan))
+    assert not expected.intersection(a.writers(dict(plan, preset="none")))

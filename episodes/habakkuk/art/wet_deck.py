@@ -333,12 +333,16 @@ def bounce(scene, tire, val=93):
 
 
 def embellish(scene):
-    from portraits import refine
+    import portraits
+    import rain_light
+    import near_sea
 
-    refine(scene)
+    portraits.refine(scene)
+    near_sea.refine(scene)
     tire = tread(scene)
     pool(scene)
     mat = glass()
     beads(scene, tire, mat)
     impacts(scene, mat)
     bounce(scene, tire)
+    rain_light.refine(scene)
