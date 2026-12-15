@@ -26,6 +26,23 @@ The [episode](../episodes/habakkuk/episode.json) holds a base setting and small 
 | `chroma`, `balance` | Keep the camera moves continuous. Check neutral objects across neighboring shots before changing saturation or temperature. |
 | `bloom` | Let highlights soften nearby pixels. A bright frame should have a visible source. Inspect actual transitions with the [light report](LIGHT.md). |
 
+## Compare finishes without showing the key
+
+Give each reviewer only the PNGs from `cards/`. Collect a choice, the visible reason and a confidence level before showing `key.json`. Allow ties. For a second reviewer change the output folder and the seed. The settings in the key are the exact values for those frames. Slot 0 is the current episode, 1 is a softer response and 2 is a denser print. The order lists the three slots from left to right.
+
+```sh
+python -m studio.look_sheet --episode habakkuk --seed 77 \
+  --out build/grade-a --same 2 --pair 6 \
+  island:54:.51:.56 cost:38 pulp:68:.57:.44 \
+  lake:23:.41:.37 summer:27:.48:.43 lake_end:33:.52:.55
+```
+
+Use a source episode and local frame numbers starting at 1. The optional final two numbers position the detail as fractions of the width and height from the upper left. A 200% render is reduced to the episode size before grading. The strip below the small view shows actual pixels at that working scale. Use `--scale 50 --samples 24` for a rehearsal with those settings. The key records the source digest, recipe, index status and output bytes by digest. No frames are approved here.
+
+The example makes card 2 identical in all columns. Card 6 repeats the same treatment at both edges. Both positions are optional. A reader who sees a large difference in a control may still give a useful note about a cut. Look for confirmation elsewhere before acting on the distinction.
+
+Render a second test in motion with the same source frames, grain clock and codec settings. Include unchanged shots, switch the viewing order between readers and ask about the scene before asking about colour. In the [lake comparison](../review/COLOUR.md) a unanimous preference for one still changed after the camera moved.
+
 ## Review in three passes
 
 1. Watch the muted vertical cut at phone width. Can someone follow the gap, the proposed size, the floating test and the final trace without reading a tiny label?

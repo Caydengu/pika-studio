@@ -1032,10 +1032,14 @@
         "grain": 1.31
       },
       "pulp": {
-        "lift": 3.05,
-        "crisp": 0.087,
-        "bloom": 0.26,
-        "grain": 1.31
+        "strength": 1.37,
+        "lift": 7.25,
+        "falloff": 0.14308,
+        "crisp": 0.12789,
+        "grain": 1.93,
+        "chroma": 0.89102,
+        "bloom": 0.3588,
+        "balance": 1.04375
       },
       "long": {
         "lift": 4.9,
@@ -1047,18 +1051,28 @@
         "lift": 5.22
       },
       "lake": {
-        "lift": 3.75,
-        "crisp": 0.069
+        "strength": 0.3245,
+        "lift": 1.10438,
+        "falloff": 0.04802,
+        "crisp": 0.04261,
+        "grain": 1,
+        "chroma": 0.93548,
+        "bloom": 0.1995,
+        "balance": 0.20175
       },
       "pipes": {
         "bloom": 0.285,
         "crisp": 0.06
       },
       "summer": {
-        "chroma": 0.827,
-        "falloff": 0.126,
-        "lift": 1.55,
-        "balance": 0.68
+        "strength": 1.37,
+        "lift": 5.75,
+        "falloff": 0.18396,
+        "crisp": 0.13524,
+        "grain": 1.93,
+        "chroma": 0.75422,
+        "bloom": 0.6624,
+        "balance": 0.85
       },
       "flight": {
         "lift": 5.12,
@@ -1066,15 +1080,19 @@
         "balance": 0.82
       },
       "lake_end": {
-        "chroma": 0.887,
         "lift": 2.8,
-        "falloff": 0.109
+        "falloff": 0.109,
+        "chroma": 0.809
       },
       "wreck": {
-        "chroma": 0.905,
-        "falloff": 0.137,
-        "crisp": 0.072,
-        "bloom": 0.136
+        "strength": 1.37,
+        "lift": 7.67,
+        "falloff": 0.19,
+        "crisp": 0.10584,
+        "grain": 1.93,
+        "chroma": 0.82536,
+        "bloom": 0.18768,
+        "balance": 1.04375
       }
     }
   },

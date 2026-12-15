@@ -467,3 +467,7 @@ The 51.29-second trial started “Without cooling” over an aircraft. Moving bo
 ## 107 · Leave the last film’s credits on the last film
 
 A producer following the old directions could inherit the previous episode’s transcript, programme copy, credits and breath cuts. The [new starter](../docs/START.md) takes a blank or supplied brief, checks its sources and writes only the episode plan and claim file. The Cape Hatteras test exposed a date reading and a missing shot description. The spoken draft now uses the year reading and the picture review names both status and purpose. In a separate test a five-second take first failed a four-second clock. Importing it for pause planning, reviewing the words and fitting the silence let the mixer deliver four seconds without borrowing an old anchor. The first import creates no transcript approval.
+
+## 108 · Control the grade comparison, then play it
+
+A denser picture won on wood, summer water, the submerged remains and a disappearing roof. The last preference weakened when two new readers saw motion. Keep the mist from the original response, trim saturation on the return, soften the first view of the lake and carry the denser finish on the fibres, summer and wreck. The [review](COLOUR.md) preserves the comparisons, a false distinction on identical pictures and the moving controls. [Unlabelled cards](../docs/FINISH.md#compare-finishes-without-showing-the-key) now carry an independent key for future edits. A second export from six 4K frames reproduced all six card hashes.
