@@ -74,3 +74,42 @@ a726706ccf690837ee6a71d65e67c04051ca9e44b7a88d52738bffd6299ac0ef  D3 muted
 ```
 
 </details>
+
+## Four openings, one question
+
+The next test asked whether giving the viewer a question made the eventual answer easier to remember. Four GPT-6.3 Astra reviewers worked independently, with fresh context and neutral file names. All four edits used animated pictures from the same fifteen shots at 540 × 960, with separate performances, trims and sound cues. The versions also differed in explanatory wording. This comparison can guide the next edit. It cannot isolate an effect of sentence structure or predict a view-through rate.
+
+| File | Length | First line | When the caption naming ice first appears |
+| --- | ---: | --- | ---: |
+| C8 | 50.96 s | Britain planned an aircraft carrier… made of ice. | 2.88 s |
+| M2 | 50.00 s | How far did Britain get with an aircraft carrier… made of ice? | 3.17 s |
+| J7 | 51.79 s | How close did Britain come to building an aircraft carrier… out of ice? | 3.92 s |
+| S5 | 48.88 s | Britain planned an aircraft carrier… made of ice. | 2.54 s |
+
+Two other readings stopped before picture review. “How do you keep an aircraft carrier from melting?” acquired an extra vocal hesitation. A take beginning “Why did Britain plan…” repeated its first consonant. The recorded timing rows alone failed to tell us either of those things. Listen without the transcript before committing to an aligner’s pause map.
+
+| Review | First exposure and order | Preference | Reason |
+| --- | --- | --- | --- |
+| Opening, then complete sound and sampled pictures | M2, J7, S5, C8 | C8, S5, M2, J7 | C8 held the reveal a beat after “ice”. “Under that roof” helped place the machinery. S5 moved on to another ship very quickly. |
+| Full soundtrack, with boundary replays | J7, S5, C8, M2 | M2, C8, J7, S5 | M2 sounded curious and left a clear space for the question about the model. C8 gave the cooling pipes more weight at the end. J7 seemed staged. S5 was hard to follow near the length measurement. |
+| Pictures at one-second intervals, closer around two M2 cuts, no sound | S5, C8, M2, J7 | M2, J7, S5, C8 | M2’s question and the appearance of the wall read together around 3.25 s. The decision to cancel and the account of the model had different subjects. The last fragment of C8’s pipe explanation was easy to miss. |
+| Retelling, first sound only, then complete tracks and sampled pictures | C8, M2, J7, S5 | M2, then J7 | A test on a lake answered “how far” better than “how close”. The fate of the cooling equipment was left unexplained. |
+
+M2 is the reference for the next performance. On this clock the decision finishes by frame 1,021. The model comes back at 1,025 and the dive begins at 1,085. The 30 cards stay at or below 17.65 characters per second. Ordinary ice has a whole sentence. The word “ship” bridges the transition to the drawing. The story still risks implying that the full-size proposal and the test model used the same material. Explicitly assign pykrete to the proposal, then describe the cooling test. Keep the discovery of the pipes.
+
+Two accounts [agree that equipment was removed](https://jaspermuseum.org/habbakuk-1943-model-ice-sawdust-ship/) but [differ over the timing](https://www.erudit.org/fr/revues/scientia/1986-v10-n2-scientia3221/800233ar.pdf#page=9). The claim that the roof survived summer does not require a precise date for stopping the machinery. The [historical notes](../episodes/habakkuk/source/NOTES.md#what-sank-and-what-divers-found) explain the conflict. Listen for the name against [Cambridge’s first-syllable stress](https://dictionary.cambridge.org/us/pronunciation/english/habakkuk) and check the final words over a repeat of the opening at the same level. A listener should be able to hear the end as a sentence even if the player never loops.
+
+<details><summary>SHA-256 of the anonymous screening copies</summary>
+
+```text
+8bd352005d97f93640a38f03fc77f14dd57403e708f7a8485e46d9964850e837  C8-mix.mp4
+760a78bce1159d832d055d40d4cb7a7db027e5dfecce89c14b90865eb948e2f3  C8.mp4
+38b7003db185f5a484bd2283d0c94f4e79a8dc4eeee7b20294d8f6058c895a83  J7-mix.mp4
+b97a9d15bec472d478d746e13a045a601125cc5512418ad510062ad402cf6169  J7.mp4
+538f321ce68779641e2169c276108ff48d3fec2c80a6a1510a7c685fdf561122  M2-mix.mp4
+71b6a543980b3a3b4dd94401ccd528464bb7050ae13e6c416490edb7d6a7cfeb  M2.mp4
+e73b191a3d0281012ce9437cd4e5e6c8eede93b064cb7e5c626456cd02bc1f1f  S5-mix.mp4
+c35b8eac7aa8b7b80a33361c05ca198766f4516d330351c8873ee2b48ae1526f  S5.mp4
+```
+
+</details>
