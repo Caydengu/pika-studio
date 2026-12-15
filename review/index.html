@@ -46,6 +46,22 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(336px,27vw,436px);mi
 video{display:block;width:100%;height:100%;cursor:pointer}
 #guides{position:absolute;inset:11% 17% 23% 7%;border:1px dashed #fffdf1de;box-shadow:0 0 0 200vmax #0a091344;pointer-events:none}
 #screen{overflow:hidden}
+#aim{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;min-height:0;padding:0;border:none;border-radius:0;background:transparent;box-shadow:inset 0 0 0 2px var(--accent);outline:none}
+#spots{position:absolute;inset:0;pointer-events:none}
+.spot{position:absolute;transform:translate(-50%,-50%);width:17px;height:17px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #191410d9,inset 0 0 0 1.5px #191410d9,0 2px 7px #0006}
+.spot.active{width:25px;height:25px;border-color:var(--accent)}
+.spot.active::after{content:'';position:absolute;inset:calc(50% - 2px);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px #191410}
+#pinHint{font-size:13px;color:var(--accent)}
+#counter>*{flex:none}
+#counter #frame{margin-left:4px}
+#place{color:var(--type)}
+#place[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#pinRow{flex-wrap:wrap;gap:4px;margin-top:5px}
+#pinRow button{min-height:28px;padding:3px 6px;font-size:12px}
+#pinLocation{color:var(--dim);font:11px var(--mono)}
+article.current.selected{background:#f5b37d10}
+article.selected .jump{color:#ffcb9f}
+article .jump svg{width:15px;height:15px}
 #drop{background:#18191bf2;box-shadow:inset 0 0 0 2px var(--accent);position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--accent);font-size:18px;z-index:2}
 #welcome{display:grid;justify-items:center;gap:12px;padding:25px;text-align:center;max-width:400px}
 #welcome .film{width:72px;height:92px;margin-bottom:10px;stroke-width:1.3;color:#bbbcc0}
@@ -113,6 +129,10 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
 @media(max-width:880px){body{height:auto;display:block}main{display:block}#viewer{height:calc(100dvh - 59px);min-height:495px}aside{border:0;border-top:1px solid var(--line)}#feed{overflow:visible}#duration{display:block}#ledger{padding-block:13px}#tools .label{display:inline}#controls .row{gap:7px}#notesJump{display:inline-flex!important}#toast{top:7px;bottom:auto;left:12px;right:12px;transform:none;max-width:none;width:fit-content;margin:auto}textarea{font-size:16px}}
 @media(max-width:590px){header{padding:9px 11px}header .end{gap:3px}.brand span,.label,#tools .label{display:none}.brand{font-size:16px;gap:6px}#tools{padding:5px 10px}#tools .end{gap:0}#filename{margin:0 4px}#viewer{height:calc(100dvh - 54px);min-height:520px}#controls{grid-template-columns:1fr auto;gap:5px}#counter{grid-column:1/-1;justify-content:space-between}#transport{padding:9px 12px}#controls .row{gap:5px}#controls select{padding:3px;font-size:12px}#controls .pict{width:35px}#scrubber{margin-top:1px}#duration{display:block}#welcome{gap:8px;padding:14px}#welcome .film{height:60px;margin:0}header button{padding-inline:8px}#ruler{font-size:10px}}
 @media(max-height:640px) and (min-width:881px){#ledger{padding-block:6px}form{padding:8px;margin-bottom:8px}#saveRow{margin-top:6px}textarea{min-height:56px;height:56px}#transport{padding-block:7px}header{padding-block:6px}footer{padding-block:6px}}
+@media(max-width:740px){#tools .label{display:none}#tools .end button{padding-inline:8px}}
+@media(max-width:460px){#tools .end button{padding-inline:7px}#tools{padding-inline:6px}#pinHint{font-size:12px}#notesJump svg{display:none}}
+@media(max-width:370px){#versions:not([hidden])+#filename,#place svg{display:none}header .end button{padding-inline:5px}.brand{white-space:nowrap;font-size:15px}#pinLocation{font-size:10px}}
+@media(max-height:490px) and (min-width:881px){aside{overflow:auto}#feed{flex:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -133,7 +153,10 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
       <button id="B" aria-pressed="false" aria-label="Add alternate cut" title="Add alternate cut">+ B</button>
     </div>
     <div id="filename" class="dim">No film open</div>
+    <span id="pinHint" role="status" hidden>Pick a spot</span>
     <div class="row end">
+      <button id="place" data-icon="pin" class="line" title="Pause and pin a detail (P)" aria-pressed="false" disabled><span id="placeLabel">Pin detail</span></button>
+      <button id="showSpots" data-icon="eye" title="Toggle frame pins" aria-label="Show frame pins" aria-pressed="true" hidden><span class="label">Pins</span></button>
       <button id="safe" data-icon="safe" title="Toggle phone guides (G)" aria-label="Phone guides" aria-pressed="false"><span class="label">Phone guides</span></button>
       <button id="pins" data-icon="flag" title="Show timeline markers (M)" aria-label="Markers" aria-pressed="true"><span class="label">Markers</span></button>
       <button id="notesJump" style="display:none" data-icon="note" aria-label="Go to notes">Notes</button>
@@ -147,7 +170,11 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
       <button id="choose" class="primary">Choose film</button>
       <p class="small dim">Your video stays on this device.</p>
     </div>
-    <div id="screen" hidden><div id="guides" hidden></div></div>
+    <div id="screen" hidden>
+      <div id="guides" hidden></div>
+      <div id="spots" aria-hidden="true"></div>
+      <button id="aim" aria-label="Choose a point with arrows. Shift moves faster. Enter to pin, Escape to cancel." hidden></button>
+    </div>
     <div id="drop" hidden>Release to open film</div>
   </div>
   <div id="transport">
@@ -182,8 +209,13 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
   </div>
   <form id="noteForm">
     <div class="row">
-      <button type="button" id="anchor" data-icon="pin" title="Return to this frame" disabled><span id="stamp">00:00:00:00</span></button>
+      <button type="button" id="anchor" data-icon="flag" title="Return to this frame" disabled><span id="stamp">00:00:00:00</span></button>
       <button type="button" id="capture" class="end dim" hidden>Use current frame</button>
+    </div>
+    <div id="pinRow" class="row" hidden>
+      <span id="pinLocation"></span>
+      <button type="button" id="movePin" class="end line">Move pin</button>
+      <button type="button" id="clearPin" class="dim">Clear pin</button>
     </div>
     <textarea spellcheck="false" autocomplete="off" id="text" rows="3" maxlength="4000" placeholder="What should change in this frame?" aria-label="Note text" disabled required></textarea>
     <div id="tags" class="row">
@@ -209,7 +241,8 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
 <dialog id="shortcuts" aria-labelledby="keysTitle">
   <div class="row"><h2 id="keysTitle">Keyboard shortcuts</h2><button class="end" id="close">Close</button></div>
   <dl><dt><kbd>Space</kbd></dt><dd>Play or pause</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step one frame</dd><dt><kbd>Shift</kbd> + arrows</dt><dd>Move one second</dd><dt><kbd>N</kbd></dt><dd>Pause and mark a frame</dd><dt><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + Enter</dt><dd>Save note</dd><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next note</dd><dt><kbd>G</kbd> / <kbd>M</kbd></dt><dd>Phone guides / markers</dd><dt><kbd>V</kbd></dt><dd>Toggle sound</dd><dt><kbd>B</kbd></dt><dd>Compare cuts at the same time</dd><dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd></dl>
-  <p>Set the review rate to match the movie. Frame numbers start at zero. Browser seeking is approximate. Phone guides are editorial margins, not a platform guarantee.</p>
+  <p><kbd>P</kbd> pauses for a pin. Click a detail or use arrows and Enter. Shift moves ten pixels. Escape cancels. Use the eye to hide pins.</p>
+  <p>Set the review rate to match the movie. Frame numbers start at zero. Browser seeking is approximate. Check phone guides against the live platform.</p>
 </dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle">
   <h2 id="confirmTitle">Check this import</h2>
@@ -219,6 +252,7 @@ dialog p{font-size:13px;line-height:1.55;color:var(--dim)}
 <script>
 'use strict';
 const $=id=>document.getElementById(id), icon={
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  folder:'M3 19V5h7l2 3h9v11zM3 11h18',import:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
  export:'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 3v.2',
  safe:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 8h6v8H9z',flag:'M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0',
@@ -240,6 +274,9 @@ for(const [list,ids] of [[categories,['category','categoryFilter']],[severities,
 const tint=n=>n.resolved?'#86bc9e':({Note:'#9cbddd',Fix:'#f6b57a',Blocker:'#ff8e87'})[n.severity];
 const cuts={A:null,B:null},cache=new Map(),stage=$('stage'),screenBox=$('screen');
 let active='A',pending='A',clip=null,rate=24,frame=0,last=0,lock=null,editing=null,muted=false,loading=0,toastTimer,undoAction;
+let draftPin=null,selectedId=null,aimPoint=null;
+const pinnedFrames=new Map();
+const hasDraft=()=>!!(draftPin||$('text').value.trim());
 const pad=(n,k=2)=>String(n).padStart(k,'0');
 const tc=f=>[Math.floor(f/rate/3600),Math.floor(f/rate/60)%60,Math.floor(f/rate)%60,f%rate].map(n=>pad(n)).join(':');
 const short=t=>(t>=3600?pad(Math.floor(t/3600))+':':'')+pad(Math.floor(t/60)%60)+':'+pad(Math.floor(t)%60);
@@ -262,7 +299,13 @@ $('no').onclick=()=>$('confirm').close();
 function validNote(n){
  return n&&typeof n.id==='string'&&n.id.length>0&&n.id.length<=100&&typeof n.text==='string'&&n.text.trim().length>0&&n.text.length<=4000&&Number.isFinite(n.time)&&n.time>=0&&categories.includes(n.category)&&severities.includes(n.severity)&&typeof n.resolved==='boolean';
 }
-function clean(n){return {id:n.id,time:n.time,text:n.text,category:n.category,severity:n.severity,resolved:n.resolved}}
+const fraction=v=>Number.isFinite(v)&&v>=0&&v<=1;
+const validPin=p=>p&&fraction(p.x)&&fraction(p.y);
+function clean(n){
+ const note={id:n.id,time:n.time,text:n.text,category:n.category,severity:n.severity,resolved:n.resolved};
+ if(validPin(n.pin))note.pin={x:n.pin.x,y:n.pin.y};
+ return note;
+}
 const availableFps=n=>[24,25,30,48,50,60].includes(n);
 function recall(key,duration){
  if(cache.has(key))return cache.get(key);
@@ -286,9 +329,94 @@ function sizeVideo(){
  screenBox.style.width=(v.videoWidth*k)+'px';screenBox.style.height=(v.videoHeight*k)+'px';
 }
 new ResizeObserver(sizeVideo).observe(stage);
+// The overlay and the video share a fitted box. No stage margins enter the coordinates.
+const limit=v=>Math.max(0,Math.min(1,v));
+const pinLabel=p=>(p.x*100).toFixed(1)+'% · '+(p.y*100).toFixed(1)+'%';
+function spot(p,active){
+ const ring=item('i',active?'spot active':'spot','');
+ ring.style.left=p.x*100+'%';ring.style.top=p.y*100+'%';
+ $('spots').append(ring);
+}
+function drawSpots(){
+ if($('spots').childElementCount)$('spots').replaceChildren();
+ const hide=!draftPin&&!pinnedFrames.size;
+ if($('showSpots').hidden!==hide)$('showSpots').hidden=hide;
+ const v=clip?.video;
+ if(!v||!v.paused||v.seeking)return;
+ if(!$('aim').hidden){
+   if(aimPoint)spot(aimPoint,true);
+   return;
+ }
+ if($('showSpots').getAttribute('aria-pressed')!=='true')return;
+ const saved=(pinnedFrames.get(frame)||[]).filter(n=>n.id!==editing);
+ const draft=draftPin&&lock!==null&&fAt(lock)===frame?draftPin:null;
+ const focus=saved.find(n=>n.id===selectedId)?.pin||draft||saved[0]?.pin;
+ for(const n of saved)if(n.pin!==focus)spot(n.pin,false);
+ if(draft&&draft!==focus)spot(draft,false);
+ if(focus)spot(focus,true);
+}
+function setPin(p){
+ draftPin=p;selectedId=null;
+ $('notes').querySelector('article.selected')?.classList.remove('selected');
+ $('pinRow').hidden=!p;$('pinLocation').textContent=p?pinLabel(p):'';
+ if(p)$('showSpots').setAttribute('aria-pressed','true');
+ placing(false);
+}
+function placing(on){
+ $('aim').hidden=!on;$('pinHint').hidden=!on;
+ $('pinHint').textContent=aimPoint&&on?pinLabel(aimPoint):'Pick a spot';
+ $('filename').hidden=on;$('versions').hidden=on||!clip;
+ $('place').setAttribute('aria-pressed',String(on));
+ $('placeLabel').textContent=on?'Cancel':draftPin?'Move pin':'Pin detail';
+ $('place').title=on?'Cancel placement (Esc)':'Pause and pin a detail (P)';
+ if(!on)aimPoint=null;
+ drawSpots();
+}
+function startPin(keyboard){
+ if(!clip)return;
+ if(!$('aim').hidden){placing(false);return}
+ // A draft stays tied to its original frame until explicitly retimed.
+ if(lock!==null&&(fAt(lock)!==frame||!clip.video.paused))seek(fAt(lock));
+ else if(!clip.video.paused){clip.video.pause();refresh(fAt(clip.video.currentTime))}
+ aimPoint=draftPin||(keyboard?{x:.5,y:.5}:null);
+ placing(true);
+ $('viewer').scrollIntoView({block:'nearest'});
+ $('aim').focus({preventScroll:true});
+}
+function finishPin(p){
+ if(clip.video.seeking){notice('Wait for the frame to settle, then try again.');return}
+ if(lock===null)capture();
+ setPin(p);
+ $('text').focus();
+}
+$('place').onclick=$('movePin').onclick=e=>startPin(e.detail===0);
+$('clearPin').onclick=()=>{setPin(null);$('text').focus()};
+$('showSpots').onclick=()=>{
+ const b=$('showSpots');
+ b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+ drawSpots();
+};
+$('aim').onclick=e=>{
+ if(!e.detail){finishPin(aimPoint||{x:.5,y:.5});return}
+ const r=clip.video.getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ finishPin({x:limit((e.clientX-r.left)/r.width),y:limit((e.clientY-r.top)/r.height)});
+};
+$('aim').onkeydown=e=>{
+ if(e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)toggle();return}
+ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)finishPin(aimPoint||{x:.5,y:.5});return}
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ e.stopPropagation();e.preventDefault();
+ const p=aimPoint||draftPin||{x:.5,y:.5},step=e.shiftKey?10:1;
+ const dx=(e.key==='ArrowRight')-(e.key==='ArrowLeft'),dy=(e.key==='ArrowDown')-(e.key==='ArrowUp');
+ aimPoint={x:limit(p.x+dx*step/clip.video.videoWidth),y:limit(p.y+dy*step/clip.video.videoHeight)};
+ $('pinHint').textContent=pinLabel(aimPoint);
+ drawSpots();
+};
 function playing(){
  if(!clip)return;
  const run=!clip.video.paused;
+ drawSpots();
  glyph($('play'),run?'pause':'play');$('play').setAttribute('aria-label',run?'Pause':'Play');$('play').title=(run?'Pause':'Play')+' (Space)';
 }
 function refresh(f){
@@ -298,9 +426,11 @@ function refresh(f){
  $('stamp').textContent=lock===null?tc(f):tc(fAt(lock));
  $('capture').hidden=lock===null||fAt(lock)===frame;
  $('notes').querySelectorAll('article').forEach(el=>el.classList.toggle('current',Number(el.dataset.frame)===f));
+ drawSpots();
 }
 function seek(f,pause=true){
  if(!clip)return;
+ if(!$('aim').hidden)placing(false);
  if(pause)clip.video.pause();
  const target=Math.max(0,Math.min(last,Math.round(f)));
  // Land just inside the frame to avoid the preceding frame at exact boundaries.
@@ -320,6 +450,7 @@ function setTimebase(){
 }
 function toggle(){
  if(!clip)return;
+ if(!$('aim').hidden)placing(false);
  const v=clip.video;
  if(v.paused){
    if(v.ended||frame===last)seek(0);
@@ -353,21 +484,26 @@ function changeCut(id,at,play=false){
    $(c).title=cuts[c]?c+' · '+cuts[c].name:'Add alternate cut';
    $(c).setAttribute('aria-label',cuts[c]?'View cut '+c:'Add alternate cut');
  }
- for(const id of ['play','prev','next','mute','seek','anchor','text','load','export'])$(id).disabled=false;
+ for(const id of ['play','prev','next','mute','seek','anchor','text','place','load','export'])$(id).disabled=false;
  v.muted=muted;v.playbackRate=Number($('speed').value);
  setTimebase();seek(fAt(at));sizeVideo();playing();$('filter').selectedIndex=0;renderNotes();persist();
  if(play&&frame<last)toggle();
 }
 function loadFilm(file,id){
  if(!file||!file.name.match(/\.(mp4|m4v)$/i)&&file.type!=='video/mp4'){notice('Choose a local MP4 movie.');return}
- if($('text').value.trim()){notice('Save or cancel the current note first.');return}
+ if(hasDraft()){notice('Save or cancel the current note first.');return}
  const ticket=++loading;
  const video=document.createElement('video'),url=URL.createObjectURL(file);
  video.preload='auto';video.playsInline=true;video.disableRemotePlayback=true;video.setAttribute('aria-label','Local film');video.onclick=toggle;
  const key='pika.review.v1:'+JSON.stringify([file.name,file.size,file.lastModified]);
  const next={video,url,key,name:file.name,size:file.size};
  video.onplay=()=>{if(clip?.video===video){playing();follow(video)}};
- video.onpause=()=>{if(clip?.video===video)playing()};
+ video.onpause=()=>{
+  if(clip?.video!==video)return;
+  if(video.paused&&!video.seeking&&frame!==fAt(video.currentTime))refresh(fAt(video.currentTime));
+  playing();
+ };
+ video.onseeked=()=>{if(clip?.video===video)drawSpots()};
  video.onended=()=>{if(clip?.video===video)refresh(last)};
  video.onerror=()=>{
   if(ticket!==loading&&clip?.video!==video){URL.revokeObjectURL(url);return}
@@ -376,7 +512,7 @@ function loadFilm(file,id){
  };
  video.onloadedmetadata=()=>{
    video.onloadedmetadata=null;
-   if(ticket!==loading||$('text').value.trim()){dispose(next);return}
+   if(ticket!==loading||hasDraft()){dispose(next);return}
    if(!Number.isFinite(video.duration)||video.duration<=0||!video.videoWidth){dispose(next);notice('This movie has no usable video track.');return}
    next.data=recall(key,video.duration);
    const old=cuts[id],at=id===active?0:frame/rate;
@@ -386,7 +522,7 @@ function loadFilm(file,id){
 }
 function compare(id=active==='A'?'B':'A'){
  if(id===active||!clip)return;
- if($('text').value.trim()){notice('Save or cancel the current note before switching cuts.');return}
+ if(hasDraft()){notice('Save or cancel the current note before switching cuts.');return}
  if(!cuts[id]){pick(id);return}
  changeCut(id,clip.video.paused?frame/rate:clip.video.currentTime,!clip.video.paused);
 }
@@ -419,11 +555,15 @@ $('notesJump').onclick=()=>{$('ledger').scrollIntoView();$('filter').focus({prev
 $('help').onclick=()=>$('shortcuts').showModal();$('close').onclick=()=>$('shortcuts').close();
 function clearDraft(){
  lock=null;editing=null;$('text').value='';$('save').textContent='Add note';$('save').disabled=true;
+ setPin(null);
  $('cancel').hidden=true;$('hint').hidden=false;$('capture').hidden=true;$('stamp').textContent=tc(frame);
 }
 function capture(){
  if(!clip)return;
- clip.video.pause();lock=frame/rate;
+ const v=clip.video;
+ if(!v.paused){v.pause();refresh(fAt(v.currentTime))}
+ lock=frame/rate;
+ if(!$('aim').hidden)placing(false);
  $('cancel').hidden=false;$('hint').hidden=true;refresh(frame);
 }
 function mark(){
@@ -432,20 +572,29 @@ function mark(){
  else clip.video.pause();
  $('text').focus();
 }
-$('text').onfocus=()=>{if(lock===null)capture()};
+$('text').onfocus=()=>{if(!$('aim').hidden)placing(false);if(lock===null)capture()};
 $('text').oninput=()=>{if(lock===null)capture();$('save').disabled=!$('text').value.trim()};
 $('capture').onclick=capture;
-$('anchor').onclick=()=>{if(lock!==null)seek(fAt(lock));else mark()};
+$('anchor').onclick=()=>{
+ if(lock===null){mark();return}
+ if(draftPin)setPin(draftPin);
+ seek(fAt(lock));$('viewer').scrollIntoView({block:'nearest'});
+};
 $('cancel').onclick=clearDraft;
 function selectNote(n){
+ selectedId=n.id;
+ if(n.pin)$('showSpots').setAttribute('aria-pressed','true');
  seek(fAt(n.time));
+ $('notes').querySelector('article.selected')?.classList.remove('selected');
  const a=Array.from($('notes').children).find(el=>el.dataset.id===n.id);
+ if(n.pin)a?.classList.add('selected');
  if(a&&matchMedia('(min-width:881px)').matches)a.scrollIntoView({block:'nearest'});
  else if(matchMedia('(max-width:880px)').matches)$('viewer').scrollIntoView();
 }
 function editNote(n){
- if($('text').value.trim()&&editing!==n.id){notice('Save or cancel the current note first.');return}
+ if(hasDraft()&&editing!==n.id){notice('Save or cancel the current note first.');return}
  seek(fAt(n.time));capture();editing=n.id;lock=n.time;
+ setPin(n.pin||null);
  $('text').value=n.text;$('category').value=n.category;$('severity').value=n.severity;
  $('save').textContent='Save edit';$('save').disabled=false;$('text').focus();
 }
@@ -458,7 +607,7 @@ function renderNotes(){
  const all=clip.data.notes;all.sort((a,b)=>a.time-b.time);
  const list=filtered();$('count').textContent=list.length===all.length?all.length:list.length+' / '+all.length;
  $('blank').hidden=!!list.length;$('blank').textContent=all.length?'No notes match this filter.':'Pause on a detail, write a note, then select its marker to return to that frame.';
- $('notes').replaceChildren();$('marks').replaceChildren();
+ $('notes').replaceChildren();$('marks').replaceChildren();pinnedFrames.clear();
  const groups=new Map();
  for(const n of list){
    const f=fAt(n.time),a=item('article',n.resolved?'done':'','');
@@ -466,6 +615,14 @@ function renderNotes(){
    a.style.setProperty('--hue',tint(n));
    const row=item('div','row',''),actions=item('div','row actions','');
    const jump=btn('jump',stamp(n),()=>selectNote(n));jump.title='Go to frame '+f;
+   if(n.pin){
+     glyph(jump,'pin');
+     jump.title+=' · Pin at '+pinLabel(n.pin);
+     jump.setAttribute('aria-label',jump.title);
+     if(n.id===selectedId)a.classList.add('selected');
+     if(!pinnedFrames.has(f))pinnedFrames.set(f,[]);
+     pinnedFrames.get(f).push(n);
+   }
    row.append(jump,item('span','small dim',n.category),item('span','tag end',n.resolved?'Resolved':n.severity));
    actions.append(btn('resolve',n.resolved?'Reopen':'Resolve',()=>{n.resolved=!n.resolved;commit()}),
      btn('end','Edit',()=>editNote(n)),btn('','Delete',()=>{
@@ -487,6 +644,7 @@ function renderNotes(){
    m.title=tc(f)+' · '+at.map(n=>n.category+' · '+n.text.slice(0,75)).join(' / ');
    m.setAttribute('aria-label',m.title);m.style.left=(100*f/(last||1))+'%';m.style.setProperty('--hue',tint(first));$('marks').append(m);
  }
+ drawSpots();
 }
 function commit(){renderNotes();persist()}
 $('filter').onchange=renderNotes;
@@ -494,11 +652,12 @@ $('noteForm').onsubmit=e=>{
  e.preventDefault();const text=$('text').value.trim();if(!clip||!text)return;
  const old=clip.data.notes.find(n=>n.id===editing);
  const n={id:old?.id||uid(),time:lock??frame/rate,text,category:$('category').value,severity:$('severity').value,resolved:old?.resolved||false};
- if(old)Object.assign(old,n);else clip.data.notes.push(n);
+ if(draftPin)n.pin=draftPin;
+ if(old)clip.data.notes[clip.data.notes.indexOf(old)]=n;else clip.data.notes.push(n);
  clearDraft();$('text').blur();$('filter').selectedIndex=0;commit();selectNote(n);
 };
 $('export').onclick=()=>{
- if($('text').value.trim()){notice('Save or cancel the current note before exporting.');return}
+ if(hasDraft()){notice('Save or cancel the current note before exporting.');return}
  const review={format:'pika-review',version:1,film:{name:clip.name,bytes:clip.size,duration:clip.video.duration},fps:rate,
    notes:clip.data.notes.map(n=>({...clean(n),frame:fAt(n.time),timecode:stamp(n)}))};
  const link=document.createElement('a');
@@ -514,6 +673,7 @@ $('json').onchange=async()=>{
    const r=JSON.parse(await file.text());
    if(target!==clip)return;
    if(r.format!=='pika-review'||r.version!==1||!availableFps(r.fps)||typeof r.film?.name!=='string'||!Number.isFinite(r.film.duration)||!Array.isArray(r.notes)||r.notes.length>5000||!r.notes.every(validNote))throw Error();
+   if(r.notes.some(n=>n.pin!==undefined&&!validPin(n.pin))){notice('Invalid pin. Each x and y must be a number from 0 to 1. No notes were imported.');return}
    const seen=new Set(clip.data.notes.map(n=>n.id));
    const added=[];
    for(const n of r.notes)if(!seen.has(n.id)&&n.time<clip.video.duration){seen.add(n.id);added.push(clean(n))}
@@ -532,9 +692,10 @@ $('json').onchange=async()=>{
 document.addEventListener('keydown',e=>{
  if($('shortcuts').open||$('confirm').open)return;
  const key=e.key.toLowerCase();
+ if(key==='escape'&&!$('aim').hidden){e.preventDefault();placing(false);$('place').focus({preventScroll:true});return}
  if(e.target===$('text')){
   if((e.metaKey||e.ctrlKey)&&key==='enter'){e.preventDefault();$('noteForm').requestSubmit()}
-  if(key==='escape'){$('text').blur();if(!$('text').value)clearDraft()}
+  if(key==='escape'){$('text').blur();if(!hasDraft())clearDraft()}
   return;
  }
  if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
@@ -544,7 +705,7 @@ document.addEventListener('keydown',e=>{
  const shift=e.shiftKey?rate:1;
  if(key==='arrowleft'||key==='arrowright'){e.preventDefault();seek(frame+(key==='arrowleft'?-shift:shift));return}
  if(e.repeat)return;
- const actions={' ':toggle,n:mark,g:()=>$('safe').click(),m:()=>$('pins').click(),v:()=>$('mute').click(),b:()=>compare()};
+ const actions={' ':toggle,n:mark,p:()=>startPin(true),g:()=>$('safe').click(),m:()=>$('pins').click(),v:()=>$('mute').click(),b:()=>compare()};
  if(Object.hasOwn(actions,key)){e.preventDefault();actions[key]();return}
  if(key==='['||key===']'){
   e.preventDefault();const a=filtered(),n=key==='['?a.reverse().find(n=>fAt(n.time)<frame):a.find(n=>fAt(n.time)>frame);
@@ -552,7 +713,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail>0&&b===document.activeElement)b.blur()});
-window.addEventListener('beforeunload',e=>{if($('text').value.trim()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(hasDraft()){e.preventDefault();e.returnValue=''}});
 </script>
 </body>
 </html>

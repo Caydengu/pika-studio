@@ -62,4 +62,6 @@ The [broader YouTube search](https://www.youtube.com/results?search_query=GPT+6.
 - [Marcelo's code survey](https://x.com/MarceloDevBR/status/2132465225320243200) led to [a browser animation collection](https://github.com/doorlessai/explainer-video) and [a video analysis toolkit](https://github.com/zhenbai123/GPT-code-video-skills). A local known cut at three seconds was missed by a 0.30 scene threshold and recovered at 0.15. For authored work, compare decoded cuts with the actual edit list before trusting a detector. Flat parallax does not supply new surfaces behind an object.
 - A supplied landscape graphics kit suggested pacing ideas. Fixed letterboxes, tiny labels and synthetic dot distributions are poor fits for this project. Its media and source code are excluded.
 
+One catalog link led to a different subject. [Stanford SearchWorks record 4088570](https://searchworks.stanford.edu/view/4088570) describes an undated autobiographical sketch by Mao Ping-wen. I did not use it as a production guide. For the later UI and reconstruction examples, see the [motion study](MOTION.md).
+
 See [the channel index](README.md) for individual evidence levels, sound notes and contrasting approaches. Proposed scripts in the studies are exercises. The episode record is the authority for what ships.
