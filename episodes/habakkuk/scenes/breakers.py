@@ -105,6 +105,27 @@ def impact_strength(q):
     )
 
 
+def aeration(q):
+    # The crest does not entrain air evenly along the wall. Leave wet
+    # saddles between the near finger, the primary hit and the far plume.
+    near = bell((q + 3.46) / 1.64)
+    far = bell((q - 6.12) / 1.64)
+    return 1.0 - 0.88 * near - 0.94 * far
+
+
+def secondary(q):
+    # A smaller tongue overturns just after contact on the far shoulder.
+    return bell((q - 9.14) / 1.92)
+
+
+def launch(q):
+    return line_time(q) + 0.138 * secondary(q)
+
+
+def jet_strength(q):
+    return impact_strength(q) * aeration(q) * (1 + 0.79 * secondary(q))
+
+
 def displacement(q, d, dt):
     # Incoming crest, compensating troughs and a lower, spreading reflected front.
     width = 2.12 + 0.25 * np.cos(q * 0.61)
@@ -134,6 +155,8 @@ def displacement(q, d, dt):
         * np.exp(-np.maximum(0, eta) * 0.7)
     )
     foam = np.clip(reach * pockets * (0.46 * broken + 0.52 * boil), 0, 1)
+    # Keep the arriving lip intact. Only the return flow opens up.
+    foam *= 1 - (1 - aeration(q - 0.57 * eta - 0.18 * d)) * ease(eta / 0.37)
     # Churn and short, reflected wavelets after impact.
     ripple = 0.13 * np.sin(d * 2.9 - q * 0.8 - 4.0 * eta + 0.41 * np.sin(q * 1.3)) + 0.086 * np.sin(
         d * 1.75 + q * 2.24 - 5.61 * eta
@@ -294,8 +317,8 @@ class Blowoff:
         self.x = self.smooth(packet.wall.x(packet.z0)[::2])
         self.y = packet.y[::2]
         self.z = self.smooth(packet.z0[::2])
-        self.delay = self.smooth(line_time(self.q))
-        self.reach = self.smooth(impact_strength(self.q))
+        self.delay = self.smooth(launch(self.q))
+        self.reach = self.smooth(jet_strength(self.q))
 
     def smooth(self, values):
         radius = len(self.weights) // 2
@@ -339,8 +362,8 @@ class Spray:
         q = np.clip(spread + rng.normal(0, 0.184, n), -19, 20)
         q[-fog:] = np.clip(q[-fog:] + rng.normal(0, 0.28, fog), -19, 20)
         q = np.clip(q, packet.q.min(), packet.q.max())
-        gate = np.clip(impact_strength(q), 0.02, 1.18)
-        self.start = line_time(q) + rng.normal(0.023, 0.062, jets)[finger] + rng.normal(0, 0.098, n)
+        gate = np.clip(jet_strength(q), 0.02, 1.18)
+        self.start = launch(q) + rng.normal(0.023, 0.062, jets)[finger] + rng.normal(0, 0.098, n)
 
         def profile(v):
             return np.interp(q, packet.q, v)
@@ -572,6 +595,9 @@ class Swash:
             * bell((after - 0.68) / 2.23)
             * age
         )
+        # Stretch the unbroken patches across the return current.
+        bubbles = aeration(lateral + 0.95 * bend - 0.41 * flow)
+        coat *= 1 - (1 - bubbles) * ease((a + 0.05) / 0.35)
         self.field[self.r] = np.column_stack((flow, lateral, coat))
         self.obj.data.attributes["surge_swash"].data.foreach_set("vector", self.field.ravel())
 
@@ -659,11 +685,11 @@ class Packet:
 
     def sheet(self, t, base, init):
         q = self.q
-        dt = t - self.delay
+        dt = t - launch(q)
         v = self.v
         speed = (
             5.03
-            * np.sqrt(np.maximum(0, self.reach))
+            * np.sqrt(jet_strength(q))
             * (1.0 + 0.21 * np.sin(q * 2.42) + 0.093 * np.sin(q * 4.41 + 0.28))
         )
         time = np.maximum(dt, 0)

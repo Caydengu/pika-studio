@@ -1,8 +1,8 @@
 """Summer at Patricia Lake. Illustrative shoreline view, in metres.
 
 The test model, mountain relief, lake, distant forest and CC0 summer sky
-are shared with the lake reconstruction. The shore plants and viewpoint
-are scenic interpretation. The wind is keyed, with no runtime callbacks.
+are shared with the lake reconstruction. The shore plants, near terrain fill, cloud shadow and viewpoint
+are scenic interpretation. Wind and cloud motion are keyed.
 """
 
 from math import cos, pi, sin
@@ -14,11 +14,11 @@ from mathutils import Vector as V
 
 TAU = pi * 2
 Z = V((0, 0, 1))
-ORIGIN = V((15.1, -58.4, 3.23))
-TARGET = V((-0.19, 0, 1.38))
+ORIGIN = V((15.77, -32.5, 2.67))
+TARGET = V((-2.09, -5.7, 0.93))
 FWD = V((TARGET.x - ORIGIN.x, TARGET.y - ORIGIN.y, 0)).normalized()
 SIDE = FWD.cross(Z)
-LENS = 48.0
+LENS = 55.0
 
 
 def camera(sc):
@@ -29,7 +29,7 @@ def camera(sc):
     cam.clip_start = 0.08
     cam.clip_end = 12000
     cam.dof.use_dof = True
-    cam.dof.aperture_fstop = 2.42
+    cam.dof.aperture_fstop = 2.88
     cam.dof.aperture_blades = 9
     ob = p.link("Summer • lakeside dolly", cam)
     sc.camera = ob
@@ -38,8 +38,8 @@ def camera(sc):
     focal = []
     for k in range(13):
         t = k / 12 - 0.5
-        pos = ORIGIN + t * (SIDE * 0.056 + FWD * 0.178 + Z * 0.028)
-        aim = TARGET + t * SIDE * 0.15
+        pos = ORIGIN + t * (SIDE * 0.147 + FWD * 0.231 + Z * 0.066)
+        aim = TARGET + t * SIDE * 0.408
         poses.append(pos)
         aims.append((aim - pos).to_track_quat("-Z", "Y").to_euler())
         focal.append((pos - V((-1, -5, 1.98))).length)
@@ -54,7 +54,7 @@ def afternoon(sc):
     p.sky(sc)
     sun = sc.objects["Last sun through the pass"]
     sun.name = "July sun"
-    sun.rotation_euler = V((-0.83, -0.21, -0.631)).to_track_quat("-Z", "Y").to_euler()
+    sun.rotation_euler = V((-0.81, 0.224, -0.56)).to_track_quat("-Z", "Y").to_euler()
     sun.data.energy = 7.47
     sun.data.angle = 0.018
     sun.data.color = (1, 0.798, 0.542)
@@ -80,14 +80,14 @@ def screen(x, y, d):
 
 
 def ground_height(distance):
-    return min(2.398, ORIGIN.z - 0.486 * distance)
+    return min(ORIGIN.z - 0.832, ORIGIN.z - 0.568 * distance)
 
 
 def bank():
     # Taper below the field of view to the water. Grass roots sit on this slope.
     b = p.Batch()
     earth = p.basic("Wet earth", (0.097, 0.066, 0.036))
-    rows = [-3, 1.71, 7.94]
+    rows = [-3, 1.46, 7.94]
     b.add(
         [ORIGIN + FWD * d + SIDE * x + Z * (ground_height(d) - ORIGIN.z) for d in rows for x in (-5, 5)],
         [(0, 1, 3, 2), (2, 3, 5, 4)],
@@ -208,16 +208,11 @@ def fireweed(sc, leaves):
             b.ball(tip, (0.00052, 0.00043, 0.00077), pollen, n=4)
 
     for x, y, dist, lean, size in [
-        (0.079, 0.572, 3.27, 0.273, 1.14),
-        (0.207, 0.78, 3.48, 0.143, 0.77),
-        (-0.014, 0.674, 2.42, 0.157, 1.02),
-        (0.111, 0.796, 2.8, -0.073, 0.91),
-        (0.339, 0.883, 3.9, 0.142, 1.1),
-        (0.271, 0.811, 4.32, 0.129, 0.84),
-        (0.948, 0.633, 2.83, -0.227, 1.07),
-        (0.91, 0.727, 3.56, -0.199, 1.05),
-        (0.868, 0.826, 3.88, -0.071, 0.92),
-        (0.755, 0.938, 2.46, 0.071, 1.12),
+        (0.894, 0.392, 3.49, -0.289, 1.21),
+        (1.034, 0.617, 2.28, -0.14, 1.06),
+        (0.953, 0.666, 3.27, -0.248, 1.13),
+        (0.877, 0.888, 3.78, -0.12, 0.8),
+        (0.982, 0.828, 2.78, -0.097, 0.91),
     ]:
         b = p.Batch()
         top = screen(x, y, dist)
@@ -279,8 +274,8 @@ def meadow(sc, leaves):
         b = p.Batch()
         x = r.uniform(-0.12, 1.16)
         d = r.uniform(1.58, 4.17)
-        edge = abs(2 * x - 1) ** 2
-        scale = (0.068 + 0.154 * min(1.17, edge)) * d * r.uniform(0.69, 1.21)
+        edge = max(0, 2 * x - 1) ** 2
+        scale = (0.054 + 0.207 * min(1.17, edge)) * d * r.uniform(0.69, 1.21)
         loc = screen(x, r.uniform(1.012, 1.078), d)
         loc.z = ground_height((loc - ORIGIN).dot(FWD)) - 0.023
         for i in range(r.randint(9, 19)):
@@ -433,6 +428,22 @@ def canopy(sc):
     trunk.obj("Aspen • supporting boughs")
 
 
+def foothill_apron():
+    """Blend the lower edge of the finite relief tile into the nearer foothills."""
+    tile = bpy.data.objects["Jasper skyline • Pyramid Mountain"].data
+    # Follow the first row of the survey mesh right to its outer corners.
+    edge = []
+    for v in tile.vertices:
+        if v.co.y > tile.vertices[0].co.y:
+            break
+        edge.append(v.co.copy())
+    b = p.Batch()
+    verts = [v + V((0, -218, -187)) for v in edge] + edge
+    n = len(edge)
+    b.add(verts, [(i, i + 1, i + 1 + n, i + n) for i in range(n - 1)], tile.materials[0])
+    b.obj("Near edge of relief", smooth=True)
+
+
 def summer_air():
     # Preserve the shared mountain, with blue light scattered through the
     # extra distance to the far side of the valley.
@@ -452,14 +463,36 @@ def summer_air():
     out.location.x += 280
 
 
+def cloudbreak(sc):
+    """A diffuse edge of cloud clears the near corner and then the long wall."""
+    g = p.Graph("Thin cloud • transmitted sunlight")
+    g.t.nodes.remove(g.bs)
+    xy = g.node("TexCoord").outputs["Object"]
+    _, y, _ = g.xyz(xy)
+    edge = g.math("ADD", y, g.range(g.noise(xy, 0.14, 2), 0.23, 0.71, -2.1, 2.1))
+    transmission = g.range(edge, -4.8, 4.8, 1, 0.23)
+    shade = g.node("BsdfTransparent")
+    g.feed(shade, "Color", transmission)
+    g.feed(g.out, "Surface", shade.outputs[0])
+    b = p.Batch()
+    b.add([(-55, -36, 0), (55, -36, 0), (55, 72, 0), (-55, 72, 0)], [(0, 1, 2, 3)], g.finish())
+    ob = b.obj("Cloud • shadow only")
+    ob.visible_camera = ob.visible_glossy = ob.visible_diffuse = False
+    ob.visible_transmission = ob.visible_volume_scatter = False
+    p.keys(ob, "location", [(46, -28.5, 32), (46, -5.4, 32)], sc.frame_end)
+    p.linear(ob)
+
+
 def build(shot):
     if shot != "summer":
         raise ValueError(shot)
     sc = bpy.context.scene
     afternoon(sc)
+    cloudbreak(sc)
     p.boathouse(sc, summer=True)
     camera(sc)
     p.mountain()
+    foothill_apron()
     summer_air()
     p.woods(p.foothills())
     bank()

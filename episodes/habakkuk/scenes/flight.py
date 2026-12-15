@@ -48,17 +48,23 @@ def _track(sc):
                 -atan2(dx, 321),
             )
         )
-        # A climbing chase, with a little sideways separation through the
-        # cloud. Leave some sky early and let the convoy enter below the wing.
-        diff = V((32, -58, 12.0)).lerp(V((41, -48, 61)), u)
-        diff += V((3, -1, 5.1)) * sin(pi * u)
+        # Lift through the scud, then ease back toward the tail. The camera
+        # passes its widest lateral offset before the merchant crosses beneath.
+        t = 1 - u
+        diff = (
+            V((32, -58, 12)) * t**4
+            + V((41, -44.5, 37)) * (4 * u * t**3)
+            + V((48, -37, 54)) * (6 * u**2 * t**2)
+            + V((36, -55, 50)) * (4 * u**3 * t)
+            + V((26, -62, 60)) * u**4
+        )
         cam = p + diff
         cam.z += 0.23 * sin(11 * u) + 0.09 * cos(18 * u)
         forward = (p - cam).normalized()
         right = forward.cross(V((0, 0, 1))).normalized()
         up = right.cross(forward)
         y = 0.483 - 0.185 * u * u * (3 - 2 * u) - 0.013 * sin(2.9 * pi * u)
-        x = -0.038 + 0.084 * sin(1.04 * pi * u) + 0.009 * sin(4.25 * pi * u)
+        x = -0.038 + 0.10 * u * u * (3 - 2 * u) - 0.022 * sin(1.3 * pi * u) + 0.006 * sin(4.25 * pi * u)
         looks.append(p + ((y - 0.5) * up - 0.5625 * x * right) * diff.length * 36 / 40)
         cameras.append(cam)
         tilts.append(radians(-1.1 + 2.4 * sin(1.37 * pi * u)))
@@ -163,9 +169,9 @@ def _crossing(sc, resolution):
     for i, (x, y, angle, size) in enumerate(
         (
             (100.76, 360.84, -8.5, 1.085),
-            (-126.35, 315.37, 6.6, 0.93),
+            (-262.35, 315.37, 6.6, 0.93),
             (-398.21, 596.08, -9.4, 0.835),
-            (261.82, 239.54, 7.4, 0.99),
+            (275.82, 225.54, 7.4, 0.99),
         )
     ):
         ship = build_steamer(f"Crossing {i + 1:02d}")
@@ -269,7 +275,7 @@ def _weather(sc):
         ("Fray", (70, 256, 481), (95, 61, 50), 0.066, None),
         ("Hollow", (14, 419, 287), (168, 140, 79), 0.017, 2.21),
         ("Shore", (241, 267, 394), (59, 77, 80), 0.014, 6.08),
-        ("Veil", (234, 86, 447), (39, 41, 34), 0.058, 7.84),
+        ("Veil", (216, 86, 447), (39, 41, 34), 0.058, 7.84),
         ("Low haar", (-266, 510, 324), (345, 326, 144), 0.028, None),
     ):
         verts = [

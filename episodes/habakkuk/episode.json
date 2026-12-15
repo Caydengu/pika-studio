@@ -39,7 +39,7 @@
     },
     {
       "id": "island",
-      "module": "framing",
+      "module": "island_view",
       "start": 54,
       "end": 121,
       "purpose": "Leave the walking figures and moving propellers and see the sea hit the ice.",
@@ -59,7 +59,9 @@
         "scenes/breakers.py",
         "scenes/ocean.py",
         "scenes/shift.py",
-        "scenes/glaze.py"
+        "scenes/glaze.py",
+        "scenes/framing.py",
+        "scenes/offing.py"
       ],
       "samples": 132,
       "sync": [

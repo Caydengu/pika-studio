@@ -225,3 +225,15 @@ A blind listener caught “Habakkuk called” as one rush of consonants. The six
 ## 47 · Let the sentence finish on the chart
 
 “So far” on a new card forced an extra glance away from the little planes. It now stays on the second line with “convoys” through their approach. The 57-second comparison drops from 34 to 33 cards. A slightly darker, closer shadow separates the reconstruction tag and pale captions over open sky and sunlit water. Repeat the review at phone width over bright frames. Regenerate the source index whenever a card moves because references downstream can change numbers.
+
+## 48 · Retire the shortage line
+
+A new reading briefly joined two different ideas. Pyke argued that other wartime work already claimed conventional materials. The [Minister of Production’s answer on 16 December 1942](https://api.parliament.uk/historic-hansard/commons/1942/dec/16/shipbuilding-steel) specifically denied a shortage of shipbuilding steel. “Steel was scarce” went out of consideration. Test why the idea sounded economical against [the original account](https://doi.org/10.3189/S0022143000007796) and keep the later Canadian comparison separate. A concise motivating sentence needs its own evidence even when the rest of the surrounding script has already been checked.
+
+## 49 · Measure the overtake on screen
+
+The cloud crossing looked good and the aircraft still seemed to hover. In the second half of the shot, the leading merchant moved only 82 pixels left relative to the aircraft at 540-pixel width. With a new camera curve it moves 337 pixels, crossing at 48.51 seconds on the 57-second clock. Those numbers come from 106 projected frame centres. The aircraft and leading merchant keep their paths and speeds. Two background ships shift for clearance. One cloud moves so the audience can still see the wake. Plot relative motion in the picture before increasing a vehicle’s speed. Check the result in the actual fog, water and captions.
+
+## 50 · Keep the people in the shot when the water hits
+
+The angle on the deck let a plane disappear at the very moment its size mattered. The revised descent ends 7.1 metres higher. Crew and aircraft stay against the sky as the wave strikes the ice. The first contact remains on frame 99, while a second crest breaks farther along the wall and the darker sea shows through two gaps in the foam. On the return to Patricia Lake in summer, a closer angle and a moving patch of sunlight let the audience recognize the wall and notice the season. A comparison at small phone width revealed the improvement more plainly than a texture inspection.
