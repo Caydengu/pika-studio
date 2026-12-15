@@ -270,7 +270,7 @@ class Blowoff:
         # suppress the mesh mask despite valid data on the animated points.
         mass = g.mul(g.attribute("mist_coat"), g.mul(rag, threads))
         # Integrate extinction and in-scatter on the same camera ray.
-        transmit = g.math("POWER", 2.7182818, g.mul(-0.74, mass))
+        transmit = g.math("POWER", 2.7182818, g.mul(-0.78, mass))
         clear = g.node("BsdfTransparent")
         g.feed(clear, "Color", g.combine(transmit, transmit, transmit))
         fog = g.node("Emission")
@@ -302,19 +302,25 @@ class Blowoff:
         return np.convolve(np.pad(values, radius, mode="edge"), self.weights, mode="valid")
 
     def update(self, t, base, init):
-        v, q = self.v, self.q
+        q = self.q
         dt = t - self.delay
         age = np.clip(dt + 0.09, 0, 1.4)
-        curl = 0.63 * np.sin(1.36 * q - 1.64 * age + 2.4 * v)
-        curl += 0.37 * np.cos(q * 2.53 + 3.4 * v - 1.5 * age)
-        lift = (6.64 + 1.54 * curl) * np.sqrt(self.reach) * age - 3.91 * age**2
         water = self.smooth(base[::2])
-        z = water - 0.84 + v * np.maximum(0.0, 1.14 + self.z - water + lift)
-        x = self.x + 0.62 + age * (1.13 + 0.96 * v + 0.12 * curl) + 0.58 * age**2
-        y = self.y + age * (0.53 + 1.69 * v + 0.09 * curl)
+        # Keep the sampling surface open even where the rising mist tears.
+        # Encode plume height in optical coverage. Driving the patch tips
+        # directly with each tendril could fold one column across its neighbour.
+        h = 6.9 * self.v
+        z = water - 0.84 + h
+        curl = 0.63 * np.sin(1.36 * q - 1.64 * age + 0.56 * h)
+        curl += 0.37 * np.cos(q * 2.53 + 0.74 * h - 1.5 * age)
+        lift = (6.64 + 1.54 * curl) * np.sqrt(self.reach) * age - 3.91 * age**2
+        height = np.maximum(0.2, 1.14 + self.z - water + lift)
+        u = np.clip(h / height, 0, 1)
+        x = self.x + 0.62 + age * (1.13 + 0.17 * h + 0.07 * curl) + 0.58 * age**2
+        y = self.y + age * (0.53 + 0.29 * h + 0.05 * curl)
         density = ease((dt + 0.03) / 0.33) * ease((1.37 - dt) / 0.72) * self.reach
-        envelope = ease((1 - v) / 0.61) * ease(v / 0.33)
-        gust = np.sin(3.28 * q + 0.92 * v - 2.12 * age) * np.cos(2.68 * q + 6.22 * v)
+        envelope = ease((1 - u) / 0.61) * ease(u / 0.33) * ease((1 - self.v) / 0.16)
+        gust = np.sin(3.28 * q + 0.92 * u - 2.12 * age) * np.cos(2.68 * q + 6.22 * u)
         mass = density * envelope * (1.22 + 0.73 * curl + 0.45 * gust)
         set_mesh(self.obj, np.stack((x, y, z), axis=-1), init, mist_coat=mass)
 
@@ -366,8 +372,8 @@ class Spray:
         # Leave only a few coherent, fast fingers aloft. The rest
         # disintegrate into the optically integrated plume above.
         clumps = rng.beta(1.13, 2.15, jets)[finger]
-        self.r *= (0.17 + 0.59 * clumps) * rng.uniform(0.54, 1.18, n)
-        self.tearing = rng.uniform(0.09, 0.29, n) + 0.12 * clumps
+        self.r *= (0.17 + 0.56 * clumps) * rng.uniform(0.54, 1.15, n)
+        self.tearing = rng.uniform(0.08, 0.26, n) + 0.11 * clumps
         # Fragments with more inertia stay low and land sooner. The finest
         # spume can detach and drift, only in sparse fingers that clear the lip.
         scatter = rng.beta(1.46, 2.41, jets)[finger]
@@ -668,6 +674,13 @@ class Packet:
         z = base - 0.95 + v * (height + 1.02)
         z += 0.066 * np.sin(11.3 * q + v * 2.3 - 3.7 * dt) * activate * v
         contour = self.wall.x(z)
+        # The rising film bridges narrow cracks instead of stretching
+        # across every jagged recess as it separates from the wall.
+        padded = np.pad(contour, ((0, 0), (2, 2)), mode="edge")
+        bridged = (
+            padded[:, :-4] + 4 * padded[:, 1:-3] + 6 * contour + 4 * padded[:, 3:-1] + padded[:, 4:]
+        ) / 16
+        contour += (bridged - contour) * ease(v / 0.54)
         surf = np.minimum(1.0, height / 0.87)
         fold = 0.21 * np.sin(1.72 * q + 2.4 * v + 0.4 * dt) + 0.15 * np.cos(
             3.35 * q - 3.8 * v + 3.4 * dt
@@ -681,6 +694,10 @@ class Packet:
         x = contour + surf * (thick + 0.22 * shear) + curl * (0.77 + 0.41 * np.sin(q * 2.87 + dt * 4.42))
         x -= 1.05 * (1 - ease(height / 0.34))
         y = self.y + 0.083 * np.sin(q * 8.4 + v * 7 - 4.97 * dt) * surf + curl * 0.21
+        # Let thinner stretched portions break apart. Feather the foot
+        # where an outgoing trough might expose the submerged edge.
+        slope = np.gradient(x, q, axis=1)
+        film = ease(v / 0.26) / np.sqrt(1 + 0.12 * slope**2)
         coverage = (
             0.72
             + 0.25 * ease((v - 0.38) / 0.53)
@@ -692,7 +709,8 @@ class Packet:
             np.stack((x, y, z), axis=2),
             init,
             froth=coverage,
-            veil=(1.0 - ease((v - 0.41) / 0.58))
+            veil=film
+            * (1.0 - ease((v - 0.41) / 0.58))
             * ease(height / 0.69)
             * (0.79 + 0.53 * fold + 0.33 * shear),
         )

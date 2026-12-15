@@ -18,7 +18,7 @@ from pathlib import Path
 READS = {
     "hook": "Britain once planned to build an aircraft carrier... out of ice.",
     "names": "They called it pie-crete. Project Habakuk called for a runway nearly two thousand feet long.",
-    "ending": "The model's ice melted. Decades later, divers found its cooling pipes on the lake bed.",
+    "ending": "The model's ice eventually melted. Decades later, divers found its cooling pipes on the lake bed.",
 }
 EFFECTS = {
     "crack": (

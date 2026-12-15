@@ -43,7 +43,7 @@ python -m studio verify build/proof.mp4 --proof-scale 50
 python -m studio.caption_parity build/proof.mp4 build/graphics.mp4 --episode habakkuk --out build/subtitles.json
 ```
 
-A proof is half resolution. Use the same flags throughout. A repeat render resumes from complete frames whose recipe still matches. The script, shot list, assumptions and alternate opening are in [episode.json](episodes/habakkuk/episode.json). The 57-second fourth edit has 1,368 frames at 24 fps and a 48 kHz mix. One frame spans 2,000 samples per channel.
+A proof is half resolution. Use the same flags throughout. A repeat render resumes from complete frames whose recipe still matches. The script, shot list, assumptions and alternate opening are in [episode.json](episodes/habakkuk/episode.json). The 57-second edit has 1,368 frames at 24 fps and a 48 kHz mix. One frame spans 2,000 samples per channel.
 
 | Job | Read |
 |---|---|

@@ -9,7 +9,7 @@ cp build/habakkuk/evidence.json build/habakkuk/before.json
 python -m studio --variant wide evidence --against build/habakkuk/before.json
 ```
 
-The first command makes a readable script with links and an index under `build/habakkuk/`. A source filter narrows the reading copy and terminal summary. The JSON always describes the entire cut. For `stacey`, the pilot traces the comparison to the line `bill`, card 29, and the shot `cost`. The background reference `nrc` currently leads to zero cards. That distinction matters when changing the script.
+The first command makes a readable script with links and an index under `build/habakkuk/`. A source filter narrows the reading copy and terminal summary. The JSON always describes the entire cut. For `stacey`, the pilot traces the comparison to the line `bill`, card 27, and the shot `cost`. The background reference `nrc` currently leads to zero cards. That distinction matters when changing the script.
 
 The last command demonstrates a change of camera instead of a correction. The alternate opening touches the review lists for Perutz and the Alberta Aviation Museum. It leaves the steel paragraph alone. For an actual correction, save the prior index, edit the locator in `source/claims.json` and run the last command without `--variant wide`. Read `evidence.changes.json` produced by that comparison. Both old and new targets are preserved, including for removed sources. Supply a separate snapshot as the baseline each time. A run without `--against` leaves any previous comparison file alone.
 

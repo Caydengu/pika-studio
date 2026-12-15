@@ -288,17 +288,18 @@
     "pykrete": "pulp",
     "nearly 2,000 feet": "long",
     "What actually floated": "match",
-    "60-foot test model": "lake",
     "ordinary lake ice": "pipes",
     "steel ship": "cost",
-    "The carrier was never built": [
-      "flight",
-      "lake_end"
-    ],
-    "The model’s ice melted": "lake_end",
+    "The carrier was never built": "flight",
     "its cooling pipes": "wreck",
     "Project Habakkuk": "long",
-    "The model survived the summer": "summer"
+    "The model survived the summer": "summer",
+    "60-foot model": "lake",
+    "The model’s ice eventually melted": "lake_end",
+    "a cooling system": [
+      "lake",
+      "pipes"
+    ]
   },
   "narration": [
     {
@@ -347,14 +348,14 @@
     },
     {
       "id": "lake",
-      "text": "What actually floated? A 60-foot test model on Canada’s Patricia Lake.",
+      "text": "What actually floated? A 60-foot model on Canada’s Patricia Lake.",
       "claims": [
         "model"
       ]
     },
     {
       "id": "pipes",
-      "text": "Beneath that roof were blocks of ordinary lake ice. Pipes carried cold air to keep them frozen. The model survived the summer.",
+      "text": "They tested a cooling system on ordinary lake ice. Pipes carried cold air to keep it frozen. The model survived the summer.",
       "claims": [
         "cooling",
         "model",
@@ -363,14 +364,14 @@
     },
     {
       "id": "bill",
-      "text": "But a steel ship could cost less.",
+      "text": "But a steel ship could cost less,",
       "claims": [
         "comparison"
       ]
     },
     {
       "id": "range",
-      "text": "And longer-range planes were closing the gap.",
+      "text": "and longer-range planes were closing the gap.",
       "claims": [
         "range"
       ]
@@ -385,7 +386,7 @@
     },
     {
       "id": "end",
-      "text": "The model’s ice melted. Decades later, divers found its cooling pipes on the lake bed.",
+      "text": "The model’s ice eventually melted. Decades later, divers found its cooling pipes on the lake bed.",
       "claims": [
         "wreck",
         "cooling"
@@ -762,6 +763,158 @@
       [
         "name",
         0.94,
+        0
+      ],
+      [
+        "roof_top",
+        0.115,
+        0
+      ],
+      [
+        "roof_top",
+        0.39,
+        -1.32
+      ],
+      [
+        "roof_top",
+        0.76,
+        -1.6
+      ],
+      [
+        "roof_top",
+        1.29,
+        -0.12
+      ],
+      [
+        "roof",
+        0.2,
+        -0.18
+      ],
+      [
+        "roof",
+        0.53,
+        -0.86
+      ],
+      [
+        "roof",
+        1.16,
+        0
+      ],
+      [
+        "cooling",
+        0.05,
+        0.58
+      ],
+      [
+        "cooling",
+        1.93,
+        0
+      ],
+      [
+        "steel",
+        0,
+        -0.73
+      ],
+      [
+        "aircraft",
+        0,
+        0.35
+      ],
+      [
+        "aircraft",
+        1.48,
+        0
+      ],
+      [
+        "lake_return",
+        0.11,
+        0.08
+      ],
+      [
+        "dive",
+        -0.25,
+        0.95
+      ],
+      [
+        "dive",
+        0,
+        0
+      ],
+      [
+        "dive",
+        0.98,
+        0
+      ],
+      [
+        "dive",
+        1.104,
+        -0.2
+      ],
+      [
+        "dive",
+        1.137,
+        -4.22
+      ],
+      [
+        "dive",
+        1.21,
+        -5.33
+      ],
+      [
+        "dive",
+        1.38,
+        -3.64
+      ],
+      [
+        "dive",
+        1.433,
+        -0.44
+      ],
+      [
+        "dive",
+        1.67,
+        0
+      ]
+    ],
+    "foley": [
+      [
+        "aircraft",
+        -0.44,
+        0
+      ],
+      [
+        "aircraft",
+        -0.08,
+        -1.63
+      ],
+      [
+        "aircraft",
+        0.2,
+        -1.86
+      ],
+      [
+        "aircraft",
+        0.87,
+        0.06
+      ],
+      [
+        "lake_return",
+        -0.19,
+        0.04
+      ],
+      [
+        "lake_return",
+        0,
+        -1.95
+      ],
+      [
+        "lake_return",
+        0.34,
+        -2.18
+      ],
+      [
+        "lake_return",
+        1.46,
         0
       ]
     ]

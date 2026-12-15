@@ -8,9 +8,28 @@ The following observations come from listening to the [dry recording](../episode
 |---|---|
 | 0–5 s | The reader gives the material reveal its own short phrase after a distinct pause. Judge whether the pause earns its time on a phone. |
 | 21–30 s | The voice separates the explanation of wood pulp from the name of the material. Listen closely to the stresses in “pykrete” and “Habakkuk.” Compare with the pronunciation references in the recording notes. |
-| 52–58.08 s | A short statement about melting gives way to a quieter account of the divers’ discovery. Preserve that change in pace and leave room to hear the transition underwater. |
+| 52–59.68 s | A short statement about melting gives way to a quieter account of the divers’ discovery. Preserve that change in pace and leave room to hear the transition underwater. |
 
 No external provider audio was generated or heard for this comparison. The optional code was verified against simulated responses only. The contrasts below are proposed tests based on published capabilities. All narrator directions describe a fictional adult. The effects are creative reconstructions. No historical speaker or archival sound recording is being presented.
+
+## Place a fresh take on an existing cut
+
+In the [pilot's anchors](../episodes/habakkuk/voice/anchors.json), each row has a one-based word number, the exact dry token with its punctuation, and its desired start in seconds on the film clock. Count the aligned spoken words. “Sixty-foot” has its own single entry. Use the same script review as the mixer before asking for a plan.
+
+```sh
+python -m studio transcript
+python -m studio.pause_plan
+```
+
+The new suggestions go to `build/habakkuk/pause-plan/`. The original performance, edit and mix remain untouched. The planner keeps the leading room tone and the tail of the take. Across an existing pause it searches for two quiet places for the fades. For incoming pauses under 205 ms it can add space at the middle. With less than 65 ms available it leaves the phrase together or asks for a different anchor. New pauses in a cut need at least 225 ms. If the difference is under 12 ms, it leaves the pause alone. These are adjustable editorial choices in [the planner](../studio/pause_plan.py).
+
+The output directory contains three files.
+
+- `report.json` records source hashes and the difference between each requested and resulting onset. A changed word or moved anchor deserves another listen.
+- `edits.json` gives source in, source out and destination in, all in seconds. The mixer fades for eight milliseconds on each side of a cut. It does not resample the words to fit the interval.
+- `breaths.json` suggests a gain reduction and taper inside some dry pauses. A sound between two words could be the end of an “s”, a breath or the start of the next word. Review each in isolation and again in the score. Delete individual moves that harm the performance.
+
+Compare the proposed files with the ones in `episodes/habakkuk/voice/`. For a new reading, copy the chosen edits and breath moves into that episode, then mix and inspect the [synchronization report](SYNC.md). Listen to the original passage and its edited counterpart at matched level before accepting an edit. Anchors are a record of direction and a way to regenerate a suggestion. Only the chosen edit and breath files control the final sound.
 
 ## Which experiment is worth running?
 

@@ -143,3 +143,15 @@ After comparing three print responses, add a restrained [shot look](../studio/lo
 ## 29 · Check the bytes as well as Blender’s visible paths
 
 The Shading workspace remembered a local home directory. Shortening the File Browser path and the two texture path fields to relative names left parts of the old names after their string terminators. A new fixture adds distinctive long names, saves an uncompressed file and checks for residual text. Clear the entire field first and verify the portable paths after a move. Rebuild the affected scene packages, retaining the rendered plates.
+
+## 30 · Allow room for both the aeroplane and the title
+
+At 24⅓ seconds the camera looked down on an exceptionally long deck. “Proposed design” just touched the bow and an approaching wing passed its last letter. Moving the type up would put it in the phone controls. Instead, widen the measuring camera from 28.014 to 26.17 mm and change both shifts. Nine test frames verify the exit of the wing and leave the gold terminal clear of the words. Inspect the actual projected line again in the full cut.
+
+At water level a straight seam appeared diagonally through the spray as it drained. A test from this camera found faces turning over. The new mist follows a continuous surface with a softer broken edge. The same UHD crop at local frame 60 went from 415 compact highlights to 32. Keep the distant swells and the darker draining edge visible through the layer. Count clusters only in a fixed view and inspect the retreat as well as the impact.
+
+## 31 · Say what the experiment tested
+
+A first-time viewer asked why a story about pykrete led to a roof full of lake ice. [Langley, p. 121](https://www.erudit.org/fr/revues/scientia/1986-v10-n2-scientia3221/800233ar.pdf#page=4) identifies the tests of ice and refrigeration. Record “They tested a cooling system on ordinary lake ice.” The fifth reading in the edit runs 59.68 seconds before pause changes. A blind listener preferred its clarity and connected explanation of cost and aircraft range, and wanted more room after “closing the gap.” Give the decision a 424 ms beat. Keep the acoustic tail across the roof cut and ease the two loud accents near the flight.
+
+Save the word anchors, cut suggestions and their [review method](../docs/VOICE.md). Keep the map question together. End “never built” on the frame before the partly submerged roof, and guard that association for the next edit. Check 34 cards and all four context transitions. A four-way label comparison over six backgrounds favored the smaller, lower shadow on bright sky.

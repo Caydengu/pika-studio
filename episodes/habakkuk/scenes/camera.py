@@ -101,8 +101,10 @@ def approach(sc, wide=False):
 
 def measure(sc, time):
     name = "Six hundred metres | crossing flight"
+    # Let the plane exit in the gap between the label and the right edge.
+    # Leave water above the bow, then a margin under the stern for the rule.
     c = {
-        "cam": [[-139, -496, 514], [0, -73, 3], 28.014, 0.5, 0.00496, -0.1465],
+        "cam": [[-139, -496, 514], [0, -73, 3], 26.17, 0.5, -0.0102, -0.112],
         "dEye": [-21, 51, 10],
         "dAim": [2, 12, -1],
         "dBank": -2.2,

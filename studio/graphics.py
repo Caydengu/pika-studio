@@ -174,9 +174,12 @@ def context_label(text, w, h):
         return np.asarray(im, np.float32)[:, :, None] / 255.0
 
     combined = ImageChops.lighter(glyphs, rule)
-    edge = matte(combined.filter(ImageFilter.GaussianBlur(s * 4.1)))
-    veil = matte(combined.filter(ImageFilter.GaussianBlur(s * 17.85)))
-    depth = np.clip(edge * 1.13 + veil * 1.23, 0, 0.69)
+    edge = matte(combined.filter(ImageFilter.GaussianBlur(s * 3.25)))
+    veil = matte(combined.filter(ImageFilter.GaussianBlur(s * 13.6)))
+    # A short offset reads as a typographic shadow even against open sky.
+    depth = np.clip(edge * 1.28 + veil * 0.64, 0, 0.67)
+    drop = max(1, round(s * 1.7))
+    depth = np.pad(depth[:-drop], ((drop, 0), (0, 0), (0, 0)))
     ink, accent = matte(glyphs), matte(rule)
     bg = 1 - ink - accent
     alpha = bg * (1 - depth)

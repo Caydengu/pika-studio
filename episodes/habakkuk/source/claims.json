@@ -8,7 +8,7 @@
     "langley": {
       "title": "S. Langley, Scientia Canadensis, 1986",
       "url": "https://doi.org/10.7202/800233ar",
-      "locator": "Pages 120–128, especially the construction history, March and summer photographs, survey and underwater plates."
+      "locator": "Page 121 on the model’s purpose, pp. 123–126 on construction and summer survival, pp. 127–129 on the underwater survey."
     },
     "museum": {
       "title": "Alberta Aviation Museum",
@@ -131,7 +131,7 @@
       ]
     },
     "cooling": {
-      "basis": "The lake experiment used ordinary ice, insulation and cold air circulating in pipes. The underwater survey recorded ductwork. The bent pipe shown in both scenes is a storytelling device.",
+      "basis": "The team tested ice and refrigeration equipment. Air circulated through ducts beside ordinary lake ice. The underwater survey recorded ductwork. The bent pipe shown in both scenes is a storytelling device.",
       "sources": [
         "langley",
         "mcevoy"

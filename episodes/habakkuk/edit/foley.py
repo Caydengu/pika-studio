@@ -328,10 +328,11 @@ def render(sr, n, at):
     # A soft drag and a single landing, not a synthetic UI chime.
     slide(at["draw"] - 0.03, at["span"] - at["draw"] + 0.06, -0.14, 0.20, 4.6)
     knock(at["span"], 236, 0.21, 0.041, -0.12, 0.18)
-    k = round(plan * sr)
-    m = round(0.069 * sr)
-    out[k - m : k] *= np.cos(np.linspace(0, 1.43, m))[:, None]
-    out[k : round(ledger * sr)] *= np.cos(1.43)
+    # Let the Atlantic air cross the picture cut, then yield to the skiff.
+    # The score already drops into the question on the exact frame.
+    a, b = round((plan - 0.102) * sr), round((plan + 0.227) * sr)
+    out[a:b] *= np.cos(np.linspace(0, 1.43, b - a))[:, None]
+    out[b : round(ledger * sr)] *= np.cos(1.43)
 
     # Cold lake. First a small motion on the skiff, then discrete close laps.
     air(

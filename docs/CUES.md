@@ -54,3 +54,9 @@ The pilot’s `episode.json` includes two independent fields. `editorial_labels`
 The label begins at the cut and remains for at least one second. Hold it across adjacent views of the same kind or let it clear early for a graphic. The proposed runway in the pilot loses its label as the gold line starts drawing. A label covered by a rule cannot spill onto a different kind of image. Ungoverned labels such as a place name can still have their own timing.
 
 These rules validate editorial intent. Watch the actual encoded frame on a phone to judge attention, legibility and platform controls. The clean export omits every label and belongs in an editor, where the context can be restored.
+
+## Keep an outcome on the right object
+
+“The carrier was never built” used to continue for five frames over the collapsing lake structure. Both pictures illustrated the same story, but the sentence belongs to the proposal. Restrict it to the departing aircraft shot, `flight`. Hold a short gap after that cut before introducing the model’s ice. Only the model existed.
+
+Keep a short question together when the whole thing fits on two lines. On the map, “What if you put / a runway right here?” holds for 47 frames, so the viewer can follow the landing instead of reading the last two words as a separate cue. Check every line at the proxy and final widths. Test the small role labels over both the brightest sky and the darkest water. Their shadow now sits just under the lettering.
