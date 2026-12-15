@@ -73,12 +73,14 @@ python -m studio --build-root build/audition01 mix
 python -m studio --build-root build/audition01 render --shots ice,pulp --frames bookends --scale 50 --samples 16
 python -m studio --build-root build/audition01 sheet --shots ice,pulp --scale 50 --samples 16 --output build/audition01/blocks.jpg
 python -m studio --build-root build/audition01 render --shots ice,pulp --scale 50 --samples 16
-python -m studio --build-root build/audition01 cut --shots ice,pulp --scale 50 --samples 16 --output build/audition01/blocks.mp4
+python -m studio --build-root build/audition01 cut --shots ice,pulp --scale 50 --samples 16 --silent --clean --output build/audition01/picture.mp4
 ```
+
+Use the silent picture first. In a CPU build from the source archive, the two shots gave a 7⅓-second motion study at 540 × 960. Their picture boundaries fall inside “cheaper” and “Under” on the original voice track. A straight cut through both will leave fragments of those words. Play the full edit for the audio review, or choose a passage whose first and last words have room to finish. The [voice clock](CUES.md) and [excerpt check](DELIVERY.md#take-a-clean-excerpt) help with that decision.
 
 **First comparison** · Global frames 465 and 466 are `ice` local 58 and `pulp` local 1. The pose should persist as the visible interior changes. In the 176-frame excerpt, this edit is at **2.417 seconds**. Add 408 to a zero-based excerpt frame to locate it in the film.
 
-**Second comparison** · At frames 697 and 698, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `long,match,lake` sequence and listen for the change from open ocean to enclosed water. In that excerpt the roof arrives at **4.750 seconds** and the water-level shot starts at **6.375 seconds**. The excerpt begins at master frame 584. Subtract that number from the first master frame of either shot before dividing by 24.
+**Second comparison** · At frames 697 and 698, anchor attention to a corner as the location changes. A perfect shape match would be misleading if viewers read the roof as a miniature runway. Review the whole `long,match,lake` sequence and listen for the change from open ocean to enclosed water. In the longer sequence the roof arrives at **4.750 seconds** and the water-level shot starts at **6.375 seconds**. The excerpt begins at master frame 584. Subtract that number from the first master frame of either shot before dividing by 24.
 
 ## 7 · Give picture and sound the same clock
 

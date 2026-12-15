@@ -587,3 +587,7 @@ The comparison page assumed every image sequence began with camera frame one. Th
 ## 136 · Measure the same finished film at two sizes
 
 HD and 4K use the same pictures but apply type and grain at different sizes. The [phone comparison](../docs/DELIVERY.md#compare-the-two-sizes-on-a-phone) now requires two checked releases with the same sources, edit, audio and finishing choices. It compares decoded stereo sample for sample, then finds the strongest local colour difference in each shot after reduction to a common width. Tests paired both sizes of a two-shot, 36-frame recut. They caught changed audio and conflicting settings, and located a moving square at the very edges of the picture. The ranking points an editor to a place to look. It makes no judgement about legibility.
+
+## 137 · Give the material comparison a clean start
+
+I followed the [director’s exercise](../docs/DIRECTOR.md#6--make-the-demonstration-earn-the-cut) in an isolated export of the repository. CPU Cycles completed the 176-frame pair. Listening exposed an editorial mistake in the instructions. The two-shot excerpt started in “cheaper” and ran into “Under”. The new example isolates the picture. The opaque wood fibres replace the clear fracture at frame 58 without moving the leading corner. The voice remains intact in the full edit. Future exercises should choose different boundaries for a geometric comparison and a spoken passage when the narration bridges a cut.
