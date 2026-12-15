@@ -213,3 +213,15 @@ The cover view exposed isolated white ellipses, an abrupt horizon and false poin
 ## 44 · Move the file before trusting a second camera
 
 Two useful failures came from [the editable camera set](../docs/STILLS.md). A scene with no remaining users could disappear on save. A headless check could also read an inactive camera's unevaluated identity transform. Preserve each scene explicitly, retarget its compositor and check the evaluated pose after switching scenes. The delivery test builds two differently shaped views, moves the file to an empty folder and renders each in a fresh Blender process. The base file stays byte-identical.
+
+## 45 · Let the subscriber explain the business
+
+Two people listening to [the Greenwich exercise](../episodes/greenwich/) could follow the words and still reach different conclusions about what the customers bought. The new voice says Londoners paid to set their clocks by the checked watch. We also took the handset off its cradle, started the dial at T, and timed eight pulses and the hard stop to the return of the finger wheel. The second film now tests a moving prop, an internal frame marker and a line about a service that viewers have never used. When a new audience can repeat a phrase, ask them to explain the transaction.
+
+## 46 · Reserve air around the name
+
+A blind listener caught “Habakkuk called” as one rush of consonants. The sixth edit pulls the swell back after its first impact and gives the name more voice level. A softer bass hit and a separately seeded plume of air connect the vapour and the draft in the cooling scene. Audition the proper nouns with no picture, then compare their landing against the captioned cut. Change one noise layer without resetting the random events downstream.
+
+## 47 · Let the sentence finish on the chart
+
+“So far” on a new card forced an extra glance away from the little planes. It now stays on the second line with “convoys” through their approach. The 57-second comparison drops from 34 to 33 cards. A slightly darker, closer shadow separates the reconstruction tag and pale captions over open sky and sunlit water. Repeat the review at phone width over bright frames. Regenerate the source index whenever a card moves because references downstream can change numbers.

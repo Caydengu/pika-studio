@@ -178,8 +178,8 @@ def context_label(text, w, h):
     edge = matte(combined.filter(ImageFilter.GaussianBlur(s * 3.25)))
     veil = matte(combined.filter(ImageFilter.GaussianBlur(s * 13.6)))
     # A short offset reads as a typographic shadow even against open sky.
-    depth = np.clip(edge * 1.28 + veil * 0.64, 0, 0.67)
-    drop = max(1, round(s * 1.7))
+    depth = np.clip(edge * 1.34 + veil * 0.994, 0, 0.78)
+    drop = max(1, round(s * 1.31))
     depth = np.pad(depth[:-drop], ((drop, 0), (0, 0), (0, 0)))
     ink, accent = matte(glyphs), matte(rule)
     bg = 1 - ink - accent

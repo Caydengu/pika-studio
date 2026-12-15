@@ -1,230 +1,218 @@
 [
   {
     "word": "Ruth",
-    "start": 0.0575,
-    "end": 0.4525,
-    "score": 1.0
+    "start": 0.0175,
+    "end": 0.3225,
+    "score": 0.9999
   },
   {
     "word": "Belville",
-    "start": 0.4575,
-    "end": 1.0725,
-    "score": 0.9875
+    "start": 0.3225,
+    "end": 0.8725,
+    "score": 0.996
   },
   {
     "word": "sold",
-    "start": 1.0725,
-    "end": 1.4425,
-    "score": 0.9943
+    "start": 0.8725,
+    "end": 1.2425,
+    "score": 0.9984
   },
   {
     "word": "time.",
-    "start": 1.4425,
-    "end": 2.0175,
-    "score": 0.9696
+    "start": 1.2425,
+    "end": 1.7775,
+    "score": 0.9964
   },
   {
-    "word": "Every",
-    "start": 2.5375,
-    "end": 2.8125,
-    "score": 1.0
-  },
-  {
-    "word": "week",
-    "start": 2.8125,
-    "end": 3.0525,
-    "score": 1.0
-  },
-  {
-    "word": "she",
-    "start": 3.0525,
-    "end": 3.2225,
+    "word": "She",
+    "start": 2.1575,
+    "end": 2.3525,
     "score": 1.0
   },
   {
     "word": "checked",
-    "start": 3.2225,
-    "end": 3.5025,
-    "score": 0.9999
+    "start": 2.3525,
+    "end": 2.6125,
+    "score": 0.9998
   },
   {
-    "word": "a",
-    "start": 3.5025,
-    "end": 3.5825,
-    "score": 0.9993
-  },
-  {
-    "word": "pocket",
-    "start": 3.5825,
-    "end": 3.9125,
+    "word": "her",
+    "start": 2.6125,
+    "end": 2.7325,
     "score": 0.9999
   },
   {
     "word": "watch",
-    "start": 3.9125,
-    "end": 4.1725,
+    "start": 2.7325,
+    "end": 2.9925,
     "score": 0.9999
   },
   {
     "word": "at",
-    "start": 4.1725,
-    "end": 4.2625,
-    "score": 0.9995
+    "start": 2.9925,
+    "end": 3.1225,
+    "score": 0.999
   },
   {
-    "word": "Greenwich,",
-    "start": 4.2625,
-    "end": 4.7575,
-    "score": 0.9979
+    "word": "Greenwich",
+    "start": 3.1225,
+    "end": 3.6625,
+    "score": 0.9917
   },
   {
-    "word": "then",
-    "start": 4.9375,
-    "end": 5.1725,
-    "score": 0.9968
-  },
-  {
-    "word": "took",
-    "start": 5.1725,
-    "end": 5.4125,
+    "word": "each",
+    "start": 3.6775,
+    "end": 3.9425,
     "score": 1.0
   },
   {
-    "word": "it",
-    "start": 5.4125,
-    "end": 5.5125,
+    "word": "week.",
+    "start": 3.9425,
+    "end": 4.2975,
+    "score": 0.9999
+  },
+  {
+    "word": "Londoners",
+    "start": 4.8175,
+    "end": 5.3625,
     "score": 0.9998
   },
   {
+    "word": "paid",
+    "start": 5.3625,
+    "end": 5.7225,
+    "score": 0.9993
+  },
+  {
     "word": "to",
-    "start": 5.5125,
-    "end": 5.6125,
-    "score": 0.9985
+    "start": 5.7225,
+    "end": 5.8725,
+    "score": 0.999
   },
   {
-    "word": "her",
-    "start": 5.6125,
-    "end": 5.7925,
-    "score": 0.9997
-  },
-  {
-    "word": "London",
-    "start": 5.7925,
-    "end": 6.2525,
+    "word": "set",
+    "start": 5.8725,
+    "end": 6.0725,
     "score": 1.0
   },
   {
-    "word": "customers.",
-    "start": 6.2575,
-    "end": 6.9375,
+    "word": "their",
+    "start": 6.0725,
+    "end": 6.2925,
+    "score": 0.9998
+  },
+  {
+    "word": "clocks",
+    "start": 6.2925,
+    "end": 6.6825,
     "score": 0.9999
+  },
+  {
+    "word": "by",
+    "start": 6.6825,
+    "end": 6.9425,
+    "score": 1.0
+  },
+  {
+    "word": "it.",
+    "start": 6.9425,
+    "end": 7.1375,
+    "score": 1.0
   },
   {
     "word": "In",
     "start": 7.6775,
-    "end": 7.8125,
+    "end": 7.8225,
     "score": 1.0
   },
   {
     "word": "nineteen",
-    "start": 7.8125,
-    "end": 8.2525,
+    "start": 7.8225,
+    "end": 8.2725,
     "score": 1.0
   },
   {
     "word": "thirty-six,",
-    "start": 8.2525,
-    "end": 8.9175,
+    "start": 8.2775,
+    "end": 9.0175,
     "score": 1.0
   },
   {
     "word": "London",
-    "start": 9.4175,
-    "end": 9.8625,
+    "start": 9.5775,
+    "end": 10.1125,
     "score": 1.0
   },
   {
     "word": "got",
-    "start": 9.8625,
-    "end": 10.0925,
+    "start": 10.1175,
+    "end": 10.3725,
     "score": 0.9999
   },
   {
     "word": "a",
-    "start": 10.0925,
-    "end": 10.1825,
-    "score": 0.9995
+    "start": 10.3725,
+    "end": 10.5025,
+    "score": 0.9994
   },
   {
     "word": "speaking",
-    "start": 10.1825,
-    "end": 10.6325,
-    "score": 1.0
+    "start": 10.5175,
+    "end": 11.1025,
+    "score": 0.9999
   },
   {
-    "word": "clock",
-    "start": 10.6325,
-    "end": 10.9225,
-    "score": 0.9998
-  },
-  {
-    "word": "by",
-    "start": 10.9225,
-    "end": 11.1425,
-    "score": 1.0
-  },
-  {
-    "word": "phone.",
-    "start": 11.1425,
-    "end": 11.6375,
-    "score": 0.9936
+    "word": "clock.",
+    "start": 11.1025,
+    "end": 11.5575,
+    "score": 0.9991
   },
   {
     "word": "Ruth",
-    "start": 12.1775,
-    "end": 12.6125,
+    "start": 12.1375,
+    "end": 12.4525,
     "score": 1.0
   },
   {
     "word": "kept",
-    "start": 12.6175,
-    "end": 12.9225,
-    "score": 1.0
+    "start": 12.4525,
+    "end": 12.6925,
+    "score": 0.9999
   },
   {
     "word": "making",
-    "start": 12.9225,
-    "end": 13.2425,
+    "start": 12.6925,
+    "end": 13.0225,
     "score": 1.0
   },
   {
     "word": "her",
-    "start": 13.2425,
-    "end": 13.3725,
-    "score": 0.9963
+    "start": 13.0225,
+    "end": 13.1825,
+    "score": 1.0
   },
   {
     "word": "rounds",
-    "start": 13.3725,
-    "end": 13.8625,
-    "score": 0.9921
+    "start": 13.1825,
+    "end": 13.6425,
+    "score": 0.9998
   },
   {
     "word": "until",
-    "start": 13.8625,
-    "end": 14.2225,
-    "score": 0.9993
+    "start": 13.6425,
+    "end": 13.9725,
+    "score": 0.9995
   },
   {
     "word": "nineteen",
-    "start": 14.2225,
-    "end": 14.7975,
-    "score": 0.9999
+    "start": 13.9725,
+    "end": 14.5125,
+    "score": 1.0
   },
   {
     "word": "forty.",
-    "start": 14.8375,
-    "end": 15.3175,
+    "start": 14.5175,
+    "end": 15.0175,
     "score": 1.0
   }
 ]

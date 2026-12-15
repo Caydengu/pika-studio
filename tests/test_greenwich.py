@@ -27,11 +27,13 @@ def test_second_episode_keeps_illustrations_separate_from_speech(tmp_path):
     assert facts["review"]["gpo"]["shots"] == ["dial"]
     assert "Picture reference only." in evidence.markdown(facts, "gpo")
     assert "rival" in facts["review"]["bt"]["lines"]
+    assert facts["review"]["rsm"]["lines"] == ["use"]
+    assert events.marks(ep)["dial_stop"]["local"] == 25
     stamp = events.marks(ep)["noon"]
     assert (stamp["frame"], stamp["local"]) == (361, 71)
     voice = dialogue.lock(ep)
     clip = read(voice.with_suffix(".words.json"))
-    assert len(clip) == 38
+    assert len(clip) == 36
     assert clip[-1]["start"] < stamp["time"] < clip[-1]["end"]
 
 
@@ -78,6 +80,16 @@ def test_local_takes_share_a_mechanical_clock(tmp_path):
             sh=recipe["shot"]
             desk.build(sh["id"])
             assert sc.camera.data.lens>0
+            if sh["id"]=="dial":
+                wheel=sc.objects["Finger plate • at rest"]
+                tray=[]
+                for frame in range(1,sc["beat_dial_stop"]+3):
+                    sc.frame_set(frame)
+                    tray.append(math.degrees(wheel.rotation_euler.z))
+                assert abs(tray[0]+263)<0.01
+                assert all(after>before for before,after in zip(tray[:24],tray[1:25]))
+                assert max(abs(a) for a in tray[24:])<0.01
+                assert sc.objects["Handset"].location.x<-140
             for local in (1,sc.frame_end//2,sc.frame_end):
                 sc.frame_set(local)
                 elapsed=(sh["start"]+local-1-data["noon"])/data["fps"]

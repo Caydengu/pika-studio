@@ -238,7 +238,7 @@ def render(sr, n, at):
     air(roof + 0.15, [49, 54, 64], 0.091, 4.08, 0.55)
     keel(roof, 30, 0.48, 2.25)
     air(cooling - 0.88, [45, 52, 61], 0.114, 4.72, 0.44)
-    tread(cooling, cooling + 2.66, 26, 0.79)
+    tread(cooling, cooling + 2.66, 26, 0.47)
     for beat, key in [(0, 61), (2.99, 56), (4.04, 57), (6, 52), (8, 61), (9.49, 56), (10.47, 57)]:
         wire(
             cooling + beat * 0.33,
@@ -248,8 +248,8 @@ def render(sr, n, at):
             0.18 if key > 56 else -0.15,
             0.66,
         )
-    keel(cooling + 2.66, 33, 0.57, 1.16)
-    skin(cooling + 2.66, 41, 0.28)
+    keel(cooling + 2.66, 33, 0.23, 1.16)
+    skin(cooling + 2.66, 41, 0.038)
 
     # Two increasingly close bass changes. Leave the verdict exposed.
     wire(at["summer"] + 0.135, 64, 0.168, 1.744, 0.128)

@@ -385,8 +385,35 @@ def render(sr, n, at):
     wind = noise(t, 89, 671) * 0.19 + noise(t, 370, 1780) * 0.063
     ducts = noise(t, 286, 367) * (0.096 + 0.07 * np.sin(2 * rotation))
     add(cooling - 0.105, (fan + wind + ducts) * (0.68 + 0.31 * gust(t, 1.8)), 0.107, 0.14)
-    knock(cooling + 1.26, 145, 0.39, 0.086, -0.21, 0.23)
-    knock(cooling + 1.33, 312, 0.13, 0.043, -0.16, 0.15)
+    knock(cooling + 1.26, 145, 0.134, 0.086, -0.21, 0.23)
+    knock(cooling + 1.33, 312, 0.068, 0.043, -0.16, 0.15)
+    # A short rise in the air at the mouth of the duct. Isolate the noise
+    # sequence so changing this swell never recasts the remaining effects.
+    save = rng
+    rng = np.random.default_rng(80254)
+    duration = summer - cooling
+    t = clock(duration)
+    u = t / duration
+    envelope = shape(
+        u,
+        [
+            (0, 0),
+            (0.235, 0),
+            (0.365, 0.152),
+            (0.412, 0.89),
+            (0.537, 0.633),
+            (0.655, 0.925),
+            (0.85, 0.415),
+            (1, 0),
+        ],
+    )
+    plume = (
+        noise(t, 186, 890, 3) * 0.101 + noise(t, 790, 3120, 2) * 0.060 + noise(t, 3220, 8240, 3) * 0.046
+    )
+    pan = -0.12 + 0.46 * u
+    add(cooling, plume * envelope * (0.71 + 0.53 * gust(t, 8.13)), pan, 0.086)
+    add(cooling + 0.027, plume * envelope * 0.198, -pan, 0.11)
+    rng = save
     # As the camera returns to shore the ventilation gives way to water,
     # air moving through leaves and a few distant, widely spaced calls.
     length = ledger - summer

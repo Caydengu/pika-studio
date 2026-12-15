@@ -12,7 +12,8 @@
     "watch": 56,
     "phone": 181,
     "return_to_watch": 291,
-    "noon": 361
+    "noon": 361,
+    "dial_stop": 205
   },
   "shots": [
     {
@@ -36,7 +37,7 @@
       "module": "desk",
       "start": 56,
       "end": 181,
-      "purpose": "Show the small size and silver case of the timepiece.",
+      "purpose": "Show the checked pocket watch as the narrator explains what subscribers paid for.",
       "kind": "illustration",
       "inputs": [
         "scenes/telephone.py",
@@ -52,7 +53,7 @@
       "module": "desk",
       "start": 181,
       "end": 291,
-      "purpose": "Find a second circle on the desk and reveal the telephone.",
+      "purpose": "Watch the finger plate return from T, then draw back from the telephone.",
       "kind": "illustration",
       "inputs": [
         "scenes/telephone.py",
@@ -60,7 +61,8 @@
       ],
       "samples": 64,
       "sync": [
-        "phone"
+        "phone",
+        "dial_stop"
       ]
     },
     {
@@ -68,7 +70,7 @@
       "module": "desk",
       "start": 291,
       "end": 384,
-      "purpose": "Return to the chronometer as its three hands arrive together.",
+      "purpose": "Move from the watch towards the seconds dial as all three hands approach noon.",
       "kind": "illustration",
       "inputs": [
         "scenes/telephone.py",
@@ -91,15 +93,22 @@
     },
     {
       "id": "rounds",
-      "text": "Every week she checked a pocket watch at Greenwich, then took it to her London customers.",
+      "text": "She checked her watch at Greenwich each week.",
       "claims": [
-        "visits",
-        "trade"
+        "visits"
+      ]
+    },
+    {
+      "id": "use",
+      "text": "Londoners paid to set their clocks by it.",
+      "claims": [
+        "trade",
+        "setting"
       ]
     },
     {
       "id": "rival",
-      "text": "In 1936, London got a speaking clock by phone.",
+      "text": "In 1936, London got a speaking clock.",
       "claims": [
         "speaking"
       ]
@@ -127,7 +136,8 @@
   },
   "caption_guards": {
     "Ruth Belville": "seconds",
-    "pocket watch": "rounds",
+    "She checked her watch": "rounds",
+    "Londoners paid": "rounds",
     "speaking clock": "dial",
     "until 1940": "noon"
   },

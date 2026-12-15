@@ -28,7 +28,12 @@
     "bt": {
       "title": "BT News, At the third stroke, 2016",
       "url": "https://www.mynewsdesk.com/uk/bt/pressreleases/at-the-third-stroke-dot-dot-dot-bts-speaking-clock-will-be-80-years-old-1487393",
-      "locator": "Anniversary release. The first service was available to the London directory area from 24 July 1936."
+      "locator": "Anniversary release. The first service was available to the London directory area from 24 July 1936. Dialling T, I and M to reach the service."
+    },
+    "rsm": {
+      "title": "Royal Society of Medicine, Retired Fellows Society newsletter 56, August 2016",
+      "url": "https://www.rsm.ac.uk/media/5478151/rfs-2016-august.pdf#page=5",
+      "locator": "Page 5. How subscribers used the Belville watch to set their own clocks, and Ruth’s continuation of the service."
     }
   },
   "claims": {
@@ -72,6 +77,19 @@
         "gpo",
         "plain"
       ]
+    },
+    "setting": {
+      "basis": "Subscribers used the time carried on the checked watch to set their own clocks.",
+      "sources": [
+        "rsm",
+        "rounds"
+      ]
+    },
+    "digit": {
+      "basis": "The telephone service was known as TIM from the letters a caller dialled.",
+      "sources": [
+        "bt"
+      ]
     }
   },
   "pictures": {
@@ -89,9 +107,10 @@
     },
     "dial": {
       "claims": [
-        "instrument"
+        "instrument",
+        "digit"
       ],
-      "interpretation": "This is an illustrative London telephone. There is no claim that Ruth owned this instrument or called the service."
+      "interpretation": "London callers could dial TIM. This illustrative telephone returns from T, the first letter, then rests. The setting and the choice to show an open line are invented. No claim is made that Ruth owned the telephone."
     },
     "noon": {
       "claims": [

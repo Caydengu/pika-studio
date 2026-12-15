@@ -124,7 +124,9 @@ def plate(text, width, height):
     )
     ink = np.array(layer, np.float32) / 255
     dark = (
-        (1 - 0.54 * np.clip(soft * 2.0, 0, 1)) * (1 - 0.73 * edge) * (1 - np.clip(aura * 1.78, 0, 0.435))
+        (1 - 0.60 * np.clip(soft * 2.12, 0, 1))
+        * (1 - 0.79 * edge)
+        * (1 - np.clip(aura * 1.87, 0, 0.455))
     )
     alpha = (dark * (1 - ink))[:, :, None]
     colour = ink[:, :, None] * np.array(bgr(CAPTION["ink"]), np.float32) + ((1 - dark) * (1 - ink))[

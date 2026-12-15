@@ -133,11 +133,16 @@ def path(p, name, mat, pts, r):
     c.bevel_depth = r
     c.bevel_resolution = 3
     c.use_fill_caps = True
+    _points(c, pts)
+    return part(p, name, ZERO, c, mat)
+
+
+def _points(c, pts):
+    c.splines.clear()
     points = c.splines.new("POLY").points
     points.add(len(pts) - 1)
     for a, pt in zip(points, pts):
         a.co = (*pt, 1)
-    return part(p, name, ZERO, c, mat)
 
 
 def label(p, mat, body, pos, size, spacing=1):
@@ -156,9 +161,9 @@ def polar(r, a, z):
     return (r * cos(radians(a)), r * sin(radians(a)), z)
 
 
-def plate(p, mat):
+def plate(p, mat, worn):
     # Each cutout is stitched to an annular sector. Weld radial seams by position.
-    verts, faces, ids = [], [], {}
+    verts, faces, ids, highlights = [], [], {}, []
 
     def index(v):
         key = tuple(round(t, 5) for t in v)
@@ -167,7 +172,9 @@ def plate(p, mat):
             verts.append(v)
         return ids[key]
 
-    def bridge(a, b):
+    def bridge(a, b, polished=False):
+        if polished:
+            highlights.extend(range(len(faces), len(faces) + len(a)))
         for i in range(len(a)):
             faces.append((a[i - 1], a[i], b[i], b[i - 1]))
 
@@ -180,7 +187,7 @@ def plate(p, mat):
         arc = 90 if k == 10 else 27
         n = 40 if k == 10 else 12
         outside, inside = [], []
-        for z in [2.2, 4.9]:
+        for z in [1.65, 5.55]:
             outer = [polar(49, start + arc * i / n, z) for i in range(n + 1)]
             inner = [polar(26, start + arc * i / n, z) for i in range(n + 1)]
             outside.append(list(map(index, outer)))
@@ -191,31 +198,49 @@ def plate(p, mat):
             border += inner[:0:-1] + [polar(26 + 23 * i / n, start, z) for i in range(n)]
             x, y, _ = polar(37.8, start + arc / 2, z)
             hole = [atan2(v - y, u - x) for u, v, _ in border]
-            rim = [index((x + 7.85 * cos(a), y + 7.85 * sin(a), z)) for a in hole]
+
+            def ring(radius, height):
+                return [index((x + radius * cos(a), y + radius * sin(a), height)) for a in hole]
+
+            rim = ring(7.48 if z < 3 else 8.52, z)
             edge = list(map(index, border))
             if z < 3:
                 bridge(rim, edge)
                 bottom = rim
             else:
                 bridge(edge, rim)
+                # A rolled edge, rubbed bright on the shoulder, with a dark bore.
+                for radius, height, polished in [
+                    (8.24, 5.59, False),
+                    (7.93, 5.52, True),
+                    (7.53, 5.29, True),
+                    (7.22, 4.87, True),
+                    (7.12, 4.42, False),
+                    (7.12, 2.10, False),
+                ]:
+                    row = ring(radius, height)
+                    bridge(rim, row, polished)
+                    rim = row
                 bridge(rim, bottom)
         wall(*outside)
         wall(*reversed(inside))
         if k == 10:
-            for j, z in enumerate((2.2, 4.9)):
-                for i in range(1, n + 1):
-                    f = [
-                        outside[j][i - 1],
-                        outside[j][i],
-                        inside[j][i],
-                        inside[j][i - 1],
-                    ]
-                    if i == 1:
-                        f.extend(index(polar(26 + 23 * h / 12, start, z)) for h in range(1, 12))
-                    if i == n:
-                        f[2:2] = [index(polar(49 - 23 * h / 12, start + arc, z)) for h in range(1, 12)]
-                    faces.append(f if j else f[::-1])
-    return mesh(p, "Finger plate • at rest", mat, verts, faces, bevel=0.47)
+            # Match all twelve radial edges. A fan of long triangles here
+            # reads as a false seam as it moves through the window reflection.
+            for j, z in enumerate((1.65, 5.55)):
+                prev = outside[j]
+                for r in range(1, 13):
+                    row = [index(polar(49 - 23 * r / 12, start + arc * i / n, z)) for i in range(n + 1)]
+                    if j:
+                        wall(prev, row)
+                    else:
+                        wall(row, prev)
+                    prev = row
+    wheel = mesh(p, "Finger plate • at rest", mat, verts, faces, bevel=0.32)
+    wheel.data.materials.append(worn)
+    for i in highlights:
+        wheel.data.polygons[i].material_index = 1
+    return wheel
 
 
 def dial(root, shell, edge, nickel, ink):
@@ -264,7 +289,10 @@ def dial(root, shell, edge, nickel, ink):
     link(polish.outputs[0], wear.inputs[0])
     link(nodes.get("Map Range").outputs[0], wear.inputs[1])
     link(wear.outputs[0], nodes.get("Principled BSDF").inputs["Roughness"])
-    plate(d, wheel)
+    worn = finish("Exposed gunmetal", (0.24, 0.202, 0.155), 0.31, 0.82, 0.005)
+    rotor = plate(d, wheel, worn)
+    bead(rotor, worn, 48.42, 5.49, 0.26)
+    bead(rotor, edge, 47.74, 5.48, 0.17)
     turned(
         d,
         "Card holder",
@@ -290,6 +318,8 @@ def dial(root, shell, edge, nickel, ink):
     bead(d, ink, 21.2, 6.05, 0.07)
     for y in (-9.7, 9.7):
         path(d, "Hairline", ink, [(-19, y, 6.06), (19, y, 6.06)], 0.055)
+    for body, y in [("EXCHANGE", 13.35), ("NUMBER", -13.35)]:
+        label(d, ink, body, (0, y, 6.08), 3.18, spacing=1.19)
     stop = part(d, "Finger stop")
     stop.rotation_euler.z = radians(23)
     # A pressed strip, rolled around the edge of the number ring.
@@ -418,7 +448,7 @@ def body(p, shell, edge, ink, nickel):
             c,
             "Plunger",
             nickel,
-            [(4, 115), (4, 125), (3, 126)],
+            [(4, 109), (4, 125), (3, 126)],
             (sign * 30, 0, 0),
             n=32,
         )
@@ -588,7 +618,7 @@ def handset(p, shell, edge, ink):
         bead(plug, ink, 3.9 - i * 0.27, 7 + i * 1.6, 0.48)
 
 
-def braid(p, mat, knots):
+def _strands(knots):
     # Parallel-transport a frame down a cubic path, then wind three cloth leads.
     from mathutils.geometry import interpolate_bezier
 
@@ -608,8 +638,11 @@ def braid(p, mat, knots):
             angle = phase + j * tau / 3
             strand.append(a + 1.36 * (cos(angle) * u + sin(angle) * v))
         phase += tau * (b - a).length / 22
-    for strand in strands:
-        path(p, "Cloth strand", mat, strand, 1.21)
+    return strands
+
+
+def braid(p, mat, knots):
+    return [path(p, "Cloth strand", mat, strand, 1.21) for strand in _strands(knots)]
 
 
 def cords(p, edge):
@@ -618,7 +651,7 @@ def cords(p, edge):
     for x in (-18, 18):
         jack = part(p, "Rear grommet", (x, 76, 11), pitch=-90)
         turned(jack, "Lead out", edge, [(6, -3), (6, 5), (5.2, 6.5), (3.5, 10)], n=40)
-    braid(
+    flex = braid(
         p,
         twill,
         [
@@ -637,6 +670,8 @@ def cords(p, edge):
             (-18, 82, 11),
         ],
     )
+    for lead in flex:
+        lead["handset_lead"] = True
     braid(
         p,
         twill,
@@ -664,3 +699,65 @@ def build_phone():
     dial(root, shell, edge, nickel, ink)
     cords(root, edge)
     return root
+
+
+def _piece(name):
+    # A previous shot in this Blender session may already own the bare name.
+    candidates = [
+        o
+        for o in bpy.context.scene.objects
+        if o.name.split(".")[0] == name
+        and o.parent
+        and o.parent.name.startswith(("Dial •", "Plain-base desk telephone"))
+    ]
+    if len(candidates) != 1:
+        raise ValueError("Build one phone in the active scene before posing it")
+    return candidates[0]
+
+
+def return_wheel(start, end):
+    """Release the finger plate after dialling T, the first letter of TIM."""
+    if end <= start:
+        raise ValueError("Dial return needs a positive duration")
+    wheel = _piece("Finger plate • at rest")
+    # TUV is at 8 × 27°. The finger meets the stop at roughly −47°.
+    # Short run-up, governed travel, then the spring seats against the stop.
+    for phase, angle in [(0, -263), (0.058, -254), (0.963, -6), (1, 0)]:
+        wheel.rotation_euler.z = radians(angle)
+        wheel.keyframe_insert(data_path="rotation_euler", index=2, frame=start + phase * (end - start))
+    for curve in wheel.animation_data.action.fcurves:
+        if curve.data_path == "rotation_euler" and curve.array_index == 2:
+            for point in curve.keyframe_points:
+                point.interpolation = "LINEAR"
+    return wheel
+
+
+def off_hook():
+    """Pose the handset to the left, in phone-local mm. Call after build_phone."""
+    receiver = _piece("Handset")
+    root = receiver.parent
+    receiver.rotation_euler.y = radians(-67)
+    rotation = receiver.rotation_euler.to_matrix()
+    receiver.location = Vector((-326, -108, 317)) - rotation @ Vector((0, 0, 133))
+    for o in root.children_recursive:
+        if o.name.startswith(("Hook switch", "Plunger")):
+            o.location.z = 5.8
+    leads = [o for o in root.children if o.get("handset_lead")]
+    origin = receiver.location + rotation @ Vector((-132, 0, 113))
+    raised = _strands(
+        [
+            origin,
+            origin + rotation @ Vector((-67, 0, 0)),
+            (-315, -95, 32),
+            (-289, -21, 22),
+            (-261, 59, 10),
+            (-204, 65, 2.57),
+            (-151, 91, 2.57),
+            (-84, 124, 2.57),
+            (-18, 128, 11),
+            (-18, 82, 11),
+        ]
+    )
+    for lead, strand in zip(leads, raised, strict=True):
+        _points(lead.data, strand)
+    return receiver

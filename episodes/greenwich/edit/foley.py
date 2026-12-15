@@ -62,16 +62,17 @@ def render(sr, n, at):
         pan = np.interp(moment, [0, at["watch"], at["phone"], at["noon"]], [-0.03, -0.16, -0.37, 0.02])
         put(hammer(key), moment, power, pan)
         put(hammer(key * 0.681), moment + 0.008, power * 0.43, pan - 0.09)
-    # The remembered sound of letting the dial return. In the picture
-    # the dial stays still. Pull back from the number to a complete set.
-    call = at["phone"] + 0.032
-    for shift, count in ((0.0, 8), (1.271, 4), (2.46, 6)):
-        start = call + shift
-        for j in range(count):
-            when = start + 0.0998 * j
-            put(hammer(937 + 33 * j), when, 0.084 + 0.042 * (1 - j / count), 0.19 - 0.064 * j)
-            put(hammer(1482), when + 0.054, 0.046, 0.28)
-        put(hammer(536), start + 0.0998 * count, 0.114, 0.132)
+    # T is on 8. After a short run-up, eight contacts and the finger stop.
+    # Tie their spacing to the same stroke as the animation.
+    call = at["phone"]
+    release = at["dial_stop"]
+    period = (release - call) * 0.101
+    for j in range(8):
+        when = call + 0.113 * (release - call) + period * j
+        put(hammer(937 + 22 * j), when, 0.101 + 0.045 * (1 - j / 8), 0.19 - 0.05 * j)
+        put(hammer(1482), when + period * 0.54, 0.050, 0.21)
+    put(hammer(536), release, 0.168, 0.118)
+    put(hammer(867), release + 0.018, 0.073, 0.19)
     # A soft pair of struck resonances at the start and the noon reveal.
     for when, base, gain in (
         (0.085, 220, 0.076),

@@ -9,7 +9,7 @@ from math import pi, sin, radians
 import bpy
 from mathutils import Euler, Vector
 
-from telephone import build_phone
+from telephone import build_phone, off_hook, return_wheel
 from timepiece import build_watch
 
 
@@ -220,9 +220,9 @@ def _light_set(sc):
 # Eye and point of interest, in mm. Keep one lens per move.
 SHOTS = {
     "seconds": ((9, -226, 68), (-18, -222, 91), (-12.8, -174, 21.39), (-13.61, -173.6, 21.47), 69, 14.6),
-    "rounds": ((50, -316, 146), (-43, -251, 242), (-9, -154, 17), (-8, -157, 19), 57, 9.8),
+    "rounds": ((50, -316, 146), (-43, -251, 242), (-9, -169, 17), (-8, -174, 19), 57, 9.8),
     "dial": ((-8, -220, 225), (174, -819, 371), (0, -45, 59), (7, -24, 54), 54, 4.74),
-    "noon": ((-70, -341, 171), (-13, -229, 181), (-8, -137, 20), (-8, -164, 21), 53, 10.8),
+    "noon": ((-57, -319, 182), (-18, -202, 132), (-8, -166, 19), (-10.5, -175, 21), 53, 11.8),
 }
 
 
@@ -257,6 +257,9 @@ def build(kind):
     sc = bpy.context.scene
     _table()
     phone = build_phone()
+    if kind == "dial":
+        off_hook()
+        return_wheel(sc["beat_phone"], sc["beat_dial_stop"])
     phone.scale = (0.001,) * 3
     # The display's 11:59:49 origin puts noon eleven seconds later.
     time = sc["start_in_master"] / sc.render.fps + 11 - 361 / sc.render.fps
