@@ -138,11 +138,12 @@ def test_disclosure_at_new_first_frame_and_source_clearance(edit):
     write(path, data)
     with pytest.raises(ValueError, match="context rule"):
         Episode(edit.name)
-    data["context_rules"] = {"proposal": "Proposed design"}
+    title = edit.parent.data["context_rules"]["proposal"]
+    data["context_rules"] = {"proposal": title}
     write(path, data)
     with pytest.raises(ValueError, match="Open long"):
         Episode(edit.name)
-    data["editorial_labels"] = [dict(first=0, stop=24, text="Proposed design")]
+    data["editorial_labels"] = [dict(first=0, stop=24, text=title)]
     write(path, data)
     with pytest.raises(ValueError, match="clearance"):
         Episode(edit.name)

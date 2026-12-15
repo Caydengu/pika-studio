@@ -171,3 +171,32 @@ These local review copies have stripped container metadata. Files with `-mix` co
 ```
 
 </details>
+
+### Keep a location in the last line
+
+In a third round, three independent model reviewers saw the same three stories in different orders, without take numbers. One listened to the full audio. One sampled silent images at two frames a second, 188 pixels wide. One watched with sound. These were editorial judgments with different criteria. They did not measure retention.
+
+| Screening | Length | Distinguishing line | Speech | Silent | Story |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Flint | 57.96 s | “So what actually floated?” and “those same cooling pipes” | 1 | 2 | 3 |
+| Opal | 57.29 s | “a part of the Atlantic” and “on the lake bed” | 2 | 1 | 2 |
+| Quartz | 56.17 s | “instead of pykrete” and “those same cooling pipes” | 3 | 3 | 1 |
+
+Each won one vote. Three notes were more useful than a winner.
+
+1. **4–10 seconds.** The pause in Flint let a muted viewer see the plane and the ice. “Building” made it sound to the story reviewer as if work on a full ship had begun. In Opal the turn on the map came across well, but the words between the date and the question went by in one breath. Keep the shorter Atlantic explanation, the lift into “So” and the date with a noun on screen.
+2. **20–34 seconds.** All three lost the proposal label when the gold line started. In a moving comparison, simply enlarging “Proposed design” put the wingtip into the lettering. The shorter title “The proposal” can stay through the question. Each review noted the value of naming pykrete again over the experiment. A bare “instead” asks the audience to remember a word from some twelve seconds ago.
+3. **42–57 seconds.** Keep the return flight over the chart. “By then” helped connect the change in air coverage to the decision. All three reviews valued the location in Opal’s last line. Hold the image after “bed” so the viewer can look at what the light just picked out.
+
+<details><summary>Third screening file identities</summary>
+
+```
+41eaf0df33d8daf3ef248ec1522fe980cecef9123d5e02e76666be2eb6069957  Flint-mix.mp4
+89e7d34fa247deb912a999d08726c1a07718312c490df334a044e0697870ba6f  Flint.mp4
+5bbcff63adfeedbc554bb1b28a5645a2973c9c20104aaa23b78e40c7ce108418  Opal-mix.mp4
+aff65c199ce5c0c85cc4691359884fd4e902b7504fc4b85c189ce52561ab0f08  Opal.mp4
+53200db1018a3ff919592e8a20f847a718909e448ea76e3af849726d68443684  Quartz-mix.mp4
+2a2bdbc8e29a3a25be5374ec7155e306c5a1a024f78df2cffb3a792ab0fdc875  Quartz.mp4
+```
+
+</details>

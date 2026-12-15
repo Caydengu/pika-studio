@@ -503,3 +503,7 @@ A four-way comparison placed the earlier cut last in every review. Two reviewers
 ## 115 · Render from an edit without manually translating the frame numbers
 
 The longer take that extends the runway starts with 114 frames a returning editor need not render again. The new [source command](../docs/ALTERNATES.md#ask-blender-for-the-frames-that-survive-the-edit) resolves both main shots and pickups back to one-based Blender frames. Test it against the 1,080-frame cut, then exercise two trimmed pickups on a cold 216 × 384 CPU pass. It rendered Brooklyn 7, 25 and 44 and the chart return 1, 26 and 52. Repeating it reused all six. A changed indexed plate in a later shot blocks the batch before the first write.
+
+## 116 · Keep the proposal visible until the test appears
+
+[Silent viewing](TEMPO.md#keep-a-location-in-the-last-line) exposed a gap between the measurement and the cut. Keep the qualifier on the whole overflight. A longer phrase at the new size touched the wingtip. Use “The proposal” at 66 pixels per 1080-wide frame, up from 58. Set the centre at 12.1% of height, inspect the wing crossing and check all three bow landmarks. Repeat the flight pass with captions off. Verify the shadow and colour at 540, 1080 and 2160 pixels across, including the photo label.

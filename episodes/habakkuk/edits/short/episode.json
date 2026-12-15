@@ -224,12 +224,12 @@
     {
       "first": 0,
       "stop": "convoy",
-      "text": "Proposed design"
+      "text": "The proposal"
     },
     {
       "first": "runway",
-      "stop": "draw",
-      "text": "Proposed design"
+      "stop": "roof_top",
+      "text": "The proposal"
     },
     {
       "first": "roof_top",
@@ -286,7 +286,7 @@
     "divers found those pipes": "wreck"
   },
   "context_rules": {
-    "proposal": "Proposed design",
+    "proposal": "The proposal",
     "reconstruction": "Reconstruction"
   },
   "label_clearance": {

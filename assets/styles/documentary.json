@@ -14,10 +14,10 @@
     "local_blur": 35
   },
   "label": {
-    "size": 58,
+    "size": 66,
     "weight": 642,
     "left": 0.079,
-    "center_y": 0.125,
+    "center_y": 0.121,
     "ink": "#FCF9F0",
     "shadow": "#090F16",
     "rule": "#FCCF80",
