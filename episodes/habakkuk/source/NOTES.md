@@ -74,6 +74,18 @@ The equipment was removed, the ice melted and the remains settled on a steep und
 
 For an archival follow-up, [Langley’s notes 6–12, p. 130](https://www.erudit.org/fr/revues/scientia/1986-v10-n2-scientia3221/800233ar.pdf#page=13) identify Mackenzie’s 1943 diary extracts and C. Niven’s NRC report **VHC-270**. Those originals were not independently inspected for these notes. The article’s evidence for them comes through the cited publications. Archive links identify sources for research and do not grant reuse rights.
 
+#### The convoy print
+
+The [Naval History and Heritage Command entry for 80-G-2411](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nara-series/80-g/80-G-00001/80-G-2411.html) identifies a U.S. Navy photograph of an outbound convoy near Brooklyn in February 1942. The catalogue qualifies its departure date and destination. We keep only the month and subject. The [available copy](https://commons.wikimedia.org/wiki/File:G2411_troopship_convoy_1942.jpg) is 740 × 505. We use it as a print, preserve the original photograph and leave out 21 rows containing a later header and border. The map, print mounting, light and camera movement are new. The ships in the image are stationary within the print. The chart explains a general problem. The photograph cannot establish the flight coverage for a particular passage.
+
+Credit for edits containing the print goes to the official U.S. Navy photograph in the U.S. National Archives, 80-G-2411, with this copy via Wikimedia Commons. See the [institution’s reproduction policy](https://www.history.navy.mil/content/history/nhhc/about-us/services-and-policies/scan-copyright.html) and the [source record](claims.json).
+
+#### Images kept for research
+
+- [A different Commons image](https://commons.wikimedia.org/wiki/File:Atlantic_convoy_in_1942.jpg) carries a federal attribution. The [Library of Congress](https://www.loc.gov/item/2017877198/) credits Press Associates. The government copied this photograph. We did not establish the rights to the underlying exposure.
+- [Ingenium’s CN collection 44878](https://collections.ingenium.ca/fr/id/44878/) lists two negatives with Canadian public-domain status and a date around 1946. The broader group in *Argonauta* includes an artist’s drawing. We did not verify the individual negatives against the Jasper test or establish the scope of reuse outside Canada.
+- The [Jasper museum](https://jaspermuseum.org/jasper-archives-photographs/) offers digital copies. The [NRC archive](https://www.nrc.canada.ca/en/research-development/research-collaboration/library-data-collections/nrc-archives) explains its terms for reproducing images. Neither fact alone clears an identified picture for a film and a public source download. The roof, cutaway and underwater view remain labelled reconstructions or illustrations. The elbow in the final shot is an artist's choice.
+
 ### Three decisions for the voice track
 
 | Risk | Suggested wording | Editorial reason |

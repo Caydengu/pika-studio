@@ -173,6 +173,7 @@ class Episode:
         self.variant = variant
         self.parent = None
         self._takes = {}
+        self.pickups = []
         if separator:
             need(NAME.fullmatch(edit) and variant is None, "Use episode@edit without --variant")
             self.parent = Episode(base, build_root=build_root)
@@ -236,7 +237,7 @@ class Episode:
         )
         cuts = self.data["shots"]
         need(isinstance(cuts, list) and cuts, "Provide a nonempty edit list")
-        by_id = {shot.id: shot for shot in parent.shots}
+        by_id = {shot.id: shot for shot in parent.shots + parent.pickups}
         self.shots = []
         self.total = 0
         for row in cuts:
@@ -299,6 +300,46 @@ class Episode:
     def lines(self):
         return self.data["narration"]
 
+    def _load_pickups(self):
+        """A pickup has a local clock. It joins a timeline only when an edit selects it."""
+        data = self.data.get("pickups", [])
+        need(isinstance(data, list), "List pickup shots on the source episode")
+        ids = {s["id"] for s in self.data["shots"]}
+        for variant in self.data.get("variants", {}).values():
+            ids.update(v["id"] for v in variant.values() if "id" in v)
+        shots = []
+        required = {"id", "module", "frames", "purpose", "kind", "inputs"}
+        for row in data:
+            need(
+                isinstance(row, dict) and required <= row.keys() <= required | {"samples", "locators"},
+                "Use id, module, frames, purpose, kind and inputs for each pickup",
+            )
+            need(
+                type(row["frames"]) is int and row["frames"] > 0,
+                "Use a positive pickup frame count",
+            )
+            need(
+                isinstance(row["id"], str)
+                and isinstance(row["module"], str)
+                and row["id"] not in ids
+                and row["id"] != "all",
+                "Use a separate pickup ID",
+            )
+            need(
+                isinstance(row["inputs"], list) and all(isinstance(x, str) and x for x in row["inputs"]),
+                "List relative paths for pickup inputs",
+            )
+            need(
+                isinstance(row["kind"], str)
+                and isinstance(row["purpose"], str)
+                and row["purpose"].strip(),
+                "Supply a pickup purpose and picture kind",
+            )
+            ids.add(row["id"])
+            item = dict(row)
+            shots.append(Shot(start=0, end=item.pop("frames"), **item))
+        return shots
+
     def validate(self):
         for val in (self.width, self.height, self.fps, self.total, self.sr):
             need(type(val) is int and val > 0, "Clock and dimensions must be positive integers")
@@ -313,14 +354,16 @@ class Episode:
             )
         source_home = (self.parent or self).home
         pos, seen = 0, set()
-        for shot in self.shots:
+        self.pickups = self._load_pickups() if not self.parent else []
+        for i, shot in enumerate(self.shots + self.pickups):
+            pickup = i >= len(self.shots)
             need(NAME.fullmatch(shot.id) and NAME.fullmatch(shot.module), f"Unsafe shot {shot.id}")
             need(shot.id not in seen, f"Duplicate shot {shot.id}")
             seen.add(shot.id)
             need(
                 type(shot.start) is int
                 and type(shot.end) is int
-                and shot.start == pos
+                and shot.start == (0 if pickup else pos)
                 and shot.count > 0,
                 f"Gap, overlap or non-integer frame at {shot.id}",
             )
@@ -349,7 +392,8 @@ class Episode:
                     source_home in (source_home / rel).resolve().parents and not Path(rel).is_absolute(),
                     f"Unsafe input {rel}",
                 )
-            pos = shot.end
+            if not pickup:
+                pos = shot.end
         need(pos == self.total, "Cut list does not cover the full episode")
         used = set()
         for line in self.lines:
@@ -374,7 +418,7 @@ class Episode:
         labels = label_schedule(self)
         clearance = self.data.get("label_clearance", {})
         need(isinstance(clearance, dict), "Use a label clearance map")
-        active = {s.id: s for s in self.shots}
+        active = {s.id: s for s in self.shots + self.pickups}
         known = set(active) | {s["id"] for s in self.data["shots"]}
         for variant in self.data.get("variants", {}).values():
             known.update(s["id"] for s in variant.values() if "id" in s)
@@ -401,11 +445,14 @@ class Episode:
                             f"Preserve source label clearance for {key}.{point}",
                         )
 
-    def select(self, selected="all"):
+    def select(self, selected="all", *, include_pickups=True):
+        """Named requests can include pickups. Timeline commands opt out. All means the cut."""
         if selected == "all":
             return self.shots
         names = selected.split(",")
         lookup = {s.id: s for s in self.shots}
+        if include_pickups:
+            lookup.update({s.id: s for s in self.pickups})
         need(set(names) <= set(lookup), f"Choose from {', '.join(lookup)}")
         return [lookup[n] for n in names]
 

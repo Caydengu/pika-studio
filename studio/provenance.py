@@ -62,6 +62,13 @@ def audio_input(ep, silent=False, external=None):
 def cut_inputs(ep, shots, mode, scale, samples, native, crf, audio):
     captions, graphics = LAYERS[mode]
     engine = ["finish.py", "look.py", "provenance.py", "project.py", "renderer.py", "frame_manifest.py"]
+    if any(shot.kind == "archive" for shot in shots):
+        engine.append("records.py")
+        need(read(ep.claims_path) == ep.sources, "Reload the archive record before using this source")
+        need(
+            ep.data.get("context_rules", {}).get("archive"),
+            "Add an archive context rule and a matching label",
+        )
     if captions or graphics:
         engine.extend(["titles.py", "graphics.py", "style.py"])
     if captions:

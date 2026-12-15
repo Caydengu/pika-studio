@@ -46,11 +46,16 @@ def _sound(ep, z, members):
 
 
 def _stages(ep, z, members):
+    from .archive import scene_list
+    from .records import record_for
+
     targets = set()
-    for i, s in enumerate(ep.shots, 1):
-        if ocean_backend(s):
-            continue
-        name = f"{i:02d}-{s.id}"
+    pickups = any(k.startswith(("pickup-", "Receipts/pickup-")) for k in members)
+    for name, s, _ in scene_list(ep, pickups):
+        if record := record_for(ep, s, distribute=True):
+            path = f"Sources/{s.id}.json"
+            need(_record(z, members, path) == record, "Stale source record for " + s.id)
+            targets.add(path)
         tag = f"Receipts/{name}.json"
         scene = f"{name}.blend"
         saved = _record(z, members, tag)

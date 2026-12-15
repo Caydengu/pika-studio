@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -123,6 +124,10 @@ def motion(ep, name):
         record["recipe_sha256"] == fingerprint(recipe(ep, shot, 200)) and record["writer"] == _writer(),
         "Bake the changed animation before packaging it",
     )
+    if shot in ep.pickups:
+        interval = f"This pickup has {shot.count} local frames at {ep.fps} fps. Each edit lists its own source in and out points."
+    else:
+        interval = f"Local frames 1 through {shot.count} cover the interval [{shot.start}, {shot.end}) on the film’s zero-based {ep.fps} fps timeline."
     files = {name + "/" + rel: root / rel for rel in [*record["files"], "manifest.json"]}
     files.update(_credits(ep))
     files["README.md"] = _notes(
@@ -132,7 +137,7 @@ Extract the complete archive. Open `{name}/{scene.name}` in Blender 4.2 with aut
 
 **{shot.kind.capitalize()}** · {shot.purpose}
 
-Local frames 1 through {shot.count} cover the interval [{shot.start}, {shot.end}) on the film’s zero-based {ep.fps} fps timeline. This file contains the scene before the film’s optical treatment, lettering and sound.
+{interval} This file contains the scene before the film’s optical treatment, lettering and sound.
 
 The camera, materials and lighting are editable. The water has been recorded in Geometry Nodes. Scrub freely. The shutter settings for each mesh are in `motion.json`. Camera and transform blur stay active. Deformation blur follows the source scene. Interpolation between frames can differ from the continuous solver on fast spray. To change the waves, regenerate from the source. The recorded geometry and verification results are listed alongside the scene.
 """,
@@ -185,28 +190,44 @@ Camera poses, focus, lenses, recorded file hashes and the original recipe are in
     return files
 
 
-def native(ep):
+def scene_list(ep, pickups=False):
+    for i, shot in enumerate(ep.shots, 1):
+        if not ocean_backend(shot):
+            yield f"{i:02d}-{shot.id}", shot, f"{shot.start}–{shot.end - 1}"
+    if pickups:
+        need(ep.pickups, "This episode has no pickup shots")
+        for shot in ep.pickups:
+            if ocean_backend(shot):
+                continue
+            yield f"pickup-{shot.id}", shot, f"Local 1–{shot.count}"
+
+
+def native(ep, *, pickups=False):
+    from .records import record_for
+
     ep.require_source()
     files = _credits(ep)
     entries = []
-    for i, shot in enumerate(ep.shots, 1):
-        if ocean_backend(shot):
-            continue
+    for key, shot, timing in scene_list(ep, pickups):
+        if record := record_for(ep, shot, distribute=True):
+            files[f"Sources/{shot.id}.json"] = (
+                json.dumps(record, ensure_ascii=False, indent=2) + "\n"
+            ).encode()
+
         stage = folder(ep, shot, 200)
         spec = recipe(ep, shot, 200)
         file = stage / (shot.id + ".blend")
         need(package_ok(file, package_inputs(spec)), f"Missing or stale scene for {shot.id}")
-        key = f"{i:02d}-{shot.id}"
         files[key + ".blend"] = file
         files["Receipts/" + key + ".json"] = file.with_suffix(".blend.json")
-        entries.append(f"| {key}.blend | {shot.start}–{shot.end - 1} | {shot.kind} | {shot.purpose} |")
+        entries.append(f"| {key}.blend | {timing} | {shot.kind} | {shot.purpose} |")
     need(entries, "No native scenes to package")
     files["README.md"] = _notes(
         ep,
         f"""
 These scenes use native Blender animation. Scenes with a recorded ocean have separate downloads. Open with Blender 4.2 and automatic script execution disabled. The project files contain the cameras, materials and lighting. Text, optical treatment and sound are added at assembly.
 
-Each Blender timeline starts at one. The table shows the corresponding first and last master frames at {ep.fps} fps, counted from zero.
+Each Blender timeline starts at one. The table shows the corresponding first and last master frames at {ep.fps} fps, counted from zero. Rows marked Local are additional shots on their own Blender clocks. Source records for archive material are in Sources/ when present.
 
 | File | Master frames | Status | Action |
 |---|---|---|---|
@@ -255,12 +276,14 @@ def main():
     selection.add_argument("--stems", action="store_true")
     selection.add_argument("--native", action="store_true")
     selection.add_argument("--check", type=Path)
+    parser.add_argument("--pickups", action="store_true", help="Include the optional native shots")
     parser.add_argument(
         "--current", action="store_true", help="Compare checked ZIP contents with this episode's sources"
     )
     parser.add_argument("--camera-plan", type=Path, help="Alternative camera plan for --check --current")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    need(not args.pickups or args.native, "Use --pickups with --native")
     need(not args.current or args.check, "--current requires an archive to check")
     need(not args.camera_plan or args.current, "--camera-plan requires --check --current")
     if args.check:
@@ -285,7 +308,13 @@ def main():
         )
         payload = views(ep, args.views)
     else:
-        payload = motion(ep, args.motion) if args.motion else native(ep) if args.native else stems(ep)
+        payload = (
+            motion(ep, args.motion)
+            if args.motion
+            else native(ep, pickups=args.pickups)
+            if args.native
+            else stems(ep)
+        )
     path = publish(args.out, payload)
     print(f"{digest(path)}  {path.name}  {path.stat().st_size:,} bytes")
 

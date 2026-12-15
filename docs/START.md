@@ -36,7 +36,7 @@ Fill out the file using the [worked brief](../examples/hatteras/brief.json) as a
 | `shots` | Give each view a purpose, a frame count and a kind. Cite the facts behind the picture and explain which details are invented, simplified or uncertain. |
 | `years` and `pronunciations` | List four-digit numbers read as years and single-word pronunciation guides for the transcript check. Both fields are optional. |
 
-The four picture kinds are `proposal`, `reconstruction`, `illustration` and `archive`. The first two get on-screen labels. Reserve the last one for actual archival material with clearance. A generated image of a historical event needs an interpretation and appropriate disclosure. Check the links yourself. No content is fetched or cleared by creating a brief.
+The four picture kinds are `proposal`, `reconstruction`, `illustration` and `archive`. Proposals, reconstructions and archival material get on-screen labels. For an archival shot, include a top-level `archives` map and local media as described in the [archive guide](ARCHIVE.md). A generated image of a historical event needs an interpretation and appropriate disclosure. Check the links yourself. No content is fetched or cleared by creating a brief.
 
 ```sh
 python -m studio.start create newfilm build/my_story.json

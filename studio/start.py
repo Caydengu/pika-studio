@@ -12,13 +12,13 @@ from tempfile import TemporaryDirectory
 import soundfile as sf
 
 from .align import spoken
-from . import evidence, project, scriptcheck
+from . import evidence, project, records, scriptcheck
 from .project import NAME, SHOT_KINDS, Episode, need, read, write
 from .screening import _link
 
 # Custom graphics and timing belong to the new director. No old set, subtitles,
 # text, metadata, recordings or transcript approvals are inherited.
-LABELS = {"reconstruction": "Reconstruction", "proposal": "Proposed design"}
+LABELS = {"reconstruction": "Reconstruction", "proposal": "Proposed design", "archive": "Archive"}
 EMPTY = {
     "title": "",
     "years": [],
@@ -80,7 +80,7 @@ def outline(doc):
     """Use durations in the pitch. Materialize one contiguous 24 fps clock."""
     need(
         isinstance(doc, dict)
-        and EMPTY.keys() - {"years", "pronunciations"} <= doc.keys() <= EMPTY.keys(),
+        and EMPTY.keys() - {"years", "pronunciations"} <= doc.keys() <= EMPTY.keys() | {"archives"},
         "Check brief fields against a blank copy",
     )
     need(_has(doc["title"]), "Supply a title")
@@ -106,6 +106,8 @@ def outline(doc):
     )
     scriptcheck._years(profile["years"])
     scriptcheck._aliases(profile["pronunciations"])
+    archives = doc.get("archives", {})
+    need(isinstance(archives, dict), "List archive records by shot ID")
     shots, pictures, events, rules, labels = [], {}, {}, {}, []
     t = 0
     for key, entry in _items(doc["shots"], "shots"):
@@ -118,6 +120,11 @@ def outline(doc):
         )
         _ids(entry["claims"], claims, "picture claims for " + key)
         pictures[key] = dict(claims=entry["claims"], interpretation=entry["interpretation"])
+        inputs = []
+        if kind == "archive":
+            row = archives.get(key)
+            need(isinstance(row, dict), f"Add the archival source record for {key}")
+            inputs.append(records.media_path(row.get("file")).as_posix())
         events[key] = t
         if kind in LABELS:
             rules[kind] = LABELS[kind]
@@ -131,7 +138,7 @@ def outline(doc):
                 start=t,
                 end=t + count,
                 module="tableau",
-                inputs=[],
+                inputs=inputs,
                 purpose=entry["purpose"],
                 kind=kind,
                 samples=64,
@@ -154,7 +161,14 @@ def outline(doc):
         caption_guards={},
         mix={},
     )
-    return episode, dict(references=refs, claims=claims, pictures=pictures)
+    need(
+        archives.keys() == {s["id"] for s in shots if s["kind"] == "archive"},
+        "Match archive records to archive shots",
+    )
+    sources = dict(references=refs, claims=claims, pictures=pictures)
+    if archives:
+        sources["archives"] = archives
+    return episode, sources
 
 
 @contextmanager
@@ -183,13 +197,33 @@ def _stage(dest):
             raise
 
 
-def create(slug, brief):
+def _copies(record, stage, root):
+    seen = set()
+    for row in record.get("archives", {}).values():
+        rel = records.media_path(row["file"])
+        if rel in seen:
+            continue
+        seen.add(rel)
+        need(root is not None, "Give the directory containing the archive assets")
+        source = Path(root).resolve() / rel
+        need(
+            source.resolve() == source and source.is_file() and source.stat().st_size > 0,
+            f"Provide an ordinary archive file at {rel}",
+        )
+        target = stage / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with source.open("rb") as src, target.open("xb") as out:
+            shutil.copyfileobj(src, out)
+
+
+def create(slug, brief, *, source_root=None):
     need(NAME.fullmatch(slug), "Use a lowercase episode slug")
     dest = project.ROOT / "episodes" / slug
     episode, record = outline(brief)
     with _stage(dest) as stage:
         write(stage / "episode.json", episode)
         write(stage / "source/claims.json", record)
+        _copies(record, stage, source_root)
         evidence.build(Episode(stage.name), story=True)
         for sub in ("edit", "scenes"):
             (stage / sub).mkdir()
@@ -288,7 +322,7 @@ def main(argv=None):
     if args.action == "blank":
         print(blank(args.path))
     elif args.action == "create":
-        print(create(args.episode, read(args.brief)))
+        print(create(args.episode, read(args.brief), source_root=args.brief.parent))
         print(f"python -m studio --episode {args.episode} evidence --story")
     elif args.action == "words":
         print(draft(Episode(args.episode), args.out))

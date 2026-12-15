@@ -980,7 +980,8 @@
   ],
   "context_rules": {
     "proposal": "Proposed design",
-    "reconstruction": "Reconstruction"
+    "reconstruction": "Reconstruction",
+    "archive": "1942 convoy photo"
   },
   "look": {
     "base": {
@@ -1094,6 +1095,26 @@
         "chroma": 0.82536,
         "bloom": 0.18768,
         "balance": 1.04375
+      },
+      "afterspan": {
+        "lift": 4.9,
+        "crisp": 0.129,
+        "falloff": 0.071
+      },
+      "linger": {
+        "strength": 1.37,
+        "lift": 7.67,
+        "falloff": 0.19,
+        "crisp": 0.10584,
+        "grain": 1.93,
+        "chroma": 0.82536,
+        "bloom": 0.18768,
+        "balance": 1.04375
+      },
+      "reach": {
+        "chroma": 1.01,
+        "crisp": 0.06,
+        "falloff": 0.065
       }
     }
   },
@@ -1103,5 +1124,67 @@
       "bow_left": 0.021,
       "bow_right": 0.021
     }
-  }
+  },
+  "pickups": [
+    {
+      "id": "reach",
+      "module": "chart_return",
+      "frames": 54,
+      "purpose": "The ivory plane reaches the ship on the same chart that showed them parting.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/chart.py",
+        "scenes/chart_art"
+      ],
+      "samples": 96
+    },
+    {
+      "id": "brooklyn",
+      "module": "print_on_atlas",
+      "frames": 64,
+      "purpose": "A photograph of the February 1942 convoy out of Brooklyn, shown as a print on a modelled chart.",
+      "kind": "archive",
+      "inputs": [
+        "scenes/chart.py",
+        "scenes/chart_art",
+        "scenes/ledger.py",
+        "assets/atlantic/G2411_troopship_convoy_1942.jpg"
+      ],
+      "samples": 72
+    },
+    {
+      "id": "linger",
+      "module": "hover",
+      "frames": 24,
+      "purpose": "Suspended silt drifts across the final elbow after the last words.",
+      "kind": "reconstruction",
+      "inputs": [
+        "scenes/wreck.py"
+      ],
+      "samples": 120
+    },
+    {
+      "id": "afterspan",
+      "module": "ocean_hold",
+      "frames": 154,
+      "purpose": "Continue the overhead pass after the length mark leaves, keeping the lake experiment out of sight until the question has landed.",
+      "kind": "proposal",
+      "inputs": [
+        "scenes/ocean.py",
+        "scenes/scenic.py",
+        "scenes/water.py",
+        "scenes/airliner.py",
+        "scenes/carrier.py",
+        "scenes/apron.py",
+        "scenes/crew.py",
+        "scenes/portage.py",
+        "scenes/swell",
+        "assets/ocean",
+        "scenes/camera.py",
+        "scenes/ramp.py",
+        "scenes/veil.py"
+      ],
+      "samples": 104
+    }
+  ]
 }

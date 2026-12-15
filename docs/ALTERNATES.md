@@ -33,6 +33,19 @@ The matching `edit/captions.json` in the same edit directory contains `[[0, 54, 
 
 List each selected source shot once, in playback order. Offsets are zero-based within that shot. The interval includes `in` and excludes `out`. In the example, the 54 retained source files run from `0003.png` through `0056.png`. The edit concatenates ranges directly, one output frame per source frame. It derives duration and inherits frame rate, sample rate, dimensions, shot status, sample budgets, grade and claims. Omit these fields from the edit file. Grain uses the original picture frame number.
 
+### Add footage without disturbing the source edit
+
+A pickup is an additional shot with its own Blender clock. Declare it on the source episode in `pickups`. Give it a unique ID, module, positive integer `frames`, purpose, kind and inputs. Samples and world-space locators are optional. Its first rendered file is always `0001.png`. Add the picture note, any look overrides, [archival record](ARCHIVE.md) and programme heading alongside the other sources.
+
+```sh
+python -m studio --episode habakkuk render --shots brooklyn,reach,linger --scale 50 --samples 24
+python -m studio --episode habakkuk render --shots afterspan --frames 114,115 --scale 50 --samples 24
+```
+
+The original `all` selection excludes pickups. Name one explicitly when rendering. To use it, include its source ID, `in` and `out` once in an edit. For instance, a shot ending with `{"id":"long","in":0,"out":114}` can continue with `{"id":"afterspan","in":114,"out":138}`. Render 115 through 138 from the continued take for that edit. Render its frame 114 as an extra check against the last frame of the first take. The ocean solver, lens, shutter, lighting and grade must agree across the join. Never show frame 114 twice.
+
+For an artist handoff, use `studio.archive --native --pickups` after saving the native scenes. Record and package an ocean pickup by name in the same way as the primary ocean shots.
+
 ### Place sound and graphics
 
 Events, captions, guards, level rides, editorial labels, context rules, label clearances and measurements belong to the new clock. Author them explicitly. Review the parent's picture evidence and carry over the disclosures applicable to the selected images. The evidence index includes only selected shots.

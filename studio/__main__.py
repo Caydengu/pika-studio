@@ -126,6 +126,8 @@ def run(a):
         )
         for sh in ep.shots:
             print(f"{sh.start:4}–{sh.end:<4}  {sh.id:<13} {sh.kind:<15} {sh.purpose}")
+        for sh in ep.pickups:
+            print(f"    pickup    {sh.id:<13} {sh.kind:<15} {sh.count} frames · {sh.purpose}")
         if a.cmd == "doctor":
             from .backends import preflight_swell
             from .renderer import recipe
@@ -134,7 +136,7 @@ def run(a):
                 print(name, executable(name))
             # One ocean source directory and one extension cache per episode.
             backend = None
-            for shot in ep.shots:
+            for shot in ep.shots + ep.pickups:
                 recipe(ep, shot, 100)
                 if backend is None:
                     backend = preflight_swell(ep, shot)
@@ -192,7 +194,7 @@ def run(a):
             check_frames=a.check_frames,
         )
         return
-    shots = ep.select(a.shots)
+    shots = ep.select(a.shots, include_pickups=a.cmd in {"render", "sheet"})
     need(a.samples is None or a.samples > 0, "Samples must be positive")
     if a.cmd == "render":
         from .renderer import render

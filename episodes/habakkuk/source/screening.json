@@ -25,6 +25,14 @@
     "lake_end": "The model loses buoyancy",
     "wreck": "What the divers found",
     "establish": "An airfield in open water",
-    "flyover": "Above the proposed runway"
+    "flyover": "Above the proposed runway",
+    "brooklyn": {
+      "title": "Outbound from Brooklyn",
+      "original": "The photograph is an official U.S. Navy exposure. The print, camera, chart and light are a reconstruction. We omit the header above the copy. The image was made near the coast, from the air. The coverage problem in the following chart concerns some crossings in general.",
+      "note": "The photograph shows a real convoy off New York in February 1942. We removed a later heading and placed the print on a model chart. Nothing in the photograph tells us where these ships lost air cover."
+    },
+    "reach": "A plane catches up",
+    "afterspan": "The proposed airfield",
+    "linger": "Silt over the wreckage"
   }
 }

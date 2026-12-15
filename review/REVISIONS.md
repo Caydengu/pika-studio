@@ -483,3 +483,15 @@ The 1,237-frame edit needs 2,474,000 samples per channel. MP4’s default millis
 ## 111 · Keep the shower in scale with the roof
 
 The first comparison split. One reviewer liked the softer gable reflection, another saw little dark dots crossing the foreground. A third version turned down the centres of the new ripples and damped the shortest waves. Two fresh readers independently preferred it by a small margin. Its [surface](../episodes/habakkuk/scenes/rainfall.py) varies both impact time and wind, and the [finishing notes](../docs/FINISH.md#check-the-sense-of-scale-in-rain) now ask whether the shower diverts attention from the subject at phone size. Only the return to the lake changed.
+
+## 112 · Trace a photograph all the way to its cut
+
+A print could make the Atlantic crossing feel contemporary to the viewer, but the first insert came just after the ice reveal. One silent reviewer reasonably wondered whether the photograph showed the proposed carrier. Show “1942 convoy photo” from the first frame and carry the word “convoys” in the lower caption. Keep the print's movement on the tabletop. The still image contains no invented action. Cut the label before the illustrated merchant ships appear.
+
+[The source notes](../episodes/habakkuk/source/NOTES.md#the-convoy-print) distinguish the official exposure from a later caption and another press photograph whose federal attribution was unreliable. An archival record now follows the exact copy, credit, subject, treatment, links and use through [brief creation and delivery](../docs/ARCHIVE.md). A film-only record stops source packaging. The first offline programme included unused archive references in every edit. It now computes the list from that edit’s visible pictures and spoken claims. A test checks that both the credit and the extra references come and go with the shot.
+
+## 113 · Keep the answer out of the question
+
+In a 55.7-second cut the rowboat appeared just after “What” and before the narrator got to “floated?” Three reviewers preferred that take overall, but the edit gave the surprise away. Build a longer source take of the overflight. Continue at the old velocity from local frame 114, clear the measurement before the question and keep the water moving. In the 540 × 960 test the mean absolute change across the join was 2.04 code values per channel versus about 1.84 in nearby frames. Check the join again in the final picture.
+
+A second camera holds at the end of the dive. The lamp and focus stop but the particles keep moving. Let the last noun finish before taking away the picture. A return to the original chart shows a plane reaching the ship, so the viewer can infer why the runway lost its appeal. [Additional takes](../docs/ALTERNATES.md#add-footage-without-disturbing-the-source-edit) remain available without lengthening the parent cut.

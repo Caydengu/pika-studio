@@ -190,3 +190,23 @@ def test_reject_race_and_keep_destination_unpublished(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="during publication"):
         screening.export(movie, out)
     assert not list(out.parent.iterdir())
+
+
+def test_sources_and_credits_follow_the_visible_edit():
+    ep, index, store = inputs("habakkuk")
+    source = ep.sources["archives"]["brooklyn"]
+    block = screening.layout(index, store)
+    assert source["credit"] not in block["copy"]["credit"]
+    assert source["reference"] not in block["facts"]
+    assert not any("80-G-2411" in r["locator"] for r in block["refs"])
+    index["shots"]["brooklyn"] = dict(
+        start=ep.total, end=ep.total + 24, kind="archive", picture=ep.sources["pictures"]["brooklyn"]
+    )
+    store["shots"]["brooklyn"] = "A convoy"
+    with pytest.raises(ValueError, match="archival credit"):
+        screening.layout(index, store)
+    index["shots"]["brooklyn"]["archive"] = source
+    full = screening.layout(index, store)
+    assert len(full["refs"]) == len(block["refs"]) + 2
+    assert source["credit"] in full["copy"]["credit"]
+    assert "convoy_photo" in full["facts"]

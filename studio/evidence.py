@@ -73,6 +73,7 @@ def build(ep, *, story=False):
     # visual claim and an account of the evidence gaps on an individual shot.
     source = ep.parent or ep
     known = {s["id"] for s in source.data["shots"]}
+    known.update(s["id"] for s in source.data.get("pickups", []))
     for variant in source.data.get("variants", {}).values():
         known.update(item["id"] for item in variant.values() if "id" in item)
     pictures = ep.sources.get("pictures", {})
@@ -90,6 +91,11 @@ def build(ep, *, story=False):
         )
         if key in shots:
             shots[key]["picture"] = note
+    from .records import audit
+
+    for name, record in audit(ep).items():
+        shots[name]["archive"] = record
+        inputs[record["file"]] = record["sha256"]
     if story:
         absent = [sid for sid in shots if sid not in pictures]
         need(not absent, "Add picture sources and interpretation for " + ", ".join(absent))
@@ -259,6 +265,26 @@ def markdown(data, focus=None):
                 _safe(note["interpretation"]),
                 "",
             ]
+            if record := shot.get("archive"):
+                terms = quote(record["terms"], safe=":/?=&%#.+-~,_")
+                copy = quote(record["copy"], safe=":/?=&%#.+-~,_")
+                out += [
+                    f"**{_safe(record['identifier'])}** · {_safe(record['date'])} · {_safe(record['media'])}",
+                    "",
+                    _safe(record["subject"]),
+                    "",
+                    _safe(record["credit"]),
+                    "",
+                    _safe(record["treatment"]),
+                    "",
+                    _safe(record["basis"]),
+                    "",
+                    f"[Source copy]({copy}) · [Use terms]({terms})",
+                    "",
+                ]
+                if "interval" in record:
+                    a, b = record["interval"]
+                    out += [f"Source interval {a} to {b} ms, end excluded.", ""]
             for topic in note["claims"]:
                 claim = data["claims"][topic]
                 cite = ", ".join(f"[{_safe(s)}](#ref-{s})" for s in claim["sources"])

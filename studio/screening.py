@@ -58,16 +58,26 @@ def layout(index, copy):
             )
         else:
             need(isinstance(label, str) and label.strip(), "Name shot " + key)
-    ids = list(index["references"])
+    # A source library can include research for other cuts and optional
+    # photographs. Credit only what this viewer can actually see or hear.
+    active = {k for row in index["lines"].values() for k in row["claims"]}
+    active.update(k for row in index["shots"].values() for k in row.get("picture", {}).get("claims", []))
+    need(active <= index["claims"].keys(), "Unknown visual interpretation or spoken claim")
+    used = {k for fact in active for k in index["claims"][fact]["sources"]}
+    need(used <= index["references"].keys(), "Missing programme reference")
+    ids = [k for k in index["references"] if k in used]
     refs = [
         dict(title=ref["title"], url=_link(ref["url"]), locator=ref["locator"])
-        for ref in index["references"].values()
+        for k, ref in index["references"].items()
+        if k in used
     ]
     facts = {
         k: dict(text=v["basis"], refs=[ids.index(q) for q in v["sources"]])
         for k, v in index["claims"].items()
+        if k in active
     }
     shots = []
+    credits = [copy["credit"]]
     for key, shot in index["shots"].items():
         tag = shot.get("picture")
         need(
@@ -80,6 +90,11 @@ def layout(index, copy):
             need(label["original"] == note, "Review updated picture note for " + key)
             note = label["note"]
             label = label["title"]
+        if shot["kind"] == "archive":
+            record = shot.get("archive")
+            need(record and record.get("credit"), "Add the archival credit for " + key)
+            if record["credit"] not in credits:
+                credits.append(record["credit"])
         shots.append(
             dict(
                 title=label,
@@ -101,7 +116,7 @@ def layout(index, copy):
             dict(start=cues[0]["start"], end=cues[-1]["end"], text=line["text"], facts=line["claims"])
         )
     return dict(
-        copy={k: v for k, v in copy.items() if k != "shots"},
+        copy={k: v for k, v in copy.items() if k != "shots"} | {"credit": " ".join(credits)},
         shots=shots,
         lines=lines,
         facts=facts,

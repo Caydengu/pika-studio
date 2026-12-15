@@ -105,7 +105,7 @@ def main():
     try:
         need(args.samples is None or args.samples > 0, "Samples must be positive")
         ep = Episode(args.episode, args.variant, args.build_root)
-        for shot in ep.select(args.shots):
+        for shot in ep.select(args.shots, include_pickups=True):
             path = approve_existing(ep, shot, args.scale, args.samples)
             print(digest(path), path)
     except (ValueError, OSError) as exc:

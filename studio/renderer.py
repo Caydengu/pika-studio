@@ -55,6 +55,10 @@ def frame_ok(stage, shot, n, size):
 def recipe(ep, shot, percent, samples=None):
     shot, _ = ep.take(shot)
     ep = ep.parent or ep
+    if shot.kind == "archive":
+        from .records import record_for
+
+        record_for(ep, shot)
     files = [ep.home / "scenes" / (shot.module + ".py"), DRIVER]
     for path in shot.inputs:
         match = ep.home / path

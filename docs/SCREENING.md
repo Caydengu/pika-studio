@@ -1,6 +1,6 @@
 # Show the film with its sources
 
-Open the downloaded `-film.html` in a browser. It contains the captioned short, the transcript and a filmstrip. Click **On screen** to see what the artists imagined, then compare it with the historical record below. Each number opens a short note about where to look in a source. Opening the original source requires an internet connection.
+Open the downloaded `-film.html` in a browser. It contains the captioned short, the transcript and a filmstrip. Click **On screen** to see what the artists imagined, then compare it with the historical record below. Each number opens a short note about where to look in a source. Opening the original source requires an internet connection. The list follows the claims attached to the visible shots and spoken lines. An [archive record](ARCHIVE.md) adds the image credit to the programme only if the edit includes that shot.
 
 - Click a frame or arrow to pause at the start of that shot.
 - Click a transcript line to see the first caption that carries it. Two lines can share a caption. Both lines light up while that caption is on screen.

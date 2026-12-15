@@ -54,6 +54,16 @@
       "title": "UK House of Commons, Shipbuilding Steel, 16 December 1942",
       "url": "https://api.parliament.uk/historic-hansard/commons/1942/dec/16/shipbuilding-steel",
       "locator": "HC Deb vol. 385, cols. 1923–24, question 50. The minister distinguishes domestic supply from American shipments and expressly denies a shortage. Check this answer before paraphrasing Pyke’s motivation."
+    },
+    "brooklyn": {
+      "url": "https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nara-series/80-g/80-G-00001/80-G-2411.html",
+      "locator": "Official U.S. Navy photograph 80-G-2411, U.S. National Archives. Convoy out of Brooklyn, New York, February 1942. The date of sailing and destination are qualified in the catalogue.",
+      "title": "Convoy out of Brooklyn, New York, February 1942"
+    },
+    "brooklyn_copy": {
+      "url": "https://commons.wikimedia.org/wiki/File:G2411_troopship_convoy_1942.jpg",
+      "locator": "File G2411 troopship convoy 1942.jpg. Photographic copy with caption on top. See original file, 740 × 505.",
+      "title": "Copy of photograph 80-G-2411"
     }
   },
   "claims": {
@@ -158,6 +168,13 @@
         "mcevoy",
         "hansard"
       ]
+    },
+    "convoy_photo": {
+      "sources": [
+        "brooklyn",
+        "brooklyn_copy"
+      ],
+      "basis": "A convoy off New York in February 1942. The image establishes wartime shipping near shore. No inference about an actual gap in air cover for these ships follows from this photograph."
     }
   },
   "pictures": {
@@ -267,6 +284,50 @@
         "cooling"
       ],
       "interpretation": "Surveys found ductwork and timber. The particular elbow, its position, rust and the light of the dive are interpretive."
+    },
+    "reach": {
+      "claims": [
+        "range",
+        "distance"
+      ],
+      "interpretation": "A second look at the illustrative chart. A model aircraft now catches up with the ship. Relative size, distance, positions, heading and timing are graphical choices."
+    },
+    "brooklyn": {
+      "claims": [
+        "convoy_photo"
+      ],
+      "interpretation": "The photograph is an official U.S. Navy exposure. The print, camera, chart and light are a reconstruction. We omit the header above the copy. The image was made near the coast, from the air. The coverage problem in the following chart concerns some crossings in general."
+    },
+    "linger": {
+      "claims": [
+        "wreck",
+        "cooling"
+      ],
+      "interpretation": "Extension of the underwater reconstruction. The pipe shapes, drifting silt and lighting are interpretive."
+    },
+    "afterspan": {
+      "claims": [
+        "runway",
+        "proposal"
+      ],
+      "interpretation": "Extension of the proposed runway flyover. This carrier never existed."
+    }
+  },
+  "archives": {
+    "brooklyn": {
+      "file": "assets/atlantic/G2411_troopship_convoy_1942.jpg",
+      "sha256": "d64b4a02d971c1940995b1e520702f956f746e55d50d212b41599bdf21757d65",
+      "media": "photograph",
+      "reference": "brooklyn",
+      "copy": "https://upload.wikimedia.org/wikipedia/commons/1/1d/G2411_troopship_convoy_1942.jpg",
+      "identifier": "80-G-2411",
+      "credit": "Official U.S. Navy photograph, U.S. National Archives, 80-G-2411. Copy via Wikimedia Commons.",
+      "date": "February 1942",
+      "subject": "Convoy out of Brooklyn, New York. Photographed from the air. Precise departure date and destination are uncertain.",
+      "basis": "The Naval History and Heritage Command identifies the photograph as an official U.S. Navy image. Its policy permits reproduction and cropping of official government photographs. The Commons file also carries a public domain designation.",
+      "terms": "https://www.history.navy.mil/content/history/nhhc/about-us/services-and-policies/scan-copyright.html",
+      "use": "redistributable",
+      "treatment": "The upper 21 scan rows contain a later caption and its edge. The print uses the picture below them. Original motion is absent. The 3D chart, lighting, mount and camera move are new."
     }
   }
 }

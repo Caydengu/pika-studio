@@ -29,8 +29,9 @@ def for_timeline(ep):
     if getattr(ep, "parent", None):
         source = for_timeline(ep.parent)
         return {s.id: source[s.id] for s in ep.shots}
+    takes = list(ep.shots) + list(getattr(ep, "pickups", []))
     if "look" not in ep.data:
-        return {s.id: None for s in ep.shots}
+        return {s.id: None for s in takes}
     cfg = ep.data["look"]
     need(
         isinstance(cfg, dict) and {"base"} <= cfg.keys() <= {"base", "shots"},
@@ -38,7 +39,7 @@ def for_timeline(ep):
     )
     base = cfg["base"]
     changes = cfg.get("shots", {})
-    ids = {s.id for s in ep.shots}
+    ids = {s.id for s in takes}
     ids.update(s["id"] for s in ep.data.get("shots", []))
     for rows in ep.data.get("variants", {}).values():
         ids.update(s["id"] for s in rows.values() if "id" in s)
@@ -52,7 +53,7 @@ def for_timeline(ep):
                 f"Invalid look value {key}",
             )
     neutral = {k: v[1] for k, v in PARAMETERS.items()}
-    return {s.id: neutral | base | changes.get(s.id, {}) for s in ep.shots}
+    return {s.id: neutral | base | changes.get(s.id, {}) for s in takes}
 
 
 # Three additive channels in OpenCV order. AgX is already baked into these plates.

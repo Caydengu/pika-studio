@@ -63,6 +63,7 @@ A proof is half resolution. Use the same flags throughout. A repeat render resum
 | Review actual encoded frames | [Finishing](docs/FINISH.md), [blind colour tests](review/COLOUR.md), [light changes](docs/LIGHT.md), [motion](docs/MOTION_CHECK.md), [phone-size type](docs/TYPEPROOF.md) and [caption parity](docs/CAPTION_CHECK.md) |
 | Prepare a vertical cover | [Editable type and phone crops](docs/COVER.md) and the [camera comparison](review/COVER.md) |
 | Screen the opening with new viewers | [Offline first impressions and comparison](docs/FIRST_LOOK.md) |
+| Include a historical photograph or film extract | [Archive guide and subject check](docs/ARCHIVE.md) |
 | Show the film with its sources | [Offline programme, transcript and filmstrip](docs/SCREENING.md) |
 | Relate an audience report to the actual edit | [Offline retention and shot map](docs/RETENTION.md) |
 | Cut a new runtime and keep existing renders | [Alternate edits](docs/ALTERNATES.md) and [source frame approval](docs/FRAME_APPROVAL.md) |
