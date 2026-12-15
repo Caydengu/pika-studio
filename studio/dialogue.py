@@ -1,0 +1,49 @@
+"""Conform a spoken performance by cutting pauses at sample accuracy."""
+
+import math
+
+import numpy as np
+from scipy.signal import resample_poly
+import soundfile as sf
+
+from .project import need, read, write
+
+
+def lock(ep):
+    folder = ep.home / "voice"
+    audio, rate = sf.read(folder / "take.flac")
+    need(audio.ndim == 1, "Use a dry mono voice recording")
+    g = math.gcd(ep.sr, rate)
+    source = resample_poly(audio, ep.sr // g, rate // g)
+    takes = read(folder / "edits.json")
+    result = np.zeros(ep.mix_samples)
+    fade = np.sin(np.linspace(0, np.pi / 2, round(ep.sr * 0.008))) ** 2
+    cursor = 0
+    for start, stop, to in takes:
+        a, b, k = (round(t * ep.sr) for t in [start, stop, to])
+        need(0 <= a < b <= len(source) and b - a >= 2 * len(fade), "Invalid source region")
+        end = k + b - a
+        need(cursor <= k and end <= len(result), "Dialogue overlaps or overruns")
+        result[k:end] = source[a:b]
+        result[k : k + len(fade)] *= fade
+        result[end - len(fade) : end] *= fade[::-1]
+        cursor = end
+    need(np.max(np.abs(result)) < 1, "Voice input clips after resampling")
+    aligned = []
+    if (folder / "timings.json").exists():
+        for word in read(folder / "timings.json"):
+            hits = [t for t in takes if word["start"] >= t[0] - 0.005 and word["end"] <= t[1] + 0.005]
+            need(len(hits) == 1, f"Dialogue edit bisects or repeats {word['word']}")
+            src, _, dst = hits[0]
+            aligned.append(
+                dict(
+                    word,
+                    start=round(word["start"] - src + dst, 4),
+                    end=round(word["end"] - src + dst, 4),
+                )
+            )
+    dest = ep.path("audio", "voice.flac")
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    write(dest.with_suffix(".words.json"), aligned)
+    sf.write(dest, result, ep.sr, subtype="PCM_24")
+    return dest

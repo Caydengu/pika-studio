@@ -1,0 +1,190 @@
+"""One checked editorial clock, from a sourced line to a decoded frame."""
+
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+NAME = re.compile(r"[a-z][a-z0-9_]*\Z")
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write(path, data):
+    """Atomic writes keep partial receipts from appearing complete."""
+    path = Path(path)
+    path.parent.mkdir(exist_ok=True, parents=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def digest(path):
+    with open(path, "rb") as src:
+        return hashlib.file_digest(src, "sha256").hexdigest()
+
+
+def fingerprint(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def executable(name):
+    cmd = os.environ.get(name.upper(), name)
+    abspath = shutil.which(cmd)
+    if not abspath:
+        raise FileNotFoundError(f"Cannot find {cmd}. Set {name.upper()} or add {name} to PATH.")
+    return abspath
+
+
+def ff(*args, **kwargs):
+    return subprocess.run(
+        [executable("ffmpeg"), "-nostdin", "-hide_banner", "-loglevel", "error", "-y", *map(str, args)],
+        check=True,
+        **kwargs,
+    )
+
+
+@dataclass(frozen=True)
+class Shot:
+    id: str
+    module: str
+    start: int
+    end: int
+    purpose: str
+    kind: str
+    inputs: list
+    samples: int = 48
+
+    @property
+    def count(self):
+        return self.end - self.start
+
+    def frames(self, mode):
+        if mode == "all":
+            return range(1, self.count + 1)
+        if mode == "bookends":
+            return sorted({1, (self.count + 1) // 2, self.count})
+        result = sorted({int(n) for n in mode.split(",")})
+        need(result and 1 <= min(result) <= max(result) <= self.count, f"Bad local frame for {self.id}")
+        return result
+
+
+class Episode:
+    """Load the brief without importing any episode-specific code."""
+
+    def __init__(self, name, variant=None, build_root=None):
+        need(NAME.fullmatch(name), "Episode name must be a slug")
+        self.name = name
+        self.home = ROOT / "episodes" / name
+        self.data = read(self.home / "episode.json")
+        self.sources = read(self.home / "source" / "claims.json")
+        self.variant = variant
+        self.build_root = Path(build_root or ROOT / "build").resolve() / name
+        self.width, self.height = self.data["size"]
+        self.fps = self.data["fps"]
+        self.total = self.data["frames"]
+        self.sr = self.data["audio_rate"]
+        cuts = self.data["shots"]
+        if variant:
+            need(variant in self.data["variants"], f"Unknown edit {variant}")
+            override = self.data["variants"][variant]
+            need(set(override).issubset({s["id"] for s in cuts}), "Unknown base cut in variant")
+            cuts = [dict(cut, **override.get(cut["id"], {})) for cut in cuts]
+        self.shots = [Shot(**entry) for entry in cuts]
+        self.validate()
+
+    @property
+    def seconds(self):
+        return self.total / self.fps
+
+    @property
+    def milliseconds(self):
+        return round(self.total * 1000 / self.fps)
+
+    @property
+    def mix_samples(self):
+        return self.total * self.sr // self.fps
+
+    @property
+    def lines(self):
+        return self.data["narration"]
+
+    def validate(self):
+        for val in (self.width, self.height, self.fps, self.total, self.sr):
+            need(type(val) is int and val > 0, "Clock and dimensions must be positive integers")
+        need(not self.width % 2 and not self.height % 2, "YUV 4:2:0 needs even dimensions")
+        need(self.sr % self.fps == 0, "Choose a sample rate divisible by frame rate")
+        pos, seen = 0, set()
+        for shot in self.shots:
+            need(NAME.fullmatch(shot.id) and NAME.fullmatch(shot.module), f"Unsafe shot {shot.id}")
+            need(shot.id not in seen, f"Duplicate shot {shot.id}")
+            seen.add(shot.id)
+            need(
+                type(shot.start) is int
+                and type(shot.end) is int
+                and shot.start == pos
+                and shot.count > 0,
+                f"Gap, overlap or non-integer frame at {shot.id}",
+            )
+            need(
+                shot.purpose and shot.kind in {"illustration", "proposal", "reconstruction", "archive"},
+                f"Missing visual status at {shot.id}",
+            )
+            need(type(shot.samples) is int and shot.samples > 0, "Invalid sample budget")
+            for rel in shot.inputs:
+                need(
+                    self.home in (self.home / rel).resolve().parents and not Path(rel).is_absolute(),
+                    f"Unsafe input {rel}",
+                )
+            pos = shot.end
+        need(pos == self.total, "Cut list does not cover the full episode")
+        used = set()
+        for line in self.lines:
+            key = line["id"]
+            need(
+                NAME.fullmatch(key) and key not in used and line["text"].strip(),
+                "Missing or repeated line",
+            )
+            need(bool(line["claims"]), f"No reported basis for {key}")
+            used.add(key)
+            for claim in line["claims"]:
+                note = self.sources["claims"].get(claim, {})
+                need(note.get("basis") and note.get("sources"), f"Missing claim {claim}")
+                for ref in note["sources"]:
+                    item = self.sources["references"].get(ref, {})
+                    need(
+                        item.get("url", "").startswith("https://") and item.get("locator"),
+                        f"Source needs URL and locator {ref}",
+                    )
+        need(used, "Provide a script")
+
+    def select(self, selected="all"):
+        if selected == "all":
+            return self.shots
+        names = selected.split(",")
+        lookup = {s.id: s for s in self.shots}
+        need(set(names) <= set(lookup), f"Choose from {', '.join(lookup)}")
+        return [lookup[n] for n in names]
+
+    def path(self, *parts):
+        return self.build_root.joinpath(*parts)
+
+    def size(self, percent):
+        w, h = (v * percent // 100 for v in (self.width, self.height))
+        need(
+            0 < percent <= 200 and w % 2 == 0 and h % 2 == 0 and w > 0 and h > 0,
+            "Choose a positive scale up to 200% with even dimensions",
+        )
+        return w, h

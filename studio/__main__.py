@@ -1,0 +1,124 @@
+"""Command line entry point. Example: python -m studio render --shots ice --frames bookends"""
+
+import argparse
+from pathlib import Path
+import sys
+
+from .project import Episode, executable, need
+
+
+def parser():
+    p = argparse.ArgumentParser(prog="python -m studio", description="Render and check a sourced film")
+    p.add_argument("--episode", default="habakkuk")
+    p.add_argument("--variant", default=None, help="Optional replacement shots from episode.json")
+    p.add_argument("--build-root", type=Path)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("plan", help="Validate claims, coverage and clock, then print the edit")
+    sub.add_parser("doctor", help="Find rendering tools and check all listed scene inputs")
+    for cmd, about in [
+        ("render", "Render one or more shots in separate Blender processes"),
+        ("cut", "Encode a contiguous selection of shots with matching sound and captions"),
+        ("sheet", "Create a contact sheet of rendered bookends and middle frames"),
+    ]:
+        q = sub.add_parser(cmd, help=about)
+        q.add_argument("--shots", default="all", help="Comma-separated shot names in timeline order")
+        q.add_argument("--scale", type=int, default=100, help="Source render percentage, e.g. 50")
+        q.add_argument("--samples", type=int, help="Override scene budgets for tests")
+        if cmd == "render":
+            q.add_argument(
+                "--frames", default="all", help="all, bookends, none, or 1,10,22 (shot-local)"
+            )
+            q.add_argument(
+                "--blend", action="store_true", help="Also save a compressed, packed Blender file"
+            )
+            q.add_argument(
+                "--device",
+                choices=["auto", "cpu", "optix", "cuda", "hip", "metal", "oneapi"],
+                default="auto",
+            )
+            q.add_argument("--force", action="store_true", help="Recompute even on matching inputs")
+        else:
+            q.add_argument("--output", type=Path)
+        if cmd == "cut":
+            q.add_argument("--clean", action="store_true", help="Skip baked-in captions")
+            q.add_argument("--silent", action="store_true", help="Omit audio for silent reviews")
+            q.add_argument("--crf", type=int, default=16)
+    sub.add_parser("mix", help="Mix the locked voice, original music and effects")
+    sub.add_parser("captions", help="Check legibility and transcript, export an SRT sidecar")
+    sub.add_parser("events", help="Show shot, frame and audio sample for every named cue")
+    windows = sub.add_parser("windows", help="Extract review clips centred on each cut and event")
+    windows.add_argument("movie", type=Path)
+    windows.add_argument("--span", type=int, default=12)
+    review = sub.add_parser("verify", help="Decode a finished movie and inspect its picture and sound")
+    review.add_argument("movie", type=Path)
+    review.add_argument("--output", type=Path)
+    return p
+
+
+def run(a):
+    ep = Episode(a.episode, a.variant, a.build_root)
+    if a.cmd in {"plan", "doctor"}:
+        print(
+            f"{ep.data['title']} · {ep.width}×{ep.height} · {ep.total} frames · {ep.fps} fps · {ep.seconds:g} s"
+        )
+        for sh in ep.shots:
+            print(f"{sh.start:4}–{sh.end:<4}  {sh.id:<13} {sh.kind:<15} {sh.purpose}")
+        if a.cmd == "doctor":
+            from .renderer import recipe
+
+            for name in ["blender", "ffmpeg", "ffprobe"]:
+                print(name, executable(name))
+            for shot in ep.shots:
+                recipe(ep, shot, 100)
+            print("All scene inputs available.")
+        return
+    if a.cmd == "mix":
+        from .sound import mix
+
+        print(mix(ep))
+        return
+    if a.cmd == "captions":
+        from .titles import export
+
+        print(export(ep))
+        return
+    if a.cmd == "events":
+        from .events import marks
+
+        for name, row in marks(ep).items():
+            print(
+                f"{name:20} {row['frame']:4}  {row['shot']:14} {row['local']:3}  {row['time']:9.5f} s  {row['sample']:8} samples"
+            )
+        return
+    if a.cmd == "windows":
+        from .events import windows
+
+        print(windows(ep, a.movie, a.span))
+        return
+    if a.cmd == "verify":
+        from .verify import verify
+
+        verify(ep, a.movie, a.output)
+        return
+    shots = ep.select(a.shots)
+    need(a.samples is None or a.samples > 0, "Samples must be positive")
+    if a.cmd == "render":
+        from .renderer import render
+
+        for sh in shots:
+            print(render(ep, sh, a.scale, a.samples, a.frames, a.blend, a.device, a.force))
+    elif a.cmd == "cut":
+        from .finish import cut
+
+        print(cut(ep, shots, a.scale, a.samples, a.output, a.clean, a.silent, a.crf))
+    elif a.cmd == "sheet":
+        from .finish import sheet
+
+        print(sheet(ep, shots, a.scale, a.samples, a.output))
+
+
+if __name__ == "__main__":
+    try:
+        run(parser().parse_args())
+    except (ValueError, FileNotFoundError, RuntimeError) as e:
+        sys.exit(f"Pika · {e}")

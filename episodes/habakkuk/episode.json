@@ -1,0 +1,279 @@
+{
+  "title": "Britain’s Ice Aircraft Carrier",
+  "fps": 24,
+  "size": [
+    1080,
+    1920
+  ],
+  "frames": 1080,
+  "audio_rate": 48000,
+  "shots": [
+    {
+      "id": "threshold",
+      "module": "ocean",
+      "start": 0,
+      "end": 54,
+      "purpose": "Let a familiar aircraft establish scale before we see its runway.",
+      "kind": "proposal",
+      "inputs": [
+        "scenes/airliner.py",
+        "scenes/steamer.py",
+        "scenes/water.py",
+        "scenes/carrier.py",
+        "assets/ocean"
+      ],
+      "samples": 64
+    },
+    {
+      "id": "island",
+      "module": "ocean",
+      "start": 54,
+      "end": 144,
+      "purpose": "See the impossible flight deck against the moving sea.",
+      "kind": "proposal",
+      "inputs": [
+        "scenes/airliner.py",
+        "scenes/steamer.py",
+        "scenes/water.py",
+        "scenes/carrier.py",
+        "assets/ocean"
+      ],
+      "samples": 72
+    },
+    {
+      "id": "convoy",
+      "module": "ocean",
+      "start": 144,
+      "end": 222,
+      "purpose": "Track a merchant ship as it crosses the North Atlantic.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/airliner.py",
+        "scenes/steamer.py",
+        "scenes/water.py",
+        "scenes/carrier.py",
+        "assets/ocean"
+      ],
+      "samples": 64
+    },
+    {
+      "id": "gap",
+      "module": "ocean",
+      "start": 222,
+      "end": 288,
+      "purpose": "Start counting ships, then lose them in the empty water.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/airliner.py",
+        "scenes/steamer.py",
+        "scenes/water.py",
+        "scenes/carrier.py",
+        "assets/ocean"
+      ],
+      "samples": 48
+    },
+    {
+      "id": "ice",
+      "module": "fibres",
+      "start": 288,
+      "end": 360,
+      "purpose": "A wandering glint picks out a fracture.",
+      "kind": "illustration",
+      "inputs": [],
+      "samples": 88
+    },
+    {
+      "id": "pulp",
+      "module": "fibres",
+      "start": 360,
+      "end": 456,
+      "purpose": "Hold the geometry. The fibres change what we see.",
+      "kind": "illustration",
+      "inputs": [],
+      "samples": 80
+    },
+    {
+      "id": "long",
+      "module": "ocean",
+      "start": 456,
+      "end": 546,
+      "purpose": "The little aeroplane measures the proposed runway.",
+      "kind": "proposal",
+      "inputs": [
+        "scenes/airliner.py",
+        "scenes/steamer.py",
+        "scenes/water.py",
+        "scenes/carrier.py",
+        "assets/ocean"
+      ],
+      "samples": 64
+    },
+    {
+      "id": "match",
+      "module": "ocean",
+      "start": 546,
+      "end": 600,
+      "purpose": "Set the leading corner and horizon for the next shot.",
+      "kind": "proposal",
+      "inputs": [
+        "scenes/airliner.py",
+        "scenes/steamer.py",
+        "scenes/water.py",
+        "scenes/carrier.py",
+        "assets/ocean"
+      ],
+      "samples": 72
+    },
+    {
+      "id": "lake",
+      "module": "patricia",
+      "start": 600,
+      "end": 744,
+      "purpose": "Cut to the wooden roof of the test model.",
+      "kind": "reconstruction",
+      "inputs": [
+        "assets/patricia"
+      ],
+      "samples": 64
+    },
+    {
+      "id": "cost",
+      "module": "ledger",
+      "start": 744,
+      "end": 840,
+      "purpose": "Move from an imagined sketch to the cost of making it real.",
+      "kind": "illustration",
+      "inputs": [
+        "assets/ledger"
+      ],
+      "samples": 64
+    },
+    {
+      "id": "flight",
+      "module": "ocean",
+      "start": 840,
+      "end": 948,
+      "purpose": "Trade the imaginary runway for a long flight through open sky.",
+      "kind": "illustration",
+      "inputs": [
+        "scenes/airliner.py",
+        "scenes/steamer.py",
+        "scenes/water.py",
+        "scenes/carrier.py",
+        "assets/ocean"
+      ],
+      "samples": 72
+    },
+    {
+      "id": "lake_end",
+      "module": "patricia",
+      "start": 948,
+      "end": 996,
+      "purpose": "Pull away from the model and look down.",
+      "kind": "reconstruction",
+      "inputs": [
+        "assets/patricia"
+      ],
+      "samples": 64
+    },
+    {
+      "id": "wreck",
+      "module": "wreck",
+      "start": 996,
+      "end": 1080,
+      "purpose": "Find remnants in the gloom where divers surveyed the site.",
+      "kind": "reconstruction",
+      "inputs": [],
+      "samples": 80
+    }
+  ],
+  "variants": {
+    "wide": {
+      "threshold": {
+        "id": "establish",
+        "purpose": "Test an immediate, wide view of the floating runway."
+      },
+      "island": {
+        "id": "flyover",
+        "purpose": "Find the ice under a familiar aircraft."
+      }
+    }
+  },
+  "narration": [
+    {
+      "id": "hook",
+      "text": "Britain once planned to build an aircraft carrier… out of ice.",
+      "claims": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "gap",
+      "text": "In 1942, Atlantic convoys crossed a stretch of ocean that most patrol planes couldn’t reach.",
+      "claims": [
+        "distance"
+      ]
+    },
+    {
+      "id": "crack",
+      "text": "But ordinary ice cracks.",
+      "claims": [
+        "material"
+      ]
+    },
+    {
+      "id": "fibres",
+      "text": "Freeze wood pulp into it, and you get something much tougher. They called it pykrete.",
+      "claims": [
+        "material"
+      ]
+    },
+    {
+      "id": "airfield",
+      "text": "Project Habakkuk would put a runway nearly 2,000 feet long in that gap.",
+      "claims": [
+        "proposal",
+        "runway",
+        "distance"
+      ]
+    },
+    {
+      "id": "lake",
+      "text": "Here’s what actually floated. A 60-foot test model built from blocks of Canadian lake ice.",
+      "claims": [
+        "model"
+      ]
+    },
+    {
+      "id": "bill",
+      "text": "The full-size ship proved too expensive to build.",
+      "claims": [
+        "expense"
+      ]
+    },
+    {
+      "id": "range",
+      "text": "And longer-range aircraft were already closing the gap.",
+      "claims": [
+        "range"
+      ]
+    },
+    {
+      "id": "end",
+      "text": "The ice melted. Divers found the wreck at the bottom of Patricia Lake.",
+      "claims": [
+        "wreck"
+      ]
+    }
+  ],
+  "events": {
+    "ice_break": 319,
+    "pulp_reveal": 360,
+    "runway": 456,
+    "roof": 600,
+    "ledger": 744,
+    "aircraft": 840,
+    "lake_return": 948,
+    "dive": 996
+  }
+}

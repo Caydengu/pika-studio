@@ -1,0 +1,97 @@
+{
+  "references": {
+    "perutz": {
+      "title": "M. F. Perutz, Journal of Glaciology, 1948",
+      "url": "https://doi.org/10.3189/S0022143000007796",
+      "locator": "Origins, material experiments and the design paragraph giving a 600 m runway. The following discussion covers constraints and changing aircraft range."
+    },
+    "langley": {
+      "title": "S. Langley, Scientia Canadensis, 1986",
+      "url": "https://doi.org/10.7202/800233ar",
+      "locator": "Pages 120–128, especially the construction history, March and summer photographs, survey and underwater plates."
+    },
+    "museum": {
+      "title": "Alberta Aviation Museum",
+      "url": "https://albertaaviationmuseum.com/operation-habbakuk-the-iceberg-aircraft-carrier/",
+      "locator": "Opening historical context and final paragraphs on the dimensions, actual flotation, costs and decline of the proposal."
+    },
+    "jasper": {
+      "title": "Jasper Yellowhead Historical Society",
+      "url": "https://jaspermuseum.org/habbakuk-1943-model-ice-sawdust-ship/",
+      "locator": "Test site, summer photograph, cost of material and labour, subsequent loss of the structure."
+    },
+    "gap": {
+      "title": "The Northern Mariner, 2024",
+      "url": "https://cnrs-scrn.org/northern_mariner/vol34/tnm_34_2_235-258.pdf#page=11",
+      "locator": "Page 245 and surrounding discussion of the air gap during 1942."
+    },
+    "divers": {
+      "title": "Alberta Underwater Council",
+      "url": "https://www.albertaunderwatercouncil.com/single-post/2016/10/10/diving-jaspers-habbakuk-wreck",
+      "locator": "Closing site description. The author dates the standing wall observation to 2009."
+    }
+  },
+  "claims": {
+    "proposal": {
+      "basis": "Britain pursued an aircraft carrier made largely of frozen material. The ocean-going carrier remained a proposal.",
+      "sources": [
+        "perutz",
+        "museum"
+      ]
+    },
+    "distance": {
+      "basis": "In 1942, shore-based patrol aircraft could not cover a central stretch of the North Atlantic regularly. The problem had several proposed remedies.",
+      "sources": [
+        "gap",
+        "perutz",
+        "museum"
+      ]
+    },
+    "material": {
+      "basis": "Ordinary ice is brittle. Experiments with frozen wood pulp produced the tougher composite known as pykrete.",
+      "sources": [
+        "perutz",
+        "langley"
+      ]
+    },
+    "runway": {
+      "basis": "A design included a runway of 600 metres, or about 1,969 feet. The design length is distinct from the tested object.",
+      "sources": [
+        "perutz",
+        "langley"
+      ]
+    },
+    "model": {
+      "basis": "A Canadian team tested a floating roofed model roughly 60 feet long on Patricia Lake in 1943. Accounts disagree on additives. Local ice blocks are well documented.",
+      "sources": [
+        "langley",
+        "jasper",
+        "museum"
+      ]
+    },
+    "expense": {
+      "basis": "Material, labour and construction costs counted against scaling up. Timing and other difficulties also mattered.",
+      "sources": [
+        "jasper",
+        "museum",
+        "perutz"
+      ]
+    },
+    "range": {
+      "basis": "Longer-range aircraft helped close the coverage gap. They were one reason support for the project faded.",
+      "sources": [
+        "perutz",
+        "museum",
+        "gap"
+      ]
+    },
+    "wreck": {
+      "basis": "The ice melted and the structure sank. Divers recorded pipes, timbers and other remnants on the bottom of Patricia Lake.",
+      "sources": [
+        "divers",
+        "langley",
+        "jasper"
+      ]
+    }
+  }
+}
