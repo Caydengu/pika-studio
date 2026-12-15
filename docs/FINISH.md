@@ -12,6 +12,14 @@ This asks the installed Blender to shade a row of known values in Cycles on the 
 
 The probe collects literal names from the pilot’s graph builders and tests a point field on two flat faces. It cannot see names constructed at runtime, check the values produced by a particular wave, assess motion blur or guarantee agreement on other devices. For a new effect, render the onset, peak and retreat on the actual device. Look for a fold at grazing angles, disconnected glints, regular tiling, intersecting geometry and a mismatch between the wave and the wet edge. Play the sequence again at normal speed.
 
+## Check the sense of scale in rain
+
+Choose a fixed feature such as the edge of a roof. Watch the reflection and the nearest third of the surface at phone width. Look for identical rings appearing at one site every second, stripes cutting a reflected roof into straight strips or dots that remain dark after the first crest moves away. Compare an ungraded crop to the finished frame. Then watch across the cut. A rain effect that draws attention away from the empty building can change the subject.
+
+In the [return to Patricia Lake](../episodes/habakkuk/scenes/rainfall.py), six sets of impact sites have independent clocks. Each site fires at most once during the shot. A disturbance travels outward under gravity and surface tension. The middle of a new ripple is softened, and shorter waves carry less height. Moving wind and larger waves break up the reflection. The underlying displaced surface still meets the wood. The tiny rings affect the shading. They have no effect on the silhouette. This is an interpretation of a shower, with no claim about the actual weather that day.
+
+Review the first, middle and last second as well as the strongest splash. A dip in measured temporal differences alone can also mean the surface is barely moving. Have a reader compare the building, water and scale without knowing which version has the new effect.
+
 ## Finish after the plate
 
 Blender has already applied AgX when it writes the display-referred plates. [The finishing pass](../studio/look.py) keeps one exposure response per shot. A warm local glow draws only on bright parts of that frame. The grain seed follows the absolute master frame, so cutting the same excerpt again preserves the texture. Graphics and captions are drawn after this pass.

@@ -479,3 +479,7 @@ A timestamp copied into a different edition can point at the wrong ship. Keep th
 ## 110 · Keep the last partial AAC block
 
 The 1,237-frame edit needs 2,474,000 samples per channel. MP4’s default millisecond clock shortened the edit list and the decoder returned 16 fewer samples than required. The same failure is now exercised in an 85-frame fixture. For durations between milliseconds use the sample clock for the edit list. A recut declares the exact duration and decodes the final block. The [verification limit](../docs/DELIVERY.md#understand-the-check) is unchanged. A fresh 16-second build reproduced both Greenwich MP4s and the subtitle file byte for byte.
+
+## 111 · Keep the shower in scale with the roof
+
+The first comparison split. One reviewer liked the softer gable reflection, another saw little dark dots crossing the foreground. A third version turned down the centres of the new ripples and damped the shortest waves. Two fresh readers independently preferred it by a small margin. Its [surface](../episodes/habakkuk/scenes/rainfall.py) varies both impact time and wind, and the [finishing notes](../docs/FINISH.md#check-the-sense-of-scale-in-rain) now ask whether the shower diverts attention from the subject at phone size. Only the return to the lake changed.

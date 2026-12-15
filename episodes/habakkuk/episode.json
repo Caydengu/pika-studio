@@ -287,13 +287,14 @@
     },
     {
       "id": "lake_end",
-      "module": "patricia",
+      "module": "rainfall",
       "start": 1188,
       "end": 1253,
       "purpose": "Return to a wet, unlit roof sitting lower on its moorings.",
       "kind": "reconstruction",
       "inputs": [
-        "assets/patricia"
+        "assets/patricia",
+        "scenes/patricia.py"
       ],
       "samples": 108
     },
