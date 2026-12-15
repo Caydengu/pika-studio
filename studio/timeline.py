@@ -15,6 +15,7 @@ import soundfile as sf
 from . import archive, caption_parity, compare_edits, style, titles
 from .null_test import _residual
 from .project import ROOT, Episode, need, read, digest, write, executable
+from .records import record_for
 
 WRITER = Path(__file__).with_name("vse.py")
 
@@ -72,6 +73,11 @@ def sources(ep, movie):
         )
         for s in ep.shots
     ]
+    records = {}
+    for s in ep.shots:
+        if record := record_for(ep, s):
+            ref = ep.sources["references"][record["reference"]]
+            records[s.id] = dict(record=record, catalogue=ref["url"], locator=ref["locator"])
     sample = {s.start for s in ep.shots} | {s.end - 1 for s in ep.shots}
     mid = [(c.start + c.end - 1) // 2 for c in cue]
     live = {mid[0], mid[-1], mid[max(range(len(cue)), key=lambda n: len(cue[n].text))]}
@@ -94,6 +100,7 @@ def sources(ep, movie):
         size=list(ep.size(100)),
         stems=tracks,
         shots=shots,
+        archives=records,
         captions=[asdict(c) for c in cue],
         layout=layout,
         probes=sorted(sample | set(mid)),
@@ -107,6 +114,18 @@ def sources(ep, movie):
 
 
 def guide(plan):
+    records = ""
+    if plan["archives"]:
+        records = "## Archive material\n\n"
+        for name, info in plan["archives"].items():
+            row = info["record"]
+            records += (
+                f"**{name}** · {row['date']} · {row['credit']}\n\n"
+                f"{row['subject']} {row['treatment']}\n\n"
+                f"Catalogue · {info['catalogue']}\n\n"
+                f"Check Picture/Records/{name}.json for the source identity, terms and approved use. "
+                "Only the edited picture is included. Review any new use separately.\n\n"
+            )
     return f"""# {plan["title"]}
 
 Open Edit.blend in Blender 4.2.9 with automatic script execution off. Keep this entire folder together. Save a working copy before experimenting. Space plays the edit. The markers identify the first frame of each shot.
@@ -118,7 +137,7 @@ Open Edit.blend in Blender 4.2.9 with automatic script execution off. Keep this 
 - **Live · lower** and **Live · upper** are muted. To rewrite words, mute Captions, enable both Live channels, select a text strip, press N and edit Text under Strip. Each line is separate. A single line uses the lower channel. Blender approximates the studio lettering. Check line breaks and contrast again. Use the repository for a final typeset pass.
 - **Sound** runs from frame 1 at unity. Each stem is stereo at {plan["rate"]:,} Hz and includes the original level moves. The approved mix is available separately. Do not add the sound from Picture.mp4 to these tracks.
 
-## Locate the source
+{records}## Locate the source
 
 Timeline.json lists zero-based half-open film ranges and the corresponding one-based frames in each source Blender scene. In the sequencer, add one to a film frame. There are {plan["frames"]:,} frames at {plan["fps"]} fps. Captions.srt describes the original timing. It will not update after you move a strip.
 
@@ -135,6 +154,8 @@ def stage(folder, plan, files):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest)
         need(digest(dest) == plan["sha256"][k], f"Changed input {k}")
+    for name, info in plan["archives"].items():
+        write(folder / "Picture" / "Records" / (name + ".json"), info)
     (folder / "Captions").mkdir()
     srt = []
     for i, c in enumerate(plan["captions"], 1):

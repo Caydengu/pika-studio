@@ -127,6 +127,35 @@ def test_picker_preserves_trimmed_scene_coordinates(tmp_path, monkeypatch, name)
     for c in titles.load(ep):
         assert (c.start + c.end - 1) // 2 in plan["probes"]
     assert set(plan["text_probes"]).issubset(plan["probes"])
+    if name == "habakkuk@feature":
+        assert set(plan["archives"]) == {"brooklyn"}
+        entry = plan["archives"]["brooklyn"]
+        assert entry["record"]["identifier"] == "80-G-2411"
+        assert entry["catalogue"] == ep.sources["references"]["brooklyn"]["url"]
+        assert entry["catalogue"] in timeline.guide(plan)
+        assert entry["record"]["credit"] in timeline.guide(plan)
+        assert all(p.name != Path(entry["record"]["file"]).name for p in files.values())
+    else:
+        assert plan["archives"] == {}
+        assert "## Archive material" not in timeline.guide(plan)
+
+
+def test_editorial_use_includes_source_note_without_original(tmp_path, monkeypatch):
+    ep = Episode("habakkuk@feature")
+    ep.sources["archives"]["brooklyn"]["use"] = "film_only"
+    movie, _, _ = stub_pair(monkeypatch, tmp_path)
+    plan, files = timeline.sources(ep, movie)
+    # Only one card is needed here to exercise staging.
+    plan["captions"] = plan["captions"][:1]
+    folder = tmp_path / "staged"
+    timeline.stage(folder, plan, files)
+    record = json.loads((folder / "Picture/Records/brooklyn.json").read_bytes())
+    assert record == plan["archives"]["brooklyn"]
+    assert record["record"]["use"] == "film_only"
+    assert not list(folder.rglob("*.jpg"))
+    ep.sources["archives"]["brooklyn"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="Archive source changed"):
+        timeline.sources(ep, movie)
 
 
 @pytest.mark.skipif(os.getenv("PIKA_TEST_BLENDER") != "1", reason="Opt in to Blender round trip")

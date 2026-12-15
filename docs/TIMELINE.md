@@ -23,6 +23,8 @@ The same controls work in `Habakkuk-edit.zip` and `Habakkuk-45-edit.zip`. In the
 
 Use the **clean** edition or change the graphics in the production source to alter the labels. Restore the distinction between the proposal and the real test in any public cut. Use the [native scenes and ocean bakes](DELIVERY.md#large-ocean-shots-on-github) for extra frames or a new camera. The editorial file is a compact, encoded picture for editing. Use the supplied film for playback at release quality.
 
+If the film includes a historical insert, open `Picture/Records` in the extracted folder. Each included insert has a catalogue link, locator, scan or clip hash, credit, treatment and terms. These tell you where the picture came from and how the filmmakers changed it. Only the edited movie travels with the timeline. Check the holding collection and the terms of any new use before cutting it into a different film.
+
 ## Rebuild a project
 
 Run [master assembly](DELIVERY.md#assemble-the-film-and-its-review-files) first. The HD captioned movie, its graphics-only partner, the cut receipts, release checks and active sound build must all refer to the same edit. Pick a fresh output name.
