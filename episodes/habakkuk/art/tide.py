@@ -15,6 +15,63 @@ HOME = Path(__file__).resolve().parent
 SR = 48000
 
 
+def drop_frames(source=None):
+    """Read only the numeric impact table, without importing Blender in the audio process."""
+    import ast
+
+    table = source or HOME / "wet_deck.py"
+    tree = ast.parse(table.read_text(encoding="utf8"))
+    rows = [
+        row.value
+        for row in tree.body
+        if isinstance(row, ast.Assign)
+        and len(row.targets) == 1
+        and getattr(row.targets[0], "id", None) == "DROPS"
+    ]
+    need(len(rows) == 1, "Use one declared impact table")
+    points = ast.literal_eval(rows[0])
+    need(
+        isinstance(points, (tuple, list))
+        and len(points) == 4
+        and all(
+            isinstance(row, (tuple, list))
+            and len(row) == 4
+            and all(type(v) in (int, float) and np.isfinite(v) for v in row)
+            and 1 <= row[0] < 55
+            and row[3] > 0
+            for row in points
+        ),
+        "Review the four drop positions",
+    )
+    frames = [row[0] for row in points]
+    need(frames == sorted(set(frames)), "List the four impacts in time order")
+    return frames
+
+
+def heel_frames():
+    # The worker with the bag has a 28-frame stride and starts the
+    # recorded loop on 55. These are alternating heel plants, not toe-off.
+    period, phase, start = 28, 0.552, 55
+    first = start - period * (1 + phase)
+    return [round(first + i * period / 2, 3) for i in range(4)]
+
+
+def action_sync(plan):
+    actions = []
+    edit = 0
+    for shot in plan["shots"]:
+        camera = shot["camera"]
+        frames = (
+            drop_frames() if camera == "rain" else heel_frames() if camera in ("wing", "ground") else []
+        )
+        for f in frames:
+            if shot["first"] <= f < shot["last"] + 1:
+                sample = round((edit + f - shot["first"]) * (SR // 24))
+                actions.append(dict(camera=camera, frame=f, sample=sample))
+        edit += shot["last"] - shot["first"] + 1
+    return dict(writers={"wet_deck.py": digest(HOME / "wet_deck.py")}, actions=actions)
+
+
 def cues(plan):
     """Camera cut frames, droplet impacts and contact instants on a shared sample clock."""
     need(
@@ -24,22 +81,13 @@ def cues(plan):
         "This cue is written for the six island cameras in order",
     )
     t = 0
-    at = {}
+    at = {"step": [], "drips": []}
+    for action in action_sync(plan)["actions"]:
+        group = "drips" if action["camera"] == "rain" else "step"
+        at[group].append(action["sample"] / SR)
     for s in plan["shots"]:
         need(1 <= s["first"] <= s["last"] <= 54, "Shot outside the recording")
-        local_start = t + 1 - s["first"]
         at[s["camera"]] = t / 24
-        if s["camera"] == "rain":
-            at["drips"] = [
-                (f + local_start - 1) / 24
-                for f in (5.44, 16.7, 32.86, 44.13)
-                if s["first"] <= f <= s["last"]
-            ]
-        if s["camera"] in ("wing", "ground"):
-            # These shots form one uninterrupted walk, across two cameras.
-            at.setdefault("step", []).extend(
-                (f + local_start - 1) / 24 for f in (5, 19, 33, 47) if s["first"] <= f <= s["last"]
-            )
         t += s["last"] - s["first"] + 1
     need(
         plan["shots"][1]["last"] + 1 == plan["shots"][2]["first"],
@@ -142,18 +190,24 @@ def deck(n, at):
             )
     for k, when in enumerate(at["step"]):
         t = f.clock(0.198)
-        stride = (0.241, 0.435, 0.58, 0.42)[k]
-        pan = (-0.035, 0.135, 0.14, 0.26)[k]
+        # First contact approaches offscreen left. The last boot rolls
+        # onto the toe just as the picture drops to the waterline.
+        stride = (0.161, 0.435, 0.58, 0.39)[k]
+        trail = 0.38 if k == 3 else 1.0
+        pan = (-0.42, -0.015, 0.03, 0.11)[k]
         toe = 0.083 + 0.006 * f.rng.normal()
         f.flex(when, 128 + 14 * k, 0.139 * stride, 0.034, pan, 0.134)
-        f.flex(when + toe, 241 - 18 * k, 0.045 * stride, 0.024, pan, 0.17)
+        f.flex(when + toe, 241 - 18 * k, 0.045 * stride * trail, 0.024, pan, 0.17)
         water = 0.38 * f.noise(t, 1140, 6400) + 0.74 * f.noise(t, 320, 1050)
         f.put(
             when - 0.021,
             water
             * stride
             * 0.036
-            * (np.exp(-(((t - 0.03) / 0.017) ** 2)) + 0.76 * np.exp(-(((t - 0.107) / 0.044) ** 2))),
+            * (
+                np.exp(-(((t - 0.03) / 0.017) ** 2))
+                + 0.76 * trail * np.exp(-(((t - 0.107) / 0.044) ** 2))
+            ),
             pan,
         )
     f.flex(ground + 0.17, 2100, 0.0071, 0.034, 0.19, 0.186)
@@ -247,16 +301,20 @@ def main():
     parser.add_argument("--water-lufs", type=float, default=-22.3)
     args = parser.parse_args()
     need(not args.out.exists(), "Use a new folder for a new mix")
+    before = digest(args.plan)
     plan = read(args.plan)
+    sync = action_sync(plan)
     at, tracks, master = render(plan, args.score_lufs, args.water_lufs)
     meter = pyln.Meter(SR)
+    need(sync == action_sync(plan) and digest(args.plan) == before, "Cues changed during mix")
     args.out.mkdir(parents=True)
     report = dict(
         cues=at,
         frames=len(master) * 24 // SR,
         sample_rate=SR,
         samples=len(master),
-        plan=digest(args.plan),
+        plan=before,
+        sync=sync,
         music_level=args.score_lufs,
         water_level=args.water_lufs,
         tracks={},

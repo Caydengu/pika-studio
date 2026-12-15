@@ -41,6 +41,7 @@ class Study:
                 isinstance(edit[tag], str) and edit[tag].strip() and "\x00" not in edit[tag],
                 "Add a title and description",
             )
+        self.writers = cameras.get("writers", {})
         plan = angles.check_plan(cameras["plan"])
         self.fps = edit["fps"]
         need(
@@ -82,6 +83,48 @@ class Study:
         return Path(path)
 
 
+def _check_sync(study, sync):
+    """Bind optional Foley cues to the exact camera script and edit sample."""
+    need(isinstance(sync, dict) and set(sync) == {"writers", "actions"}, "Check the sync receipt")
+    writers = sync["writers"]
+    need(
+        isinstance(writers, dict)
+        and writers
+        and all(
+            isinstance(v, str) and len(v) == 64 and study.writers.get(k) == v for k, v in writers.items()
+        ),
+        "Remix for the recorded animation source",
+    )
+    actions = sync["actions"]
+    need(isinstance(actions, list) and actions, "Supply the recorded actions")
+    shots = {s.id: s for s in study.shots}
+    for a in actions:
+        need(
+            isinstance(a, dict)
+            and set(a) == {"camera", "frame", "sample"}
+            and isinstance(a["camera"], str)
+            and a["camera"] in shots,
+            "Unknown action or view",
+        )
+        shot = shots[a["camera"]]
+        f = a["frame"]
+        need(
+            type(f) in (int, float) and shot.first <= f < shot.first + shot.end - shot.start,
+            "Action outside the camera trim",
+        )
+        sample = round((shot.start + f - shot.first) * (study.sr // study.fps))
+        need(
+            type(a["sample"]) is int and a["sample"] == sample and 0 <= sample < study.mix_samples,
+            "Action moved relative to the master sample clock",
+        )
+
+
+def _mix_hash(audio):
+    info = audio.parent / "mix.json"
+    need(not info.is_symlink(), "Use a direct sound receipt")
+    return digest(info) if info.exists() else None
+
+
 def check_sound(episode, edit, audio):
     need(audio.is_file() and not audio.is_symlink(), "Choose a local PCM mix")
     info = sf.info(audio)
@@ -98,6 +141,8 @@ def check_sound(episode, edit, audio):
         reference = read(mix)
         need(reference["tracks"]["master"]["sha256"] == value, "Master differs from mix.json")
         need(reference["plan"] == digest(edit), "Remix the edited camera plan")
+        if "sync" in reference:
+            _check_sync(episode, reference["sync"])
     return value
 
 
@@ -188,6 +233,7 @@ def conform(source, edit, root, audio, output, width, samples=None, crf=14):
     pack = angles.source_data(source)
     plan = read(edit)
     study = Study(pack, plan, width, samples)
+    mix_receipt = _mix_hash(audio)
     mix = check_sound(study, edit, audio)
     frames = list(plates(study, root))
     need(len(frames) == study.total, "Check source ranges")
@@ -205,7 +251,10 @@ def conform(source, edit, root, audio, output, width, samples=None, crf=14):
         with contextlib.redirect_stdout(sys.stderr):
             result = verify(study, movie)
         need(
-            angles.source_data(source) == pack and read(edit) == plan and digest(audio) == mix,
+            angles.source_data(source) == pack
+            and read(edit) == plan
+            and digest(audio) == mix
+            and _mix_hash(audio) == mix_receipt,
             "An input changed during the edit",
         )
         need(not result["near_static"], "Check duplicate frames in camera motion")
@@ -217,6 +266,7 @@ def conform(source, edit, root, audio, output, width, samples=None, crf=14):
             recipes=study.sources,
             frames=[row for _, row in frames],
             audio_sha256=mix,
+            mix_receipt_sha256=mix_receipt,
             crf=crf,
             movie_sha256=result["sha256"],
             checks_sha256=digest(stage / "film.checks.json"),

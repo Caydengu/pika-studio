@@ -51,12 +51,16 @@ def test_droplets_follow_blender_impacts(edit):
     cues, n = tide.cues(edit)
     assert n == 480000
     assert cues["drips"] == pytest.approx([(frame - 1) / 24 for frame, *_ in impacts])
+    assert tide.heel_frames() == [11.544, 25.544, 39.544, 53.544]
+    feet = [v for v in tide.action_sync(edit)["actions"] if v["camera"] != "rain"]
+    assert [v["sample"] for v in feet] == [113088, 141088, 169088, 197088]
+    assert [v["camera"] for v in feet] == ["wing", "ground", "ground", "ground"]
     assert np.diff(cues["step"]) == pytest.approx([14 / 24] * 3)
     assert (
         cues["wing"]
         < cues["step"][0]
-        < cues["step"][1]
         < cues["ground"]
+        < cues["step"][1]
         < cues["step"][2]
         < cues["step"][3]
         < cues["waterline"]
@@ -174,3 +178,96 @@ def test_camera_study_end_to_end(setup):
     assert len(sources["frames"]) == 24 and sources["frames"][12]["local"] == 5
     with pytest.raises(ValueError, match="unused"):
         reel.conform(*args)
+
+
+def test_film_uses_authored_fractional_drop_times_and_trim(edit, tmp_path, monkeypatch):
+    # An impact 0.13 frames into the last visible frame must be heard.
+    edit["shots"][0]["first"] = 3
+    edit["shots"][0]["last"] = 44
+    assert tide.cues(edit)[0]["drips"][-1] == pytest.approx((44.13 - 3) / 24)
+    src = tmp_path / "wet_deck.py"
+    src.write_text(
+        'raise AssertionError("Never execute Blender in the mixer")\n'
+        "DROPS=[(5.5,0,0,1),(15.2,0,0,1),(30.75,0,0,1),(40.1,0,0,1)]"
+    )
+    monkeypatch.setattr(tide, "HOME", tmp_path)
+    cues, _ = tide.cues(edit)
+    assert cues["drips"] == pytest.approx([(x - 3) / 24 for x in (5.5, 15.2, 30.75, 40.1)])
+    meta = tide.action_sync(edit)
+    assert [v["sample"] for v in meta["actions"] if v["camera"] == "rain"] == [
+        round(s * 48000) for s in cues["drips"]
+    ]
+    assert meta["writers"]["wet_deck.py"] == digest(src)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "DROPS=authored()",
+        "DROPS=[]",
+        "DROPS=[]\nDROPS=[]",
+        "DROPS=[(4,0,0,1),(2,0,0,2),(3,0,0,4),(4,0,0,5)]",
+        "DROPS=[(1,0,0,1),(2,0,0,2),(3,0,0,4),(True,0,0,1)]",
+    ],
+)
+def test_bad_impact_table(tmp_path, bad):
+    source = tmp_path / "wet_deck.py"
+    source.write_text(bad)
+    with pytest.raises(ValueError):
+        tide.drop_frames(source)
+
+
+def test_sync_requires_exact_source_and_audio_sample(setup):
+    e, (_, plan, _, mix, *_) = setup
+    e.writers = {"wet_deck.py": "a" * 64}
+    row = dict(camera="rain", frame=5.44, sample=880)
+    sync = {"writers": dict(e.writers), "actions": [row]}
+    sound = dict(plan=digest(plan), tracks={"master": {"sha256": digest(mix)}}, sync=sync)
+
+    def test():
+        write(mix.parent / "mix.json", sound)
+        return reel.check_sound(e, plan, mix)
+
+    assert test() == digest(mix)
+    row["sample"] += 1
+    with pytest.raises(ValueError, match="sample clock"):
+        test()
+    row.update(camera="wing", sample=24880)
+    assert test() == digest(mix)
+    row["frame"] = 17
+    with pytest.raises(ValueError, match="outside"):
+        test()
+    row["frame"] = 5.44
+    e.writers["wet_deck.py"] = "b" * 64
+    with pytest.raises(ValueError, match="animation"):
+        test()
+
+
+def test_visible_steps_compared_with_independent_geometry(edit):
+    from episodes.habakkuk.art import check_boot_contacts as boot
+
+    steps = tide.action_sync(edit)
+    receipt = dict(sample_rate=48000, sync=steps)
+    tracks = []
+    for side, strikes in ((-1, (11, 39)), (1, (25, 53))):
+        track = []
+        for frame in range(1, 55):
+            gap = 0.3 if frame in strikes else 0.1 if frame - 1 in strikes else 2
+            y = 70 if frame in strikes else 82 if frame - 1 in strikes else 0
+            track.append(
+                dict(
+                    frame=frame, side=side, along=y, gap=gap, wing=(-0.3, 0.2, 5), ground=(0.52, 0.34, 6)
+                )
+            )
+        tracks.append(track)
+    boot.check(tracks, receipt, edit)
+    old = deepcopy(receipt)
+    old["sync"]["actions"][-1].update(frame=47, sample=184000)
+    with pytest.raises(ValueError, match="landing"):
+        boot.check(tracks, old, edit)
+    tracks[0][10]["wing"] = (0.7, 0.2, 4)
+    with pytest.raises(ValueError, match="distance"):
+        boot.check(tracks, receipt, edit)
+    tracks[0][10]["gap"] = 38
+    with pytest.raises(ValueError, match="steps"):
+        boot.check(tracks, receipt, edit)

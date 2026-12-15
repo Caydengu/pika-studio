@@ -403,3 +403,11 @@ The silent screen found that the small label could get lost over bright sky. [Fo
 ## 91 · Bundle matched encodes and preserve the handoff after a restart
 
 Individual commands left room to mix files from two cuts. The [master command](../docs/DELIVERY.md#assemble-the-film-and-its-review-files) checks approvals and house audio, encodes, reopens, compares and writes a folder with checksums. In the short test an interruption after movie one required two more encodes. The existing movie was checked again. An altered CRF, linked plan file and occupied destination were refused. A full Greenwich build matched the previous captioned and graphics files, SRT and retention map. The compact review download includes the cut receipts, reports, source index, separate film hashes and the SRT. Technical success still leaves the film to be screened.
+
+## 92 · Read the drop clock from the animated puddle
+
+The four drop times lived in two files. A test noticed a change, but an edit could still reach a mixer with stale cues. The [score](../episodes/habakkuk/art/tide.py) now reads the literal table in the Blender source without running the script. Retain the fractional part through the edit, even on the last visible frame. Store the source digest and the output sample for each action. The [cut](../studio/reel.py) checks the recorded source, crop and sample. Rebuilding after this change gave the same bytes for all five stems and the stereo master. A stale camera recording and a one-sample slip were both rejected.
+
+## 93 · Check a heel against the runway before mixing its sound
+
+The original steps landed on the passing swing of a boot. They were early by 6.544 frames. A [Blender check](../docs/ANGLES.md#check-the-footsteps) now follows both soles through the 54 poses in the saved animation. The revised mix passed all four brackets. A synthetic replay with the original last step failed. The first step plays quietly to the left and the toe of the last one trails across the cut. Compare the [walking frames](DECK.md#find-the-footfall) and listen all the way into the waterline camera.

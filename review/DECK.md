@@ -104,3 +104,20 @@ Two independent reviewers saw diamonds in the white spray at about (800, 1270) i
 4. **Choose at the intended size.** Two more reviewers independently chose C6 out of four anonymized trials. They liked the mist near the burst. One compared the brighter drops in R3 with snow. Both flagged a smooth upper contour. The picture at right is the subsequent crest test, with the C6 spray and a further change to the lower ledge. The comparison uses the same crop but different sample counts and finishing. It does not isolate any one change.
 
 The [saved scene test](../docs/ANGLES.md#check-the-waterline) sampled 54 whole frames and four additional times and revisited frame 27. The 321,993 droplet positions followed their original 45,999 parcels to a maximum per-axis centroid difference below 0.009 mm. The sea and spray hash repeated exactly at frame 27. This checks the edits to the recorded motion. The short-wave addition is an artistic model. It has no feedback into the recorded sea or the ship.
+
+## Find the footfall
+
+![The walking worker at frames 33, 36, 39, 40 and 42 above, and 47, 50, 52, 53 and 54 below.](plates/landings.jpg)
+
+In the first sound pass, the boot hit on the **leftmost** frame in each row. The walking foot is still in the air. In these enlarged 640-pixel rehearsal frames, the front heel settles between columns three and four on the top row and four and five on the bottom row. The clearest clue in motion is the sharp slowdown just before contact.
+
+The [loaded walk](../episodes/habakkuk/scenes/crew.py) starts a 28-frame stride at frame 55 of the saved loop. The [walker](../episodes/habakkuk/scenes/apron.py) leads by 0.552 cycles. A heel plant falls at `55 − 28 × (1 + 0.552)`, then every 14 frames. The foot is sampled at whole frames and interpolated between them. The decimal point gives the intended phase of the sound. The mesh supports a one-frame bracket.
+
+| Local interval | Change of view | Sound at 48 kHz | Time in the cut | Peak offset |
+| --- | --- | ---: | ---: | ---: |
+| 11–12 | Offscreen to the left under the wing | 113088 | 2.3560 s | +3 ms |
+| 25–26 | Worker steps into the reverse view | 141088 | 2.9393 s | +3 ms |
+| 39–40 | Bag swings forward | 169088 | 3.5227 s | +10 ms |
+| 53–54 | Toe roll trails into the cut to water | 197088 | 4.1060 s | +1 ms |
+
+In the [saved scene](../docs/ANGLES.md#check-the-footsteps), measure the sole against the plane of the runway in metres. During the approach to each of these four intervals the gap fell from 2.0 to 0.3 to 0.1 mm and forward displacement went from 74 to 12 mm per frame. At the old times the passing boot was 38 mm above the deck. Moving each step **13,088 samples later** fixed the slip. We also softened the sound to the left before the cut and damped the very last toe sound. The last column gives the strongest 1 ms stereo RMS block of the isolated effects stem within −20 to +35 ms of contact. Judge the transition across the cut in the full mix.

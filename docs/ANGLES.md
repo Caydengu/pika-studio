@@ -112,6 +112,18 @@ To change the timing, make a copy of the edit and give its path both to the soun
 
 For a larger study, choose a fresh output directory, use `--width 3840` on both commands and remove both sample overrides. The render then uses each camera’s sample budget. For a single selected range, `--frames` on the render command accepts explicit comma-separated numbers. You can omit frames that will be trimmed.
 
+## Check the footsteps
+
+The [score](../episodes/habakkuk/art/tide.py) reads the four impact times directly from the numeric drop table in the Blender scene source. The mix file keeps its hash and the sample of each action. The editor checks both against the camera recording and the picture trim. This can still be wrong if an action was timed to the passing swing of the boot. Use the [sole check](../episodes/habakkuk/art/check_boot_contacts.py) on the actual animated recording after a change of camera or gait.
+
+```sh
+"$BLENDER" -b --factory-startup --disable-autoexec "$wide/Views/Views.blend" \
+  --python-exit-code 11 -P episodes/habakkuk/art/check_boot_contacts.py -- \
+  "$wide/sound/mix.json" episodes/habakkuk/art/reel.json
+```
+
+The [four footfalls](../review/DECK.md#find-the-footfall) should land one per measured interval. The first projects off the left side of the image. The following three project inside the frame. Projection alone cannot test occlusion. Look for the bag, heels and wet reflection together in the reverse shot.
+
 ## Change the move
 
 Copy the JSON outside the source tree. Every `eye`, `aim` or optional `focus` path holds three vectors in metres. The first two are endpoints. The third is the offset from the straight line at the midpoint. A value of `[0, 0, -0.53]` drops the camera 53 centimetres before it recovers. `roll` takes start, end and middle deviation in degrees. `ease` blends constant travel at zero with a smooth step at one. `shift` is the two-axis Blender lens shift, with horizontal sensor fit and a 36 mm sensor. The optional focus runs on its own easing curve. The signed distance along the optical axis sets the focus plane.
