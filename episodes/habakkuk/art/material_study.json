@@ -1,0 +1,86 @@
+[
+  [
+    "waterline",
+    "ripples",
+    "Sea",
+    "How a swell catches light",
+    "Follow the silver reflection on the right. The big waves keep their shape in both views. Fine ripples tilt the surface normals and break a few long bands of light into hundreds of short glints.",
+    "Disconnect the bump normal from the ocean shader. Keep the spectral sea, the shorter displacement waves, the colour and the foam.",
+    [
+      76,
+      73
+    ]
+  ],
+  [
+    "waterline",
+    "foam",
+    "Sea",
+    "Where the water breaks",
+    "Look at the left shoulder of the wave. Both views have a white top. Air churned into the water leaves a much wider, broken trail down the dark slope.",
+    "Set the shader inputs from the foam and entrained air fields to zero. The near-wall wash and separate spray geometry stay in place.",
+    [
+      19,
+      75
+    ]
+  ],
+  [
+    "waterline",
+    "scatter",
+    "Ice",
+    "Light inside the ice",
+    "Try switching back and forth on the high ridges. The light spreads a little through the ice, yet the blue base survives even with scattering turned off. Colour, shape and shadow carry much of the effect here.",
+    "Set subsurface weight to zero in the frozen section. Keep its colour, coat, bump, emission and actual geometry.",
+    [
+      26,
+      31
+    ]
+  ],
+  [
+    "waterline",
+    "ledges",
+    "Ice",
+    "A white trace on the ledge",
+    "Look just above the water. Some ledges carry a paler, more porous surface. The mask follows the slope and relief of the wall and breaks around the melt channels.",
+    "Remove the draining ledges field from the material. It normally changes colour, roughness, coat, emission and scattering together.",
+    [
+      48,
+      59
+    ]
+  ],
+  [
+    "ground",
+    "wet",
+    "Deck",
+    "The reflection under a boot",
+    "Follow the shadows of the two workers. In the finished view the wet surface picks up the sky and their reflections. The nearest boot breaks up that reflection where it touches the ground.",
+    "Replace the deck roughness map with a value of 0.68 and remove the clear coat. Keep colour, wear, normal detail, the sky and the cast shadows.",
+    [
+      66,
+      75
+    ]
+  ],
+  [
+    "ground",
+    "air",
+    "Deck",
+    "The last few feet of air",
+    "Look just beneath the wing on the left. This pair is especially hard to tell apart at phone size. When rendering time is tight, this is one of the first effects worth testing in motion before keeping it.",
+    "Hide both low condensation volumes. Keep the global atmosphere and all deck materials.",
+    [
+      25,
+      40
+    ]
+  ],
+  [
+    "aircraft",
+    "metal",
+    "Aircraft",
+    "What breaks up a reflection",
+    "Follow the silver stripe under the windows and around the nose. Four finishes catch the same sky. In the finished picture salt, streaks and small ripples in the sheet metal break up the reflection.",
+    "Return each cladding material to its own clean colour. Use metallic 0.952, roughness 0.21 and the mesh normal. Leave windows, trim, paint and geometry in place.",
+    [
+      74,
+      47
+    ]
+  ]
+]

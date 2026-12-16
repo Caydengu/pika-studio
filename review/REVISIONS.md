@@ -631,3 +631,7 @@ A reviewer followed the passing wing through 22 pictures and noticed the lamp wa
 ## 147 · Look through the glass at print size
 
 At the original distance an angular shadow passed for a person. In the large aircraft print the figure looked cut out. Added a [separate, editable close study](DECK.md#behind-two-panes). Compare the head shape before shading the glass. Test the opposite pane and the pane closest to the lens independently, then together. Reopen the packed scene and inspect both the crop and the full print. Keep the small-screen character in the approved film until a shot justifies the added work.
+
+## 148 · Separate surface detail from the wave
+
+The [interactive sheet](../docs/MATERIALS.md) keeps geometry, camera, seed and light together when a shader input changes. Wind ripples broke broad highlights into short glints. Removing the two foam fields left some spray, and removing subsurface scattering did little to the blue base. The largest change on deck came from wet roughness and coat. Check the unparented basis of inactive print cameras against the shot plan. The first inventory reported the identity matrix twice. Compare the exported pixels and inspect the mobile layout in both orientations.

@@ -1,0 +1,37 @@
+{
+  "file": "Habakkuk-Materials.html",
+  "page_sha256": "ab51cd5f72981fbed6c056903ecca27c4ae182b965ebdbc3e42277248c1a8f4b",
+  "report_sha256": "83bfbddbc854b38d43d06e58c39d4890e7b03ee4e1d753e83c2c7e30e3e76311",
+  "source_sha256": "3e8c98f7756ae56cea00779684d927372c294953bdc1c2825d7d960a35031029",
+  "units": "Absolute difference per pixel, averaged across RGB channels, expressed on a 0–255 scale. Mean and 99th percentile across the entire image. Each comparison includes any sampling and denoising differences.",
+  "results": {
+    "waterline-ripples": {
+      "mean": 5.66417,
+      "p99": 59.53567
+    },
+    "waterline-foam": {
+      "mean": 4.77521,
+      "p99": 67.02619
+    },
+    "waterline-scatter": {
+      "mean": 0.81396,
+      "p99": 5.44877
+    },
+    "waterline-ledges": {
+      "mean": 0.3789,
+      "p99": 7.98927
+    },
+    "ground-wet": {
+      "mean": 12.75828,
+      "p99": 63.00649
+    },
+    "ground-air": {
+      "mean": 0.19139,
+      "p99": 2.7834
+    },
+    "aircraft-metal": {
+      "mean": 0.63468,
+      "p99": 10.81449
+    }
+  }
+}

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Light on the Atlantic · Pika Studio</title>
+<style>
+@font-face{font-family:Source;src:url(data:font/ttf;base64,@@FONT@@) format('truetype');font-weight:200 900;font-display:swap}
+@font-face{font-family:Print;src:url(data:font/ttf;base64,@@SERIF@@) format('truetype');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--paper:#f3f0e9;--edge:#b6b9b3;--ink:#172d36;--quiet:#4c6267;--sun:#9a421d}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.42 Source,sans-serif}
+main{max-width:1570px;margin:auto;padding:24px clamp(18px,4.6vw,88px) 40px}
+header,.line,.step,.modes,.bar,footer{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:14px;font-weight:550;gap:10px}
+header strong{font-weight:850;letter-spacing:.085em}
+header span{margin-left:14px;border-left:1px solid var(--edge);padding-left:14px}
+header div:last-child,.index{color:var(--sun);font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}
+h1,h2{font-family:Print,Georgia,serif;font-weight:530;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(33px,3.65vw,56px);line-height:1.13}
+.line{gap:15px;padding:23px 0 24px}
+button,select{color:var(--ink);border:1px solid #919c9a;background:none;border-radius:2px;font:600 17px/1.1 Source,sans-serif;cursor:pointer;min-height:44px}
+button{padding:10px 16px}
+button:hover,select:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.step{gap:7px}
+.step button{font-size:22px;min-width:45px;display:grid;place-items:center;padding:6px 10px}
+.step button svg{width:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+select{font-size:18px;color:var(--ink);padding:7px 12px;width:clamp(200px,25vw,355px);background:var(--paper)}
+article{display:grid;gap:clamp(28px,3vw,55px);grid-template-columns:minmax(0,1fr) minmax(285px,24%);align-items:start}
+figure{margin:0}
+#plate{aspect-ratio:2.032;position:relative;background:#162e38;overflow:hidden;isolation:isolate;--split:50%;--z:1;--x:50%;--y:50%}
+#plate img,#first,#blade,#split{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#plate img{display:block;transform-origin:var(--x) var(--y);transform:scale(var(--z));user-select:none;pointer-events:none}
+#first{clip-path:inset(0 calc(100% - var(--split)) 0 0);overflow:hidden}
+#blade{inset:0 auto 0 var(--split);width:2px;pointer-events:none;background:white;box-shadow:0 0 0 1px #1114;transform:translateX(-50%)}
+#blade b{display:grid;place-items:center;width:42px;height:42px;color:white;background:#0d222ecd;border:2px solid white;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#blade svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.75}
+#split{appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#split::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#plate:has(:focus-visible){outline:3px solid var(--sun);outline-offset:3px}
+.bar{margin:14px 0 8px;gap:8px}
+.modes{gap:6px}
+#zoom{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:5px}
+#zoom[aria-pressed=true]{background:none;color:var(--sun)}
+figcaption,.quiet,footer{color:var(--quiet);font-size:16px}
+figcaption{padding:4px 0;min-height:1.5em}
+aside{padding:5px 0 0}
+.index{text-transform:uppercase;font-size:16px;font-weight:750;letter-spacing:.09em}
+h2{font-size:clamp(30px,2.6vw,43px);line-height:1.06;margin:15px 0 18px}
+#guide{font-size:clamp(18px,1.43vw,22px);line-height:1.39}
+.delta{border-top:1px solid var(--edge);margin-top:22px;padding-top:17px;font-size:17px}
+.delta b{display:block;margin-bottom:5px;font-size:18px}
+#lens{margin-top:19px;font-variant-numeric:tabular-nums}
+footer{margin:32px 0 10px;padding:14px 0;border-top:1px solid var(--edge);gap:13px;align-items:baseline;flex-wrap:wrap}
+details{font-size:16px}
+summary{cursor:pointer;width:fit-content;font-weight:650}
+details p{max-width:72ch;margin:.7em 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:69ch;font:15px/1.45 Source,sans-serif}
+[hidden]{display:none!important}
+@media(max-width:970px){
+article{display:block}
+aside{display:grid;grid-template-columns:1fr 1fr;column-gap:25px;margin-top:18px;border-top:1px solid var(--edge);padding:22px 0 0}
+.index,h2{grid-column:span 2}
+h2{margin:8px 0 14px}
+.line{flex-wrap:wrap;padding-block:16px}
+.delta{padding:0;margin:0;border:none}
+#lens{grid-column:span 2}
+main{max-width:850px}
+select{width:clamp(206px,35vw,295px)}
+}
+@media(max-width:624px){
+body{font-size:17px}
+main{padding:14px}
+header{padding-bottom:11px;font-size:15px}
+header span{display:none}
+.line{gap:13px}
+h1{font-size:clamp(28px,6vw,36px)}
+article,aside{display:block}
+aside{padding-top:16px;margin-top:9px}
+.step{width:100%}
+.step select{width:0;min-width:0;flex:1;padding-inline:8px;font-size:17px}
+.bar{flex-wrap:wrap;margin:10px 0 2px;gap:3px}
+.modes{flex:1;gap:4px}
+.modes button,#zoom{font-size:16px;padding-inline:clamp(6px,2.4vw,15px)}
+.modes button{flex:1}
+#zoom{padding-inline:4px;margin-left:3px}
+#blade b{height:34px;width:34px}
+figcaption,#lens{font-size:15px}
+h2{font-size:29px}
+.delta{margin-top:16px}
+footer{margin-top:21px}
+}
+@media(max-width:350px){.modes button,#zoom{padding-inline:4px}.bar{gap:1px}.modes{gap:2px}}
+@media(orientation:landscape) and (min-width:635px) and (max-height:540px){
+main{padding:10px 16px;max-width:1120px}
+header{display:none}
+.line{padding:0 0 10px;gap:4px}
+h1{font-size:clamp(22px,3.35vw,31px)}
+.step{gap:5px}
+select{width:clamp(205px,31vw,330px);font-size:16px;padding-inline:8px}
+article{display:grid;grid-template-columns:minmax(305px,min(calc((100svh - 125px)*1.77),64%)) 1fr;gap:20px}
+aside{display:block;padding:0;margin:0;border:none}
+.index{font-size:15px}
+h2{font-size:25px;margin:7px 0 11px}
+#guide,.delta{font-size:17px}
+.delta{margin-top:12px}
+.bar{margin:8px 0 2px;gap:4px}
+.modes{gap:3px}
+.modes button,#zoom{font-size:16px;padding-inline:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><strong>PIKA STUDIO</strong><span>Project Habakkuk</span></div><div>Material study</div></header>
+<div class="line"><h1>Light on the Atlantic</h1>
+<nav class="step" aria-label="Choose a material comparison">
+<button id="prev" aria-label="Previous comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 3 12l8 8M3 12h18"/></svg></button>
+<select id="choice" aria-label="Comparison"></select>
+<button id="next" aria-label="Next comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 4 8 8-8 8M21 12H3"/></svg></button>
+</nav></div>
+<article>
+<figure>
+<div id="plate">
+<img id="final" alt="Full treatment">
+<div id="first"><img id="plain" alt="Treatment removed"></div>
+<div id="blade" aria-hidden="true"><b><svg viewBox="0 0 30 22"><path d="m10 4-7 7 7 7m10-14 7 7-7 7"/></svg></b></div>
+<input type="range" min="0" max="100" value="50" step="1" id="split" aria-label="Percentage showing the simplified material">
+</div>
+<div class="bar">
+<div class="modes" role="group" aria-label="Picture">
+<button data-value="100">Without</button>
+<button data-value="50" aria-pressed="true">Split</button>
+<button data-value="0">Finished</button>
+</div>
+<button id="zoom" aria-pressed="false">Detail</button>
+</div>
+<figcaption id="help">Drag across the picture. The finished material is on the right.</figcaption>
+</figure>
+<aside aria-live="polite">
+<div class="index" id="count"></div>
+<h2 id="title"></h2><p id="guide"></p>
+<div class="delta"><b>What changed</b><p id="note"></p></div>
+<p class="quiet" id="lens"></p>
+</aside>
+</article>
+<footer><span id="stats"></span><span>Artist’s reconstruction of an unbuilt proposal</span></footer>
+<details>
+<summary>How to read these views</summary>
+<p>Choose a comparison and drag the dividing line with your finger or mouse. Use the arrow keys on the slider for fine movement. Press Detail to enlarge the same area on both sides. Number keys select views. C swaps the two full pictures and Z toggles detail.</p>
+<p id="method"></p>
+<p>Each pair is rendered again in Cycles with the same camera, lighting, frame and seed. A changed surface can also change light on its neighbours. Sampling and denoising can leave small differences outside the changed area. This page preserves the encoded pixels of each 16-bit print. The display can limit the visible colour range.</p>
+<p>These are static lighting tests. Judge water movement and highlight stability by watching the film. The companion JSON lists the material slots in the shared set, their upstream nodes and the settings for each render.</p>
+<details><summary>Type licences</summary><pre>@@LICENCE@@</pre></details>
+</details>
+<noscript>Enable JavaScript to switch between the local pictures.</noscript>
+</main>
+<script type="application/json" id="texts">@@NOTES@@</script>
+<script type="application/json" id="manifest">@@RECORD@@</script>
+<script type="application/json" id="images">@@PICTURES@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),read=id=>JSON.parse($(id).textContent);
+const notes=read('texts'),data=read('manifest'),shots=read('images');
+$('images').remove();
+const sel=$('choice'),split=$('split'),plate=$('plate'),zoom=$('zoom');
+const modes=[...document.querySelectorAll('.modes button')];
+const pad=n=>String(n).padStart(2,'0');
+const labels={ripples:'Wind ripples',foam:'Foam',scatter:'Subsurface light',ledges:'Frosted ledges',wet:'Rain on asphalt',air:'Condensation',metal:'Aluminium'};
+notes.forEach((n,i)=>sel.add(new Option(pad(i+1)+'  ·  '+(labels[n[1]]||n[3]),String(i))));
+let index=0,close=false;
+function position(n){
+ n=Math.max(0,Math.min(100,n));
+ split.value=n;plate.style.setProperty('--split',n+'%');
+ $('blade').hidden=n===0||n===100;
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.value)===(n===0?0:n===100?100:50))));
+ split.setAttribute('aria-valuetext',n+'% without, '+(100-n)+'% finished');
+ $('help').textContent=n===0?'Finished material. Select Without to compare.':n===100?'Effect removed. Select Finished to compare.':'Drag across the picture. The finished material is on the right.';
+}
+function magnify(show){
+ close=show;
+ zoom.setAttribute('aria-pressed',String(show));
+ zoom.textContent=show?'Full view':'Detail';
+ const [x,y]=notes[index][6];
+ const factor=show?2.65:1;
+ const pivot=p=>Math.max(0,Math.min(100,(factor*p-50)/(factor-1||1)))+'%';
+ plate.style.setProperty('--x',pivot(x));plate.style.setProperty('--y',pivot(y));
+ plate.style.setProperty('--z',factor);
+}
+function pick(i){
+ index=(i+notes.length)%notes.length;sel.value=String(index);
+ const [view,test,section,title,guide,note]=notes[index],r=data.views[view],cam=r.camera;
+ $('count').textContent=pad(index+1)+' / '+pad(notes.length)+'   ·   '+section;
+ $('title').textContent=title;$('guide').textContent=guide;$('note').textContent=note;
+ $('lens').textContent=cam.name+'  ·  '+Math.round(cam.lens)+' mm  ·  ƒ/'+Number(cam.fstop.toFixed(1));
+ $('stats').textContent='Blender '+data.version+'   ·   Cycles   ·   '+r.size.join(' × ')+'   ·   '+data.samples+' samples';
+ plate.style.aspectRatio=r.size.join(' / ');
+ $('plain').src=shots[view+'-'+test];$('final').src=shots[view+'-finished'];
+ $('plain').alt=section+' with the effect removed. '+note;
+ $('final').alt=section+' with the finished material. '+guide;
+ magnify(close);position(50);
+}
+$('method').textContent='These views use '+data.percent+'% of the original print dimensions, fixed sampling and the AgX view transform. The shared set contains '+Object.keys(data.materials).length+' distinct materials in object slots. A slot can be outside this camera or obscured.';
+sel.onchange=()=>pick(Number(sel.value));
+$('prev').onclick=()=>pick(index-1);$('next').onclick=()=>pick(index+1);
+split.oninput=()=>position(Number(split.value));
+modes.forEach(b=>b.onclick=()=>position(Number(b.dataset.value)));
+zoom.onclick=()=>magnify(!close);
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target===sel||e.repeat)return;
+ if(/^[1-9]$/.test(e.key)&&Number(e.key)<=notes.length)pick(Number(e.key)-1);
+ if(e.key.toLowerCase()==='z')magnify(!close);
+ if(e.key.toLowerCase()==='c')position(Number(split.value)===0?100:0);
+});
+pick(0);
+</script>
+</body>
+</html>
