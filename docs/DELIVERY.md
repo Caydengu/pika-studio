@@ -58,6 +58,8 @@ If a job stops **between encodes**, run the same command with `--resume`. The hi
 
 For a download, extract the review ZIP alongside its MP4s in a fresh folder. Run `sha256sum -c SHA256SUMS` for the reports and `sha256sum -c MOVIES.sha256` for the videos. On macOS replace `sha256sum` with `shasum -a 256`. Inspect a ZIP alone using `python -m studio.archive --check FILE.zip`. Keep the [sound delivery](#pack-the-edit-sources) for the master WAV and its receipt.
 
+**Keep the download intact.** The `verify` command clears the current `.checks.json` before testing, even with a separate report path. A verification with no source cache cannot restore the original `frames_rechecked` result. Use the checksum lists on the original folder. For a fresh technical decode, copy the movie into a separate build directory. For a new release check copy its cut receipt as well. The [download walkthrough](TIMELINE.md#work-from-the-downloaded-movies) includes a complete example.
+
 To show a cut with its source notes, make an [offline film programme](SCREENING.md) from the checked captioned MP4. Either embed the film or send a small HTML companion that recognises the matching download.
 
 ## Compare the two sizes on a phone
@@ -105,6 +107,21 @@ python -m studio.excerpt "$p/Lake4K.mp4" "$p/LakeSynopsis.mp4" \
 The command keeps a prefix of that movie, starting on the first frame. Count frames **from the start of the supplied cut**. Here the first image is film frame 668. The requested length stops before “But keeping a whole ship”. H.264 can store later pictures ahead of earlier ones. The last complete group on the tested encode ended at **321 frames**, so the excerpt runs 13.375 seconds. The precise boundaries can differ with encoder versions. Omit `--slack` to insist on the requested frame count. With an allowance the tool can shorten the excerpt, never lengthen it.
 
 The program checks the source receipt and active mix, trims from the corresponding sample of the original WAV, applies a short end fade, and encodes new AAC. It rejects cuts and fades through aligned words. It copies the picture packets, then verifies the decoded image sequence, timestamps and both stream lengths. The new `.excerpt.json` contains the source identity, chosen frame count, audio range and decoded picture digest. The excerpt is a review file. Watch both boundaries to catch a partial caption, room tone, or an abrupt change of thought. A complete film still needs its own release checks.
+
+## Find the right Blender frame
+
+Open [Habakkuk-Frames.html](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Frames.html) locally. Choose the edition first. Enter a film frame from a review pin, a frame from Edit.blend, or a local scene frame after choosing a camera. Press Enter. Each card under **Across cuts** offers the same camera position in another edition when available. The picture is one representative frame for the shot. The number under it identifies that still. The frame fields above the slider give your selection.
+
+At the reveal, film frame 668 in the 58-second edit is frame 669 in Edit.blend. Open `08-match.blend` from `Habakkuk-native.zip` at **scene frame 1**. Use the corresponding frame 553 for the 45-second edition or 698 for the 57-second source cut. For the extended overflight, scene frame 114 in the continuation was only a comparison. The visible continuation begins at 115.
+
+To produce a guide from the checkout without any media, run
+
+```sh
+python -m studio.frame_guide --episode habakkuk --prefix Habakkuk \
+  --also habakkuk@feature --also habakkuk@short --out build/Frames.html
+```
+
+Include `--previews` for indexed 50% renders with 24 samples. The prefix should match the published packages. This is a map of the selected shot lists. If you move a strip in Blender, update the edit and export a new guide before circulating frame numbers. To check the exact media identity, use the [verified movie comparison](../review/README.md).
 
 ## Edit a delivered film
 
@@ -159,14 +176,16 @@ python -m studio render --blend --scale 200 --device cpu --frames none \
   --shots gap,ice,pulp,match,lake,pipes,summer,cost,lake_end,wreck,brooklyn,reach,linger
 
 mkdir -p build/delivery
-python -m studio.archive --native --pickups --out build/delivery/Habakkuk-native.zip
+python -m studio.archive --native --pickups --also habakkuk@feature --also habakkuk@short \
+  --out build/delivery/Habakkuk-native.zip
 python -m studio.archive --stems --out build/delivery/Habakkuk-sound.zip
 python -m studio.archive --episode habakkuk@feature --stems --out build/habakkuk/edits/feature/Habakkuk-feature-sound.zip
 python -m studio.archive --episode habakkuk@short --stems --out build/habakkuk/edits/short/Habakkuk-45-sound.zip
 for shot in threshold island convoy long flight afterspan
 do
   python -m studio.package_motion --shot "$shot" --output "build/habakkuk/motion/$shot"
-  python -m studio.archive --motion "$shot" --out "build/delivery/Habakkuk-$shot.zip"
+  python -m studio.archive --motion "$shot" --also habakkuk@feature --also habakkuk@short \
+    --out "build/delivery/Habakkuk-$shot.zip"
 done
 ```
 

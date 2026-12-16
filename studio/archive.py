@@ -11,6 +11,7 @@ import uuid
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, BadZipFile
 
 from .backends import ocean_backend
+from .frame_guide import table
 from .package_motion import validate, _writer
 from .project import digest, Episode, fingerprint, need, read
 from .renderer import folder, recipe, package_inputs, package_ok
@@ -114,7 +115,7 @@ def _notes(ep, body):
     ).encode("utf8")
 
 
-def motion(ep, name):
+def motion(ep, name, *, also=()):
     ep.require_source()
     shot = ep.select(name)[0]
     need(shot.id == name and ocean_backend(shot), "Choose one animated ocean shot")
@@ -124,25 +125,31 @@ def motion(ep, name):
         record["recipe_sha256"] == fingerprint(recipe(ep, shot, 200)) and record["writer"] == _writer(),
         "Bake the changed animation before packaging it",
     )
-    if shot in ep.pickups:
-        interval = f"This pickup has {shot.count} local frames at {ep.fps} fps. Each edit lists its own source in and out points."
-    else:
-        interval = f"Local frames 1 through {shot.count} cover the interval [{shot.start}, {shot.end}) on the film’s zero-based {ep.fps} fps timeline."
     files = {name + "/" + rel: root / rel for rel in [*record["files"], "manifest.json"]}
     files.update(_credits(ep))
-    files["README.md"] = _notes(
+    files["README.md"] = motion_notes(ep, shot, scene.name, also)
+    return files
+
+
+def motion_notes(ep, shot, filename, also=()):
+    if shot in ep.pickups:
+        interval = f"This pickup has {shot.count} local frames at {ep.fps} fps."
+    else:
+        interval = f"Local frames 1 through {shot.count} correspond to frames {shot.start} through {shot.end - 1} of the **{ep.seconds:.2f}-second source cut only** at {ep.fps} fps."
+    return _notes(
         ep,
         f"""
-Extract the complete archive. Open `{name}/{scene.name}` in Blender 4.2 with automatic script execution disabled. Keep the `cache` directory next to the Blender file. Change the render device for your machine before rendering.
+Extract the complete archive. Open `{shot.id}/{filename}` in Blender 4.2 with automatic script execution disabled. Keep the `cache` directory next to the Blender file. Change the render device for your machine before rendering.
 
 **{shot.kind.capitalize()}** · {shot.purpose}
 
 {interval} This file contains the scene before the film’s optical treatment, lettering and sound.
 
 The camera, materials and lighting are editable. The water has been recorded in Geometry Nodes. Scrub freely. The shutter settings for each mesh are in `motion.json`. Camera and transform blur stay active. Deformation blur follows the source scene. Interpolation between frames can differ from the continuous solver on fast spray. To change the waves, regenerate from the source. The recorded geometry and verification results are listed alongside the scene.
+
+{table(ep, also, {shot.id})}
 """,
     )
-    return files
 
 
 def views(ep, source):
@@ -202,7 +209,7 @@ def scene_list(ep, pickups=False):
             yield f"pickup-{shot.id}", shot, f"Local 1–{shot.count}"
 
 
-def native(ep, *, pickups=False):
+def native(ep, *, pickups=False, also=()):
     from .records import record_for
 
     ep.require_source()
@@ -227,12 +234,14 @@ def native(ep, *, pickups=False):
         f"""
 These scenes use native Blender animation. Scenes with a recorded ocean have separate downloads. Open with Blender 4.2 and automatic script execution disabled. The project files contain the cameras, materials and lighting. Text, optical treatment and sound are added at assembly.
 
-Each Blender timeline starts at one. The table shows the corresponding first and last master frames at {ep.fps} fps, counted from zero. Rows marked Local are additional shots on their own Blender clocks. Source records for archive material are in Sources/ when present.
+Each Blender timeline starts at one. The first table gives inclusive frames in the **{ep.seconds:.2f}-second source cut** at {ep.fps} fps, counted from zero. Rows marked Local are additional shots on their own Blender clocks. Source records for archive material are in Sources/ when present.
 
-| File | Master frames | Status | Action |
+| File | Source cut or local | Status | Action |
 |---|---|---|---|
 """
-        + "\n".join(entries),
+        + "\n".join(entries)
+        + "\n\n"
+        + table(ep, also, {s.id for _, s, _ in scene_list(ep, pickups)}),
     )
     return files
 
@@ -276,6 +285,13 @@ def main():
     selection.add_argument("--stems", action="store_true")
     selection.add_argument("--native", action="store_true")
     selection.add_argument("--check", type=Path)
+    parser.add_argument(
+        "--also",
+        action="append",
+        default=[],
+        metavar="EPISODE@EDIT",
+        help="Include edition frame ranges in a scene guide",
+    )
     parser.add_argument("--pickups", action="store_true", help="Include the optional native shots")
     parser.add_argument(
         "--current", action="store_true", help="Compare checked ZIP contents with this episode's sources"
@@ -283,6 +299,7 @@ def main():
     parser.add_argument("--camera-plan", type=Path, help="Alternative camera plan for --check --current")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    need(not args.also or args.native or args.motion, "Use --also with --native or --motion")
     need(not args.pickups or args.native, "Use --pickups with --native")
     need(not args.current or args.check, "--current requires an archive to check")
     need(not args.camera_plan or args.current, "--camera-plan requires --check --current")
@@ -309,9 +326,9 @@ def main():
         payload = views(ep, args.views)
     else:
         payload = (
-            motion(ep, args.motion)
+            motion(ep, args.motion, also=args.also)
             if args.motion
-            else native(ep, pickups=args.pickups)
+            else native(ep, pickups=args.pickups, also=args.also)
             if args.native
             else stems(ep)
         )

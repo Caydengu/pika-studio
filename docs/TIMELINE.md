@@ -10,7 +10,7 @@ For a first change, unzip `Greenwich-edit.zip` into its own folder. Keep the dir
 4. To change the wording, mute **Captions** and enable both **Live** channels. Select the first lower text strip. With the pointer over the timeline, press N and open Strip. Try replacing “sold time.” with “delivered time.” Read it in the picture and listen to the difference against the original recording.
 5. Undo or reopen the supplied cut. A wording change needs matching speech, timing and evidence before it can go into a release. [Edit the source cues](CUES.md) to keep the original typography.
 
-The same controls work in `Habakkuk-edit.zip` and `Habakkuk-45-edit.zip`. In the longer cut, the strip for the archival photograph has a different colour from the reconstructions. To test the suspense in the longer version, jump to the plane, mute dialogue briefly, and look at the order of the project name, the runway measurement and the cut to the lake. Restore dialogue and check which image answers the question.
+The same controls work in `Habakkuk-edit.zip`, `Habakkuk-45-edit.zip` and `Habakkuk-57-edit.zip`. In the longer cut, the strip for the archival photograph has a different colour from the reconstructions. To test the suspense in the longer version, jump to the plane, mute dialogue briefly, and look at the order of the project name, the runway measurement and the cut to the lake. Restore dialogue and check which image answers the question.
 
 ## Understand the layers
 
@@ -25,6 +25,40 @@ Use the **clean** edition or change the graphics in the production source to alt
 
 If the film includes a historical insert, open `Picture/Records` in the extracted folder. Each included insert has a catalogue link, locator, scan or clip hash, credit, treatment and terms. These tell you where the picture came from and how the filmmakers changed it. Only the edited movie travels with the timeline. Check the holding collection and the terms of any new use before cutting it into a different film.
 
+## Work from the downloaded movies
+
+For timing changes, the edit ZIP already contains the soundtrack and the picture you need. To rebuild that ZIP from released movies, use a fresh checkout of the release tag on the same ocean backend. Put **Habakkuk.mp4**, **Habakkuk-graphics.mp4**, **Habakkuk-review.zip** and **Habakkuk-feature-sound.zip** in `build/incoming/`. Compare their digests with the release before extraction. Use a new directory under the build root so a previous mix stays intact.
+
+```sh
+set -e
+files=build/incoming
+base=build/from-release
+edit="$base/habakkuk/edits/feature"
+mkdir -p "$edit"
+mkdir "$edit/audio" "$edit/films"
+python -m studio.archive --check "$files/Habakkuk-review.zip"
+python -m studio.archive --check "$files/Habakkuk-feature-sound.zip" --current --episode habakkuk@feature
+unzip -q "$files/Habakkuk-review.zip" -d "$edit/films"
+unzip -q "$files/Habakkuk-feature-sound.zip" -d "$edit/audio"
+cp "$files/Habakkuk.mp4" "$files/Habakkuk-graphics.mp4" "$edit/films/"
+python -m studio.timeline "$edit/films/Habakkuk.mp4" --episode habakkuk@feature \
+  --build-root "$base" --out "$edit/Recut.zip"
+python -m studio.archive --check "$edit/Recut.zip"
+```
+
+Using the supplied WAVs preserves the original audio hashes across machines. The exporter checks the two movie files against their receipts and the edit. The photo, footage, title and scene records come from this checkout. No render cache is needed. The [frame finder](DELIVERY.md#find-the-right-blender-frame) translates a pin into local camera frames.
+
+To rerun the release inspection separately, keep the original `.checks.json` beside each downloaded movie. Make a scratch copy with its cut record. Continue in the same shell.
+
+```sh
+mkdir "$edit/double-check"
+cp "$edit/films/Habakkuk.mp4" "$edit/films/Habakkuk.cut.json" "$edit/double-check/"
+python -m studio --episode habakkuk@feature --build-root "$base" verify \
+  "$edit/double-check/Habakkuk.mp4" --release captioned
+```
+
+That report covers the current release settings and the decode. The original report also records verification against the rendered PNGs.
+
 ## Rebuild a project
 
 Run [master assembly](DELIVERY.md#assemble-the-film-and-its-review-files) first. The HD captioned movie, its graphics-only partner, the cut receipts, release checks and active sound build must all refer to the same edit. Pick a fresh output name.
@@ -38,6 +72,9 @@ python -m studio.timeline build/habakkuk/edits/feature/masters/Habakkuk/Habakkuk
 
 python -m studio.timeline build/habakkuk/edits/short/masters/Habakkuk-45/Habakkuk-45.mp4 \
     --episode habakkuk@short --out build/habakkuk/edits/short/Habakkuk-45-edit.zip
+
+python -m studio.timeline build/habakkuk/masters/Habakkuk-57/Habakkuk-57.mp4 \
+    --episode habakkuk --out build/habakkuk/Habakkuk-57-edit.zip
 
 python -m studio.archive --check build/greenwich/Greenwich-edit.zip
 ```

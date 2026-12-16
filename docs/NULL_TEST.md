@@ -11,7 +11,7 @@ In the photo and lake edit, listen for the crack just after “Ice looked cheap,
 From the studio checkout, point the command at a trusted copy of the ZIP. The first check needs neither a render cache nor a local mix.
 
 ```sh
-python -m studio.null_test build/delivery/Habakkuk-feature-sound.zip \
+python -m studio.null_test build/habakkuk/edits/feature/Habakkuk-feature-sound.zip \
   --episode habakkuk@feature --bounce build/editor.wav
 ```
 
@@ -41,7 +41,7 @@ Use the project's lockfile. The production run used Python 3.12.3. Run the follo
 uv sync --frozen --extra dev --python 3.12.3
 source .venv/bin/activate
 python -m studio --episode habakkuk@feature mix
-python -m studio.null_test build/delivery/Habakkuk-feature-sound.zip \
+python -m studio.null_test build/habakkuk/edits/feature/Habakkuk-feature-sound.zip \
   --episode habakkuk@feature --compare-build
 ```
 

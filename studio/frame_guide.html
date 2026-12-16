@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Find a frame · Pika Studio</title>
+<style>
+@font-face{font-family:Source;src:url("data:font/ttf;base64,@@SANS@@") format("truetype");font-weight:200 900}
+@font-face{font-family:Editorial;src:url("data:font/ttf;base64,@@SERIF@@") format("truetype");font-weight:200 900}
+:root{--ink:#142a33;--paper:#f6f3ec;--rule:#c6c7be;--rust:#90361c;--muted:#465960}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.4 Source,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,90vw);margin:0 auto;padding:clamp(24px,5vw,66px) 0}
+h1,h2,p,figure,fieldset{margin:0}
+h1,h2{font:520 clamp(2.6rem,6vw,4.6rem)/1.04 Editorial,Georgia,serif;letter-spacing:-.04em}
+h2{font-size:2.1rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:2px solid;padding:22px 0}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.93rem;font-weight:720;color:var(--rust);margin-bottom:.5rem}
+small,.label{display:block;font-size:1rem;color:var(--muted)}
+button,select,input{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:transparent;border:1px solid #84918d;padding:.38em .62em;border-radius:3px;max-width:100%;min-width:0}
+button:hover,button.current{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid #d78315;outline-offset:3px}
+input[type=number]{cursor:text;width:100%;font-weight:620;font-size:1.36rem;font-variant-numeric:tabular-nums;padding:.28em .46em}
+select{width:100%;text-overflow:ellipsis}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}
+#title{font-family:Editorial,Georgia,serif;line-height:1.18;font-size:clamp(1.3rem,3vw,1.8rem);max-width:46ch;margin-bottom:26px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,27%);gap:clamp(24px,5vw,65px);align-items:start}
+.desk.solo{grid-template-columns:minmax(0,1fr)}
+.desk>div,figure,section{min-width:0}
+#shot{font-size:1.2rem;font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+label{display:block;font-weight:600}
+label input,label select{margin-top:6px}
+.note{color:var(--muted);line-height:1.36}
+#rail{width:100%;height:44px;margin:5px 0;padding:0;accent-color:var(--rust)}
+#seek{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#seek output{text-align:center;font-size:1.2rem}
+#alert{font-weight:650;color:var(--rust)}
+#alert:not(:empty){margin:.7rem 0}
+output{font-variant-numeric:tabular-nums}
+.file{border-block:1px solid var(--rule);padding:17px 0;margin-top:20px;overflow-wrap:anywhere}
+#file{font:550 clamp(1.45rem,3vw,2.1rem)/1.13 Editorial,Georgia,serif}
+#pack{margin:.3em 0 .52em;color:var(--rust);font-weight:670}
+#purpose{margin-top:18px}
+figure img{display:block;background:var(--ink);width:100%;height:auto}
+figcaption{margin-top:10px}
+#others{margin-top:32px;border-top:1px solid;padding-top:20px}
+#others>p{margin:10px 0}
+#matches{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+#matches p,#matches button{text-align:left;border:1px solid var(--rule);padding:.7em;border-radius:3px}
+#matches p{color:var(--muted)}
+#matches b{display:block}
+footer{margin-top:32px;color:var(--muted);font-size:1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.45 Source,sans-serif}
+details{margin-top:1em}
+summary{cursor:pointer}
+@media(max-width:735px){
+ .desk{grid-template-columns:minmax(0,1fr)}
+ figure{display:grid;grid-template-columns:34vw 1fr;align-items:center;gap:20px}
+ #tabs button{padding:.35em .49em;font-size:1.06rem}
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .fields label:last-child{grid-column:1 / -1}
+ #seek button{font-size:1rem}
+ #seek output{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">Pika Studio &nbsp; / &nbsp; Edit room</p><h1>Find a frame</h1></div><nav aria-label="Edition" id="tabs"></nav></header>
+<p id="title"></p>
+<div class="desk" id="desk"><div>
+<label>Camera<select id="shot"></select></label>
+<div class="fields">
+<label>Film<input id="film" type="number" step="1" min="0"></label>
+<label>Edit.blend<input id="edit" type="number" step="1" min="1"></label>
+<label>Scene in Blender<input id="take" type="number" step="1" min="1"></label>
+</div>
+<p id="alert" role="alert"></p>
+<div id="seek"><button type="button" id="prev">−1 frame</button><output id="tc"></output><button type="button" id="next">+1 frame</button></div>
+<input type="range" id="rail" min="0" step="1" aria-label="Film frame">
+<p class="note" id="range"></p>
+<section class="file"><p id="file"></p><p id="pack"></p><p class="note" id="interval"></p></section>
+<p id="purpose"></p>
+</div>
+<figure id="ref"><img id="art" width="420" height="747" alt=""><figcaption><b id="kind"></b><small id="still"></small></figcaption></figure>
+</div>
+<section id="others">
+<h2>Across cuts</h2>
+<p id="same" class="note"></p><div id="matches"></div>
+</section>
+<footer>
+<p>Film frames start at zero. The picture strips in Edit.blend and the camera scenes start at one. All ranges here include the last frame. Timecode shows hours, minutes, seconds and frames.</p>
+<p>These numbers describe the supplied cuts. Check a changed edit against its own Timeline.json. Separate renders of the same camera can differ in lighting and detail.</p>
+<details><summary>Type credits</summary><pre>@@OFL@@</pre><pre>@@OFS@@</pre></details>
+</footer>
+</main>
+<script id="catalogue" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const ui=id=>document.getElementById(id), cuts=JSON.parse(ui("catalogue").textContent);
+const say=(id,x)=>ui(id).textContent=x;
+const mark=n=>String(n).padStart(2,"0");
+function code(frame,fps){
+ const second=Math.floor(frame/fps);
+ return [Math.floor(second/3600),Math.floor(second/60)%60,second%60,frame%fps].map(mark).join(":");
+}
+let cut,active,position;
+function change(index,n=0){
+ cut=cuts[index];
+ for(const [i,tab] of Array.from(ui('tabs').children).entries()){
+  tab.classList.toggle("current",i===index);
+  tab.setAttribute('aria-pressed',String(i===index));
+ }
+ say('title',cut.title);
+ ui('shot').replaceChildren(...cut.shots.map((s,i)=>new Option(mark(i+1)+"   /   "+s.shot,s.shot)));
+ ui('rail').max=ui('film').max=cut.frames-1;
+ ui('edit').max=cut.frames;
+ show(n);
+}
+function show(n){
+ say("alert","");
+ position=n;
+ active=cut.shots.find(s=>s.first<=n && n<=s.last);
+ const take=active.take_in+n-active.first;
+ ui("film").value=n;
+ ui("edit").value=n+1;
+ ui("take").min=active.take_in;
+ ui("take").max=active.take_out;
+ ui("take").value=take;
+ ui("rail").value=n;
+ ui("shot").value=active.shot;
+ say("tc",code(n,cut.fps));
+ ui("prev").disabled=n===0;
+ ui("next").disabled=n===cut.frames-1;
+ say("range","Film 0–"+(cut.frames-1)+"   ·   "+cut.fps+" fps   ·   "+cut.name);
+ say("file",active.scene);
+ say("pack",active.package);
+ say("interval","Film "+active.first+"–"+active.last+"    ·    Scene "+active.take_in+"–"+active.take_out);
+ say("purpose",active.purpose);
+ ui("ref").hidden=!active.image;
+ ui("desk").classList.toggle("solo",!active.image);
+ if(active.image){
+   if(ui("art").getAttribute("src")!==active.image)ui("art").src=active.image;
+   ui("art").alt="Preview of "+active.shot;
+   say("kind",active.kind[0].toUpperCase()+active.kind.slice(1));
+   say("still","Shot reference   ·   Scene frame "+active.still);
+ }
+ say("same","Where to find "+active.shot+" at scene frame "+take+" in the other edits");
+ ui("matches").replaceChildren();
+ for(const [i,other] of cuts.entries()){
+   if(other===cut)continue;
+   const target=other.shots.find(s=>s.shot===active.shot);
+   const used=target && take>=target.take_in && take<=target.take_out;
+   const card=document.createElement(used?"button":"p");
+   const title=document.createElement("b");
+   title.textContent=other.label+" · "+other.name;
+   card.appendChild(title);
+   if(used){
+     const to=target.first+take-target.take_in;
+     card.append("Film frame "+to+"   ↗");
+     card.onclick=()=>{change(i,to);ui("film").focus();};
+   }else card.append(target?"Outside the trim "+target.take_in+"–"+target.take_out:"Shot omitted");
+   ui("matches").append(card);
+ }
+}
+for(const [i,c] of cuts.entries()){
+ const btn=document.createElement("button");
+ btn.textContent=c.label;
+ btn.title=c.name;
+ btn.onclick=()=>change(i);
+ ui("tabs").append(btn);
+}
+ui("others").hidden=cuts.length<2;
+ui("shot").onchange=e=>show(cut.shots.find(s=>s.shot===e.target.value).first);
+ui("rail").oninput=e=>show(e.target.valueAsNumber);
+ui("prev").onclick=()=>show(Math.max(position-1,0));
+ui("next").onclick=()=>show(Math.min(position+1,cut.frames-1));
+for(const field of ['film','edit','take']){
+ const input=ui(field);
+ function apply(){
+   const n=input.valueAsNumber;
+   if(!Number.isInteger(n)||n<Number(input.min)||n>Number(input.max)){
+     say('alert',"Choose a whole frame from "+input.min+" to "+input.max+". Press Escape to restore the last frame.");
+     return;
+   }
+   show(field==='take'?active.first+n-active.take_in:n-(field==='edit'?1:0));
+ }
+ input.onchange=apply;
+ input.onkeydown=e=>{
+  if(e.key==="Enter")apply();
+  if(e.key==="Escape")show(position);
+ };
+}
+change(cuts.length>1?1:0);
+</script>
+</body>
+</html>
