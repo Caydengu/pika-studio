@@ -11,6 +11,8 @@ A director can compare camera moves after the waves and spray have been recorded
 | `at_sea` | 32 mm | Climb and drift across the end of the runway. The scale of the distant island becomes clearer as the horizon rises. |
 | `wash` | 56 mm | Follow the fractures at the corner and watch the water retreat. This is an alternative to the low shot. |
 
+The [finished widescreen study](../review/DECK.md#the-reverse-angle) changes `ground` to a higher 35 mm view. The original `Views.blend` and 48 mm rehearsal remain available for comparison.
+
 For a different engine, start with the [2.25-second waterline camera](LENS.md). Compare all 54 frames and check physical scale separately.
 
 ## Open an artist copy
@@ -128,21 +130,22 @@ python -m studio.surfacing "$primary" "$shore"
 python -m studio.angles verify "$shore"
 ```
 
-Use the same width and per-camera sample counts at both ends of the edit. Here the three exterior cameras use 96 samples and the original deck cameras keep their authored counts. Pick an unused destination for the mix and the finished study. The `seq` commands produce inclusive local frame numbers.
+The released edit has a [new reverse angle](../episodes/habakkuk/art/handover.json). `--reframe` reads the replacement path keyed by the camera name. The worker checks the original camera at both ends, installs the move in memory and checks the new pose and focus. It leaves the saved scene untouched. A separate frame folder keeps the trial apart from the first version. The other five cameras keep their original recipes. Use the same width and per-camera sample counts at both ends of the edit. Here the three exterior cameras use 96 samples and the original deck cameras keep their authored counts. Pick an unused destination for the mix and the finished study. The `seq` commands produce inclusive local frame numbers.
 
 ```bash
+plan=episodes/habakkuk/art/handover.json
 take_frames() {
   python -m studio.angles render "$1" "$2" --width 3840 \
     --frames "$(seq -s , "$3" "$4")" --target "$wide/renders" "${@:5}"
 }
 take_frames "$primary" rain 1 46
 take_frames "$primary" wing 1 24
-take_frames "$primary" ground 25 54
+take_frames "$primary" ground 25 54 --reframe "$plan"
 take_frames "$shore" waterline 1 54 --samples 96
 take_frames "$shore" wash 9 40 --samples 96
 take_frames "$shore" at_sea 1 54 --samples 96
-python -m episodes.habakkuk.art.tide --out "$wide/study-mix"
-python -m studio.reel "$primary" episodes/habakkuk/art/reel.json \
+python -m episodes.habakkuk.art.tide --out "$wide/study-mix" --plan "$plan"
+python -m studio.reel "$primary" "$plan" \
   "$wide/renders" "$wide/study-mix/master.wav" "$wide/final" \
   --width 3840 --revised "$shore" --revised-samples 96
 ```
@@ -154,12 +157,12 @@ Use Bash for this example. The new file carries a report of the original scene, 
 The [score](../episodes/habakkuk/art/tide.py) reads the four impact times directly from the numeric drop table in the Blender scene source. The mix file keeps its hash and the sample of each action. The editor checks both against the camera recording and the picture trim. This can still be wrong if an action was timed to the passing swing of the boot. Use the [sole check](../episodes/habakkuk/art/check_boot_contacts.py) on the actual animated recording after a change of camera or gait.
 
 ```sh
-"$BLENDER" -b --factory-startup --disable-autoexec "$wide/Views/Views.blend" \
+"$BLENDER" -b --factory-startup --disable-autoexec "$primary/Views.blend" \
   --python-exit-code 11 -P episodes/habakkuk/art/check_boot_contacts.py -- \
-  "$wide/sound/mix.json" episodes/habakkuk/art/reel.json
+  "$wide/study-mix/mix.json" "$plan"
 ```
 
-The [four footfalls](../review/DECK.md#find-the-footfall) should land one per measured interval. The first projects off the left side of the image. The following three project inside the frame. Projection alone cannot test occlusion. Look for the bag, heels and wet reflection together in the reverse shot.
+Use the rehearsal mix and `episodes/habakkuk/art/reel.json` instead for the original camera. On the new cut the check also replays the changed path at all 54 positions before projecting either boot. The [four footfalls](../review/DECK.md#find-the-footfall) should land one per measured interval. The first projects off the left side of the image. The following three project inside the frame. Projection alone cannot test occlusion. Look for the bag, heels and wet reflection together in the reverse shot.
 
 ## Change the move
 
@@ -171,10 +174,10 @@ Use `"preset": "none"` for another Pika motion package and match its source name
 
 The widescreen study has no speech. In **Habakkuk-runway-sound.zip**, play the 24-bit master by itself or mute it and bring in the five 32-bit float tracks together. Every file starts with the first picture. The small sounds follow the action, including when the camera changes from `wing` to `ground`. **Cues.csv** gives film frames from zero, Blender frames from one and audio positions from sample zero. In the supplied cut the second heel plant falls at film frame 70.544, about 23 milliseconds after that cut. Do not repeat the previous step at the new angle.
 
-To pack a fresh mix, point this command at the output of `episodes.habakkuk.art.tide` from the six-camera exercise. Use `--plan path/to/edit.json` on both commands when changing the trims.
+To pack a fresh mix, point this command at the output of `episodes.habakkuk.art.tide` from the full exterior exercise. Use the same `--plan` on both commands. To audition a stronger bag sound on a separate copy of the mix, pass `--detail-db 2.8` or `--detail-db 5.7` to `tide` with a fresh `--out` directory. The released version uses the default zero.
 
 ```sh
-python -m episodes.habakkuk.art.tracks build/habakkuk/wide/sound \
+python -m episodes.habakkuk.art.tracks "$wide/study-mix" --plan "$plan" \
   --out build/Habakkuk-runway-sound.zip
 python -m studio.archive --check build/Habakkuk-runway-sound.zip
 ```
@@ -186,14 +189,14 @@ The [packager](../episodes/habakkuk/art/tracks.py) compares the edit, animation 
 Two mixes can sound much the same while pointing to different versions of the walk. Verify the edit, camera manifests, sound and retained frame records against the exported cut. After the [full exterior exercise](#revise-the-exterior-while-keeping-the-deck), use the same camera folders, sample settings and build paths.
 
 ```sh
-python -m studio.reel_review "$primary" episodes/habakkuk/art/reel.json \
+python -m studio.reel_review "$primary" "$plan" \
   "$wide/renders" "$wide/study-mix/master.wav" "$wide/final/film.mp4" \
   --revised "$shore" --revised-samples 96 --name Habakkuk-runway.mp4 \
   --out "$wide/Habakkuk-runway-review.zip"
 python -m studio.archive --check "$wide/Habakkuk-runway-review.zip"
 ```
 
-For the 640-pixel rehearsal use the original unit, rehearsal mix and rehearsal movie with `--samples 20`. Leave out both revision flags. The exporter reads all the retained PNGs and their sidecars, decodes a temporary copy, compares the resulting technical report with the original and repeats the checks on the source list. Keep the decoder environment the same for repeat measurements.
+For the 640-pixel rehearsal use the original unit, `episodes/habakkuk/art/reel.json`, rehearsal mix and rehearsal movie with `--samples 20`. Leave out both revision flags. The exporter reads all the retained PNGs and their sidecars, decodes a temporary copy, compares the resulting technical report with the original and repeats the checks on the source list. Keep the decoder environment the same for repeat measurements.
 
 - **Frames.csv** follows the edit. Frame 69 uses Blender 24 under the wing. Frame 70 uses Blender 25 by the crew and starts at sample 140,000. Each row includes the camera manifest fingerprint, render settings and SHA-256 of the original image.
 - **Timing.json** separates the number of images in the edit from the number with recorded render durations. Two simultaneous cameras share wall time. The sum of their logged times measures work.

@@ -264,7 +264,30 @@ def spray(n, at):
     return f.out, surface.out + 0.53 * tide.out
 
 
-def render(plan, score_level=-18.65, far_level=-22.3):
+def case_detail(tracks, at, depth_db):
+    """Give the handover a little room before the wide ocean entrance."""
+    need(type(depth_db) in (float, int) and 0 <= depth_db <= 6, "Use a handover depth of 0 to 6 dB")
+    if not depth_db:
+        return
+    t = np.arange(len(tracks["music"])) / SR
+    hand = at["ground"]
+    # The first heel after the cut is a guide to our distance. End the
+    # small pocket well before the chord which belongs to the ocean.
+    open_up = surf._shape(
+        t,
+        (hand - 0.244, 0),
+        (hand - 0.012, 1),
+        (hand + 0.275, 0.89),
+        (hand + 0.635, 0.57),
+        (hand + 0.941, 0),
+    )
+    clasp = surf._shape(t, (hand + 0.117, 0), (hand + 0.159, 1), (hand + 0.249, 0.85), (hand + 0.344, 0))
+    tracks["music"] *= sound.gain(-depth_db * open_up[:, None])
+    tracks["engines"] *= sound.gain(-0.30 * depth_db * open_up[:, None])
+    tracks["droplets_and_steps"] *= sound.gain(depth_db * (0.23 * open_up + 1.13 * clasp)[:, None])
+
+
+def render(plan, score_level=-18.65, far_level=-22.3, *, detail_db=0):
     at, n = cues(plan)
     details, motors = deck(n, at)
     air, foam = spray(n, at)
@@ -289,6 +312,7 @@ def render(plan, score_level=-18.65, far_level=-22.3):
         level = meter.integrated_loudness(filtered)
         need(np.isfinite(level), "Empty " + key + " stem")
         result[key] = filtered * sound.gain(target - level)
+    case_detail(result, at, detail_db)
     master = sound.master_bus(result, SR, target=-16.0)
     return at, result, master
 
@@ -299,12 +323,15 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--score-lufs", type=float, default=-18.65)
     parser.add_argument("--water-lufs", type=float, default=-22.3)
+    parser.add_argument(
+        "--detail-db", type=float, default=0, help="Space for the boot and bag clasp in dB, from 0 to 6"
+    )
     args = parser.parse_args()
     need(not args.out.exists(), "Use a new folder for a new mix")
     before = digest(args.plan)
     plan = read(args.plan)
     sync = action_sync(plan)
-    at, tracks, master = render(plan, args.score_lufs, args.water_lufs)
+    at, tracks, master = render(plan, args.score_lufs, args.water_lufs, detail_db=args.detail_db)
     meter = pyln.Meter(SR)
     need(sync == action_sync(plan) and digest(args.plan) == before, "Cues changed during mix")
     args.out.mkdir(parents=True)
@@ -319,6 +346,8 @@ def main():
         water_level=args.water_lufs,
         tracks={},
     )
+    if args.detail_db:
+        report["detail_db"] = args.detail_db
     for k, x in {**tracks, "master": master}.items():
         path = args.out / (k + ".wav")
         sound.print_track(path, x, SR, master=k == "master")

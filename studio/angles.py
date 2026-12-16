@@ -12,6 +12,7 @@ from .project import NAME, ROOT, digest, executable, fingerprint, need, read, wr
 from .renderer import png_ok, run_blender
 
 WORKER = Path(__file__).with_name("angle_camera.py")
+RECHECK = WORKER.with_name("reframe_camera.py")
 SCHEMA = "pika-moving-cameras-v1"
 
 
@@ -107,7 +108,7 @@ def _invoke(work, mode, job, pngs=()):
             "--python-exit-code",
             "11",
             "-P",
-            str(WORKER),
+            str(RECHECK if mode == "render" and "reframe_worker" in job else WORKER),
             "--",
             str(file),
         ]
@@ -240,10 +241,17 @@ def verify(folder):
     return data
 
 
-def spec(data, angle, width, samples=None):
+def spec(data, angle, width, samples=None, *, reframe=None):
     need(type(width) is int and 128 <= width <= 8192 and width % 4 == 0, "Use a width divisible by four")
     row = next((q for q in data["plan"]["angles"] if q["id"] == angle), None)
     need(row is not None, "Unknown camera")
+    extra = {}
+    if reframe is not None:
+        need(type(reframe) is dict and reframe.get("id") == angle, "Match the replacement camera name")
+        check_plan(dict(data["plan"], angles=[reframe]))
+        need(reframe != row, "Use the original camera without a replacement")
+        row = reframe
+        extra["reframe_worker"] = digest(RECHECK)
     if samples is None:
         samples = row["samples"]
     need(type(samples) is int and 1 <= samples <= 4096, "Invalid sample count")
@@ -255,6 +263,7 @@ def spec(data, angle, width, samples=None):
         samples=samples,
         worker=digest(WORKER),
         backend_helper=digest(WORKER.with_name("blender.py")),
+        **extra,
     )
 
 
@@ -279,10 +288,12 @@ def frame_good(path, n, width, recipe_sha256):
         return False
 
 
-def render(source, target, angle, width, samples=None, frames="all", device="auto", check=False):
+def render(
+    source, target, angle, width, samples=None, frames="all", device="auto", check=False, *, reframe=None
+):
     source = _direct(source)
     data = source_data(source)
-    settings = spec(data, angle, width, samples)
+    settings = spec(data, angle, width, samples, reframe=reframe)
     stage = stage_path(target, settings)
     need(not stage.is_relative_to(source), "Place frames outside the motion package")
     numbers = _selection(frames, data["plan"]["frames"])
@@ -342,6 +353,9 @@ def main():
         "--device", choices=["auto", "optix", "cpu", "cuda", "metal", "hip", "oneapi"], default="auto"
     )
     take.add_argument("--check", action="store_true")
+    take.add_argument(
+        "--reframe", type=Path, help="Select a replacement path from a camera study edit JSON"
+    )
     a = ap.parse_args()
     try:
         if a.mode == "prepare":
@@ -349,7 +363,29 @@ def main():
         elif a.mode == "verify":
             info = verify(a.package)
         else:
-            print(render(a.package, a.target, a.angle, a.width, a.samples, a.frames, a.device, a.check))
+            change = None
+            if a.reframe is not None:
+                plan = read(a.reframe)
+                need(
+                    isinstance(plan, dict)
+                    and isinstance(plan.get("reframes"), dict)
+                    and isinstance(plan["reframes"].get(a.angle), dict),
+                    "Missing replacement in reframes",
+                )
+                change = plan["reframes"][a.angle]
+            print(
+                render(
+                    a.package,
+                    a.target,
+                    a.angle,
+                    a.width,
+                    a.samples,
+                    a.frames,
+                    a.device,
+                    a.check,
+                    reframe=change,
+                )
+            )
             return
         print(a.package, fingerprint(info))
     except (OSError, ValueError, RuntimeError, KeyError) as exc:

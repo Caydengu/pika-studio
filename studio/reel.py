@@ -48,7 +48,10 @@ class Study:
 
             updated = check_parent(cameras, revised)
         keys = {"title", "description", "fps", "shots"}
-        need(isinstance(edit, dict) and keys <= edit.keys() <= keys | {"look"}, "Check edit keys")
+        need(
+            isinstance(edit, dict) and keys <= edit.keys() <= keys | {"look", "reframes"},
+            "Check edit keys",
+        )
         for tag in ("title", "description"):
             need(
                 isinstance(edit[tag], str) and edit[tag].strip() and "\x00" not in edit[tag],
@@ -67,6 +70,11 @@ class Study:
         self.width = width
         self.shots = []
         self.sources = {}
+        reframes = edit.get("reframes", {})
+        need(
+            type(reframes) is dict and all(type(row) is dict for row in reframes.values()),
+            "Check replacement cameras",
+        )
         for row in edit["shots"]:
             need(
                 isinstance(row, dict) and row.keys() == {"camera", "first", "last"},
@@ -76,9 +84,9 @@ class Study:
             need(isinstance(name, str) and name not in self.sources, "Use distinct cameras")
             if name in updated:
                 budget = revised_samples if revised_samples is not None else samples
-                spec = angles.spec(revised, name, width, budget)
+                spec = angles.spec(revised, name, width, budget, reframe=reframes.get(name))
             else:
-                spec = angles.spec(cameras, name, width, samples)
+                spec = angles.spec(cameras, name, width, samples, reframe=reframes.get(name))
             a, b = row["first"], row["last"]
             need(
                 type(a) is int and type(b) is int and 1 <= a <= b <= plan["frames"], "Check camera range"
@@ -87,6 +95,7 @@ class Study:
             self.shots.append(Range(name, self.total, stop, a))
             self.sources[name] = spec
             self.total = stop
+        need(reframes.keys() <= self.sources.keys(), "Unused replacement camera")
         need(not updated or updated.intersection(self.sources), "No revised camera in the cut")
         self.mix_samples = self.total * (self.sr // self.fps)
         self.seconds = self.total / self.fps

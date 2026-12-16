@@ -404,3 +404,46 @@ def test_wrong_camera_delivery_cannot_pass(setup, tmp_path, what, match):
     with pytest.raises(ValueError, match=match):
         reel_review.package(src, plan, root, mix, movie, out, samples=2)
     assert not out.exists()
+
+
+def test_camera_retake_leaves_five_other_views_and_clock_alone(cameras, edit, tmp_path):
+    old = deepcopy(edit)
+    old.pop("reframes", None)
+    film = reel.Study(cameras, old, 3840)
+    take = deepcopy(film.sources["ground"]["angle"])
+    take["lens"] = 35
+    take["samples"] = 112
+    updated = dict(old, reframes={"ground": take})
+    revised = reel.Study(cameras, updated, 3840)
+    assert revised.total == film.total and revised.mix_samples == film.mix_samples
+    assert tide.action_sync(updated) == tide.action_sync(old)
+    for name, original in film.sources.items():
+        if name == "ground":
+            changed = revised.sources[name]
+            assert changed["angle"]["lens"] == 35 and changed["samples"] == 112
+            assert changed["unit"] == original["unit"] and "reframe_worker" not in original
+            assert changed["reframe_worker"] == digest(angles.RECHECK)
+            assert angles.stage_path(tmp_path, original) != angles.stage_path(tmp_path, changed)
+        else:
+            assert original == revised.sources[name]
+    assert film.sources["ground"]["angle"]["lens"] == 48
+    assert reel.Study(cameras, updated, 3840, 20).sources["ground"]["samples"] == 20
+
+
+def test_unused_or_invalid_camera_changes_cannot_enter_study(cameras, edit):
+    original = next(row for row in cameras["plan"]["angles"] if row["id"] == "ground")
+    variants = [
+        None,
+        [],
+        {"ground": None},
+        {"ground": original},
+        {"bogus": dict(original, lens=35)},
+        {"ground": dict(original, id="wing")},
+        {"ground": dict(original, lens=0)},
+        {"ground": dict(original, lens=float("nan"))},
+        {"ground": dict(original, callback="file")},
+        {"ground": dict(original, eye=original["aim"])},
+    ]
+    for item in variants:
+        with pytest.raises(ValueError):
+            reel.Study(cameras, dict(edit, reframes=item), 3840)

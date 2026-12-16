@@ -655,3 +655,11 @@ Nine encodes of the same film show why the largest frame can lose fine water det
 ## 153 · Keep reading links stable as the film changes
 
 Three timing notes pointed to line numbers within Markdown files. Replaced them with the section names in the rendered guides. The [reading path check](../tests/test_reading_paths.py) now checks the documentation, the [collection plan](../episodes/habakkuk/art/collection.json) and release file names together. The plan also records the offline film order, framing of the previews, gallery, reading list and download groups. The full file check happens separately, against the uploaded bytes.
+
+## 154 · Listen before lifting the quieter effect
+
+In the first widescreen mix a listener could follow the steps but lost the bag clasp. Added a local control over the music, engine and step tracks during the walk. [Two blind comparisons](DECK.md#the-reverse-angle) gave no clear advantage to either lift. Kept zero as the default, checked the shape and range of the gain envelope and matched all six audio files against the first pass.
+
+## 155 · Change one camera without losing the approved recording
+
+The bright turn from shade to sun made the workers hard to see. [Six blocking tests and three finishes](DECK.md#the-reverse-angle) led to a new 35 mm move. The [replacement camera](../studio/reframe_camera.py) has a distinct recipe and folder. The edit uses the recorded original for every other angle. A [Blender check](../episodes/habakkuk/art/check_boot_contacts.py) remeasured all 54 poses in both cuts. The first landing remains off screen and all three visible feet land at the same samples.

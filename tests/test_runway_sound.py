@@ -59,3 +59,22 @@ def test_wrong_plan_or_a_different_track_blocks_the_package(mix, field):
     write(mix / "mix.json", receipt)
     with pytest.raises(ValueError):
         tracks.package(mix)
+
+
+def test_handover_makes_space_only_during_the_walk():
+    at, n = tide.cues(read(tracks.EDIT))
+    data = {k: np.ones((n, 2)) for k in tracks.TRACKS if k != "master"}
+    tide.case_detail(data, at, 0)
+    assert all(np.all(a == 1.0) for a in data.values())
+    tide.case_detail(data, at, 2.8)
+    f = round((at["ground"] + 0.17) * 48000)
+    assert 0.7 < data["music"][f, 0] < 0.79 and data["music"][f, 0] < data["engines"][f, 0] < 1
+    assert data["droplets_and_steps"][f, 0] > 1.4
+    assert (data["water"] == 1).all() and (data["wind"] == 1).all()
+    for v in data.values():
+        assert (v[: round(2.6 * 48000)] == 1).all() and (v[round(4 * 48000) :] == 1).all()
+        assert np.array_equal(v[:, 0], v[:, 1])
+        assert np.max(np.abs(np.diff(v[:, 0]))) < 0.001
+    for amount in (-1, 6.1, True, None, float("nan")):
+        with pytest.raises(ValueError, match="handover"):
+            tide.case_detail(data, at, amount)

@@ -107,4 +107,19 @@ if __name__ == "__main__":
     raw = edit_path.read_bytes()
     if mix["plan"] != sha256(raw).hexdigest():
         raise ValueError("Use the same edit as the sound mix")
-    check(measure(bpy.context.scene), mix, json.loads(raw))
+    scene = bpy.context.scene
+    edit = json.loads(raw)
+    if "reframes" in edit:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "studio"))
+        import angle_camera
+
+        for view in ("wing", "ground"):
+            if view in edit["reframes"]:
+                row = edit["reframes"][view]
+                if row["id"] != view:
+                    raise ValueError("Match the replacement camera to its name")
+                angle_camera.rig(scene, scene.objects["View | " + view], row)
+                for n in range(1, scene.frame_end + 1):
+                    scene.frame_set(n)
+                    angle_camera.check_camera(scene, row, n)
+    check(measure(scene), mix, edit)

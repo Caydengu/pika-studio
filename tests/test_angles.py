@@ -215,3 +215,33 @@ def test_near_views_capture_all_background_art_sources(plan):
     }
     assert expected <= set(a.writers(plan))
     assert not expected.intersection(a.writers(dict(plan, preset="none")))
+
+
+def test_reframe_provenance_without_changing_the_recording(unit, tmp_path, monkeypatch):
+    base = a.source_data(unit)
+    ground = next(row for row in base["plan"]["angles"] if row["id"] == "ground")
+    proposal = dict(ground, lens=35)
+    root = tmp_path / "retakes"
+    calls = []
+
+    def render(stage, mode, job, pngs):
+        assert mode == "render"
+        assert job["plan"] == base["plan"]
+        assert job["angle"] == proposal and job["reframe_worker"] == digest(a.RECHECK)
+        calls.append(job["frames"])
+        for p in pngs:
+            Image.new("RGB", (256, 128), (80, 38, 14)).save(p)
+            write(
+                p.with_suffix(".json"),
+                dict(frame=int(p.stem), sha256=digest(p), recipe_sha256=job["recipe_sha256"]),
+            )
+
+    monkeypatch.setattr(a, "_invoke", render)
+    stage = a.render(unit, root, "ground", 256, 4, "25,26", reframe=proposal)
+    assert a.source_data(unit) == base
+    assert calls == [[25, 26]] and stage == a.render(
+        unit, root, "ground", 256, 4, "26", reframe=proposal, check=True
+    )
+    for other in [None, dict(proposal, lens=34)]:
+        with pytest.raises(ValueError, match="Missing or changed"):
+            a.render(unit, root, "ground", 256, 4, "26", check=True, reframe=other)
