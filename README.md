@@ -8,7 +8,7 @@ An independent production kit for short 3D documentaries. The pilot follows **Pr
 
 **For a first build, try [The Woman Who Sold Time](episodes/greenwich/README.md).** This 16-second exercise uses one desk, two period objects and a separate narrator. You can reframe the four cameras, listen for the moment the ticking changes and reuse the edit with a new story. It needs no ocean simulation or asset downloads after setup.
 
-To start your own film, [turn a sourced brief into an episode](docs/START.md). A [four-second camera exercise](docs/START.md#rehearse-four-seconds-before-recording) lets you move the keeper’s house before the lighthouse and read the captions in silence.
+To start your own film, [turn a sourced brief into an episode](docs/START.md). A [four-second camera exercise](docs/START.md#rehearse-four-seconds-before-recording) lets you move the keeper’s house before the lighthouse and read the captions in silence. A [second exercise](docs/START.md#direct-the-last-four-seconds) carries the 44-second brief through one actual shot. Turn the light past the bronze frame and watch from the sea.
 
 Start with the [58-second documentary](docs/ALTERNATES.md#the-photo-and-the-lake). It combines the 1942 convoy photograph with original scenes of the proposed ship and the much smaller Canadian test. A complete [script and shot list](episodes/habakkuk/edits/feature/episode.json) and the [voice and caption checks](docs/CUES.md#keep-the-answer-behind-the-cut) travel with this edit.
 
@@ -21,6 +21,11 @@ Use Python 3.11 or 3.12. The locked setup uses uv. The pilot includes its dry fi
 ```sh
 uv sync --frozen --extra dev
 source .venv/bin/activate
+```
+
+This is enough for the [Cape Hatteras story exercise](docs/START.md#try-one-before-writing-your-own). To see the pilot’s sources, dialogue, caption checks and sound mix, continue below.
+
+```sh
 python -m studio plan
 python -m studio evidence --story
 python -m studio transcript

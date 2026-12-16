@@ -23,6 +23,21 @@ The [capacity command](../docs/CAPACITY.md#price-a-second-length) also ran with 
 
 We found 618 previews that had been made before the frame index was in place. SHA-256 comparisons against the saved cuts matched 610 in the photo edit, six more in the short edition and two more in the original source timeline. Both selected editions also matched their runway measurement tracks. After the [approval pass](../docs/FRAME_APPROVAL.md), all 1,506 preview images passed the combined file check with a timing record.
 
+## Full-size pictures
+
+The [4K survey](benchmarks/portrait-4k.json) reread the files and checked their hashes. All 1,506 distinct pictures at 2,160 × 3,840 have timings. These are the 19 camera setups used by the longer cut, including its 43 frames of the historical photograph, plus the extra ranges used in the other two edits.
+
+| Order of use | New frames | Time in render calls and writes | New PNGs |
+|---|---:|---:|---:|
+| Photo and lake | 1,393 | 10 h 12 min 50.95 s | 11,335.3 MiB |
+| 45 seconds | 23 | 4 min 3.56 s | 176.1 MiB |
+| Source | 90 | 9 min 27.64 s | 690.5 MiB |
+| **All three** | **1,506** | **10 h 26 min 22.16 s** | **12,201.9 MiB** |
+
+The three orders of use agreed to the byte and the millisecond. The 106-frame pass beside the wing alone used just over three hours of that sum. The 128 frames among the pipes took another hour and a half. Those two moves account for 16% of the images and 43% of the time. Give those moves their own motion, edge and light review before scheduling them in full.
+
+The convoy photograph ran through Blender on the CPU while the graphics card handled other shots. The 43 frames took about 53 minutes under that load. An archive insert can save modelling and add evidence. It still deserves a render test. For a later production with no depth changes, try a flat resampling pass first and compare the grain and framing in motion. Lock the photograph to the original framing if the motion creates a false impression of depth.
+
 ## What the clock includes
 
 The timing lines come from Blender 4.2.9 LTS on Linux with an RTX 4090 and an i9-13900K. The main 15-shot design used Cycles with OptiX for most of the rehearsals. Several additional scenes, including the continuation of the runway and the sinking model, used the CPU while the GPU worked on full-resolution pictures. Adding those render durations gives a measure of work. Simultaneous jobs overlap in real time. The log matches a frame number and byte count to a render duration. It does not prove which processor handled each individual frame.

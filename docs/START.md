@@ -19,9 +19,25 @@ The written sentence uses 1870. The [recording copy](../examples/hatteras/spoken
 
 This makes a 44-second plan. The seven shots use 1,056 frames at 24 fps. The first two are reconstructions, the third is a distance illustration and the remaining four are reconstructions. Check the two long disclosure labels in `episodes/hatteras/episode.json`. A label can remain across consecutive shots. Keep it readable for at least one second.
 
+## Direct the last four seconds
+
+Try a single shot from the plan you just made. **evening** starts at film frame 960. It is the last four seconds, when the light returns to service. Blender numbers the pictures in this shot from 1 to 96. The [move history](https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm) puts this in November 1999. The [light station guide](https://www.nps.gov/caha/planyourvisit/chls.htm) describes the two opposing lamps, the rotating unit, the bronze frame and the copper roof. The camera position, evening sky, mechanical dimensions and surface wear are imagined. The director’s clock follows the recording copy. The [early pitch](../research/NEXT_FILMS.md) tried a different ending with surf at the old site.
+
+For this shot and the separate miniature below, put Blender, FFmpeg with libx264 and FFprobe on PATH or set `BLENDER`, `FFMPEG` and `FFPROBE`. The exercises use Blender 4.2.9 LTS. They need no C++ compiler, ocean caches or voice service. Use the empty scenes folder from the first example above.
+
+```sh
+cp examples/hatteras/tableau.py episodes/hatteras/scenes/
+python -m studio --episode hatteras render --shots evening --scale 30 --samples 12 --device cpu --blend
+python -m studio --episode hatteras cut --shots evening --scale 30 --samples 12 --silent --graphics-only --output build/hatteras/evening.mp4
+```
+
+[Watch the rehearsal](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Hatteras-evening.mp4) or [open the packed scene](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Hatteras-evening.blend) with automatic script execution disabled. The little 324 × 576 film is silent. The text arrives in the cut. Only this camera is staged in [the example](../examples/hatteras/tableau.py). Watch as the lamp goes behind a metal post. Its output stays steady. We see the change because the assembly turns and the camera moves.
+
+Try moving the camera a little higher. Play the beginning and the end with the disclosure label on. At what point does the tip of the tower meet the letters? In an early pass, that happened as we approached the tower. Raising the framing left clear sky above it. Save your changes in your episode’s copy of the Python file and repeat the last two commands.
+
 ## Rehearse four seconds before recording
 
-Try a separate, single-shot exercise from the [same source](https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm). The [brief](../examples/first/brief.json) starts with the blank template below. The documented fact is which building moved first. The miniature reconstructs that sequence in a few seconds. Its rails, spacing, colours and proportions are artistic choices.
+Try a separate, single-shot exercise from the [same source](https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm). The [brief](../examples/first/brief.json) starts with the blank template below. The documented fact is which building moved first. The miniature reconstructs that sequence in a few seconds. It shows an earlier event than **roof**, when the keeper’s house is already in place. In the seven-shot film, **first** is a line of narration. The opening camera is **roller**. Only in this separate one-shot exercise is **first** the camera name. Its rails, spacing, colours and proportions are artistic choices.
 
 To look around first, download [Hatteras-start.zip](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Hatteras-start.zip) and follow the [camera exercise](../examples/first/README.md).
 
@@ -75,7 +91,7 @@ python -m studio --episode newfilm plan
 python -m studio --episode newfilm evidence --story
 ```
 
-Creation is a one-time conversion. From now on edit `episodes/newfilm/` directly. The clock starts at frame zero and the end of each interval is excluded. Each shot has a matching start event and defaults to the `tableau` scene module. Give a camera its own module or add a branch to `build(shot_id)` in `scenes/tableau.py`. Declare additional inputs on each affected shot. The [Greenwich set](../episodes/greenwich/scenes/desk.py) demonstrates several cameras around the same objects. The [four-second rehearsal](#rehearse-four-seconds-before-recording) shows how to populate the empty scene and edit folders. Replace the two buildings and the motion with an action specific to your own reporting. The story review works before any of these assets exist.
+Creation is a one-time conversion. From now on edit `episodes/newfilm/` directly. The clock starts at frame zero and the end of each interval is excluded. Each shot has a matching start event and defaults to the `tableau` scene module. Give a camera its own module or add a branch to `build(shot_id)` in `scenes/tableau.py`. Declare additional inputs on each affected shot. The [Greenwich set](../episodes/greenwich/scenes/desk.py) demonstrates several cameras around the same objects. The [four-second rehearsal](#rehearse-four-seconds-before-recording) shows how to populate the empty scene and edit folders. In your copy, change the shot name accepted by `build(shot_id)`, stage the action in your brief and use the same name in both `--shots` arguments. For example, **roller** would need a low camera and a moving tower base. Changing the ID alone leaves the wrong scene on screen. The story review works before any of these assets exist.
 
 ## Bring in the first voice
 

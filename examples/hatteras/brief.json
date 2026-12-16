@@ -15,6 +15,11 @@
       "title": "National Park Service · Historic Cape Hatteras Lighthouse Site",
       "url": "https://www.nps.gov/places/000/historic-cape-hatteras-lighthouse-site.htm",
       "locator": "Site history and text beside the coast erosion illustration, especially the paragraph comparing the ocean’s distance from the 1870 tower in 1870 and 1970."
+    },
+    "beacon": {
+      "title": "National Park Service · Cape Hatteras Light Station",
+      "url": "https://www.nps.gov/caha/planyourvisit/chls.htm",
+      "locator": "See the descriptions of the airport beacon, two opposed units, rotation and interval between flashes. The building materials section identifies bronze framing and a copper roof."
     }
   },
   "claims": {
@@ -48,6 +53,12 @@
       "basis": "The lighthouse returned to service in November 1999.",
       "sources": [
         "move"
+      ]
+    },
+    "optics": {
+      "basis": "Two lamps mounted side by side face opposite ways on a rotating assembly. An observer sees light every 7.5 seconds. The lantern has bronze framing and a copper roof.",
+      "sources": [
+        "beacon"
       ]
     }
   },
@@ -179,9 +190,10 @@
       "kind": "reconstruction",
       "purpose": "Catch a sliver of light past the edge of the lantern.",
       "claims": [
-        "light"
+        "light",
+        "optics"
       ],
-      "interpretation": "November is supported. The time of day, weather and camera position are choices. Use a soft constant light."
+      "interpretation": "November is supported. Time of day, weather, viewing angle, dimensions and surface wear are choices. Keep lamp output steady as the heads turn past the camera."
     }
   ]
 }

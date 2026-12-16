@@ -1,0 +1,595 @@
+{
+  "schema": "pika-editions-v1",
+  "source": "habakkuk",
+  "size": [
+    2160,
+    3840
+  ],
+  "scale": 200,
+  "samples": null,
+  "checked_indexed_files": true,
+  "editions": [
+    {
+      "episode": "habakkuk@feature",
+      "frames": 1393,
+      "shared": 0,
+      "shots": [
+        {
+          "shot": "threshold",
+          "recipe_sha256": "f7c8d0b9a2f75314dc386563e5ce60c6a14cdd88ac60d8efed280feb2d7744fa",
+          "samples": 108,
+          "available": 54,
+          "png_bytes": 652256485,
+          "timed": 54,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 1529.314,
+          "ranges": [
+            [
+              1,
+              54
+            ]
+          ],
+          "new": 54
+        },
+        {
+          "shot": "island",
+          "recipe_sha256": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+          "samples": 132,
+          "available": 64,
+          "png_bytes": 503465822,
+          "timed": 64,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 1989.539,
+          "ranges": [
+            [
+              1,
+              64
+            ]
+          ],
+          "new": 64
+        },
+        {
+          "shot": "brooklyn",
+          "recipe_sha256": "3855a2602108da0aec141e0a75df7bc82b123b61672708b7bef20ad72ac78da6",
+          "samples": 72,
+          "available": 43,
+          "png_bytes": 353261396,
+          "timed": 43,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 3205.876,
+          "ranges": [
+            [
+              4,
+              46
+            ]
+          ],
+          "new": 43
+        },
+        {
+          "shot": "convoy",
+          "recipe_sha256": "af06aef12fd705c8e73df9ac5cb29d0c2cfad23c856c1893834602483096dbf1",
+          "samples": 108,
+          "available": 46,
+          "png_bytes": 414342385,
+          "timed": 46,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 1113.035,
+          "ranges": [
+            [
+              7,
+              52
+            ]
+          ],
+          "new": 46
+        },
+        {
+          "shot": "gap",
+          "recipe_sha256": "96e1c798c6c9859b56f6f6cfb6228c4f18e7999c85cdc63ef56fe275a8ceb6cd",
+          "samples": 96,
+          "available": 131,
+          "png_bytes": 1073745033,
+          "timed": 131,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 701.329,
+          "ranges": [
+            [
+              78,
+              208
+            ]
+          ],
+          "new": 131
+        },
+        {
+          "shot": "ice",
+          "recipe_sha256": "2abd95c5f3182c4356e443fd267a4eb089699d99e18bdec4dbb242fc9e1e73a2",
+          "samples": 132,
+          "available": 58,
+          "png_bytes": 481314946,
+          "timed": 58,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 834.528,
+          "ranges": [
+            [
+              1,
+              58
+            ]
+          ],
+          "new": 58
+        },
+        {
+          "shot": "pulp",
+          "recipe_sha256": "db781294540eb799a4872b66d53f1784b081687fa3a292b3711eddfc9868c57c",
+          "samples": 128,
+          "available": 118,
+          "png_bytes": 990560007,
+          "timed": 118,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 2525.244,
+          "ranges": [
+            [
+              1,
+              118
+            ]
+          ],
+          "new": 118
+        },
+        {
+          "shot": "long",
+          "recipe_sha256": "8d9e6cf269bf37a560becd176d5405848e58e4c55207515ab72faa9831de9f8f",
+          "samples": 104,
+          "available": 114,
+          "png_bytes": 1084445917,
+          "timed": 114,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 1150.651,
+          "ranges": [
+            [
+              1,
+              114
+            ]
+          ],
+          "new": 114
+        },
+        {
+          "shot": "afterspan",
+          "recipe_sha256": "ee8d91dbbbff09b81cc2df840564a772684056dfbdffd2ce659d24f1c3aaa0ea",
+          "samples": 104,
+          "available": 40,
+          "png_bytes": 375011753,
+          "timed": 40,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 622.059,
+          "ranges": [
+            [
+              115,
+              154
+            ]
+          ],
+          "new": 40
+        },
+        {
+          "shot": "match",
+          "recipe_sha256": "76714c9d51e73a1243c00ccd5252b20f64d655e27fac046e101a60a04b04f245",
+          "samples": 96,
+          "available": 39,
+          "png_bytes": 338260566,
+          "timed": 39,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 463.069,
+          "ranges": [
+            [
+              1,
+              39
+            ]
+          ],
+          "new": 39
+        },
+        {
+          "shot": "lake",
+          "recipe_sha256": "24f18ead44cb22dce5f149f0b6b54828cace958e29c1e2a1aef9be27e8fd3898",
+          "samples": 120,
+          "available": 113,
+          "png_bytes": 1008874357,
+          "timed": 113,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 2053.781,
+          "ranges": [
+            [
+              1,
+              113
+            ]
+          ],
+          "new": 113
+        },
+        {
+          "shot": "pipes",
+          "recipe_sha256": "8ab200f0f618932c1f9f1602adbccfa6c721c0efd60f32a87600c8afb81a4f16",
+          "samples": 128,
+          "available": 128,
+          "png_bytes": 1134384286,
+          "timed": 128,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 5410.187,
+          "ranges": [
+            [
+              1,
+              128
+            ]
+          ],
+          "new": 128
+        },
+        {
+          "shot": "summer",
+          "recipe_sha256": "73065a1a9d576c93479b80b4b6f690e89d3bc478b83464855fce870b41ad75e2",
+          "samples": 108,
+          "available": 52,
+          "png_bytes": 466323964,
+          "timed": 52,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 441.451,
+          "ranges": [
+            [
+              1,
+              52
+            ]
+          ],
+          "new": 52
+        },
+        {
+          "shot": "cost",
+          "recipe_sha256": "91ff264b3058ccb8cb5ac2b759c582ea08073c69a8bf86922a098b0aef770ebf",
+          "samples": 96,
+          "available": 52,
+          "png_bytes": 403802913,
+          "timed": 52,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 369.33,
+          "ranges": [
+            [
+              1,
+              52
+            ]
+          ],
+          "new": 52
+        },
+        {
+          "shot": "reach",
+          "recipe_sha256": "72d9458560e9f2d3d26e3bf59a2623e1c88e216104956921f72df5fe6993895b",
+          "samples": 96,
+          "available": 44,
+          "png_bytes": 347062925,
+          "timed": 44,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 350.287,
+          "ranges": [
+            [
+              1,
+              44
+            ]
+          ],
+          "new": 44
+        },
+        {
+          "shot": "flight",
+          "recipe_sha256": "bc4d88aa5a890703623cd7677f8b4cbf9045a1090756d5bc2c751b55493e5603",
+          "samples": 100,
+          "available": 106,
+          "png_bytes": 801569624,
+          "timed": 106,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 10871.282,
+          "ranges": [
+            [
+              1,
+              106
+            ]
+          ],
+          "new": 106
+        },
+        {
+          "shot": "lake_end",
+          "recipe_sha256": "bd8964a13f104240d08fa7e04c53189c47bf48b194d57f007e95cd10c71fcf08",
+          "samples": 108,
+          "available": 65,
+          "png_bytes": 483159877,
+          "timed": 65,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 800.439,
+          "ranges": [
+            [
+              1,
+              65
+            ]
+          ],
+          "new": 65
+        },
+        {
+          "shot": "wreck",
+          "recipe_sha256": "775ce459c2a4a3cc40a915369059a99c88f4876cec56907a8575e1e1b49d6ecb",
+          "samples": 120,
+          "available": 115,
+          "png_bytes": 887245991,
+          "timed": 115,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 2075.205,
+          "ranges": [
+            [
+              1,
+              115
+            ]
+          ],
+          "new": 115
+        },
+        {
+          "shot": "linger",
+          "recipe_sha256": "3047c0df642c1a28eefad27e880b0a51fc29bc8dcc4a602bf992a70ab7c1f1da",
+          "samples": 120,
+          "available": 11,
+          "png_bytes": 86795873,
+          "timed": 11,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 264.346,
+          "ranges": [
+            [
+              1,
+              11
+            ]
+          ],
+          "new": 11
+        }
+      ],
+      "new": 1393,
+      "timed": 1393,
+      "available": 1393,
+      "png_bytes": 11885884120,
+      "measured_seconds": 36770.952,
+      "missing": 0,
+      "mismatched": 0,
+      "unindexed": 0,
+      "all_indexed": true,
+      "all_timed": true
+    },
+    {
+      "episode": "habakkuk@short",
+      "frames": 1080,
+      "shared": 1057,
+      "shots": [
+        {
+          "shot": "convoy",
+          "recipe_sha256": "af06aef12fd705c8e73df9ac5cb29d0c2cfad23c856c1893834602483096dbf1",
+          "samples": 108,
+          "available": 6,
+          "png_bytes": 52189629,
+          "timed": 6,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 156.419,
+          "ranges": [
+            [
+              2,
+              6
+            ],
+            [
+              53,
+              53
+            ]
+          ],
+          "new": 6
+        },
+        {
+          "shot": "gap",
+          "recipe_sha256": "96e1c798c6c9859b56f6f6cfb6228c4f18e7999c85cdc63ef56fe275a8ceb6cd",
+          "samples": 96,
+          "available": 17,
+          "png_bytes": 132469332,
+          "timed": 17,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 87.145,
+          "ranges": [
+            [
+              209,
+              225
+            ]
+          ],
+          "new": 17
+        }
+      ],
+      "new": 23,
+      "timed": 23,
+      "available": 23,
+      "png_bytes": 184658961,
+      "measured_seconds": 243.564,
+      "missing": 0,
+      "mismatched": 0,
+      "unindexed": 0,
+      "all_indexed": true,
+      "all_timed": true
+    },
+    {
+      "episode": "habakkuk",
+      "frames": 1368,
+      "shared": 1278,
+      "shots": [
+        {
+          "shot": "island",
+          "recipe_sha256": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+          "samples": 132,
+          "available": 3,
+          "png_bytes": 26767897,
+          "timed": 3,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 105.718,
+          "ranges": [
+            [
+              65,
+              67
+            ]
+          ],
+          "new": 3
+        },
+        {
+          "shot": "convoy",
+          "recipe_sha256": "af06aef12fd705c8e73df9ac5cb29d0c2cfad23c856c1893834602483096dbf1",
+          "samples": 108,
+          "available": 2,
+          "png_bytes": 18526038,
+          "timed": 2,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 57.285,
+          "ranges": [
+            [
+              1,
+              1
+            ],
+            [
+              54,
+              54
+            ]
+          ],
+          "new": 2
+        },
+        {
+          "shot": "gap",
+          "recipe_sha256": "96e1c798c6c9859b56f6f6cfb6228c4f18e7999c85cdc63ef56fe275a8ceb6cd",
+          "samples": 96,
+          "available": 85,
+          "png_bytes": 678786357,
+          "timed": 85,
+          "unindexed": [],
+          "mismatched": [],
+          "missing": [],
+          "untimed": 0,
+          "bad_log_rows": 0,
+          "measured_seconds": 404.639,
+          "ranges": [
+            [
+              1,
+              77
+            ],
+            [
+              226,
+              233
+            ]
+          ],
+          "new": 85
+        }
+      ],
+      "new": 90,
+      "timed": 90,
+      "available": 90,
+      "png_bytes": 724080292,
+      "measured_seconds": 567.642,
+      "missing": 0,
+      "mismatched": 0,
+      "unindexed": 0,
+      "all_indexed": true,
+      "all_timed": true
+    }
+  ],
+  "totals": {
+    "frames": 3841,
+    "shared": 2335,
+    "new": 1506,
+    "timed": 1506,
+    "available": 1506,
+    "png_bytes": 12794623373,
+    "measured_seconds": 37582.158,
+    "missing": 0,
+    "mismatched": 0,
+    "unindexed": 0,
+    "all_indexed": true,
+    "all_timed": true
+  },
+  "scope": "The first edit to use a source frame carries its cost. Shared means requested by an earlier cut, even if missing. Seconds cover render calls and PNG writes with matching timing records. Overlapping work, retakes, audio and editing need separate accounting."
+}
