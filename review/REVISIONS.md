@@ -627,3 +627,7 @@ We tested a constant speed, a six-frame delay and the existing gentle accelerati
 ## 146 · Include the light at the wingtip
 
 A reviewer followed the passing wing through 22 pictures and noticed the lamp was a separate mesh. [Projecting complete triangles](../docs/MEASUREMENT.md#check-the-moving-wing-against-the-lettering) from sibling objects moved the nearest point a frame earlier. We kept the more legible credit. Check both shutter ends, the centre and the actual printed result before moving the type. Fourteen regression cases cover edge crossings, clipping, degenerate triangles and reused source frames. The [twelve comparisons](benchmarks/disclosure.json) also confirm the words changed at the intended frames while the decoded sound stayed the same.
+
+## 147 · Look through the glass at print size
+
+At the original distance an angular shadow passed for a person. In the large aircraft print the figure looked cut out. Added a [separate, editable close study](DECK.md#behind-two-panes). Compare the head shape before shading the glass. Test the opposite pane and the pane closest to the lens independently, then together. Reopen the packed scene and inspect both the crop and the full print. Keep the small-screen character in the approved film until a shot justifies the added work.

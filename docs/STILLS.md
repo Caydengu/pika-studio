@@ -90,3 +90,25 @@ The tool keeps RGB or RGBA data at the original eight or sixteen bits per channe
 Move the result to an empty directory and run `camera_set /path/to/Set.blend --inspect`. The tool reopens the file with scripts disabled. It checks the opening scene, packed assets, shared objects and all camera settings. It switches the active scene and checks the evaluated camera transform. Reading an inactive camera's stored world matrix in a headless session can give the identity transform before evaluation. The tests also open the file outside the source tree and render its two test cameras in different aspect ratios. The checks describe the original handoff. An artist's edited version can legitimately differ.
 
 The re-creation is an artistic explanation of a proposed project. The exposed side, aircraft, ground activity, structure and weather are illustrative. See the [visual sources and editorial limits](../episodes/habakkuk/source/claims.json).
+
+## Look through the forward window
+
+The [separate 4K print](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Pilot.png) and [single-camera scene](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Pilot.blend) revisit camera 05 with a fictional civilian pilot. The original [seven-camera file](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-carrier.blend) and the film use the earlier figure. At full resolution look between the black window frame and the peaked cap. The rear pane catches the sky through the cabin. The near pane partly obscures the face.
+
+The camera has a 50 mm lens. In the Outliner select **Civilian flight crew | profile**, **Light over the nose** or **Side pane**. For quick lighting experiments, render a small border in camera view. Restore the whole frame before making a print. This seated figure is posed for the shot and has no facial animation.
+
+To make the study again, use the original carrier file or the final `Shore.blend` from above. Start in the repository root. Use new names for the results.
+
+```sh
+cabin_copy() {
+  "$BLENDER" -b --factory-startup --disable-autoexec --python-exit-code 1 \
+    -P episodes/habakkuk/art/cabin.py -- "$@"
+}
+cabin_copy build/Shore.blend --out build/Pilot.blend
+cabin_copy build/Pilot.blend
+"$BLENDER" -b --factory-startup --disable-autoexec build/Pilot.blend \
+    -o "//Pilot-####" -F PNG -f 1
+python -m studio.print_export build/Pilot-0001.png build/Pilot-print.png
+```
+
+The second call reopens the study to check the guide, model size, linked lights, parentage, lens, render format and packed images. A match cannot tell whether a reflection looks right. See [the material and figure comparison](../review/DECK.md#behind-two-panes) and [the record for this copy](../review/benchmarks/cabin.json).

@@ -1,0 +1,57 @@
+{
+  "model": {
+    "body": "Civilian flight crew | profile",
+    "body_size": [
+      28117,
+      26807
+    ],
+    "camera": {
+      "lens": 50.0,
+      "matrix": [
+        -0.21369688212871552,
+        0.039036825299263,
+        0.9761197566986084,
+        32.0,
+        0.976900041103363,
+        0.008539392612874508,
+        0.21352620422840118,
+        -209.0,
+        -8.425032405057209e-08,
+        0.9992012977600098,
+        -0.03995991870760918,
+        17.34000015258789,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "05 · Last light on the wing"
+    },
+    "objects": 666,
+    "script_sha256": "d9b58e5984a0590d63aed0131d2cc0cc0dd0c672c241507be5a4d9bef2b492ca",
+    "source_sha256": "3e8c98f7756ae56cea00779684d927372c294953bdc1c2825d7d960a35031029",
+    "window": "Dawn transport • Glazing and details",
+    "window_size": [
+      60622,
+      43630
+    ]
+  },
+  "sha256": "4a0ddb58d22df9402668f86a176da014187431417648554d7761ba1795e356f8",
+  "file": "Habakkuk-Pilot.blend",
+  "print": {
+    "file": "Habakkuk-Pilot.png",
+    "sha256": "1cf71a670456ba441945aadd08652ee9f63efd92b41594097437f82808db65a7",
+    "source_sha256": "6e842c79afa464de66e2c76e9b95c1795491a7ea808949c971d7f829fb8b333f",
+    "removed": 13,
+    "size": [
+      3840,
+      2160
+    ],
+    "bits": 16,
+    "idat_sha256": "8477b341ae7c0a1052374714b99a6fb3621c6d6bda7adee305ceb9651c57c8c0"
+  },
+  "backend": "Cycles CPU",
+  "blender": "4.2.9 LTS",
+  "adaptive_threshold": 0.006,
+  "sample_limit": 192
+}
