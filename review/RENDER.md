@@ -8,10 +8,12 @@ The [measured preview survey](benchmarks/portrait-preview.json) covers the frame
 
 | Cut | Timeline frames | Already used | Additional | Render calls and PNG writes | Additional PNGs |
 |---|---:|---:|---:|---:|---:|
-| Photo and lake, 58.04 s | 1,393 | 0 | 1,393 | 53 min 19.74 s | 871.5 MiB |
+| Photo and lake, 58.04 s | 1,393 | 0 | 1,393 | 53 min 40.80 s | 870.2 MiB |
 | Short, 45.00 s | 1,080 | 1,057 | 23 | 15.33 s | 14.2 MiB |
 | Source, 57.00 s | 1,368 | 1,278 | 90 | 28.54 s | 55.3 MiB |
-| **All three** | **3,841** | **2,335** | **1,506** | **54 min 3.60 s** | **941.0 MiB** |
+| **All three** | **3,841** | **2,335** | **1,506** | **54 min 24.67 s** | **939.7 MiB** |
+
+These totals use the [replacement lake surface](TEMPO.md#when-the-boat-looks-too-small). The 39 updated previews took 28.81 seconds in the renderer while it was sharing the GPU. The original take took 7.74 seconds under different load. The difference is useful for the production log, but it cannot isolate the cost of the new shader.
 
 The [capacity command](../docs/CAPACITY.md#price-a-second-length) also ran with the shortest film first and with the source film first. The combined picture count, bytes and time were identical in all three surveys. The counts shift between editions.
 

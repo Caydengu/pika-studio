@@ -76,6 +76,19 @@ The command checks the release files and their verification reports, the complet
 
 For a 9:16 film, FFmpeg converts both BT.709 pictures to 270 × 480 RGB with area averaging. At each frame the tool slides an 18 × 18 square by one pixel across the entire picture, edges included, and records the highest mean absolute channel difference. Each row shows the strongest local change for that shot. The adjacent `frames.json` includes both file hashes, the stereo hash, the full frame series, and the extreme box in each frame. Coordinates are in phone pixels with exclusive right and bottom edges. One outlying frame calls for inspection. It does not establish bad typography, bad compression or a display-specific problem. A phone-width review also misses detail that can be seen at full resolution. Inspect [small native highlights](GLINTS.md) separately.
 
+## Replace one camera after screening
+
+Keep the first master directory. Give the replacement a fresh directory and the same settings. The command reads the MP4s and both sets of adjacent cut and release receipts. It works even when an old render cache has been retired.
+
+```sh
+python -m studio.retake prior/Habakkuk-45.mp4 next/Habakkuk-45.mp4 \
+  --shot match --out build/lake-change.json
+```
+
+Use this for a change in surface, set dressing or light within a single scene. The command expects an actual change to that scene's recipe and at least one new source picture. It rejects changes to other cameras, the cut, caption design, grade, projected marks, audio inputs or delivery settings. It compares both decoded stereo tracks sample by sample using a hash of the raw floating-point streams, including any trailing encoder padding. The output lists the zero-based timeline frames with changed **source PNGs**. Ordinary video compression can alter decoded pixels in nearby pictures.
+
+The [lake example](../review/TEMPO.md#when-the-boat-looks-too-small) preserves the pause as the camera crosses from the paper runway to the roof. If the revision calls for trimming or changing the narration, use the [two-edition player](../review/README.md) to compare the resulting edits.
+
 ## Take a clean excerpt
 
 The four-shot lake review reached the right exterior, but the final eight frames began the next caption. Start with the desired first shot. Keep its `.cut.json` beside the movie. From a built copy of the selected edit, try the following.

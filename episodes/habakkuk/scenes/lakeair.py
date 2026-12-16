@@ -69,8 +69,73 @@ def camera(sc):
     lake.linear(d)
 
 
+def contacts(g, t, flicker, wind):
+    """Small decaying disturbances at the tender, booms and walls. Distances in metres."""
+    m, r = g.math, g.range
+    add, sub, mul = (
+        (lambda a, b: m("ADD", a, b)),
+        (lambda a, b: m("SUBTRACT", a, b)),
+        (lambda a, b: m("MULTIPLY", a, b)),
+    )
+
+    def local(name):
+        ref = g.node("TexCoord")
+        ref.object = bpy.data.objects[name]
+        return g.xyz(ref.outputs["Object"])[:2]
+
+    def radial(x, y):
+        return m("SQRT", add(mul(x, x), mul(y, y)))
+
+    def falloff(d, far):
+        return m("POWER", r(d, 0, far, 1, 0), 1.61)
+
+    def crest(d, length, phase):
+        k = 2 * pi / length
+        # Outward phase speed is set by the deep-water dispersion relation.
+        return m("SINE", add(phase, sub(mul(k, d), mul(sqrt(9.81 * k), t))))
+
+    # Local coordinates keep each disturbance on its moving source.
+    x, y = local("The test model")
+
+    def box(a, b):
+        dx = m("MAXIMUM", a, 0)
+        dy = m("MAXIMUM", b, 0)
+        return radial(dx, dy)
+
+    wall = box(sub(m("ABSOLUTE", x), 4.64), sub(m("ABSOLUTE", y), 9.15))
+    center = sub(y, r(x, 4.53, 14.33, 0.112, 0.265))
+    floats = m("MINIMUM", sub(m("ABSOLUTE", add(center, 6.731)), 0.299), m("ABSOLUTE", sub(center, 3.9)))
+    rail = box(sub(m("ABSOLUTE", sub(x, 9.43)), 4.98), sub(floats, 0.145))
+    x, y = local("Lake tender")
+    # Rounded transom and narrowing waterline. The painter is clear of the water.
+    s = r(y, -2.06, 2.058)
+    transom = sub(1, mul(0.378, m("POWER", m("MAXIMUM", 0, sub(1, mul(2.47, s))), 2)))
+    bow = sub(1, m("POWER", r(s, 0.36, 1.0), 2.14))
+    beam = add(0.012, mul(0.572, mul(bow, transom)))
+    boat = box(sub(m("ABSOLUTE", x), beam), sub(m("ABSOLUTE", add(y, 0.124)), 1.923))
+    wood = m("MINIMUM", rail, wall)
+    spatter = r(flicker, 0.181, 0.787, -0.073, 0.073)
+    unsteady = r(wind, 0.213, 0.718, -0.116, 0.113)
+    change = add(spatter, unsteady)
+    waves = 0.0
+    touch = 0.0
+    glint = 0.0
+    for index, (d, reach, period, depth) in enumerate(
+        ((boat, 1.44, 0.296, 0.054), (wood, 1.16, 0.273, 0.048))
+    ):
+        mod = add(d, mul(change, add(0.357, mul(1.37, d))))
+        primary = crest(mod, period, index * 1.75)
+        secondary = crest(add(mod, mul(0.67, spatter)), period * 0.622, index + 0.764)
+        current = mul(add(primary, mul(secondary, 0.395)), falloff(d, reach))
+        shape = mul(current, r(flicker, 0.151, 0.712, 0.13, 1.144))
+        waves = add(waves, mul(depth, shape))
+        touch = add(touch, falloff(add(d, spatter), 0.395))
+        glint = add(glint, r(shape, 0.109, 0.848))
+    return waves, touch, glint
+
+
 def water(sc):
-    g = lake.Graph("Shallow green • reflected cloud", (0.001, 0.017, 0.018), 0.049)
+    g = lake.Graph("Shallow green • reflected cloud", (0.001, 0.017, 0.018), 0.061)
     g.feed(g.bs, "IOR", 1.335)
     p = g.node("NewGeometry").outputs["Position"]
     tm = g.node("Value")
@@ -87,30 +152,20 @@ def water(sc):
         return g.vec("MULTIPLY", g.vec("ADD", p, g.vec("MULTIPLY", t, v)), s)
 
     wind = g.noise(move((0.189, 0.121, 0.056), (0.309, 0.183, 0.15)), 1, 4, 0.613, 0.46)
-    flashes = g.noise(move((-0.061, 0.106, 0.015), (2.087, 4.563, 1)), 1, 2, 0.487, 0.097)
-    swells = g.noise(move((0.103, -0.169, 0.052), (0.494, 1.913, 1)), 1, 2, 0.468, 0.26)
+    flashes = g.noise(move((-0.061, 0.106, 0.015), (3.027, 5.401, 1)), 1, 2, 0.477, 0.205)
+    swells = g.noise(move((0.103, -0.169, 0.052), (0.912, 1.451, 1)), 1, 2, 0.417, 0.401)
     heave = g.noise(move((-0.077, -0.283, 0.015), (0.239, 0.493, 0.062)), 1, 2, 0.41, 0.478)
     pattern = g.math(
         "ADD",
-        g.math("MULTIPLY", heave, 1.789),
-        g.math("ADD", swells, g.math("MULTIPLY", flashes, 0.382)),
+        g.math("MULTIPLY", heave, 0.766),
+        g.math("ADD", swells, g.math("MULTIPLY", flashes, 0.333)),
     )
-    # Short, broken reflections beside each pair of floats. The water itself
-    # stays level. Track the boom positions in the model's own coordinates.
-    coord = g.node("TexCoord")
-    coord.object = bpy.data.objects["The test model"]
-    x0, y0, _ = g.xyz(coord.outputs["Object"])
     m = g.math
-    along = m("MULTIPLY", g.range(x0, 4.5, 4.85), g.range(x0, 14.32, 14.64, 1, 0))
-    center = m("SUBTRACT", y0, g.range(x0, 4.53, 14.33, 0.112, 0.265))
-    near = m("ABSOLUTE", m("ADD", center, 6.731))
-    far = m("ABSOLUTE", m("SUBTRACT", center, 3.9))
-    gap = m("MINIMUM", m("SUBTRACT", near, 0.299), far)
-    edge = m("ADD", gap, g.range(flashes, 0.26, 0.73, -0.07, 0.07))
-    touch = m("MULTIPLY", along, g.range(edge, 0.15, 0.53, 1, 0))
-    pattern = m("ADD", pattern, m("MULTIPLY", touch, 0.53))
-    bump = g.bump(pattern, 0.137, 1)
-    g.feed(bump, "Strength", g.range(wind, 0.281, 0.693, 0.313, 1))
+    waves, touch, glint = contacts(g, t, flashes, wind)
+    crossed = g.noise(move((-0.117, 0.164, 0.061), (6.118, 3.1, 1)), 1, 2, 0.419, 0.18)
+    pattern = m("ADD", m("MULTIPLY", pattern, 0.817), m("MULTIPLY", crossed, 0.217))
+    bump = g.bump(m("ADD", pattern, waves), 0.109, 1)
+    g.feed(bump, "Strength", g.range(wind, 0.171, 0.699, 0.486, 1.0))
     floor = g.noise(p, 0.099, 6, 0.625, 0.61)
     deep = g.mix((0.0007, 0.014, 0.021), (0.006, 0.048, 0.041), g.range(floor, 0.244, 0.734))
     x, y, _ = g.xyz(p)
@@ -121,21 +176,15 @@ def water(sc):
     gravel = g.noise(p, 1.34, 5, 0.635, 0.401)
     shoal = g.mix((0.008, 0.049, 0.04), (0.081, 0.153, 0.109), g.range(gravel, 0.281, 0.752))
     deep = g.mix(deep, shoal, shallow)
-    chop = g.range(swells, 0.23, 0.743, 0.63, 1.316)
+    # Depth tint and broken light reach under the hull. Ripples reflect the sky.
+    chop = g.range(swells, 0.23, 0.743, 0.705, 1.271)
     deep = g.mix(deep, chop, 1, "MULTIPLY")
-    # Occlude some of the lake bed glow at the contact line. Let broken
-    # glints appear immediately outside it in patches of finer chop.
-    shadow = m("MULTIPLY", along, g.range(edge, 0.19, 0.66, 0.63, 0))
-    deep = g.mix(deep, (0.001, 0.008, 0.012), shadow)
-    crest = m("MULTIPLY", g.range(edge, 0.218, 0.307), g.range(edge, 0.315, 0.468, 1, 0))
-    reflections = m("MULTIPLY", along, g.range(flashes, 0.49, 0.693, 0, 0.38))
-    deep = g.mix(deep, (0.176, 0.223, 0.232), m("MULTIPLY", crest, reflections))
+    deep = g.mix(deep, (0.00072, 0.0037, 0.0049), g.range(touch, 0.038, 1.0, 0, 0.81))
+    deep = g.mix(deep, (0.154, 0.245, 0.211), m("MULTIPLY", glint, 0.102))
     g.feed(g.bs, "Base Color", deep)
     g.feed(g.bs, "Emission Color", deep)
     g.feed(g.bs, "Emission Strength", 0.263)
-    b = lake.Batch()
-    b.add([(-660, -660, 0), (660, -660, 0), (660, 660, 0), (-660, 660, 0)], [(0, 1, 2, 3)], g.finish())
-    b.obj("Patricia Lake • over the shoals")
+    lake.floodwater(sc, g.finish())
 
 
 def zinc(level):
@@ -369,9 +418,9 @@ def build(shot):
     lake.sky(sc)
     lake.boathouse(sc)
     roof()
+    skiff(sc)
     water(sc)
     camera(sc)
-    skiff(sc)
     # Wet hemp detail under the eaves.
     rig = bpy.data.objects["Lines to shore"].data.materials
     for i, m in enumerate(rig):

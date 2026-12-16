@@ -274,3 +274,22 @@ c998abdbfb388417ce932baed675f79081f76ba71a1b2869fcf75e032cd66772  Willow.mp4
 ```
 
 </details>
+
+## When the boat looks too small
+
+Four independent readings of the first full-resolution 45-second release covered picture, voice and sound, story, and type. They raised no objection to screening it. Their most useful disagreements concerned where to spend another second and what gave away the scale of the model.
+
+- **Story.** “Pykrete”, “Habakkuk” and the runway length come close together at 17–23 seconds. The action on the map resolves the problem before the dive, so the ending needs the physical evidence. The longer version gives the chart a return, keeps the line about divers and makes the cooling pipe the last thing we see.
+- **Listening.** The short read was clear. The listener wanted another beat after “feet” before the question. That space is already part of the longer recording. The 45-second edit is a useful test of the tighter version.
+- **Typography.** At a width of 270 pixels the 27 cards were legible. Give the question at 10.25 seconds a second look. The single-frame cover works better with its dedicated lettering than an isolated phrase from the subtitles.
+- **Picture.** The water at the roof reveal ran in long, nearly parallel strokes. That made the rowboat, the viewer’s best ruler, look pasted on. The earlier high pass over the paper carrier also reads as an illustration. Keep its reconstruction label.
+
+![Matched views of the roof, the rowboat and the reflection of the door](plates/patricia-pair.jpg)
+
+*The same frame at the end of the rise. The first surface is at left. At right, shorter waves cross and the ripples change around wood. Both are reconstructions. The skiff and doorway are imagined.*
+
+The camera follows a corner of the proposed flight deck into a corner of the test building. Keeping that match was more important than a spectacular new angle. I used the same camera and roof, gave the lake real surface relief and placed short decaying disturbances around the hull, booms and walls. A first pass outlined the tethered skiff in light, like a boat running under power. I narrowed the disturbance along the hull and reduced the glint.
+
+Two further reviewers inspected the 39-frame alternatives under blind names, in opposite orders. Both preferred the broken ripples, with moderate confidence. Each still saw orange flecks under the open door and very little motion of the tethered skiff. They inspected sequences of stills and crops. The final judgement also used motion and the high-resolution frames. The improvement is modest over 1.625 seconds. In the next film, check the surface at the smallest familiar object in the first, middle and last frames. Then watch what follows it as it moves.
+
+The [replacement check](../docs/DELIVERY.md#replace-one-camera-after-screening) lets the picture change without disturbing the sound or the edit.
