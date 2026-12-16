@@ -595,3 +595,7 @@ I followed the [director’s exercise](../docs/DIRECTOR.md#6--make-the-demonstra
 ## 138 · Connect the two sides of the runway
 
 The aircraft profile looked like another time of day. Two independent reviewers looked at [three grades across the cuts](DECK.md#turning-away-from-the-light) in different orders. Both put the original last. I kept the middle treatment for the red trim and blue cloud detail after comparing the same camera at 3840 pixels wide. The cut length and audio are unchanged. The sound delivery now carries the updated picture plan. Only that JSON, the mix receipt and the ZIP checksum list changed inside the package.
+
+## 139 · Find the source of a frame in the widescreen film
+
+A rehearsal and a later iteration shared the camera order. The later sound file followed a revised walk. Giving it to the [camera review command](../docs/ANGLES.md#match-a-finished-study-to-its-sources) with the first recording stopped the check. Restoring the original recording’s own sound allowed all 240 frames and the repeated media inspection to match. A new CSV locates every cut, Blender frame and audio sample. Tests change the soundtrack, selected image, camera, sample budget, movie, technical metadata and a PNG during the check. This camera report stays separate from the labelled documentary’s release checks.

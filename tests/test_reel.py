@@ -9,7 +9,7 @@ import pytest
 import soundfile as sf
 
 from episodes.habakkuk.art import tide
-from studio import angles, reel
+from studio import angles, reel, reel_review, archive
 from studio.project import ROOT, digest, read, fingerprint, write
 
 
@@ -322,3 +322,85 @@ def test_cut_revised_exterior_after_original_deck(setup, tmp_path):
     assert data["revision"]["parent"] == fingerprint(a)
     assert data["frames"][12]["camera"] == "wash"
     assert data["audio_sha256"] == digest(mix)
+
+    review = tmp_path / "revised.zip"
+    with pytest.raises(ValueError, match="revised cameras"):
+        reel_review.package(src, plan, root, mix, movie, review, samples=2)
+    reel_review.package(
+        src, plan, root, mix, movie, review, samples=samples, revised=alt, revised_samples=5
+    )
+    assert len(archive.inspect_archive(review)) == 7
+
+
+@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="FFmpeg required")
+def test_study_handoff(setup, tmp_path, monkeypatch):
+    import csv
+    from zipfile import ZipFile
+
+    film, args = setup
+    movie = reel.conform(*args)
+    source, plan, images, audio = args[:4]
+    out = tmp_path / "review.zip"
+    paths = (source, plan, images, audio, movie)
+    reel_review.main([*map(str, paths), "--samples", "2", "--out", str(out), "--name", "Study.mp4"])
+    checked = archive.inspect_archive(out)
+    assert checked["film.checks.json"] == digest(movie.with_suffix(".checks.json"))
+    with ZipFile(out) as z:
+        assert z.read("MOVIES.sha256").decode() == f"{digest(movie)}  Study.mp4\n"
+        rows = list(csv.DictReader(z.read("Frames.csv").decode().splitlines()))
+        assert rows[11]["camera"] == "rain" and int(rows[11]["blender_frame"]) == 16
+        assert rows[12]["camera"] == "wing" and int(rows[12]["blender_frame"]) == 5
+        assert rows[12]["source"] == film.sources["wing"]["unit"]
+        assert int(rows[12]["film_frame"]) == 12 and int(rows[12]["first_sample"]) == 24000
+        assert len(rows) == 24
+        assert b'"timed": 0' in z.read("Timing.json")
+    other = out.with_name("new.zip")
+    with pytest.raises(ValueError, match="short MP4"):
+        reel_review.package(*paths, other, name="../bad.mp4")
+    with pytest.raises(ValueError, match="sampling"):
+        reel_review.package(*paths, other, samples=3)
+    f, _ = next(reel.plates(film, images))
+    original = reel_review.verify
+
+    def change(*args, **kwargs):
+        val = original(*args, **kwargs)
+        f.write_bytes(b"broken")
+        return val
+
+    monkeypatch.setattr(reel_review, "verify", change)
+    with pytest.raises(ValueError, match="Missing or changed"):
+        reel_review.package(*paths, other, samples=2)
+    assert not other.exists()
+
+
+@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="FFmpeg required")
+@pytest.mark.parametrize(
+    "what,match",
+    [
+        ("mix", "Sound differs"),
+        ("movie", "Study files"),
+        ("study", "selected frames"),
+        ("metadata", "decode differs"),
+    ],
+)
+def test_wrong_camera_delivery_cannot_pass(setup, tmp_path, what, match):
+    film, args = setup
+    src, plan, root, mix = args[:4]
+    movie = reel.conform(*args)
+    checks = movie.with_suffix(".checks.json")
+    study = movie.with_suffix(".study.json")
+    d = read(study)
+    if what == "mix":
+        sf.write(mix, np.zeros((48000, 2)), 48000)
+    if what == "movie":
+        movie.write_bytes(b"substituted")
+    if what == "study":
+        d["frames"][9]["local"] += 1
+        write(study, d)
+    if what == "metadata":
+        write(checks, read(checks) | {"decoded_frames": 25})
+        write(study, d | {"checks_sha256": digest(checks)})
+    out = tmp_path / "absent.zip"
+    with pytest.raises(ValueError, match=match):
+        reel_review.package(src, plan, root, mix, movie, out, samples=2)
+    assert not out.exists()

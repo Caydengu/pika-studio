@@ -178,3 +178,23 @@ python -m studio.archive --check build/Habakkuk-runway-sound.zip
 ```
 
 The [packager](../episodes/habakkuk/art/tracks.py) compares the edit, animation cues, file hashes and sample counts. It adds the five tracks and checks the result against the master. The peak difference on the supplied mix was 1.16 steps or less at 24 bits. **Sum.json** identifies the sample of maximum difference. The six WAVs also matched a separate render byte for byte in the production environment. The ZIP includes instrument credits and hashes. See [the contact review](../review/DECK.md#find-the-footfall) to compare the scheduled and visible events.
+
+## Match a finished study to its sources
+
+Two mixes can sound much the same while pointing to different versions of the walk. Verify the edit, camera manifests, sound and retained frame records against the exported cut. After the [full exterior exercise](#revise-the-exterior-while-keeping-the-deck), use the same camera folders, sample settings and build paths.
+
+```sh
+python -m studio.reel_review "$primary" episodes/habakkuk/art/reel.json \
+  "$wide/renders" "$wide/study-mix/master.wav" "$wide/final/film.mp4" \
+  --revised "$shore" --revised-samples 96 --name Habakkuk-runway.mp4 \
+  --out "$wide/Habakkuk-runway-review.zip"
+python -m studio.archive --check "$wide/Habakkuk-runway-review.zip"
+```
+
+For the 640-pixel rehearsal use the original unit, rehearsal mix and rehearsal movie with `--samples 20`. Leave out both revision flags. The exporter reads all the retained PNGs and their sidecars, decodes a temporary copy, compares the resulting technical report with the original and repeats the checks on the source list. Keep the decoder environment the same for repeat measurements.
+
+- **Frames.csv** follows the edit. Frame 69 uses Blender 24 under the wing. Frame 70 uses Blender 25 by the crew and starts at sample 140,000. Each row includes the camera manifest fingerprint, render settings and SHA-256 of the original image.
+- **Timing.json** separates the number of images in the edit from the number with recorded render durations. Two simultaneous cameras share wall time. The sum of their logged times measures work.
+- **MOVIES.sha256** uses the delivery name supplied by `--name`. The download contains the reports and the picture plan. Keep the MP4 separate. The movie’s original name, `film.mp4`, remains in the technical report.
+
+This is an independent camera exercise without the documentary's research labels. In the report `scope` is `technical`. Only a film on the [documentary delivery path](DELIVERY.md) can carry its source and caption checks. The camera report ties the recorded edit to a particular movie. It cannot prove how a frame was rendered from a Blender file without a separate reproduction test.
