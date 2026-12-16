@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>@@TITLE@@ · Picture board</title>
+<style>
+@font-face{font-family:Source;src:url(data:font/ttf;base64,@@FACE@@) format('truetype');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#19282e;background:#f4f2eb;font:18px/1.38 Source,Arial,sans-serif;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid #b0b7b2;background:transparent;padding:7px 14px;border-radius:4px}button:hover,select:hover{border-color:#102d39;background:#e3e6dc}a{color:#005b70;text-decoration-thickness:.07em;text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ad4c05;outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(1260px,92%);margin:auto}.top{padding:32px 0 24px;display:flex;justify-content:space-between;gap:20px;align-items:center}.stamp{font-weight:700;letter-spacing:.13em;font-size:15px;text-transform:uppercase}.top .stamp{display:flex;gap:11px;align-items:center}.top .stamp:before{content:'';display:inline-block;background:#a84519;width:26px;height:16px;clip-path:polygon(0 0,100% 0,53% 100%,0 100%)}
+h1{font-weight:540;line-height:1.02;font-size:clamp(37px,4.5vw,68px);letter-spacing:-.035em;max-width:900px;margin:5px 0 20px;text-wrap:balance}.intro{max-width:760px;margin:0 0 32px;color:#344e54}.muted,.time,figcaption,.hint{color:#425e66}.identity{overflow-wrap:anywhere;text-align:right}
+nav{position:sticky;top:0;z-index:3;background:#14313a;color:#fdfbf6;box-shadow:0 1px 4px #0c202633}.bar,.tools,.music{display:flex;align-items:center;gap:10px}.bar{min-height:72px;justify-content:space-between;flex-wrap:wrap;padding:10px 0}.bar button,.bar select{border:1px solid #809499;color:white;font-size:17px;background:#14313a}.bar button:hover,.bar select:hover{background:#2b4c54}.bar button:focus-visible,.bar select:focus-visible,.bar input:focus-visible{outline-color:#eeb887}.bar select{max-width:100%}.bar button[aria-pressed=true]{color:#112f36;background:#fff3d4;border-color:#fff3d4}.bar button:disabled{opacity:.6;cursor:default}.music{min-width:280px;flex:1;max-width:505px}.music input{min-width:45px;flex:auto;width:90px;accent-color:#efc69f}.music output{min-width:48px}.bar #play{min-width:90px}.tools{flex-wrap:wrap}#summary{padding:17px 0;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#3e585f}.rule{background:#14313a;height:2px}
+article{scroll-margin-top:95px;padding:32px 0 38px;border-bottom:1px solid #899d9f;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(275px,1fr);gap:clamp(23px,3.4vw,55px);position:relative}article.active:before{content:'';position:absolute;left:-14px;width:4px;height:calc(100% - 60px);top:30px;background:#b35520}.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}figure{margin:0;min-width:0}figure button,.hole{display:block;width:100%;margin:0;border:0;border-radius:0;background:#253d43;padding:0;color:#f2eedd;text-align:center}figure button img{width:100%;height:auto;display:block}figure button:hover{outline:2px solid #96512c;outline-offset:1px}.hole{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:6px;overflow-wrap:anywhere;background:repeating-linear-gradient(135deg,#263e43,#263e43 15px,#2c444a 16px,#2c444a 17px);font-weight:600;color:#fff6df;line-height:1.2}.bad{color:#8a3715;font-weight:650}figcaption{margin-top:8px;font-size:16px;line-height:1.18}figcaption span{display:block;font-size:15px;color:#4a6269}
+.rowtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}.seq{font-size:28px;font-weight:625;line-height:1}.kind{font-size:15px;letter-spacing:.095em;text-transform:uppercase;color:#8d4215;font-weight:700}.time{font-size:17px;margin-left:auto}
+blockquote{margin:12px 0 15px;font-size:clamp(22px,2.1vw,31px);line-height:1.12;letter-spacing:-.015em;font-weight:515;text-wrap:pretty}
+.action{margin:0 0 11px}.playhere{margin:3px 0 12px;font-size:17px}details{border-top:1px solid #bcc5c1;margin-top:8px}summary{cursor:pointer;padding:9px 0 5px;font-size:17px;font-weight:600;list-style-position:outside;margin-left:19px}details p{margin:6px 0 12px}details a{display:inline-block;margin-top:9px}.receipt,.hint,.locator{font-size:16px;overflow-wrap:anywhere}.locator{display:block;color:#385760;margin:4px 0 9px}
+dialog{width:min(96%,720px);max-height:95dvh;color:white;background:#12272f;border:1px solid #7c908b;border-radius:5px;padding:14px}dialog::backdrop{background:#0b171cd9}.modalrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.modalrow button:hover{background:#27434d;border-color:white}dialog img{display:block;margin:14px auto 0;max-height:72dvh;max-width:100%;object-fit:contain}dialog .receipt{font-size:15px;text-align:center;margin-top:10px}footer{padding:32px 0 55px;font-size:16px;overflow-wrap:anywhere}footer p{max-width:890px}footer pre{white-space:pre-wrap;font:15px/1.4 Source,sans-serif}
+@media(max-width:850px){article{grid-template-columns:1fr;max-width:650px;margin:auto;gap:22px;padding:30px 0}article.active:before{left:-9px}.bar{gap:9px}.tools,.music{width:100%;max-width:none;flex-wrap:nowrap}.tools select{flex:1;min-width:86px}.music{min-width:0}.bar button,.bar select{padding:7px 10px;font-size:16px}article{scroll-margin-top:133px}.rowtop{margin-bottom:8px}.tools button{white-space:nowrap}.top{padding:24px 0 18px}.bar #play{min-width:80px}#summary{font-size:16px;gap:3px}figcaption{font-size:15px}.strip{gap:5px}}
+@media(max-width:480px){.top,.stamp{font-size:14px}.identity{font-size:15px}.tools{gap:7px}.top{gap:10px}.bar button,.bar select{padding:6px 8px}.music output{min-width:42px;font-size:16px}.music{gap:7px}figcaption span{font-size:14px}.time{font-size:16px}.kind{font-size:14px}body{font-size:17px}.seq{font-size:24px}.top .stamp:before{width:19px;height:13px}.hole{font-size:15px}}
+@media print{nav,dialog,.playhere,.rule,footer details{display:none!important}.wrap{width:100%}article{grid-template-columns:1.35fr 1fr;gap:20px;break-inside:avoid}article.active:before{display:none}blockquote{font-size:19px}body{font-size:14px;background:white}.top{padding:10px 0}h1{font-size:30px}.intro{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<div class="top"><span class="stamp">Picture board</span><span class="identity muted" id="identity"></span></div>
+<h1 id="title"></h1>
+<p class="intro">Read each shot from left to right. These are raw camera frames before colour, captions and graphics. Each row includes the spoken lines that overlap the shot. Open the evidence to see what the artists inferred.</p>
+</header>
+<nav aria-label="Review tools"><div class="wrap bar">
+<div class="tools"><select id="take" aria-label="Render settings"></select><button id="gaps" aria-pressed="false">Needs review</button></div>
+<div class="music" id="music" hidden><button type="button" id="play">Play</button><output id="now">0:00</output><input id="scrub" type="range" aria-label="Listen from this time" min="0" value="0" step="0.01"><output id="duration"></output><button id="follow" aria-pressed="false">Follow</button></div>
+</div></nav>
+<main class="wrap">
+<div id="summary"><span role="status" id="count"></span><span>Frame numbers start at 0 in the film and 1 in Blender.</span></div><div class="rule"></div>
+<div id="rows"></div>
+</main>
+<dialog id="zoom" aria-label="Enlarged sampled picture"><div class="modalrow"><span id="frame"></span><button id="close">Close</button></div><img id="still" alt=""><div class="receipt" id="frameinfo"></div></dialog>
+<footer class="wrap"><span class="stamp">Reading the board</span>
+<p>Each row samples the first, middle and last retained pictures. A match confirms the indexed image and any projection data at that instant. Missing indicates an empty position. No record means a picture has no matching index entry. Check files means a file or its record needs inspection. It cannot certify every frame or a creative decision. Open the frame record for the selected recipe. Run the complete film checks separately.</p>
+<p id="soundnote" hidden>Audio is a listening copy of the checked mix. Play from a shot to hear it in context. Follow keeps the playing shot in view. The player is for editorial listening. Use the mix and frame reports for precise timing.</p>
+<details><summary>Typeface and licence</summary><pre>@@OFL@@</pre></details></footer>
+<script type="application/json" id="plan">@@DATA@@</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const data=JSON.parse(by('plan').textContent);
+const make=(name,value,cls)=>{const node=document.createElement(name);if(value!==undefined)node.textContent=value;if(cls)node.className=cls;return node};
+const pad=n=>String(n).padStart(2,'0');
+const clock=t=>Math.floor(t/60)+':'+pad(Math.floor(t)%60);
+const moment=f=>clock(f/data.fps)+'.'+pad(Math.floor(f%data.fps*100/data.fps));
+const good=p=>['approved','rendered'].includes(p.state);
+const ok=t=>t.pictures.every(good);
+const pressed=b=>b.getAttribute('aria-pressed')==='true';
+const set=(b,v)=>b.setAttribute('aria-pressed',String(v));
+let lane=0, previous=-1;
+const player=new Audio();
+const kind={proposal:'Proposal in 3D',archive:'Archive',illustration:'Illustration',reconstruction:'Reconstruction'};
+const errors={check:'Check files',unindexed:'No record',missing:'Missing'};
+by('title').textContent=data.title;
+by('identity').textContent=data.cards.length+' shots · '+data.fps+' fps';
+data.selections.forEach(([pct,n],i)=>{
+ const label=(i?'B':'A')+' · '+pct+'% · '+(n?n+' samples':'Per shot');
+ by('take').add(new Option(label,String(i)));
+});
+by('take').disabled=data.selections.length===1;
+function detail(title){const node=make('details');node.append(make('summary',title));return node}
+function show(card,p,i,j){
+ by('frame').textContent=pad(i+1)+' · '+card.id+' · Camera '+p.local;
+ by('still').src='data:image/jpeg;base64,'+p.preview;
+ by('still').alt=card.purpose;
+ by('frameinfo').textContent=kind[card.kind]+' · Film frame '+p.frame+' · '+moment(p.frame)+' · Sample '+(j+1);
+ by('zoom').showModal();
+}
+function render(){
+ const saved=new Set(Array.from(by('rows').querySelectorAll('details[open]')).map(x=>x.id));
+ const needs=pressed(by('gaps'));
+ const frag=document.createDocumentFragment();
+ let matched=0,total=0,problems=0;
+ data.cards.forEach((card,i)=>{
+  const take=card.takes[lane];
+  matched+=take.pictures.filter(good).length;total+=take.pictures.length;
+  if(!ok(take))problems++;
+  if(needs&&ok(take))return;
+  const row=make('article');row.id='shot-'+i;row.setAttribute('aria-label',pad(i+1)+' '+card.id);
+  const strip=make('div',undefined,'strip');
+  take.pictures.forEach((p,j)=>{
+   const fig=make('figure');
+   if(good(p)){
+    const button=make('button');
+    button.setAttribute('aria-label','Enlarge '+card.id+' camera frame '+p.local);
+    const img=make('img');img.src='data:image/jpeg;base64,'+p.preview;img.alt=card.purpose;
+    img.width=take.size[0];img.height=take.size[1];button.append(img);
+    button.onclick=()=>show(card,p,i,j);fig.append(button);
+   }else{
+    const h=make('div',errors[p.state],'hole');h.style.aspectRatio=take.size.join('/');fig.append(h);
+   }
+   const cap=make('figcaption','Camera '+p.local);
+   cap.append(make('span','Film '+p.frame));fig.append(cap);strip.append(fig);
+  });
+  const story=make('section'),top=make('div',undefined,'rowtop');
+  top.append(make('span',pad(i+1),'seq'),make('span',kind[card.kind],'kind'),make('span',moment(card.start)+' – '+moment(card.end),'time'));
+  story.append(top);
+  for (const line of card.lines)story.append(make('blockquote','“'+line+'”'));
+  story.append(make('p',card.purpose,'action'));
+  if(data.audio){
+   const jump=make('button','Play from here','playhere');jump.onclick=()=>listen(card.start/data.fps);story.append(jump);
+  }
+  if(!ok(take))story.append(make('p','Look at '+take.pictures.filter(p=>!good(p)).map(p=>'camera '+p.local+' ('+errors[p.state].toLowerCase()+')').join(', ')+'.','bad'));
+  const sources=detail('Evidence and interpretation');sources.id='sources-'+i;
+  if(card.note)sources.append(make('p',card.note));
+  if(card.credit)sources.append(make('p',card.credit,'hint'));
+  if(!card.note&&!card.sources.length)sources.append(make('p','No picture note or related line in this shot.'));
+  for(const item of card.sources){
+    const link=make('a',item.label);link.href=item.url;link.target='_blank';link.rel='noreferrer noopener';
+    sources.append(link,make('span',item.locator,'locator'));
+  }
+  const log=detail('Frame record · '+card.id);log.id='log-'+i;
+  log.append(make('p',take.size.join(' × ')+' · '+take.samples+' samples','hint'),make('p','Recipe '+take.recipe,'receipt'));
+  for(const p of take.pictures)log.append(make('p','Camera '+p.local+' · '+(good(p)?p.state+' · PNG '+p.png+(p.projection?' · Projection '+p.projection:''):errors[p.state]),'receipt'));
+  for(const d of [sources,log])d.open=saved.has(d.id);
+  story.append(sources,log);row.append(strip,story);frag.append(row);
+ });
+ by('count').textContent=matched+' of '+total+' sampled frames matched'+(problems?' · '+problems+' shot'+(problems===1?'':'s')+' to inspect':'');
+ if(!problems&&needs)frag.append(make('p','No missing or changed samples in this take. Clear Needs review to see all shots.'));
+ by('rows').replaceChildren(frag);previous=-1;mark(false);
+}
+function mark(scroll){
+ const index=data.cards.findIndex(c=>player.currentTime*data.fps<c.end);
+ if(index===previous)return;
+ const old=by('shot-'+previous);if(old)old.classList.remove('active');
+ previous=index;
+ const active=by('shot-'+index);
+ if(active&&data.audio){
+  active.classList.add('active');
+  if(scroll&&pressed(by('follow'))&&!by('zoom').open)active.scrollIntoView({block:'start'});
+ }
+}
+function listen(at){
+ if(at!==undefined)player.currentTime=at;
+ player.play().then(()=>{previous=-1;mark(true)}).catch(()=>{by('play').textContent='Retry audio'});
+}
+if(data.audio){
+ by('music').hidden=by('soundnote').hidden=false;
+ player.src='data:audio/mpeg;base64,'+data.audio.mp3;
+ by('duration').textContent=clock(data.total/data.fps);by('scrub').max=data.total/data.fps;
+ by('play').onclick=()=>player.paused?listen(player.ended?0:undefined):player.pause();
+ player.onplay=()=>by('play').textContent='Pause';
+ player.onpause=()=>by('play').textContent='Play';
+ player.ontimeupdate=()=>{by('now').textContent=clock(player.currentTime);by('scrub').value=player.currentTime;mark(!player.paused)};
+ by('scrub').oninput=()=>{player.currentTime=Number(by('scrub').value);mark(true)};
+ by('follow').onclick=()=>{set(by('follow'),!pressed(by('follow')));previous=-1;mark(true)};
+}
+by('take').onchange=()=>{lane=Number(by('take').value);render()};
+by('gaps').onclick=()=>{set(by('gaps'),!pressed(by('gaps')));render()};
+by('close').onclick=()=>by('zoom').close();
+render();
+</script>
+</body>
+</html>

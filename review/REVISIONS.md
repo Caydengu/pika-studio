@@ -663,3 +663,7 @@ In the first widescreen mix a listener could follow the steps but lost the bag c
 ## 155 · Change one camera without losing the approved recording
 
 The bright turn from shade to sun made the workers hard to see. [Six blocking tests and three finishes](DECK.md#the-reverse-angle) led to a new 35 mm move. The [replacement camera](../studio/reframe_camera.py) has a distinct recipe and folder. The edit uses the recorded original for every other angle. A [Blender check](../episodes/habakkuk/art/check_boot_contacts.py) remeasured all 54 poses in both cuts. The first landing remains off screen and all three visible feet land at the same samples.
+
+## 156 · Keep a blank where a picture is missing
+
+Reading [OpenMontage](../research/OPENMONTAGE.md) suggested a board that joins the sounded line and the shot before a complete render. The [offline page](../docs/BOARD.md) reads the selected recipes in order and checks the retained frames at both ends and in the middle. Falsified a projection, removed one image and changed another in disposable rehearsals. No missing position borrowed from the other take. All 114 positions matched on the pilot. The page opened in offline Chrome at widths from 320 to 1,440 pixels, switched takes, played the mix, followed the cut, preserved the source note, and displayed the correct camera frame after a trim.

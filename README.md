@@ -16,6 +16,7 @@ Pika Studio is a production kit for short 3D documentaries. The pilot combines a
 |---|---|
 | Explore the carrier | [Download the Blender set](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-carrier.blend) · [Choose one of seven still cameras](docs/STILLS.md) · [Study the shaders](docs/MATERIALS.md) |
 | Edit the film | [Get the 58-second timeline](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-edit.zip) · [Open the edit](docs/TIMELINE.md) · [Find a scene](docs/DELIVERY.md#find-the-right-blender-frame) |
+| Check shots before a full render | [Picture board](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Board.html) · [Make a board from the camera frames](docs/BOARD.md) |
 | Prepare a post | [Cover](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Cover.jpg) · [Title, description and credits](docs/UPLOAD.md) · [Compare the openings](docs/FIRST_LOOK.md) |
 | Study the style | [Illustrated field guide](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Field-Notes.pdf) · [Film and channel studies](research/README.md) · [Directing exercises](docs/DIRECTOR.md) |
 | Try the workflow | [Make a 16-second film on a single desk](episodes/greenwich/README.md) · [Plan a new story](docs/START.md) |

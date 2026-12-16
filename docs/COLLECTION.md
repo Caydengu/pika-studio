@@ -6,7 +6,7 @@ The page carries the typography, written guide and small JPEGs. It needs no serv
 
 ## Rebuild the full guide
 
-The [release plan](../episodes/habakkuk/art/collection.json) lists 97 files and the reading links. The guide itself is separate. Follow the [large file instructions](DELIVERY.md#large-ocean-shots-on-github) for the two split ZIPs first. Put the whole files together in `build/delivery`. The exporter computes the part hashes from the large files, so you do not need to keep a second copy in pieces.
+The [release plan](../episodes/habakkuk/art/collection.json) lists 98 files and the reading links. The guide itself is separate. Follow the [large file instructions](DELIVERY.md#large-ocean-shots-on-github) for the two split ZIPs first. Put the whole files together in `build/delivery`. The exporter computes the part hashes from the large files, so you do not need to keep a second copy in pieces.
 
 ```sh
 python -m studio.collection episodes/habakkuk/art/collection.json build/delivery \
