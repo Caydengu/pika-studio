@@ -667,3 +667,7 @@ The bright turn from shade to sun made the workers hard to see. [Six blocking te
 ## 156 · Keep a blank where a picture is missing
 
 Reading [OpenMontage](../research/OPENMONTAGE.md) suggested a board that joins the sounded line and the shot before a complete render. The [offline page](../docs/BOARD.md) reads the selected recipes in order and checks the retained frames at both ends and in the middle. Falsified a projection, removed one image and changed another in disposable rehearsals. No missing position borrowed from the other take. All 114 positions matched on the pilot. The page opened in offline Chrome at widths from 320 to 1,440 pixels, switched takes, played the mix, followed the cut, preserved the source note, and displayed the correct camera frame after a trim.
+
+## 157 · Follow the engine across the cut
+
+Widening the lens softened the flash at the cut but left the next action far to the right. Three independent model reviewers chose [a 44 mm move](DECK.md#from-the-engine-to-the-raised-hand) from three sampled edits. The glove begins almost under the engine rim, then overlaps the cap. A [projection check](../docs/ANGLES.md#check-the-silhouette) now locates the strongest overlaps before rendering. All 60 measurements agreed with a separate OpenCV calculation within 0.005 percentage points. Look at the whole shot as well as its first frame.

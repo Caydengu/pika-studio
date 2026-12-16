@@ -175,3 +175,27 @@ The centre treatment lifts the shade and lets the reverse stay warmer. The right
 The [sole check](../episodes/habakkuk/art/check_boot_contacts.py) replayed the unchanged wing view and both ground views. The footsteps remained at samples 113088, 141088, 169088 and 197088. In the new ground view the measured sole positions moved from about 51%, 51% and 55% of the image width to 66%, 66% and 69%. The first step is heard out of shot in both edits.
 
 We tried two further sound mixes in which the orchestra and engines make room for the case latch. The first reviewer preferred the original by a small margin and found the more prominent squeak distracting. A second listener heard little difference. These are two model readings, a useful warning against making a minor effect louder just to make it measurable. The unchanged master and five stems matched the six previous WAVs byte for byte. The archive carries the new picture plan.
+
+## From the engine to the raised hand
+
+![Three edits side by side. Read down from the engine to the walking crew and then the Atlantic.](plates/three-sightlines.jpg)
+
+Cover the bottom two rows. Look at the red edge of the engine, then let your eyes drop one row without moving them sideways. In the middle column you have to search to the right for the raised hand. In the right column the hand appears almost where the engine was.
+
+Two of three independent model reviewers preferred the **left** version to the middle one in the first comparison. The wider view helped the light but made the two people look small. We tried five more paths. The **right** version raises the camera and brings it back towards the crew. The lens, position, aim and finish all contribute.
+
+| Version | Mean luma on engine shot | First frame of reverse | Change | Horizontal distance from engine rim to glove |
+|---|---:|---:|---:|---:|
+| [48 mm](../episodes/habakkuk/art/reel.json) | 89.72 | 141.92 | +52.20 | ≈96 px |
+| [35 mm](../episodes/habakkuk/art/handover.json) | 93.66 | 117.68 | +24.02 | ≈460 px |
+| [44 mm](../episodes/habakkuk/art/signal.json) | 93.66 | 108.81 | +15.15 | ≈32 px |
+
+The rows show study frames 69, 70, 85 and 100, counting from zero. The luma columns use the first two rows, area averages at 160 × 80 and Rec. 709 weights on the graded 8-bit images before encoding. The last column uses points picked by eye on the 3,840-pixel images. These are guides for the cut. We did not track anyone’s gaze.
+
+Three fresh model reviewers saw frames 69, 70, 75, 85, 90 and 100 in strips with the candidates in different orders. All three chose the **44 mm** pass. Two noticed the hand merging with the cap. One also found the aircraft silhouettes hard to separate. The samples show which detail to inspect in playback. They cannot measure attention or audience retention.
+
+![Four native crops showing the glove descending past the edge of the wool cap](plates/signal.png)
+
+Here are ungraded crops from frames 70, 76, 86 and 96. On entry the spread fingers stand out against the runway. The forearm soon runs into the line of the head. The [projection check](../docs/ANGLES.md#check-the-silhouette) puts the greatest overlap with the whole head at frame 86 and with the cap at 96. The overlap is substantial in the latter half of this 1.25-second shot. Keep the early, clear gesture and follow the person with the bag as the arm comes down. For a longer close-up stage the arm farther out. A collision check cannot catch this problem.
+
+The three visible heel plants are now 46.3%, 47.6% and 50.6% of the way across the frame. All four footfalls retain their original timing. The new sound archive contains the selected 44 mm plan. Its six WAVs match the previous ones byte for byte.

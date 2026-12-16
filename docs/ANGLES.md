@@ -11,7 +11,7 @@ A director can compare camera moves after the waves and spray have been recorded
 | `at_sea` | 32 mm | Climb and drift across the end of the runway. The scale of the distant island becomes clearer as the horizon rises. |
 | `wash` | 56 mm | Follow the fractures at the corner and watch the water retreat. This is an alternative to the low shot. |
 
-The [finished widescreen study](../review/DECK.md#the-reverse-angle) changes `ground` to a higher 35 mm view. The original `Views.blend` and 48 mm rehearsal remain available for comparison.
+For the [finished widescreen study](../review/DECK.md#from-the-engine-to-the-raised-hand), the camera rises and moves in with a 44 mm lens. Compare the original 48 mm camera in `Views.blend` and the [35 mm rehearsal](../episodes/habakkuk/art/handover.json). The opening frame after the cut makes the choice clearest.
 
 For a different engine, start with the [2.25-second waterline camera](LENS.md). Compare all 54 frames and check physical scale separately.
 
@@ -130,10 +130,10 @@ python -m studio.surfacing "$primary" "$shore"
 python -m studio.angles verify "$shore"
 ```
 
-The released edit has a [new reverse angle](../episodes/habakkuk/art/handover.json). `--reframe` reads the replacement path keyed by the camera name. The worker checks the original camera at both ends, installs the move in memory and checks the new pose and focus. It leaves the saved scene untouched. A separate frame folder keeps the trial apart from the first version. The other five cameras keep their original recipes. Use the same width and per-camera sample counts at both ends of the edit. Here the three exterior cameras use 96 samples and the original deck cameras keep their authored counts. Pick an unused destination for the mix and the finished study. The `seq` commands produce inclusive local frame numbers.
+The released edit has a [new reverse angle](../episodes/habakkuk/art/signal.json). `--reframe` reads the replacement path keyed by the camera name. The worker checks the original camera at both ends, installs the move in memory and checks the new pose and focus. It leaves the saved scene untouched. A separate frame folder keeps the trial apart from the first version. The other five cameras keep their original recipes. Use the same width and per-camera sample counts at both ends of the edit. Here the three exterior cameras use 96 samples and the original deck cameras keep their authored counts. Pick an unused destination for the mix and the finished study. The `seq` commands produce inclusive local frame numbers.
 
 ```bash
-plan=episodes/habakkuk/art/handover.json
+plan=episodes/habakkuk/art/signal.json
 take_frames() {
   python -m studio.angles render "$1" "$2" --width 3840 \
     --frames "$(seq -s , "$3" "$4")" --target "$wide/renders" "${@:5}"
@@ -163,6 +163,20 @@ The [score](../episodes/habakkuk/art/tide.py) reads the four impact times direct
 ```
 
 Use the rehearsal mix and `episodes/habakkuk/art/reel.json` instead for the original camera. On the new cut the check also replays the changed path at all 54 positions before projecting either boot. The [four footfalls](../review/DECK.md#find-the-footfall) should land one per measured interval. The first projects off the left side of the image. The following three project inside the frame. Projection alone cannot test occlusion. Look for the bag, heels and wet reflection together in the reverse shot.
+
+## Check the silhouette
+
+After setting `primary` and `plan` in the [exterior exercise](#revise-the-exterior-while-keeping-the-deck), project the glove, watch cap and whole head independently through the reverse camera. Choose a new CSV name. This runs in memory before any expensive render.
+
+```sh
+"$BLENDER" -b --factory-startup --disable-autoexec "$primary/Views.blend" \
+  --python-exit-code 11 -P episodes/habakkuk/art/check_silhouette.py -- \
+  "$plan" "$wide/signal.csv"
+```
+
+Each row of the [30-frame example](../review/benchmarks/signal.csv) measures the percentage of the glove’s projected convex hull shared with each other hull. A hull bridges the space between fingers. Depth order, motion blur, light and other objects can change the result on screen. Use the peaks to choose [frames to examine](../review/DECK.md#from-the-engine-to-the-raised-hand). Do the [mesh test](#check-the-free-hands) separately.
+
+The [probe](../episodes/habakkuk/art/check_silhouette.py) selects vertices by material on the rigid models in this set. For a different gesture, replace those selections and the shot name. Keep the image aspect ratio and camera shift of the intended film. For deforming characters sample the evaluated mesh at each frame.
 
 ## Change the move
 

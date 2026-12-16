@@ -1,0 +1,132 @@
+{
+  "title": "Project Habakkuk · A drop on the runway",
+  "description": "An imagined Atlantic scene. The full-size ice carrier stayed on paper. All six views were animated in Blender.",
+  "fps": 24,
+  "shots": [
+    {
+      "camera": "rain",
+      "first": 1,
+      "last": 46
+    },
+    {
+      "camera": "wing",
+      "first": 1,
+      "last": 24
+    },
+    {
+      "camera": "ground",
+      "first": 25,
+      "last": 54
+    },
+    {
+      "camera": "waterline",
+      "first": 1,
+      "last": 54
+    },
+    {
+      "camera": "wash",
+      "first": 9,
+      "last": 40
+    },
+    {
+      "camera": "at_sea",
+      "first": 1,
+      "last": 54
+    }
+  ],
+  "look": {
+    "base": {
+      "strength": 0.98,
+      "lift": 3.6,
+      "falloff": 0.092,
+      "crisp": 0.103,
+      "grain": 1.27,
+      "chroma": 0.974,
+      "bloom": 0.36,
+      "balance": 0.628
+    },
+    "shots": {
+      "rain": {
+        "bloom": 0.21,
+        "strength": 0.864,
+        "lift": 4.3
+      },
+      "wing": {
+        "balance": 1.16,
+        "chroma": 0.658,
+        "lift": 9.95,
+        "strength": 0.61,
+        "falloff": 0.028
+      },
+      "ground": {
+        "bloom": 0.18,
+        "lift": -3.75,
+        "strength": 0.85,
+        "falloff": 0.127,
+        "chroma": 0.968
+      },
+      "waterline": {
+        "strength": 0.96,
+        "chroma": 0.944
+      },
+      "at_sea": {
+        "strength": 1.09,
+        "balance": 0.81,
+        "crisp": 0.116
+      }
+    }
+  },
+  "reframes": {
+    "ground": {
+      "id": "ground",
+      "title": "The signal in the lee of the wing",
+      "lens": 44,
+      "shift": [
+        -0.008,
+        -0.008
+      ],
+      "fstop": 2.8,
+      "eye": [
+        [
+          23.25,
+          -239.9,
+          18.61
+        ],
+        [
+          25.41,
+          -238.68,
+          18.48
+        ],
+        [
+          0.073,
+          -0.15,
+          0.088
+        ]
+      ],
+      "aim": [
+        [
+          14.28,
+          -220,
+          17.02
+        ],
+        [
+          15.42,
+          -220,
+          17.04
+        ],
+        [
+          0.06,
+          0.13,
+          -0.05
+        ]
+      ],
+      "roll": [
+        0.29,
+        -0.35,
+        0.084
+      ],
+      "ease": 0.12,
+      "samples": 104
+    }
+  }
+}
