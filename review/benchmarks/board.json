@@ -1,0 +1,44 @@
+{
+  "source_commit": "c03c6a9401e53220728d6ceabb781d1c78d78741",
+  "episode": "habakkuk@feature",
+  "shots": 19,
+  "sampled_per_take": 57,
+  "indexed_matches": [
+    57,
+    54
+  ],
+  "faults_in_disposable_copy": [
+    {
+      "shot": "brooklyn",
+      "take": "B",
+      "local": 4,
+      "frame": 118,
+      "state": "missing"
+    },
+    {
+      "shot": "pulp",
+      "take": "B",
+      "local": 118,
+      "frame": 513,
+      "state": "check"
+    },
+    {
+      "shot": "long",
+      "take": "B",
+      "local": 57,
+      "frame": 570,
+      "state": "check"
+    }
+  ],
+  "first_take_changed": false,
+  "source_files_checked_before_and_after": 234,
+  "work_files_unchanged": 233,
+  "offline_width": 390,
+  "filtered_rows": [
+    3,
+    7,
+    8
+  ],
+  "outbound_requests": 0,
+  "editorial_approval": false
+}

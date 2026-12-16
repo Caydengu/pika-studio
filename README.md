@@ -31,6 +31,8 @@ Pika Studio is a production kit for short 3D documentaries. The pilot combines a
 
 The two release cuts [share 1,057 pictures](review/RENDER.md). Each has its own narration, captions and mix. The following commands use the **58-second edit**.
 
+The 58-second portrait edit took [10 hours 13 minutes of logged full-size frame rendering](review/RENDER.md#full-size-pictures) on the production machine. The 45-second cut needed just over four minutes for its 23 additional pictures. These sums exclude writing, modelling, recording, editing, encoding and rejected takes. Some jobs ran concurrently. Start with three frames per shot and a small-screen review before spending that time.
+
 ## Inspect a story before rendering it
 
 Use Python 3.11 or 3.12. The locked setup uses uv. The pilot includes its dry voice recordings, word times, pause edits, original music and sound code. No API key is needed.

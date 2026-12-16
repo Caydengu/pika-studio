@@ -40,3 +40,11 @@ The sound is a listening copy. Use [the sync report](SYNC.md) to measure a cue. 
 The [automated exercise](../tests/test_board.py) modifies a locator, removes a frame and overwrites a second image in a disposable folder. The other take stays intact. The test compares every input file before and after inspection. [The browser exercise](../tests/browser_board.py) switches takes with a hole in view, expands the source, listens, seeks and opens an enlarged picture without network access.
 
 The idea of reviewing the line, action and state together came from [reading OpenMontage](../research/OPENMONTAGE.md). This implementation reads Pika's own camera indexes and evidence. It writes a single HTML document. It never creates or changes frame approvals.
+
+### What happened on the real edit?
+
+We fetched [the board revision](https://github.com/Caydengu/pika-studio/tree/c03c6a9401e53220728d6ceabb781d1c78d78741), unpacked its tracked sources and made an empty board. The 57 rehearsal positions were all missing, as expected. We then copied 234 files into a disposable render directory. The samples came from the same 19 shots shown in the download.
+
+In the second take we deliberately removed the first visible photograph, substituted an earlier frame for the last shot of the wood pulp, and shifted a stored projection point on the runway. The filter returned **shots 03, 07 and 08**. All 57 rehearsal positions still matched. The altered take matched at 54 of 57 positions. No picture crossed from one take to the other. File checks found no differences in the production inputs or further edits to the test files. [The measurements](../review/benchmarks/board.json) record the affected film frames. Both sets of samples in the actual download are intact.
+
+![A phone-width browser showing a deliberate gap for camera frame 4 in a disposable copy](../review/plates/board-gap.png)

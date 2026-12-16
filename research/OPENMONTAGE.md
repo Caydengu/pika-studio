@@ -10,7 +10,7 @@ For a factual short I would start with the spoken line, the pictured event and w
 
 **Exercise.** Use three shots with two takes each. Identify the intended take before changing the order of the files. In a disposable copy change one indexed image and remove another. Can a reviewer find both before a full render, even if the other take is intact? No automatic substitution. Compare the hashes of the original manifests and pictures before and after. Use the [Brooklyn photograph](../docs/ARCHIVE.md) as the short insert. Its camera frame 4 is the start of the shot in the 58-second edit.
 
-The [Pika picture board](../docs/BOARD.md) is the independent prototype. It uses a still from each end of the retained shot and one from the middle. The first exercise uses a two-shot fixture for deliberate faults and a separate nineteen-shot comparison on the documentary. We inspected the results in a browser. A timed human study remains open.
+The [Pika picture board](../docs/BOARD.md) is the independent prototype. It uses a still from each end of the retained shot and one from the middle. The [nineteen-shot exercise](../docs/BOARD.md#what-happened-on-the-real-edit) caught the three changes to a disposable copy, including a projection error on a correct picture. We checked the browser behaviour separately. A timed human study remains open.
 
 ## Finding footage without manufacturing evidence
 
