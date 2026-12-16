@@ -75,3 +75,35 @@ The JSON alongside the page records the original film and the embedded movie dig
 Run `python -m pytest -q tests/test_line_test.py`. With Playwright and an H.264-capable Chrome build, use `PIKA_CHROME=/path/to/chrome python -m pytest -q tests/browser_line.py` for the offline phone and desktop tests.
 
 See [the independent viewing notes](../research/movement/README.md#what-the-timing-test-changed) for the decision and its limits.
+
+## Check the moving wing against the lettering
+
+At 22.5 seconds a small light at the wingtip passes the lower right corner of **Proposal in 3D**. A visual reviewer found a problem with a first measurement. The lamp belonged to a different mesh. Including the rest of the aircraft changed the closest HD gap from 28.08 pixels on frame 541 to 27.61 on frame 540. At phone width 360 that leaves roughly nine pixels before optical effects. We kept the lettering.
+
+![The moving aircraft approaches and passes the words in nine consecutive frames](../review/plates/clearance.png)
+
+Read across each row. These are crops of frames 537 through 545 of the 58-second HD movie. Run the comparison on any verified release with labels. Keep its cut and verification reports available, along with the scene, audio and render inputs. If needed, build the packed copies with `python -m studio render --shots threshold,island,long,afterspan --scale 200 --frames none --blend` on the same source revision. Match the original render scale and sampling. The HD release here uses 4K sources.
+
+```bash
+python -m studio.clearance \
+  build/habakkuk/edits/feature/masters/Habakkuk/Habakkuk.mp4 \
+  build/habakkuk/edits/feature/masters/Habakkuk-4K/Habakkuk-4K.mp4 \
+  --text 'Proposal in 3D' --match 'Flying surfaces' --siblings \
+  --out build/wing-clearance.json
+```
+
+The match is case sensitive. The optional siblings include other meshes directly under the same parent, with render-hidden objects skipped. Check the selected names in the report. The option does not descend other branches, generate instances or turn curves into meshes. For another subject, select what can enter the letters. A highlight on a small accessory can matter more than the central mass.
+
+| Edition | Frames carrying the words | Closest frame | HD gap | 4K gap |
+|---|---:|---:|---:|---:|
+| 58 s | 272 | 540 | 27.61 px | 54.07 px |
+| 45 s | 199 | 471 | 27.61 px | 54.07 px |
+| 57 s | 235 | 610 | 27.61 px | — |
+
+Each edition reuses the same crossing. The [five movie records](../review/benchmarks/aircraft.json) share four source cameras, 275 local frame positions and 825 samples. The closest point belongs to **Glazing and details** on local frame 27 at the end of the shutter, 0.184 frame after centre. HD and 4K typesetting round independently. Download [all samples](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Clearance.json) for the two screen points at every measured gap.
+
+### What the number covers
+
+- At shutter open, centre and close, evaluate the scene and its active rectilinear camera. Clip filled triangles to camera depth before perspective division. The minimum includes edge crossings and triangles that cover the label with all three vertices outside it. Each mesh also supplies a point for a cross-check against Blender’s own projection when that point is in front of the camera. The largest discrepancy in those checks was below 0.003 pixel.
+- Compare the geometry to the whole rectangle around the letters and rule at design opacity. Bound the visible ink where a colour channel exceeds 96 on the 0–255 label plate. Exclude the shadow. Occlusion by another object does not remove a triangle. A point outside the picture can help set a conservative distance.
+- No measured triangle touched this rectangle. Three samples cannot rule out a faster crossing between them. Reflections, mist, defocus, blur, bloom, saved procedural surfaces and type shadows can change the visible result. The check is appropriate for the native animated meshes and camera here. Review the actual movie, including a small-screen viewing, before signing off.

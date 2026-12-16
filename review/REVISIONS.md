@@ -623,3 +623,7 @@ The 1942 photograph belongs only to the longer edit. A warning still covered the
 ## 145 · Keep the number still while the line moves
 
 We tested a constant speed, a six-frame delay and the existing gentle acceleration. In the [offline comparison](../docs/MEASUREMENT.md#try-three-timings-with-one-soundtrack), the three views share one picture clock and one soundtrack. At the length caption the marker had covered 54.8%, 41.0% and 57.2% of the distance respectively. [Two of three independent reviewers](../research/movement/README.md#what-the-timing-test-changed) narrowly preferred the existing motion. Keep the noun “runway” because the bracket alone could indicate hull length. Increased picture width on the 390-pixel phone from 242 to 338 pixels and kept the controls visible in landscape. Tested play, mute, repeat seeks, eight switches during playback and replay.
+
+## 146 · Include the light at the wingtip
+
+A reviewer followed the passing wing through 22 pictures and noticed the lamp was a separate mesh. [Projecting complete triangles](../docs/MEASUREMENT.md#check-the-moving-wing-against-the-lettering) from sibling objects moved the nearest point a frame earlier. We kept the more legible credit. Check both shutter ends, the centre and the actual printed result before moving the type. Fourteen regression cases cover edge crossings, clipping, degenerate triangles and reused source frames. The [twelve comparisons](benchmarks/disclosure.json) also confirm the words changed at the intended frames while the decoded sound stayed the same.

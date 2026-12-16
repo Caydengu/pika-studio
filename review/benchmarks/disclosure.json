@@ -1,0 +1,766 @@
+{
+  "Habakkuk-45-4K-graphics.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@short",
+    "mode": "graphics-only",
+    "fps": 24,
+    "size": [
+      2160,
+      3840
+    ],
+    "frames": 1080,
+    "movies": [
+      {
+        "sha256": "e785a6301e2604dd336a18bcb44998f8f400adbd93c69e9c51b5aebd35957ce2",
+        "frames": 1080
+      },
+      {
+        "sha256": "672cb2142ec37a8ddd6dd528686cb95167e941cb559b925eb5275ef1108cc060",
+        "frames": 1080
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        97
+      ],
+      [
+        451,
+        553
+      ]
+    ],
+    "source_frames_sha256": "84c5abc0a1b24afbdadfcbaa2f0c48a0aae5a34a1a284bd2b87eceaf7788afcc",
+    "stereo_f32le": {
+      "samples_per_channel": 2160640,
+      "sha256": "01a213f3e76f6cd5449c8b466a1645c9ed215f5c380aae72da269b1571e90f3f"
+    },
+    "timeline_samples_per_channel": 2160000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 199,
+      "minimum_during": {
+        "frame": 499,
+        "mean_abs_delta": 31.05367
+      },
+      "maximum_outside": {
+        "frame": 449,
+        "mean_abs_delta": 0.5934
+      },
+      "maximum_rest_of_frame": {
+        "frame": 21,
+        "mean_abs_delta": 0.58499
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-45-4K.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@short",
+    "mode": "captioned",
+    "fps": 24,
+    "size": [
+      2160,
+      3840
+    ],
+    "frames": 1080,
+    "movies": [
+      {
+        "sha256": "0c49f395d9874e37dc1c0b1385663614dea18dda9615978c0c53cb2c2a89cbe2",
+        "frames": 1080
+      },
+      {
+        "sha256": "2bacd20d02f8ef3f4674ed34641603314ffa79a8f16c5c70917ab949ba9c2e28",
+        "frames": 1080
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        97
+      ],
+      [
+        451,
+        553
+      ]
+    ],
+    "source_frames_sha256": "84c5abc0a1b24afbdadfcbaa2f0c48a0aae5a34a1a284bd2b87eceaf7788afcc",
+    "stereo_f32le": {
+      "samples_per_channel": 2160640,
+      "sha256": "01a213f3e76f6cd5449c8b466a1645c9ed215f5c380aae72da269b1571e90f3f"
+    },
+    "timeline_samples_per_channel": 2160000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 199,
+      "minimum_during": {
+        "frame": 499,
+        "mean_abs_delta": 31.05367
+      },
+      "maximum_outside": {
+        "frame": 435,
+        "mean_abs_delta": 0.5875
+      },
+      "maximum_rest_of_frame": {
+        "frame": 21,
+        "mean_abs_delta": 0.58416
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-45-clean.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@short",
+    "mode": "clean",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1080,
+    "movies": [
+      {
+        "sha256": "52cf341652ea393f5e0566fed1dbab7ac16f5f4bd9212dd6a8cad29c6096b3a7",
+        "frames": 1080
+      },
+      {
+        "sha256": "52cf341652ea393f5e0566fed1dbab7ac16f5f4bd9212dd6a8cad29c6096b3a7",
+        "frames": 1080
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        97
+      ],
+      [
+        451,
+        553
+      ]
+    ],
+    "source_frames_sha256": "84c5abc0a1b24afbdadfcbaa2f0c48a0aae5a34a1a284bd2b87eceaf7788afcc",
+    "stereo_f32le": {
+      "samples_per_channel": 2160640,
+      "sha256": "01a213f3e76f6cd5449c8b466a1645c9ed215f5c380aae72da269b1571e90f3f"
+    },
+    "timeline_samples_per_channel": 2160000
+  },
+  "Habakkuk-45-graphics.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@short",
+    "mode": "graphics-only",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1080,
+    "movies": [
+      {
+        "sha256": "c5b51c46ed4493e7de2085e56e27ac7b6fe96bd9819f6b670cbc235595b03109",
+        "frames": 1080
+      },
+      {
+        "sha256": "25b1e23eae2587807a4d175b5ed23e1eb06324fa9ad921b7809976d4bf6911b7",
+        "frames": 1080
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        97
+      ],
+      [
+        451,
+        553
+      ]
+    ],
+    "source_frames_sha256": "84c5abc0a1b24afbdadfcbaa2f0c48a0aae5a34a1a284bd2b87eceaf7788afcc",
+    "stereo_f32le": {
+      "samples_per_channel": 2160640,
+      "sha256": "01a213f3e76f6cd5449c8b466a1645c9ed215f5c380aae72da269b1571e90f3f"
+    },
+    "timeline_samples_per_channel": 2160000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 199,
+      "minimum_during": {
+        "frame": 499,
+        "mean_abs_delta": 31.3359
+      },
+      "maximum_outside": {
+        "frame": 449,
+        "mean_abs_delta": 0.98887
+      },
+      "maximum_rest_of_frame": {
+        "frame": 29,
+        "mean_abs_delta": 0.89157
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-45.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@short",
+    "mode": "captioned",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1080,
+    "movies": [
+      {
+        "sha256": "e19b10422f9d56892ff53edea1b73534e9671485a1b95c9d59f2694126bda7f9",
+        "frames": 1080
+      },
+      {
+        "sha256": "bf6bac92436b78d361f11cffee874a43a38ce0f4231a005a6acb41d382af7e64",
+        "frames": 1080
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        97
+      ],
+      [
+        451,
+        553
+      ]
+    ],
+    "source_frames_sha256": "84c5abc0a1b24afbdadfcbaa2f0c48a0aae5a34a1a284bd2b87eceaf7788afcc",
+    "stereo_f32le": {
+      "samples_per_channel": 2160640,
+      "sha256": "01a213f3e76f6cd5449c8b466a1645c9ed215f5c380aae72da269b1571e90f3f"
+    },
+    "timeline_samples_per_channel": 2160000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 199,
+      "minimum_during": {
+        "frame": 499,
+        "mean_abs_delta": 31.3359
+      },
+      "maximum_outside": {
+        "frame": 449,
+        "mean_abs_delta": 0.98887
+      },
+      "maximum_rest_of_frame": {
+        "frame": 442,
+        "mean_abs_delta": 0.89067
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-4K-graphics.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@feature",
+    "mode": "graphics-only",
+    "fps": 24,
+    "size": [
+      2160,
+      3840
+    ],
+    "frames": 1393,
+    "movies": [
+      {
+        "sha256": "29c2d7a03c134a558da952a8cc546266f733d8e5ba9f3188ad81dba3cb9cec70",
+        "frames": 1393
+      },
+      {
+        "sha256": "51c0dbb13e1496199442dab125c89143ffb9c69f7d11f726a726e335e4b75679",
+        "frames": 1393
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        118
+      ],
+      [
+        514,
+        668
+      ]
+    ],
+    "source_frames_sha256": "19f3ae812fe6a9ea270442779fb229f6cc2a970122e8738e6244fae2aef2ea56",
+    "stereo_f32le": {
+      "samples_per_channel": 2786304,
+      "sha256": "c5db4f139dd96c39088e865b08f713ea5961b41192ff48538309ad12fe8d453c"
+    },
+    "timeline_samples_per_channel": 2786000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 272,
+      "minimum_during": {
+        "frame": 562,
+        "mean_abs_delta": 31.08888
+      },
+      "maximum_outside": {
+        "frame": 492,
+        "mean_abs_delta": 0.58959
+      },
+      "maximum_rest_of_frame": {
+        "frame": 21,
+        "mean_abs_delta": 0.58654
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-4K.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@feature",
+    "mode": "captioned",
+    "fps": 24,
+    "size": [
+      2160,
+      3840
+    ],
+    "frames": 1393,
+    "movies": [
+      {
+        "sha256": "ca5213f1954af1fb4489a32d015361b47491ae9ecc65b6c0694bddc2abd7881c",
+        "frames": 1393
+      },
+      {
+        "sha256": "7b1077f1193295bbcd11f5a2a6526ec499c850d6a0b80e7312b528264679f887",
+        "frames": 1393
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        118
+      ],
+      [
+        514,
+        668
+      ]
+    ],
+    "source_frames_sha256": "19f3ae812fe6a9ea270442779fb229f6cc2a970122e8738e6244fae2aef2ea56",
+    "stereo_f32le": {
+      "samples_per_channel": 2786304,
+      "sha256": "c5db4f139dd96c39088e865b08f713ea5961b41192ff48538309ad12fe8d453c"
+    },
+    "timeline_samples_per_channel": 2786000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 272,
+      "minimum_during": {
+        "frame": 562,
+        "mean_abs_delta": 31.08888
+      },
+      "maximum_outside": {
+        "frame": 512,
+        "mean_abs_delta": 0.56789
+      },
+      "maximum_rest_of_frame": {
+        "frame": 21,
+        "mean_abs_delta": 0.58445
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-57-graphics.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk",
+    "mode": "graphics-only",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1368,
+    "movies": [
+      {
+        "sha256": "03072247f829e14063f36ef9243c4835c819796cc2232255412e3c505a078803",
+        "frames": 1368
+      },
+      {
+        "sha256": "93cf0e839b6e83dca1a6ac905f33afe7371462754fdb268af2106860b559b345",
+        "frames": 1368
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        121
+      ],
+      [
+        584,
+        698
+      ]
+    ],
+    "source_frames_sha256": "b12cb31e9185d2a6febd558d3a7c8bbd1b5f28bbada09472358ba6064e3538d2",
+    "stereo_f32le": {
+      "samples_per_channel": 2736128,
+      "sha256": "55b4267c3e985318a742eb1d71f7175e78df4cb1021b86a5920ff2ce331ef44e"
+    },
+    "timeline_samples_per_channel": 2736000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 235,
+      "minimum_during": {
+        "frame": 632,
+        "mean_abs_delta": 31.38852
+      },
+      "maximum_outside": {
+        "frame": 582,
+        "mean_abs_delta": 0.83386
+      },
+      "maximum_rest_of_frame": {
+        "frame": 46,
+        "mean_abs_delta": 0.91344
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-57.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk",
+    "mode": "captioned",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1368,
+    "movies": [
+      {
+        "sha256": "8dc46856e6369f4ef7f18a7b804870ed58f4c6488bacfe1251b2c2f008e6fd32",
+        "frames": 1368
+      },
+      {
+        "sha256": "22e043ea966fad1366ed15d0c296cc2c0715ee49196b201f9f6a37a36d05be1a",
+        "frames": 1368
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        121
+      ],
+      [
+        584,
+        698
+      ]
+    ],
+    "source_frames_sha256": "b12cb31e9185d2a6febd558d3a7c8bbd1b5f28bbada09472358ba6064e3538d2",
+    "stereo_f32le": {
+      "samples_per_channel": 2736128,
+      "sha256": "55b4267c3e985318a742eb1d71f7175e78df4cb1021b86a5920ff2ce331ef44e"
+    },
+    "timeline_samples_per_channel": 2736000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 235,
+      "minimum_during": {
+        "frame": 632,
+        "mean_abs_delta": 31.38852
+      },
+      "maximum_outside": {
+        "frame": 583,
+        "mean_abs_delta": 0.82234
+      },
+      "maximum_rest_of_frame": {
+        "frame": 46,
+        "mean_abs_delta": 0.90922
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk-clean.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@feature",
+    "mode": "clean",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1393,
+    "movies": [
+      {
+        "sha256": "ef602c482c100ead5703b9e5793b7d81d6d80fee1adffdf4f588ea8ceaa4b655",
+        "frames": 1393
+      },
+      {
+        "sha256": "ef602c482c100ead5703b9e5793b7d81d6d80fee1adffdf4f588ea8ceaa4b655",
+        "frames": 1393
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        118
+      ],
+      [
+        514,
+        668
+      ]
+    ],
+    "source_frames_sha256": "19f3ae812fe6a9ea270442779fb229f6cc2a970122e8738e6244fae2aef2ea56",
+    "stereo_f32le": {
+      "samples_per_channel": 2786304,
+      "sha256": "c5db4f139dd96c39088e865b08f713ea5961b41192ff48538309ad12fe8d453c"
+    },
+    "timeline_samples_per_channel": 2786000
+  },
+  "Habakkuk-graphics.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@feature",
+    "mode": "graphics-only",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1393,
+    "movies": [
+      {
+        "sha256": "caca775f24d149e9d4dd8a39c9595666d21ec34c12891fadb3c8c3ca2c825c1f",
+        "frames": 1393
+      },
+      {
+        "sha256": "b5a0dc16b7a97d6bcdee3d312d62e52efed138c93dfb72ce1a4186cc6abb1ad4",
+        "frames": 1393
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        118
+      ],
+      [
+        514,
+        668
+      ]
+    ],
+    "source_frames_sha256": "19f3ae812fe6a9ea270442779fb229f6cc2a970122e8738e6244fae2aef2ea56",
+    "stereo_f32le": {
+      "samples_per_channel": 2786304,
+      "sha256": "c5db4f139dd96c39088e865b08f713ea5961b41192ff48538309ad12fe8d453c"
+    },
+    "timeline_samples_per_channel": 2786000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 272,
+      "minimum_during": {
+        "frame": 562,
+        "mean_abs_delta": 31.38852
+      },
+      "maximum_outside": {
+        "frame": 496,
+        "mean_abs_delta": 0.96974
+      },
+      "maximum_rest_of_frame": {
+        "frame": 46,
+        "mean_abs_delta": 0.91344
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  },
+  "Habakkuk.mp4": {
+    "schema": "pika-disclosure-v1",
+    "episode": "habakkuk@feature",
+    "mode": "captioned",
+    "fps": 24,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1393,
+    "movies": [
+      {
+        "sha256": "39727453575d73e2597abc1639400b604a26087b36a0d02623c3eedc6de09a48",
+        "frames": 1393
+      },
+      {
+        "sha256": "a5a05eeaa9bda496f811839ea32faaf2552ba1f7c3aa5c317dfc8c328713d122",
+        "frames": 1393
+      }
+    ],
+    "kind": "proposal",
+    "labels": [
+      "The proposal",
+      "Proposal in 3D"
+    ],
+    "windows": [
+      [
+        0,
+        118
+      ],
+      [
+        514,
+        668
+      ]
+    ],
+    "source_frames_sha256": "19f3ae812fe6a9ea270442779fb229f6cc2a970122e8738e6244fae2aef2ea56",
+    "stereo_f32le": {
+      "samples_per_channel": 2786304,
+      "sha256": "c5db4f139dd96c39088e865b08f713ea5961b41192ff48538309ad12fe8d453c"
+    },
+    "timeline_samples_per_channel": 2786000,
+    "phone": {
+      "size": [
+        270,
+        480
+      ],
+      "bounds": [
+        16,
+        41,
+        129,
+        72
+      ],
+      "label_frames": 272,
+      "minimum_during": {
+        "frame": 562,
+        "mean_abs_delta": 31.38852
+      },
+      "maximum_outside": {
+        "frame": 513,
+        "mean_abs_delta": 0.93434
+      },
+      "maximum_rest_of_frame": {
+        "frame": 46,
+        "mean_abs_delta": 0.91037
+      },
+      "units": "Mean absolute change per RGB channel from 0 to 255. Lossy encoding can change neighbouring pixels and frames. Review these values in context."
+    }
+  }
+}

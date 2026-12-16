@@ -1,0 +1,997 @@
+{
+  "match": "Flying surfaces",
+  "siblings": true,
+  "label": "Proposal in 3D",
+  "geometry_sha256": "fde29a041bbc8ae862de432227f65c8bf4991d5ede71644710736707c86157da",
+  "schema": "pika-clearance-summary-v1",
+  "full": {
+    "name": "Habakkuk-Clearance.json",
+    "sha256": "ef4f606e3bc28449427b17463c1612bacd2655436ff09c7cd594c8123a12731d"
+  },
+  "legend": "Frame numbers in pairs are inclusive. The first number is zero-based in the movie and the second is one-based in the source shot. Coordinates start at the top left. Offsets are in frames, gaps are in pixels. This report covers the selected meshes in the camera projection, before optical effects.",
+  "scenes": [
+    {
+      "shot": "threshold",
+      "scene": "c67b85aae729df9325b265b42d56b9121e2ca14266dbf92d6da35bbbe160e3dc",
+      "recipe": "f7c8d0b9a2f75314dc386563e5ce60c6a14cdd88ac60d8efed280feb2d7744fa",
+      "camera": "Atlantic | lower approach",
+      "objects": [
+        "Blue tail • Flying surfaces",
+        "Blue tail • Fuselage",
+        "Blue tail • Glazing and details",
+        "Blue tail • Nacelles",
+        "Blue tail • Prop L",
+        "Blue tail • Prop R",
+        "Blue tail • Undercarriage",
+        "Dawn transport • Flying surfaces",
+        "Dawn transport • Fuselage",
+        "Dawn transport • Glazing and details",
+        "Dawn transport • Nacelles",
+        "Dawn transport • Prop L",
+        "Dawn transport • Prop R",
+        "Dawn transport • Undercarriage",
+        "Parking 01 • Flying surfaces",
+        "Parking 01 • Fuselage",
+        "Parking 01 • Glazing and details",
+        "Parking 01 • Nacelles",
+        "Parking 01 • Prop L",
+        "Parking 01 • Prop R",
+        "Parking 01 • Undercarriage",
+        "Parking 02 • Flying surfaces",
+        "Parking 02 • Fuselage",
+        "Parking 02 • Glazing and details",
+        "Parking 02 • Nacelles",
+        "Parking 02 • Prop L",
+        "Parking 02 • Prop R",
+        "Parking 02 • Undercarriage",
+        "Parking 03 • Flying surfaces",
+        "Parking 03 • Fuselage",
+        "Parking 03 • Glazing and details",
+        "Parking 03 • Nacelles",
+        "Parking 03 • Prop L",
+        "Parking 03 • Prop R",
+        "Parking 03 • Undercarriage",
+        "Parking 04 • Flying surfaces",
+        "Parking 04 • Fuselage",
+        "Parking 04 • Glazing and details",
+        "Parking 04 • Nacelles",
+        "Parking 04 • Prop L",
+        "Parking 04 • Prop R",
+        "Parking 04 • Undercarriage"
+      ],
+      "shutter": 0.36800000071525574,
+      "max_reference_error": 0.0003794778533006138,
+      "sizes": [
+        [
+          1080,
+          1920,
+          [
+            85,
+            187,
+            494,
+            265
+          ]
+        ],
+        [
+          2160,
+          3840,
+          [
+            171,
+            375,
+            989,
+            532
+          ]
+        ]
+      ],
+      "count_samples": 162,
+      "vertices": [
+        602803,
+        602803
+      ]
+    },
+    {
+      "shot": "island",
+      "scene": "0479fe0914addd277484078fa3b3b1d9ef95dd263fbc67ffbb42f69d6abe2fa0",
+      "recipe": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+      "camera": "Following the rim",
+      "objects": [
+        "Blue tail • Flying surfaces",
+        "Blue tail • Fuselage",
+        "Blue tail • Glazing and details",
+        "Blue tail • Nacelles",
+        "Blue tail • Prop L",
+        "Blue tail • Prop R",
+        "Blue tail • Undercarriage",
+        "Dawn transport • Flying surfaces",
+        "Dawn transport • Fuselage",
+        "Dawn transport • Glazing and details",
+        "Dawn transport • Nacelles",
+        "Dawn transport • Prop L",
+        "Dawn transport • Prop R",
+        "Dawn transport • Undercarriage",
+        "Parking 01 • Flying surfaces",
+        "Parking 01 • Fuselage",
+        "Parking 01 • Glazing and details",
+        "Parking 01 • Nacelles",
+        "Parking 01 • Prop L",
+        "Parking 01 • Prop R",
+        "Parking 01 • Undercarriage",
+        "Parking 02 • Flying surfaces",
+        "Parking 02 • Fuselage",
+        "Parking 02 • Glazing and details",
+        "Parking 02 • Nacelles",
+        "Parking 02 • Prop L",
+        "Parking 02 • Prop R",
+        "Parking 02 • Undercarriage",
+        "Parking 03 • Flying surfaces",
+        "Parking 03 • Fuselage",
+        "Parking 03 • Glazing and details",
+        "Parking 03 • Nacelles",
+        "Parking 03 • Prop L",
+        "Parking 03 • Prop R",
+        "Parking 03 • Undercarriage",
+        "Parking 04 • Flying surfaces",
+        "Parking 04 • Fuselage",
+        "Parking 04 • Glazing and details",
+        "Parking 04 • Nacelles",
+        "Parking 04 • Prop L",
+        "Parking 04 • Prop R",
+        "Parking 04 • Undercarriage"
+      ],
+      "shutter": 0.26499998569488525,
+      "max_reference_error": 0.002770891259160635,
+      "sizes": [
+        [
+          1080,
+          1920,
+          [
+            85,
+            187,
+            494,
+            265
+          ]
+        ],
+        [
+          2160,
+          3840,
+          [
+            171,
+            375,
+            989,
+            532
+          ]
+        ]
+      ],
+      "count_samples": 201,
+      "vertices": [
+        602803,
+        602803
+      ]
+    },
+    {
+      "shot": "long",
+      "scene": "be855ef2723a3d6d160966a3f5c6a455e5ddf9a2fef8135de3317dedf3c9ed58",
+      "recipe": "8d9e6cf269bf37a560becd176d5405848e58e4c55207515ab72faa9831de9f8f",
+      "camera": "Six hundred metres | crossing flight",
+      "objects": [
+        "Blue tail • Flying surfaces",
+        "Blue tail • Fuselage",
+        "Blue tail • Glazing and details",
+        "Blue tail • Nacelles",
+        "Blue tail • Prop L",
+        "Blue tail • Prop R",
+        "Blue tail • Undercarriage",
+        "Dawn transport • Flying surfaces",
+        "Dawn transport • Fuselage",
+        "Dawn transport • Glazing and details",
+        "Dawn transport • Nacelles",
+        "Dawn transport • Prop L",
+        "Dawn transport • Prop R",
+        "Dawn transport • Undercarriage",
+        "Overhead | crossing transport • Flying surfaces",
+        "Overhead | crossing transport • Fuselage",
+        "Overhead | crossing transport • Glazing and details",
+        "Overhead | crossing transport • Nacelles",
+        "Overhead | crossing transport • Prop L",
+        "Overhead | crossing transport • Prop R",
+        "Overhead | crossing transport • Undercarriage",
+        "Parking 01 • Flying surfaces",
+        "Parking 01 • Fuselage",
+        "Parking 01 • Glazing and details",
+        "Parking 01 • Nacelles",
+        "Parking 01 • Prop L",
+        "Parking 01 • Prop R",
+        "Parking 01 • Undercarriage",
+        "Parking 02 • Flying surfaces",
+        "Parking 02 • Fuselage",
+        "Parking 02 • Glazing and details",
+        "Parking 02 • Nacelles",
+        "Parking 02 • Prop L",
+        "Parking 02 • Prop R",
+        "Parking 02 • Undercarriage",
+        "Parking 03 • Flying surfaces",
+        "Parking 03 • Fuselage",
+        "Parking 03 • Glazing and details",
+        "Parking 03 • Nacelles",
+        "Parking 03 • Prop L",
+        "Parking 03 • Prop R",
+        "Parking 03 • Undercarriage",
+        "Parking 04 • Flying surfaces",
+        "Parking 04 • Fuselage",
+        "Parking 04 • Glazing and details",
+        "Parking 04 • Nacelles",
+        "Parking 04 • Prop L",
+        "Parking 04 • Prop R",
+        "Parking 04 • Undercarriage"
+      ],
+      "shutter": 0.36800000071525574,
+      "max_reference_error": 0.0015478609817876077,
+      "sizes": [
+        [
+          1080,
+          1920,
+          [
+            85,
+            187,
+            494,
+            265
+          ]
+        ],
+        [
+          2160,
+          3840,
+          [
+            171,
+            375,
+            989,
+            532
+          ]
+        ]
+      ],
+      "count_samples": 342,
+      "vertices": [
+        703868,
+        703868
+      ]
+    },
+    {
+      "shot": "afterspan",
+      "scene": "50506097f6dfe8f4792e63d3d3d60ff4d04fb52428d8421986c2d0cb59ceb7ae",
+      "recipe": "ee8d91dbbbff09b81cc2df840564a772684056dfbdffd2ce659d24f1c3aaa0ea",
+      "camera": "Extended crossing",
+      "objects": [
+        "Blue tail • Flying surfaces",
+        "Blue tail • Fuselage",
+        "Blue tail • Glazing and details",
+        "Blue tail • Nacelles",
+        "Blue tail • Prop L",
+        "Blue tail • Prop R",
+        "Blue tail • Undercarriage",
+        "Dawn transport • Flying surfaces",
+        "Dawn transport • Fuselage",
+        "Dawn transport • Glazing and details",
+        "Dawn transport • Nacelles",
+        "Dawn transport • Prop L",
+        "Dawn transport • Prop R",
+        "Dawn transport • Undercarriage",
+        "Overhead | crossing transport • Flying surfaces",
+        "Overhead | crossing transport • Fuselage",
+        "Overhead | crossing transport • Glazing and details",
+        "Overhead | crossing transport • Nacelles",
+        "Overhead | crossing transport • Prop L",
+        "Overhead | crossing transport • Prop R",
+        "Overhead | crossing transport • Undercarriage",
+        "Parking 01 • Flying surfaces",
+        "Parking 01 • Fuselage",
+        "Parking 01 • Glazing and details",
+        "Parking 01 • Nacelles",
+        "Parking 01 • Prop L",
+        "Parking 01 • Prop R",
+        "Parking 01 • Undercarriage",
+        "Parking 02 • Flying surfaces",
+        "Parking 02 • Fuselage",
+        "Parking 02 • Glazing and details",
+        "Parking 02 • Nacelles",
+        "Parking 02 • Prop L",
+        "Parking 02 • Prop R",
+        "Parking 02 • Undercarriage",
+        "Parking 03 • Flying surfaces",
+        "Parking 03 • Fuselage",
+        "Parking 03 • Glazing and details",
+        "Parking 03 • Nacelles",
+        "Parking 03 • Prop L",
+        "Parking 03 • Prop R",
+        "Parking 03 • Undercarriage",
+        "Parking 04 • Flying surfaces",
+        "Parking 04 • Fuselage",
+        "Parking 04 • Glazing and details",
+        "Parking 04 • Nacelles",
+        "Parking 04 • Prop L",
+        "Parking 04 • Prop R",
+        "Parking 04 • Undercarriage"
+      ],
+      "shutter": 0.36800000071525574,
+      "max_reference_error": 0.0009099967235215445,
+      "sizes": [
+        [
+          1080,
+          1920,
+          [
+            85,
+            187,
+            494,
+            265
+          ]
+        ],
+        [
+          2160,
+          3840,
+          [
+            171,
+            375,
+            989,
+            532
+          ]
+        ]
+      ],
+      "count_samples": 120,
+      "vertices": [
+        703868,
+        703868
+      ]
+    }
+  ],
+  "movies": [
+    {
+      "episode": "habakkuk@feature",
+      "sha256": "a5a05eeaa9bda496f811839ea32faaf2552ba1f7c3aa5c317dfc8c328713d122",
+      "fps": 24,
+      "frames": 272,
+      "size": [
+        1080,
+        1920
+      ],
+      "box": [
+        85,
+        187,
+        494,
+        265
+      ],
+      "intervals": [
+        {
+          "shot": "threshold",
+          "recipe": "f7c8d0b9a2f75314dc386563e5ce60c6a14cdd88ac60d8efed280feb2d7744fa",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 53,
+            "local": 54,
+            "offset": 0.0,
+            "gap": 122.02454,
+            "name": "Parking 03 • Flying surfaces",
+            "pair": [
+              [
+                504.57637805991925,
+                386.5653266949833
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            0,
+            1
+          ],
+          "last": [
+            53,
+            54
+          ],
+          "flying_surfaces_only": 122.02454
+        },
+        {
+          "shot": "island",
+          "recipe": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 101,
+            "local": 48,
+            "offset": 0.0,
+            "gap": 76.55982,
+            "name": "Dawn transport • Glazing and details",
+            "pair": [
+              [
+                498.1998659936573,
+                341.44453199875085
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            54,
+            1
+          ],
+          "last": [
+            117,
+            64
+          ],
+          "flying_surfaces_only": 80.71905
+        },
+        {
+          "shot": "long",
+          "recipe": "8d9e6cf269bf37a560becd176d5405848e58e4c55207515ab72faa9831de9f8f",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 540,
+            "local": 27,
+            "offset": 0.18400000035762787,
+            "gap": 27.61105,
+            "name": "Overhead | crossing transport • Glazing and details",
+            "pair": [
+              [
+                521.4842466297121,
+                267.643174320263
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            514,
+            1
+          ],
+          "last": [
+            627,
+            114
+          ],
+          "flying_surfaces_only": 28.07801
+        },
+        {
+          "shot": "afterspan",
+          "recipe": "ee8d91dbbbff09b81cc2df840564a772684056dfbdffd2ce659d24f1c3aaa0ea",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 628,
+            "local": 115,
+            "offset": -0.18400000035762787,
+            "gap": 153.72598,
+            "name": "Parking 04 • Glazing and details",
+            "pair": [
+              [
+                452.921544822216,
+                418.7259816037154
+              ],
+              [
+                452.921544822216,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            628,
+            115
+          ],
+          "last": [
+            667,
+            154
+          ],
+          "flying_surfaces_only": 153.85334
+        }
+      ]
+    },
+    {
+      "episode": "habakkuk@feature",
+      "sha256": "7b1077f1193295bbcd11f5a2a6526ec499c850d6a0b80e7312b528264679f887",
+      "fps": 24,
+      "frames": 272,
+      "size": [
+        2160,
+        3840
+      ],
+      "box": [
+        171,
+        375,
+        989,
+        532
+      ],
+      "intervals": [
+        {
+          "shot": "threshold",
+          "recipe": "f7c8d0b9a2f75314dc386563e5ce60c6a14cdd88ac60d8efed280feb2d7744fa",
+          "result_index": 1,
+          "absent_samples": [],
+          "closest": {
+            "frame": 53,
+            "local": 54,
+            "offset": 0.0,
+            "gap": 241.9712,
+            "name": "Parking 03 • Flying surfaces",
+            "pair": [
+              [
+                1009.198497777962,
+                773.1266914193345
+              ],
+              [
+                989.0,
+                532.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            0,
+            1
+          ],
+          "last": [
+            53,
+            54
+          ],
+          "flying_surfaces_only": 241.9712
+        },
+        {
+          "shot": "island",
+          "recipe": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+          "result_index": 1,
+          "absent_samples": [],
+          "closest": {
+            "frame": 101,
+            "local": 48,
+            "offset": 0.0,
+            "gap": 151.06779,
+            "name": "Dawn transport • Glazing and details",
+            "pair": [
+              [
+                997.2871732380033,
+                682.8403079356528
+              ],
+              [
+                989.0,
+                532.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            54,
+            1
+          ],
+          "last": [
+            117,
+            64
+          ],
+          "flying_surfaces_only": 159.43811
+        },
+        {
+          "shot": "long",
+          "recipe": "8d9e6cf269bf37a560becd176d5405848e58e4c55207515ab72faa9831de9f8f",
+          "result_index": 1,
+          "absent_samples": [],
+          "closest": {
+            "frame": 540,
+            "local": 27,
+            "offset": 0.18400000035762787,
+            "gap": 54.06846,
+            "name": "Overhead | crossing transport • Glazing and details",
+            "pair": [
+              [
+                1042.9684932594241,
+                535.286348640526
+              ],
+              [
+                989.0,
+                532.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            514,
+            1
+          ],
+          "last": [
+            627,
+            114
+          ],
+          "flying_surfaces_only": 55.12948
+        },
+        {
+          "shot": "afterspan",
+          "recipe": "ee8d91dbbbff09b81cc2df840564a772684056dfbdffd2ce659d24f1c3aaa0ea",
+          "result_index": 1,
+          "absent_samples": [],
+          "closest": {
+            "frame": 628,
+            "local": 115,
+            "offset": -0.18400000035762787,
+            "gap": 305.45196,
+            "name": "Parking 04 • Glazing and details",
+            "pair": [
+              [
+                905.843089644432,
+                837.4519632074308
+              ],
+              [
+                905.843089644432,
+                532.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            628,
+            115
+          ],
+          "last": [
+            667,
+            154
+          ],
+          "flying_surfaces_only": 305.70667
+        }
+      ]
+    },
+    {
+      "episode": "habakkuk@short",
+      "sha256": "bf6bac92436b78d361f11cffee874a43a38ce0f4231a005a6acb41d382af7e64",
+      "fps": 24,
+      "frames": 199,
+      "size": [
+        1080,
+        1920
+      ],
+      "box": [
+        85,
+        187,
+        494,
+        265
+      ],
+      "intervals": [
+        {
+          "shot": "threshold",
+          "recipe": "f7c8d0b9a2f75314dc386563e5ce60c6a14cdd88ac60d8efed280feb2d7744fa",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 45,
+            "local": 54,
+            "offset": 0.0,
+            "gap": 122.02454,
+            "name": "Parking 03 • Flying surfaces",
+            "pair": [
+              [
+                504.57637805991925,
+                386.5653266949833
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            0,
+            9
+          ],
+          "last": [
+            45,
+            54
+          ],
+          "flying_surfaces_only": 122.02454
+        },
+        {
+          "shot": "island",
+          "recipe": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 81,
+            "local": 48,
+            "offset": 0.0,
+            "gap": 76.55982,
+            "name": "Dawn transport • Glazing and details",
+            "pair": [
+              [
+                498.1998659936573,
+                341.44453199875085
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            46,
+            13
+          ],
+          "last": [
+            96,
+            63
+          ],
+          "flying_surfaces_only": 80.71905
+        },
+        {
+          "shot": "long",
+          "recipe": "8d9e6cf269bf37a560becd176d5405848e58e4c55207515ab72faa9831de9f8f",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 471,
+            "local": 27,
+            "offset": 0.18400000035762787,
+            "gap": 27.61105,
+            "name": "Overhead | crossing transport • Glazing and details",
+            "pair": [
+              [
+                521.4842466297121,
+                267.643174320263
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            451,
+            7
+          ],
+          "last": [
+            552,
+            108
+          ],
+          "flying_surfaces_only": 28.07801
+        }
+      ]
+    },
+    {
+      "episode": "habakkuk@short",
+      "sha256": "2bacd20d02f8ef3f4674ed34641603314ffa79a8f16c5c70917ab949ba9c2e28",
+      "fps": 24,
+      "frames": 199,
+      "size": [
+        2160,
+        3840
+      ],
+      "box": [
+        171,
+        375,
+        989,
+        532
+      ],
+      "intervals": [
+        {
+          "shot": "threshold",
+          "recipe": "f7c8d0b9a2f75314dc386563e5ce60c6a14cdd88ac60d8efed280feb2d7744fa",
+          "result_index": 1,
+          "absent_samples": [],
+          "closest": {
+            "frame": 45,
+            "local": 54,
+            "offset": 0.0,
+            "gap": 241.9712,
+            "name": "Parking 03 • Flying surfaces",
+            "pair": [
+              [
+                1009.198497777962,
+                773.1266914193345
+              ],
+              [
+                989.0,
+                532.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            0,
+            9
+          ],
+          "last": [
+            45,
+            54
+          ],
+          "flying_surfaces_only": 241.9712
+        },
+        {
+          "shot": "island",
+          "recipe": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+          "result_index": 1,
+          "absent_samples": [],
+          "closest": {
+            "frame": 81,
+            "local": 48,
+            "offset": 0.0,
+            "gap": 151.06779,
+            "name": "Dawn transport • Glazing and details",
+            "pair": [
+              [
+                997.2871732380033,
+                682.8403079356528
+              ],
+              [
+                989.0,
+                532.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            46,
+            13
+          ],
+          "last": [
+            96,
+            63
+          ],
+          "flying_surfaces_only": 159.43811
+        },
+        {
+          "shot": "long",
+          "recipe": "8d9e6cf269bf37a560becd176d5405848e58e4c55207515ab72faa9831de9f8f",
+          "result_index": 1,
+          "absent_samples": [],
+          "closest": {
+            "frame": 471,
+            "local": 27,
+            "offset": 0.18400000035762787,
+            "gap": 54.06846,
+            "name": "Overhead | crossing transport • Glazing and details",
+            "pair": [
+              [
+                1042.9684932594241,
+                535.286348640526
+              ],
+              [
+                989.0,
+                532.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            451,
+            7
+          ],
+          "last": [
+            552,
+            108
+          ],
+          "flying_surfaces_only": 55.12948
+        }
+      ]
+    },
+    {
+      "episode": "habakkuk",
+      "sha256": "22e043ea966fad1366ed15d0c296cc2c0715ee49196b201f9f6a37a36d05be1a",
+      "fps": 24,
+      "frames": 235,
+      "size": [
+        1080,
+        1920
+      ],
+      "box": [
+        85,
+        187,
+        494,
+        265
+      ],
+      "intervals": [
+        {
+          "shot": "threshold",
+          "recipe": "f7c8d0b9a2f75314dc386563e5ce60c6a14cdd88ac60d8efed280feb2d7744fa",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 53,
+            "local": 54,
+            "offset": 0.0,
+            "gap": 122.02454,
+            "name": "Parking 03 • Flying surfaces",
+            "pair": [
+              [
+                504.57637805991925,
+                386.5653266949833
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            0,
+            1
+          ],
+          "last": [
+            53,
+            54
+          ],
+          "flying_surfaces_only": 122.02454
+        },
+        {
+          "shot": "island",
+          "recipe": "e7973cdd4b744636126f6d7dd52fe67722fdd2a921b9a245bbc6945f60d16c44",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 101,
+            "local": 48,
+            "offset": 0.0,
+            "gap": 76.55982,
+            "name": "Dawn transport • Glazing and details",
+            "pair": [
+              [
+                498.1998659936573,
+                341.44453199875085
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            54,
+            1
+          ],
+          "last": [
+            120,
+            67
+          ],
+          "flying_surfaces_only": 80.71905
+        },
+        {
+          "shot": "long",
+          "recipe": "8d9e6cf269bf37a560becd176d5405848e58e4c55207515ab72faa9831de9f8f",
+          "result_index": 0,
+          "absent_samples": [],
+          "closest": {
+            "frame": 610,
+            "local": 27,
+            "offset": 0.18400000035762787,
+            "gap": 27.61105,
+            "name": "Overhead | crossing transport • Glazing and details",
+            "pair": [
+              [
+                521.4842466297121,
+                267.643174320263
+              ],
+              [
+                494.0,
+                265.0
+              ]
+            ]
+          },
+          "intersections": [],
+          "first": [
+            584,
+            1
+          ],
+          "last": [
+            697,
+            114
+          ],
+          "flying_surfaces_only": 28.07801
+        }
+      ]
+    }
+  ]
+}
