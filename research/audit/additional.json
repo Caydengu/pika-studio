@@ -1,0 +1,215 @@
+{
+  "schema": "pika-additional-v1",
+  "entries": [
+    {
+      "name": "AcademySoftwareFoundation/OpenTimelineIO",
+      "detail": "WORKFLOW.md",
+      "category": "Exchange",
+      "action": "Export one review track for another editor. Check image count and source trims after round trip. The original episode remains authoritative."
+    },
+    {
+      "name": "apple-aiml-research/ml-sharp",
+      "detail": "ALTERNATIVES.md",
+      "category": "Geometry",
+      "action": "Study camera handling. Keep research-limited weights out of commercial work."
+    },
+    {
+      "name": "ashlikesai/unbuilt-empires",
+      "detail": "DISCOVERY.md",
+      "category": "Editing",
+      "action": "Project every claimed contact check through the actual trims. None of the nine example test frames appeared in the final sequence."
+    },
+    {
+      "name": "az9713/gpt-6.3-astra-video-editing",
+      "detail": "DISCOVERY.md",
+      "category": "Editing",
+      "action": "Sum retained frame spans and transitions. Verify the decoded length separately from the planned time."
+    },
+    {
+      "name": "bfeist/apolloinrealtime.org",
+      "detail": "DISCOVERY.md",
+      "category": "Archives",
+      "action": "Preserve overlapping views of a single event on a common clock. Keep missing footage visible to the editor."
+    },
+    {
+      "name": "colmap/colmap",
+      "detail": "ALTERNATIVES.md",
+      "category": "Geometry",
+      "action": "Try a multiview survey of a static structure with known scale. Separate intrinsic calibration, pose, and export convention checks."
+    },
+    {
+      "name": "DepthAnything/Depth-Anything-V2",
+      "detail": "ALTERNATIVES.md",
+      "category": "Geometry",
+      "action": "Try the Small checkpoint for depth ordering on private layout tests. Check the terms for each size and verify distance independently."
+    },
+    {
+      "name": "DLR-RM/BlenderProc",
+      "detail": "ALTERNATIVES.md",
+      "category": "Camera",
+      "action": "Borrow explicit camera conversion and test projection against known controls before moving assets."
+    },
+    {
+      "name": "domlysz/BlenderGIS",
+      "detail": "ALTERNATIVES.md",
+      "category": "Setting",
+      "action": "Bring geographic data into a nearby origin. Check the projection, units and historic date using known ground distances."
+    },
+    {
+      "name": "dungnotnull/documentary-storyboard-archival-finder",
+      "detail": "DISCOVERY.md",
+      "category": "Archives",
+      "action": "Adopt sentence-level search. Review the actual rights statement because the example classifier can lose noncommercial restrictions."
+    },
+    {
+      "name": "facebookresearch/sam-3d-objects",
+      "detail": "ALTERNATIVES.md",
+      "category": "Objects",
+      "action": "Consider a masked prop comparison after reviewing terms. Inspect dimensions, backside and contact in a second view."
+    },
+    {
+      "name": "facebookresearch/sam2",
+      "detail": "MOTION.md",
+      "category": "Masks",
+      "action": "Use a tracked selection to help an editor. Inspect disappearance, edge drift and re-entry before compositing."
+    },
+    {
+      "name": "graphdeco-inria/gaussian-splatting",
+      "detail": "ALTERNATIVES.md",
+      "category": "Geometry",
+      "action": "Study how appearance changes with viewpoint. Keep the original research licence distinct from other implementations."
+    },
+    {
+      "name": "iart-ai/map-animation-skills",
+      "detail": "ALTERNATIVES.md",
+      "category": "Maps",
+      "action": "Drive the path, landmarks and type from a single projection. Check velocity in the actual crop."
+    },
+    {
+      "name": "jjjake/internetarchive",
+      "detail": "ARCHIVES.md",
+      "category": "Archives",
+      "action": "Use the item identifier and file list to compare access copies. Keep the exact transfer and clock in the record."
+    },
+    {
+      "name": "KhalidAbdelaty/gpt-6-3-astra-video-analysis-api",
+      "detail": "DISCOVERY.md",
+      "category": "Editing",
+      "action": "Use machine timings as search leads. Recheck against the actual word and frame before making a cut."
+    },
+    {
+      "name": "LibraryOfCongress/data-exploration",
+      "detail": "ARCHIVES.md",
+      "category": "Archives",
+      "action": "Separate the item record from its downloadable resources. Preserve catalogue dates, creator, collection, rights and access notes."
+    },
+    {
+      "name": "microsoft/TRELLIS.2",
+      "detail": "ALTERNATIVES.md",
+      "category": "Objects",
+      "action": "Compare a detailed textured prop against a simple proxy if hardware and terms permit. Include cleanup and unseen sides in the cost."
+    },
+    {
+      "name": "nerfstudio-project/gsplat",
+      "detail": "ALTERNATIVES.md",
+      "category": "Geometry",
+      "action": "Consider a surveyed static location for a view interpolation test. Check moving water, new occlusions and weak coverage separately."
+    },
+    {
+      "name": "Obrais-cloud/shotgen",
+      "detail": "WORKFLOW.md",
+      "category": "Editing",
+      "action": "A compact list helps review. Preserve missing spans explicitly and let authored order govern the cut."
+    },
+    {
+      "name": "perarnia/fSpy",
+      "detail": "ALTERNATIVES.md",
+      "category": "Camera",
+      "action": "Use vanishing lines as an initial camera estimate when the lens is unknown. Reserve independent architectural checks."
+    },
+    {
+      "name": "Poly-Haven/polyhavenassets",
+      "detail": "ALTERNATIVES.md",
+      "category": "Materials",
+      "action": "Keep a verified local asset cache with source, map set and real-world size. Check normal convention on a turning surface."
+    },
+    {
+      "name": "Poly-Haven/Public-API",
+      "detail": "ALTERNATIVES.md",
+      "category": "Materials",
+      "action": "Verify asset identity and dimensions against upstream metadata. Check API access terms separately from the asset licence."
+    },
+    {
+      "name": "princeton-vl/infinigen",
+      "detail": "ALTERNATIVES.md",
+      "category": "Setting",
+      "action": "Try variation in distant terrain or vegetation. Do not procedurally invent an important historic facade."
+    },
+    {
+      "name": "prs-eth/Marigold",
+      "detail": "MOTION.md",
+      "category": "Masks",
+      "action": "Use estimated normals or depth to find edge and orientation problems. Test against known geometry."
+    },
+    {
+      "name": "pydoit/doit",
+      "detail": "WORKFLOW.md",
+      "category": "Production",
+      "action": "Tell the editor which inputs changed, which outputs are missing and why a refresh would be necessary."
+    },
+    {
+      "name": "RodZill4/material-maker",
+      "detail": "ALTERNATIVES.md",
+      "category": "Materials",
+      "action": "Build related colour, roughness and relief from the same underlying defect, with a measured physical repeat."
+    },
+    {
+      "name": "rossark0/rossark-viral-scout",
+      "detail": "ALTERNATIVES.md",
+      "category": "Discovery",
+      "action": "Compare recent mature uploads in the same format. Separate a repeatable premise from a single high view count."
+    },
+    {
+      "name": "Tencent-Hunyuan/Hunyuan3D-2.1",
+      "detail": "ALTERNATIVES.md",
+      "category": "Objects",
+      "action": "Keep this optional. Inspect the precise model licence, territory and intended use before considering a prop benchmark."
+    },
+    {
+      "name": "uklibraries/ohms-viewer",
+      "detail": "DISCOVERY.md",
+      "category": "Archives",
+      "action": "Attach searchable testimony to the relevant interview time. Keep interview date separate from the event being recalled."
+    },
+    {
+      "name": "VAST-AI-Research/TripoSR",
+      "detail": "ALTERNATIVES.md",
+      "category": "Objects",
+      "action": "Start a disposable, non-identifying prop with rough geometry. Compare the silhouette and time to repair against a hand-built blockout."
+    },
+    {
+      "name": "w1379/Edinburgh-Through-the-Lens",
+      "detail": "DISCOVERY.md",
+      "category": "Camera",
+      "action": "A low fitting error can hide a bad unseen viewpoint. Drop a landmark and predict its position before accepting scale."
+    },
+    {
+      "name": "Wan-Video/Wan2.2",
+      "detail": "WORKFLOW.md",
+      "category": "Motion",
+      "action": "Consider a disposable movement sketch for a difficult action. A generated movement provides no historical evidence."
+    },
+    {
+      "name": "WordPress/openverse",
+      "detail": "ARCHIVES.md",
+      "category": "Archives",
+      "action": "Use still image search for discovery. Follow the link to the original collection and inspect the specific file."
+    },
+    {
+      "name": "yoruuuchan/create-blender-story-video",
+      "detail": "ALTERNATIVES.md",
+      "category": "Production",
+      "action": "Separate structure, light and movement reviews. Verify image integrity before accepting a frame."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Build an offline map of a release for use with YouTube audience retention reports."""
+"""Map a checked master to the intervals in a YouTube audience retention report."""
 
 import argparse
 from base64 import b64encode
@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .compare_edits import _checked
+from .checked_picture import checked, check_sidecars
 from .project import Episode, atomic_output, digest, executable, fingerprint, need, read
 from .titles import load
 
@@ -52,11 +52,63 @@ def intervals(total, shots, cards, events):
     return result
 
 
-def snapshot(movie):
+def spoken_views(total, fps, views, words):
+    """One item per audience bin. Align exact bin edges to four-decimal word times and authored frames."""
+    need(type(fps) is int and fps > 0 and type(total) is int and total > 0, "Check the edit clock")
+    clock = (
+        None
+        if words is None
+        else [
+            (round(w["start"] * 10000), round(w["end"] * 10000), w["word"])
+            for w in words
+            if w["end"] > w["start"]
+        ]
+    )
+    rows = []
+    for k in range(INTERVALS):
+        lo, hi = k * total, (k + 1) * total
+        spans = [
+            j
+            for j, v in enumerate(views, 1)
+            if v["start"] * INTERVALS < hi and v["end"] * INTERVALS > lo
+        ]
+        changes = [v["start"] for v in views[1:] if lo <= v["start"] * INTERVALS < hi]
+        heard = (
+            None
+            if clock is None
+            else [
+                t
+                for a, b, t in clock
+                if a < b and a * fps * INTERVALS < hi * 10000 and b * fps * INTERVALS > lo * 10000
+            ]
+        )
+        rows.append(dict(views=spans, changes=changes, words=heard))
+    return rows
+
+
+def _context(ep, movie, film):
+    """In a history room, put verified word overlap and real camera changes beside the original clip IDs."""
+    from . import checked_picture, cut_sheet, pacing
+
+    need(
+        film.get("picture_receipts") == checked_picture.snapshot(movie, ep=ep),
+        "Use the same audited picture",
+    )
+    clock = pacing.report(ep)["shots"]
+    words = cut_sheet._words(ep)
+    return dict(
+        views=clock,
+        spans=spoken_views(ep.total, ep.fps, clock, words),
+        word_clock=fingerprint(words) if words is not None else None,
+        inputs=pacing.inputs(ep),
+    )
+
+
+def snapshot(movie, *, review=None):
     movie = Path(movie)
     path = movie.with_suffix(".cut.json")
     receipt = digest(path)
-    _, film, _, _ = _checked(movie)
+    _, film, _, _ = checked(movie, allow_captions=True)
     data = read(path)["inputs"]
     need(digest(path) == receipt, "Receipt changed during inspection")
     ep = Episode(data["episode"], variant=data["variant"])
@@ -77,6 +129,9 @@ def snapshot(movie):
         cards = load(ep)
     else:
         cards = []
+    if stamps := film.get("picture_receipts"):
+        need(stamps["captions"] == len(cards), "Picture report and caption count disagree")
+        check_sidecars(movie, stamps)
     shots = data["shots"]
     need(
         ep.fps == data["fps"]
@@ -87,6 +142,12 @@ def snapshot(movie):
     )
     for shot, portion in zip(ep.shots, shots, strict=True):
         need(ep.take(shot)[1] == portion.get("source_in", 0), "Different source range")
+    if review is not None:
+        need(
+            (ep.name, ep.variant, ep.data) == (review.name, review.variant, review.data),
+            "Review the same edition",
+        )
+        film["review_context"] = _context(review, movie, film)
     return dict(
         **film,
         schema="pika-intervals-v1",
@@ -138,16 +199,17 @@ def pictures(movie, rows):
         return {n: b64encode(f.read_bytes()).decode("ascii") for n, f in zip(frames, files, strict=True)}
 
 
-def export(movie, out):
+def export(movie, out, *, review=None):
     movie = Path(movie).resolve(strict=True)
     out = Path(out)
     need(
         out.suffix.lower() == ".html" and not out.exists() and not out.is_symlink(),
         "Choose a new HTML file",
     )
-    data = snapshot(movie)
+    options = {} if review is None else {"review": review}
+    data = snapshot(movie, **options)
     strip = pictures(movie, data["intervals"])
-    need(snapshot(movie) == data, "The movie or edit changed during extraction")
+    need(snapshot(movie, **options) == data, "The movie or edit changed during extraction")
     template = TEMPLATE.read_text(encoding="utf-8")
     need(template.count(PLACE) == 1, "Check the retention template")
     payload = json.dumps(dict(**data, strip=strip), separators=(",", ":"), allow_nan=False)
@@ -164,7 +226,9 @@ def export(movie, out):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "movie", type=Path, help="Checked local master, alongside its cut and release reports"
+        "movie",
+        type=Path,
+        help="Master with a cut receipt and release checks or technical and picture checks",
     )
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args(argv)

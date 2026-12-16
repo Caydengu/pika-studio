@@ -428,7 +428,7 @@ function prepare(){
     elem("span",btn,"").textContent=title;
     $("choices").append(btn);
   });
-  $("tech").textContent="The 270 × 480 picture guide uses every frame of the captioned release. Audio comes from 24-bit lossless files. The master retains its printed samples. The separated 32-bit float tracks are rounded to 24-bit. This preview has a fixed "+(20*Math.log10(data.trim)).toFixed(2)+" dB listening trim and five-millisecond edge fades. Use the original film to judge final levels.";
+  $("tech").textContent="The 270 × 480 picture guide uses every frame of the checked movie. Audio comes from 24-bit lossless files. The master retains its printed samples. The separated 32-bit float tracks are rounded to 24-bit. This preview has a fixed "+(20*Math.log10(data.trim)).toFixed(2)+" dB listening trim and five-millisecond edge fades. Use the original film to judge final levels.";
   $("sources").textContent=["SHA-256",data.episode+" · picture source    "+data.movie,"Mix record    "+data.mix,...Object.entries(data.assets).map(([name,h])=>name+"    "+h)].join("\n");
   $("play").onclick=toggle;
   $("restore").onclick=()=>{solo.clear();muted.clear();press($("mono"),false);route();};

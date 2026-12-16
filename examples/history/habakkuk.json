@@ -1,0 +1,18 @@
+{
+  "schema": "pika-history-recipe-v1",
+  "episode": "habakkuk@breath",
+  "direction": "examples/direction/habakkuk.json",
+  "materials": "examples/materials/habakkuk.json",
+  "archives": [
+    {
+      "shot": "brooklyn",
+      "report": "examples/catalogue/brooklyn.json",
+      "id": "17867667",
+      "decision": "examples/catalogue/brooklyn-review.json"
+    }
+  ],
+  "compare": [
+    ["return_chart", "bill", "expensive"],
+    ["pipe", "end", "pipes"]
+  ]
+}

@@ -1,0 +1,939 @@
+{
+  "schema": "pika-history-v1",
+  "stage": "checked_picture",
+  "episode": "habakkuk@breath",
+  "variant": null,
+  "title": "How far did Britain get with an aircraft carrier made of ice?",
+  "duration": {
+    "fps": 24,
+    "frames": 1440,
+    "seconds": 60.0,
+    "in_series_range": true
+  },
+  "claims": {
+    "lines": 13,
+    "captions": 34,
+    "claims": 14,
+    "active_claims": 13,
+    "references": 13,
+    "active_references": 12
+  },
+  "views": {
+    "source_clips": 19,
+    "distinct_shots": 18,
+    "shortest_frames": 39,
+    "shortest_seconds": 1.625,
+    "preferred_1_5_to_3s": 12,
+    "under_1s": 0
+  },
+  "reading": {
+    "mode": "aligned",
+    "display_words": 131,
+    "spoken_units": 138,
+    "reading_seconds": [
+      45.86,
+      45.86
+    ],
+    "pause_seconds": 14.14,
+    "timing": {
+      "basis": "reviewed alignment and source edits",
+      "performance_tokens": 133,
+      "audio_sha256": "2f08c8b28e4b3c674e10e1bf56741d8087e61199e3b8ed2682f6d8e0b12b7870",
+      "edits_sha256": "cd79892f1e8617dbd411520c4bd736bd69b60a1ef544694c6ea574c55ba4cead",
+      "words_sha256": "2cc0628bb9ca27ac946575e6baf3eabc54dde50afea5c6962bd9fb6b38e76f46",
+      "source_seconds": 60.0,
+      "voice_region_end_seconds": 59.11,
+      "after_voice_region_seconds": 0.89,
+      "lead_seconds": 0.25,
+      "tail_seconds": 0.98,
+      "gap_threshold_seconds": 0.5,
+      "interior_pause_count": 16,
+      "interior_pause_seconds": 12.92,
+      "overrun_seconds": 0.0,
+      "stress_rates": [
+        155,
+        185
+      ],
+      "rate_note": "Provisional stress cases in expanded English units per reading minute."
+    },
+    "comparisons": [
+      {
+        "event": "return_chart",
+        "line": "bill",
+        "word": "expensive",
+        "matches": 1,
+        "event_frame": 1084,
+        "event_sample": 2168000,
+        "status": "matched",
+        "word_seconds": 45.0533,
+        "offset_ms": -113.4
+      },
+      {
+        "event": "pipe",
+        "line": "end",
+        "word": "pipes",
+        "matches": 1,
+        "event_frame": 1367,
+        "event_sample": 2734000,
+        "status": "matched",
+        "word_seconds": 57.9183,
+        "offset_ms": 960.0
+      }
+    ],
+    "current": {
+      "seconds": 60.0,
+      "pause_seconds": 14.14,
+      "available_seconds": 45.86,
+      "room_seconds": [
+        0.0,
+        0.0
+      ],
+      "capacity_units": [
+        118,
+        141
+      ],
+      "required_units_per_minute": 181,
+      "over_one_minute": false
+    },
+    "candidates": [
+      {
+        "seconds": 60,
+        "pause_seconds": 14.14,
+        "available_seconds": 45.86,
+        "room_seconds": [
+          0.0,
+          0.0
+        ],
+        "capacity_units": [
+          118,
+          141
+        ],
+        "required_units_per_minute": 181,
+        "over_one_minute": false
+      },
+      {
+        "seconds": 75,
+        "pause_seconds": 14.14,
+        "available_seconds": 60.86,
+        "room_seconds": [
+          15.0,
+          15.0
+        ],
+        "capacity_units": [
+          157,
+          187
+        ],
+        "required_units_per_minute": 137,
+        "over_one_minute": true
+      },
+      {
+        "seconds": 90,
+        "pause_seconds": 14.14,
+        "available_seconds": 75.86,
+        "room_seconds": [
+          30.0,
+          30.0
+        ],
+        "capacity_units": [
+          195,
+          233
+        ],
+        "required_units_per_minute": 110,
+        "over_one_minute": true
+      }
+    ],
+    "rights": {
+      "claims_checked": false,
+      "over_one_minute": false,
+      "action": "Review all audio rights and check YouTube for active copyright claims. Any active claim, including a manual one, globally blocks Shorts over one minute.",
+      "source": "https://support.google.com/youtube/answer/15424877?hl=en"
+    },
+    "warnings": []
+  },
+  "archives": [
+    {
+      "shot": "brooklyn",
+      "identifier": "80-G-2411",
+      "media": "photograph",
+      "date": "February 1942",
+      "use": "redistributable",
+      "decision": "use_in_edit",
+      "publish": false,
+      "episode": "habakkuk@breath",
+      "review_sha256": "0e0b785e2c4c69c53d0b1c1b2a7685f9e4801a1e54a3ef5b4cd4ca8b3146912f",
+      "context": {
+        "cards": [
+          {
+            "card": 4,
+            "text": "In 1942,",
+            "start": 130,
+            "end": 173,
+            "lines": [
+              "gap"
+            ],
+            "outside_picture": {
+              "gap": [
+                "distance"
+              ]
+            }
+          },
+          {
+            "card": 5,
+            "text": "some Atlantic\nconvoys",
+            "start": 180,
+            "end": 185,
+            "lines": [
+              "gap"
+            ],
+            "outside_picture": {
+              "gap": [
+                "distance"
+              ]
+            }
+          }
+        ],
+        "lines": [
+          {
+            "line": "gap",
+            "start_seconds": 5.5417,
+            "end_seconds": 7.7083,
+            "outside_picture": [
+              "distance"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "direction": {
+    "covered": 19,
+    "missing": []
+  },
+  "materials": {
+    "files": 12,
+    "warnings": [
+      "Wet runway · Check normal orientation on a rotating or bevelled surface.",
+      "Wet runway · Compare the authored repeat to the real sample scale.",
+      "Ice wall · Compare the authored repeat to the real sample scale.",
+      "Coaming · Compare the authored repeat to the real sample scale.",
+      "Deck frost · Compare the authored repeat to the real sample scale.",
+      "Ice wall · Compare the authored repeat to the real sample scale.",
+      "Opening · Compare the key, reflected sky and cast shadows. A sky peak may be cloud.",
+      "Deck reveal · Compare the key, reflected sky and cast shadows. A sky peak may be cloud.",
+      "Convoy · Compare the key, reflected sky and cast shadows. A sky peak may be cloud.",
+      "Runway measurement · Compare the key, reflected sky and cast shadows. A sky peak may be cloud.",
+      "Flight · Compare the key, reflected sky and cast shadows. A sky peak may be cloud.",
+      "Match and lake · Compare the key, reflected sky and cast shadows. A sky peak may be cloud.",
+      "Summer · Compare the key, reflected sky and cast shadows. A sky peak may be cloud.",
+      "Lake after cancellation · Compare the key, reflected sky and cast shadows. A sky peak may be cloud."
+    ],
+    "input_sha256": "7747e08109891373f811a7743ca6940a474bea9eb37c30160762774ea09eb5dd"
+  },
+  "events": {
+    "deck": {
+      "shot": "island",
+      "source_frame": 54,
+      "projected_frame": 54,
+      "authored_frame": 54,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "crest": {
+      "shot": "island",
+      "source_frame": 99,
+      "projected_frame": 99,
+      "authored_frame": 99,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "ice_word": {
+      "shot": "island",
+      "source_frame": 99,
+      "projected_frame": 99,
+      "authored_frame": 98,
+      "delta": -1,
+      "status": "shifted",
+      "reason": null
+    },
+    "convoy": {
+      "shot": "convoy",
+      "source_frame": 121,
+      "projected_frame": 185,
+      "authored_frame": 121,
+      "delta": -64,
+      "status": "shifted",
+      "reason": null
+    },
+    "chart": {
+      "shot": "gap",
+      "source_frame": 175,
+      "projected_frame": null,
+      "authored_frame": 239,
+      "delta": null,
+      "status": "omitted",
+      "reason": "trimmed"
+    },
+    "turn": {
+      "shot": "gap",
+      "source_frame": 263,
+      "projected_frame": 250,
+      "authored_frame": 250,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "sailing": {
+      "shot": "gap",
+      "source_frame": 298,
+      "projected_frame": 285,
+      "authored_frame": 285,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "touch": {
+      "shot": "gap",
+      "source_frame": 369,
+      "projected_frame": 356,
+      "authored_frame": 356,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "ice": {
+      "shot": "ice",
+      "source_frame": 408,
+      "projected_frame": 370,
+      "authored_frame": 370,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "ice_break": {
+      "shot": "ice",
+      "source_frame": 445,
+      "projected_frame": 407,
+      "authored_frame": 407,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "pulp_reveal": {
+      "shot": "pulp",
+      "source_frame": 466,
+      "projected_frame": 428,
+      "authored_frame": 428,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "stress": {
+      "shot": "pulp",
+      "source_frame": 514,
+      "projected_frame": 476,
+      "authored_frame": 476,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "macro": {
+      "shot": "pulp",
+      "source_frame": 525,
+      "projected_frame": 487,
+      "authored_frame": 487,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "pykrete": {
+      "shot": "pulp",
+      "source_frame": 564,
+      "projected_frame": 526,
+      "authored_frame": 526,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "runway": {
+      "shot": "long",
+      "source_frame": 584,
+      "projected_frame": 546,
+      "authored_frame": 546,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "name": {
+      "shot": "long",
+      "source_frame": 596,
+      "projected_frame": 558,
+      "authored_frame": 562,
+      "delta": 4,
+      "status": "shifted",
+      "reason": null
+    },
+    "draw": {
+      "shot": "long",
+      "source_frame": 626,
+      "projected_frame": 588,
+      "authored_frame": 588,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "span": {
+      "shot": "long",
+      "source_frame": 656,
+      "projected_frame": 618,
+      "authored_frame": 618,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "clear": {
+      "shot": "long",
+      "source_frame": 695,
+      "projected_frame": 657,
+      "authored_frame": 645,
+      "delta": -12,
+      "status": "shifted",
+      "reason": null
+    },
+    "roof_top": {
+      "shot": "match",
+      "source_frame": 698,
+      "projected_frame": 700,
+      "authored_frame": 700,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "roof": {
+      "shot": "lake",
+      "source_frame": 737,
+      "projected_frame": 739,
+      "authored_frame": 739,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "section": {
+      "shot": "lake",
+      "source_frame": 800,
+      "projected_frame": 802,
+      "authored_frame": 802,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "cooling": {
+      "shot": "pipes",
+      "source_frame": 850,
+      "projected_frame": 852,
+      "authored_frame": 852,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "duct": {
+      "shot": "pipes",
+      "source_frame": 900,
+      "projected_frame": 902,
+      "authored_frame": 902,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "summer": {
+      "shot": "summer",
+      "source_frame": 978,
+      "projected_frame": 980,
+      "authored_frame": 980,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "ledger": {
+      "shot": "cost",
+      "source_frame": 1030,
+      "projected_frame": 1032,
+      "authored_frame": 1032,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "steel": {
+      "shot": "cost",
+      "source_frame": 1040,
+      "projected_frame": 1042,
+      "authored_frame": 1037,
+      "delta": -5,
+      "status": "shifted",
+      "reason": null
+    },
+    "aircraft": {
+      "shot": "flight",
+      "source_frame": 1082,
+      "projected_frame": 1138,
+      "authored_frame": 1138,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "lake_return": {
+      "shot": "lake_end",
+      "source_frame": 1188,
+      "projected_frame": 1244,
+      "authored_frame": 1244,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "dive": {
+      "shot": "wreck",
+      "source_frame": 1253,
+      "projected_frame": 1309,
+      "authored_frame": 1309,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    },
+    "pipe": {
+      "shot": "wreck",
+      "source_frame": 1311,
+      "projected_frame": 1367,
+      "authored_frame": 1367,
+      "delta": 0,
+      "status": "same",
+      "reason": null
+    }
+  },
+  "boundaries": {
+    "picture_cuts": 17,
+    "cards_crossing": 8,
+    "timed_lines_crossing": 10,
+    "spoken_lines_crossing": 10,
+    "unplaced_lines": [],
+    "changes": [
+      {
+        "frame": 54,
+        "left": "threshold",
+        "right": "island",
+        "kind": "cut",
+        "caption": {
+          "number": 2,
+          "text": "with an aircraft\ncarrier…",
+          "lines": [
+            "hook"
+          ],
+          "remaining_frames": 29,
+          "overlap": "both"
+        },
+        "caption_lines": [
+          "hook"
+        ],
+        "speech": {
+          "line": "hook",
+          "remaining_ms": 2158.3,
+          "overlap": "both"
+        }
+      },
+      {
+        "frame": 121,
+        "left": "island",
+        "right": "brooklyn",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [],
+        "speech": null
+      },
+      {
+        "frame": 185,
+        "left": "brooklyn",
+        "right": "convoy",
+        "kind": "cut",
+        "caption": {
+          "number": 5,
+          "text": "some Atlantic\nconvoys",
+          "lines": [
+            "gap"
+          ],
+          "remaining_frames": 27,
+          "overlap": "incoming_only"
+        },
+        "caption_lines": [
+          "gap"
+        ],
+        "speech": {
+          "line": "gap",
+          "remaining_ms": 3476.7,
+          "overlap": "incoming_only"
+        }
+      },
+      {
+        "frame": 239,
+        "left": "convoy",
+        "right": "gap",
+        "kind": "cut",
+        "caption": {
+          "number": 6,
+          "text": "sailed beyond\nthe reach",
+          "lines": [
+            "gap"
+          ],
+          "remaining_frames": 1,
+          "overlap": "both"
+        },
+        "caption_lines": [
+          "gap"
+        ],
+        "speech": {
+          "line": "gap",
+          "remaining_ms": 1226.7,
+          "overlap": "both"
+        }
+      },
+      {
+        "frame": 370,
+        "left": "gap",
+        "right": "ice",
+        "kind": "cut",
+        "caption": {
+          "number": 9,
+          "text": "Ice looked cheap.",
+          "lines": [
+            "economy"
+          ],
+          "remaining_frames": 16,
+          "overlap": "neither"
+        },
+        "caption_lines": [
+          "economy"
+        ],
+        "speech": {
+          "line": "economy",
+          "remaining_ms": 298.3,
+          "overlap": "neither"
+        }
+      },
+      {
+        "frame": 428,
+        "left": "ice",
+        "right": "pulp",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [],
+        "speech": null
+      },
+      {
+        "frame": 487,
+        "left": "pulp",
+        "right": "pulp",
+        "kind": "internal",
+        "caption": {
+          "number": 12,
+          "text": "They called it\npykrete.",
+          "lines": [
+            "fibres"
+          ],
+          "remaining_frames": 36,
+          "overlap": "both"
+        },
+        "caption_lines": [
+          "fibres"
+        ],
+        "speech": {
+          "line": "fibres",
+          "remaining_ms": 1338.3,
+          "overlap": "both"
+        }
+      },
+      {
+        "frame": 546,
+        "left": "pulp",
+        "right": "long",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [
+          "airfield"
+        ],
+        "speech": {
+          "line": "airfield",
+          "remaining_ms": 4005.0,
+          "overlap": "incoming_only"
+        }
+      },
+      {
+        "frame": 700,
+        "left": "afterspan",
+        "right": "match",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [
+          "lake"
+        ],
+        "speech": {
+          "line": "lake",
+          "remaining_ms": 3100.0,
+          "overlap": "incoming_only"
+        }
+      },
+      {
+        "frame": 739,
+        "left": "match",
+        "right": "lake",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [
+          "lake"
+        ],
+        "speech": {
+          "line": "lake",
+          "remaining_ms": 1475.0,
+          "overlap": "both"
+        }
+      },
+      {
+        "frame": 852,
+        "left": "lake",
+        "right": "pipes",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [
+          "pipes"
+        ],
+        "speech": {
+          "line": "pipes",
+          "remaining_ms": 6770.0,
+          "overlap": "both"
+        }
+      },
+      {
+        "frame": 980,
+        "left": "pipes",
+        "right": "summer",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [
+          "pipes"
+        ],
+        "speech": {
+          "line": "pipes",
+          "remaining_ms": 1436.7,
+          "overlap": "both"
+        }
+      },
+      {
+        "frame": 1032,
+        "left": "summer",
+        "right": "cost",
+        "kind": "cut",
+        "caption": {
+          "number": 25,
+          "text": "But keeping a\nwhole ship",
+          "lines": [
+            "bill"
+          ],
+          "remaining_frames": 29,
+          "overlap": "incoming_only"
+        },
+        "caption_lines": [
+          "bill"
+        ],
+        "speech": {
+          "line": "bill",
+          "remaining_ms": 2738.3,
+          "overlap": "incoming_only"
+        }
+      },
+      {
+        "frame": 1084,
+        "left": "cost",
+        "right": "reach",
+        "kind": "cut",
+        "caption": {
+          "number": 26,
+          "text": "frozen would\nbe expensive.",
+          "lines": [
+            "bill"
+          ],
+          "remaining_frames": 17,
+          "overlap": "outgoing_only"
+        },
+        "caption_lines": [
+          "bill"
+        ],
+        "speech": {
+          "line": "bill",
+          "remaining_ms": 571.6,
+          "overlap": "outgoing_only"
+        }
+      },
+      {
+        "frame": 1138,
+        "left": "reach",
+        "right": "flight",
+        "kind": "cut",
+        "caption": {
+          "number": 27,
+          "text": "And longer-range\nplanes",
+          "lines": [
+            "range"
+          ],
+          "remaining_frames": 4,
+          "overlap": "both"
+        },
+        "caption_lines": [
+          "range"
+        ],
+        "speech": {
+          "line": "range",
+          "remaining_ms": 1356.6,
+          "overlap": "both"
+        }
+      },
+      {
+        "frame": 1244,
+        "left": "flight",
+        "right": "lake_end",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [],
+        "speech": {
+          "line": "end",
+          "remaining_ms": 7190.0,
+          "overlap": "incoming_only"
+        }
+      },
+      {
+        "frame": 1309,
+        "left": "lake_end",
+        "right": "wreck",
+        "kind": "cut",
+        "caption": null,
+        "caption_lines": [
+          "end"
+        ],
+        "speech": {
+          "line": "end",
+          "remaining_ms": 4481.6,
+          "overlap": "both"
+        }
+      }
+    ]
+  },
+  "holds": [
+    {
+      "rule": {
+        "before": "made of ice?",
+        "shot": "brooklyn",
+        "answer": "In 1942,",
+        "min_frames": 13,
+        "max_frames": 20,
+        "tolerance_frames": 13
+      },
+      "frame": 121,
+      "voice_end": 105.7992,
+      "caption_end": 115,
+      "hold_frames": 15.2008,
+      "voice_answer": 133.0008,
+      "caption_answer": 130
+    },
+    {
+      "rule": {
+        "before": "The plan?",
+        "shot": "long",
+        "answer": "Project Habakkuk.",
+        "min_frames": 2,
+        "max_frames": 8,
+        "tolerance_frames": 7
+      },
+      "frame": 546,
+      "voice_end": 542.4408,
+      "caption_end": 546,
+      "hold_frames": 3.5592,
+      "voice_answer": 552.0,
+      "caption_answer": 546
+    },
+    {
+      "rule": {
+        "before": "What actually floated?",
+        "shot": "match",
+        "answer": "A 60-foot test model",
+        "min_frames": 12,
+        "max_frames": 18,
+        "tolerance_frames": 2
+      },
+      "frame": 700,
+      "voice_end": 685.5192,
+      "caption_end": 689,
+      "hold_frames": 14.4808,
+      "voice_answer": 700.0008,
+      "caption_answer": 700
+    },
+    {
+      "rule": {
+        "before": "Pipes carried cold air through it.",
+        "shot": "summer",
+        "answer": "The model survived the summer.",
+        "min_frames": 18,
+        "max_frames": 36,
+        "tolerance_frames": 3
+      },
+      "frame": 980,
+      "voice_end": 947.2392,
+      "caption_end": 960,
+      "hold_frames": 32.7608,
+      "voice_answer": 978.0,
+      "caption_answer": 980
+    },
+    {
+      "rule": {
+        "before": "on the lake bed",
+        "min_frames": 20,
+        "max_frames": 24
+      },
+      "frame": 1440,
+      "voice_end": 1416.5592,
+      "caption_end": 1426,
+      "hold_frames": 23.4408
+    }
+  ],
+  "picture": {
+    "movie_sha256": "5a7c3e50a5918b5251e663f1daddb3233555aea0b7c00534f734af7cf93d4c6f",
+    "cut_sha256": "e250acf8e0779be05be2dfb2fc443278d4f2b78c534fd1225bfc7f53a9ff3d2c",
+    "checks_sha256": "bfa82a26e33cbc6c587daec201299fd988c6afbc21c1ead3a702f60d3304e8f0",
+    "picture_sha256": "b1a072e796f6ae714d39df206d94ddb850f2a2650c0b105e58b7783810e7569b",
+    "frames": 1440,
+    "captions": 34
+  },
+  "questions": [
+    "Check the first second muted. Can a new viewer identify the subject and the question?",
+    "Verify archival credits, stated uncertainty and reconstruction disclosure before release.",
+    "Check gap over the brooklyn archive. Could the viewer mistake context for something this record proves?",
+    "At frame 370 check the caption against the new picture in ice.",
+    "At frame 370 check the speech against the new picture in ice.",
+    "At frame 1084 check the caption against the new picture in reach.",
+    "At frame 1084 check the speech against the new picture in reach.",
+    "Check source events that moved or fell outside the retained frames. Check new cues in the edit separately."
+  ],
+  "publication_approved": false,
+  "inputs": {
+    "episode.json": "89a10cabe0449c6857a3523e1585f889794b1cbc8fb4bf87fd7a2a68559abc44",
+    "source/claims.json": "12f7c863b6fbf4ea3aa7487ac91ddcacac9faba03e3ab96b130002fca1ae7cb0",
+    "edit/captions.json": "78f1343afc740569a721f760aad557b685ec581b579a28083235a41d0236a4db",
+    "parent/episode.json": "9f94b4fa916e704ae660e4ac09323eb0694d00795476959d9bfbfe6a042b4b8a",
+    "assets/atlantic/G2411_troopship_convoy_1942.jpg": "d64b4a02d971c1940995b1e520702f956f746e55d50d212b41599bdf21757d65",
+    "edit/pacing.json": "8b18e153d7460eed5d747943cdefdc8ca56786b5d09124f9ba5585961d5b635e",
+    "parent/edit/camera_cuts.json": "aff3f8efeed67a4070fee6a6f18ac1a58cf94510ede0149b475a06ab48ce952c",
+    "edit/holds.json": "50978f9b13a542f23652fd5b707f04ba70a72241f6bc66e99263dc8bdd5b2037",
+    "voice/timings.json": "2354ed35104d350fad5b94c666ba9bd210f9af45b5b5383bd33ca3abbf8d8aa0",
+    "voice/edits.json": "cd79892f1e8617dbd411520c4bd736bd69b60a1ef544694c6ea574c55ba4cead",
+    "voice/transcript.json": "e8d54762c0b5393326c69c19b216578adb9ddada9dd515b550a32d62d87f6360",
+    "voice/take.json": "2f58400aaa139281189401ddead9c97c491f68cdb5983174a26964041c65ee23",
+    "voice/take.flac": "2f08c8b28e4b3c674e10e1bf56741d8087e61199e3b8ed2682f6d8e0b12b7870",
+    "direction.json": "102668b59f45cab42408c12ad1e711efb7de7fe826d6a8f5d66c6dd937b5a27a"
+  }
+}

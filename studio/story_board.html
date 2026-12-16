@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>@@TITLE@@ · Story plan</title>
+<style>
+@font-face{font-family:Source;src:url(data:font/ttf;base64,@@FACE@@) format('truetype');font-weight:200 900;font-display:swap}
+:root{--ink:#17333a;--paper:#f7f5ee;--muted:#445f64;--rule:#bfc9c5;--rust:#934420;--pad:clamp(20px,3vw,40px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.38 Source,Arial,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1,h2,h3{text-wrap:balance}
+a{color:#005b70;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b35d28;outline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,select,summary{cursor:pointer;font:inherit;color:inherit}
+button,select{border:1px solid #8c9d9b;border-radius:4px;background:transparent;padding:7px 12px}
+button:hover{background:#e0e8e1}button[hidden]{display:none}
+.wrap{width:min(92%,1160px);margin:auto}
+header{padding:28px 0 26px}
+.top,.bar,.sub,.tools,.line,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
+.stamp,.kind,dt,.kicker{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.stamp{display:flex;gap:11px;align-items:center;font-size:15px;letter-spacing:.13em}
+.stamp:before{content:'';background:var(--rust);width:26px;height:16px;clip-path:polygon(0 0,100% 0,53% 100%,0 100%)}
+#identity,.meta,.locator,.clock,.range,.intro,.note,.context{color:var(--muted)}
+h1{font-size:clamp(36px,4.1vw,62px);font-weight:560;letter-spacing:-.038em;line-height:1.04;margin:26px 0 16px;max-width:1000px}
+.intro{max-width:800px}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);color:#fffdf4}
+.bar{min-height:62px;padding:10px 0}
+.bar a{color:inherit;font-weight:600;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.bar a:hover{border-bottom-color:#efbf8e}.bar a:focus-visible,.bar select:focus-visible{outline-color:#f6c997}
+.bar select{background:var(--ink);max-width:min(40%,340px);margin-left:auto;color:inherit;font-size:16px}
+main>section,article{scroll-margin-top:83px}
+main>section{padding:var(--pad) 0 12px}
+h2{font-size:clamp(29px,3.25vw,42px);line-height:1.1;font-weight:580;letter-spacing:-.03em}
+.sub{align-items:baseline}
+.meta{font-size:17px}
+#strip{display:flex;height:18px;margin:20px 0 8px}
+.segment{position:relative;min-width:0;background:var(--tone);box-shadow:inset -1px 0 var(--paper)}
+.camera{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink);outline:1px solid var(--paper)}
+.proposal{--tone:#a14c24}.archive{--tone:#216452}.reconstruction{--tone:#34567d}.illustration{--tone:#6d4b79}
+.key{justify-content:flex-start;font-size:16px;gap:5px 20px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key span:before{content:'';display:block;width:10px;height:10px;background:var(--tone)}
+.tools{justify-content:flex-start;font-size:16px;gap:8px;margin:18px 0}
+.tools .context{margin-left:auto}
+.list{border-top:2px solid var(--ink)}
+article{display:grid;grid-template-columns:minmax(150px,19%) minmax(0,1fr);gap:var(--pad);padding:var(--pad) 0;border-bottom:1px solid var(--rule)}
+article:target .number{color:var(--rust)}
+.number{font-size:clamp(38px,4vw,53px);font-weight:550;line-height:1;letter-spacing:-.035em}
+.clock{font-size:17px;font-weight:600;margin:8px 0 3px}
+.range,.hint,.locator,.context,footer{font-size:16px}
+.hint{color:var(--rust);font-weight:600;margin-top:6px}
+.clip+.clip{padding-top:24px;margin-top:24px;border-top:1px dashed var(--rule)}
+.line{justify-content:flex-start;gap:5px 13px}
+.kind{color:var(--tone);border-left:4px solid var(--tone);padding-left:9px}
+.id{font-size:17px;font-weight:610}
+h3{font-size:clamp(22px,2vw,28px);line-height:1.18;font-weight:545;letter-spacing:-.014em;margin:10px 0}
+.note{max-width:79ch;margin:8px 0 16px}
+strong{font-weight:650}
+details{border-top:1px solid var(--rule)}
+summary{font-size:17px;font-weight:620;padding:10px 0}
+summary:hover{color:var(--rust)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px var(--pad);padding:8px 0 22px}
+dt{color:var(--rust);margin:0 0 3px}
+dd{font-size:17px}
+.record{border-left:3px solid #216452;padding:4px 0 5px 16px;margin:0 0 19px;font-size:17px}
+.record p+p,.claim p+p{margin-top:6px}
+.terms{margin-top:10px}.terms summary{padding:8px 0 2px}.terms p{margin-top:8px}
+.claim{padding:5px 0 13px}
+.claim+.claim{border-top:1px dashed var(--rule);padding-top:14px}
+.locator{display:block;margin-top:3px}
+#script .intro,#sources .intro{margin:10px 0 22px}
+#script article,#sources article{padding:22px 0}
+#script h3{margin:0 0 15px;max-width:60ch}
+#sources .locator{max-width:83ch;margin-top:6px;font-size:17px}
+footer{padding:24px 0 40px}
+footer>p{max-width:850px;margin-bottom:16px}
+footer li{margin:5px 0 12px}
+footer ul{padding:0;list-style:none}
+code{font-size:14px;display:block;margin-top:3px}
+pre{white-space:pre-wrap;font:15px/1.4 Source,sans-serif}
+@media(max-width:760px){
+  body{font-size:17px}
+  header{padding:20px 0}h1{margin-top:20px}
+  .bar{gap:6px;font-size:16px;justify-content:space-between}
+  .bar select{max-width:100%;width:100%;padding:6px 8px}
+  .bar a{padding:3px 0}
+  .tools .context{margin-left:0;width:100%}
+  main>section,article{scroll-margin-top:115px}
+  .key{gap:5px 13px}
+  article{grid-template-columns:minmax(0,1fr);gap:13px;padding:24px 0}
+  .stamp,.meta,.context,.key,.tools{font-size:15px}
+  .number{font-size:29px}.clock{margin:0}.range{font-size:15px}
+  .index{display:flex;align-items:baseline;gap:4px 11px;flex-wrap:wrap}
+  .tools button{padding:7px 10px}
+  dl{grid-template-columns:1fr;gap:12px}
+  #script article,#sources article{gap:5px}
+}
+@media print{
+  body{background:white;font-size:12pt}.wrap{width:100%}
+  nav,.tools,footer details{display:none}
+  article{padding:12pt 0;break-inside:avoid;grid-template-columns:90pt minmax(0,1fr);gap:12pt}
+  h1{font-size:26pt}h2,.number{font-size:20pt}h3{font-size:15pt}
+  dd,.record,.clock,.range,.meta,.locator,.context,summary{font-size:10pt}
+  dl{gap:10pt}#strip,.key{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top"><span class="stamp">Story plan</span><span id="identity"></span></div>
+  <h1 id="title"></h1>
+  <p class="intro">Review the planned pictures and the untimed script separately. This page shows when each view starts and how long it lasts. It contains no pictures or sound.</p>
+</header>
+<nav aria-label="Browse the plan">
+  <div class="wrap bar">
+    <a href="#views">Views</a><a href="#script">Untimed script</a><a href="#sources">Sources</a>
+    <select id="jump" aria-label="Jump to a view"><option value="">Jump to a view</option></select>
+  </div>
+</nav>
+<main class="wrap">
+  <noscript>Turn on JavaScript to read the offline plan.</noscript>
+  <section id="views">
+    <div class="sub"><h2>Picture sequence</h2><span id="summary" class="meta"></span></div>
+    <div id="strip" aria-hidden="true"></div>
+    <div id="key" class="key"></div>
+    <div class="tools">
+      <button id="guides" type="button" hidden>Open directions</button>
+      <button id="support" type="button">Open evidence</button>
+      <span class="context" id="coverage"></span>
+    </div>
+    <div id="pictures" class="list"></div>
+  </section>
+  <section id="script">
+    <div class="sub"><h2>Untimed script</h2><span id="lines" class="meta"></span></div>
+    <p class="intro">This is the display text in script order. No line has been assigned to a view here. A line and a picture can share an ID or a source and still occur at different times.</p>
+    <div id="words" class="list"></div>
+  </section>
+  <section id="sources">
+    <div class="sub"><h2>Sources</h2><span id="count" class="meta"></span></div>
+    <p class="intro">Check each claim at the named location. The record links need a connection. The rest of this board works offline.</p>
+    <div id="records" class="list"></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Times show minutes and seconds. Frame ranges include the first and last planned film frames, counting from zero. Views follow declared camera cuts and continuous moves. Parts of a split clip share its purpose, evidence and direction. Check the finished shots and reuse permissions separately.</p>
+  <details><summary>Input files and SHA-256</summary><ul id="inputs"></ul></details>
+  <details><summary>Typeface and licence</summary><pre>@@OFL@@</pre></details>
+</footer>
+<script type="application/json" id="plan">@@DATA@@</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const data=JSON.parse(by('plan').textContent);
+const formats={proposal:'Proposal',archive:'Archive',illustration:'Illustration',reconstruction:'Reconstruction'};
+const fields={anchor:'Visual anchor',cue:'Planned change',camera:'Lens and movement',light:'Lighting',risk:'Realism risk',check:'Acceptance test'};
+const clips=new Map(data.cards.map(c=>[c.id,c]));
+const guided=data.cards.filter(c=>c.direction).length;
+const pad=n=>String(n).padStart(2,'0');
+const count=(n,label)=>n+' '+label+(n===1?'':'s');
+const duration=n=>(n/data.fps).toFixed(2)+' s';
+const range=item=>'Frames '+item.start+'–'+(item.end-1);
+function time(frame){
+  const ticks=Math.round(frame*100/data.fps);
+  return 'At '+Math.floor(ticks/6000)+':'+pad(Math.floor(ticks/100)%60)+'.'+pad(ticks%100);
+}
+function add(parent,tag,text,cls){
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  if(cls)el.className=cls;
+  parent.append(el);
+  return el;
+}
+function link(parent,text,url){
+  const a=add(parent,'a',text);
+  a.href=url;
+  a.target='_blank';
+  a.rel='noopener noreferrer';
+}
+function reference(parent,id){
+  const ref=data.references[id];
+  const p=add(parent,'p');
+  link(p,ref.title,ref.url);
+  add(p,'span',ref.locator,'locator');
+}
+function panel(parent,label,cls){
+  const details=add(parent,'details',undefined,cls);
+  add(details,'summary',label);
+  return details;
+}
+function evidence(parent,ids){
+  const details=panel(parent,'Evidence · '+count(ids.length,'claim'),'evidence');
+  for(const id of ids){
+    const row=data.claims[id];
+    const claim=add(details,'div',undefined,'claim');
+    add(claim,'p',row.basis);
+    row.sources.forEach(source=>reference(claim,source));
+  }
+}
+function archive(parent,record){
+  const box=add(parent,'div',undefined,'record');
+  link(add(box,'strong'),record.identifier+' · '+record.date,data.references[record.reference].url);
+  add(box,'p',record.subject);
+  add(box,'p',record.treatment);
+  if(record.interval){
+    add(box,'p','Parent interval ['+record.interval.join(', ')+') ms');
+    add(box,'p','This edit uses frames '+record.selected_frames.join('–')+' of the sampled clip at '+record.source_fps+' fps, counting from one. Check original timestamps at the archive desk.');
+  }
+  add(box,'p',record.credit,'context');
+  const use=record.use==='film_only'?'Film only':'Redistributable';
+  const terms=panel(box,'Recorded use · '+use,'terms');
+  add(terms,'p',record.basis);
+  link(add(terms,'p'),'Review terms',record.terms);
+}
+function guide(parent,notes){
+  const box=panel(parent,'Director’s notes','direction');
+  const grid=add(box,'dl');
+  for(const [field,label] of Object.entries(fields)){
+    const row=add(grid,'div');
+    add(row,'dt',label);
+    add(row,'dd',notes[field]);
+  }
+}
+function picture(parent,part,joined){
+  const clip=clips.get(part.id);
+  const split=part.start!==clip.start||part.end!==clip.end;
+  const block=add(parent,'div',undefined,'clip '+clip.kind);
+  const line=add(block,'div',undefined,'line');
+  const type=formats[clip.kind]+(clip.archive?' · '+clip.archive.media:'');
+  add(line,'span',type,'kind');
+  add(line,'span',clip.id,'id');
+  if(joined||split)add(line,'span',range(part),'range');
+  if(split)add(line,'span','Shared clip notes','context');
+  add(block,'h3',clip.purpose);
+  add(block,'p',clip.interpretation,'note');
+  if(clip.archive)archive(block,clip.archive);
+  if(clip.direction)guide(block,clip.direction);
+  else if(guided)add(block,'p','No direction supplied for this clip.','hint');
+  evidence(block,clip.claims);
+}
+by('title').textContent=data.title;
+by('identity').textContent=data.episode+(data.variant?' · '+data.variant:'')+' · '+data.fps+' fps';
+by('summary').textContent=[count(data.views.length,'view'),count(clips.size,'clip'),duration(data.total),count(data.total,'frame')].join(' · ');
+by('coverage').textContent=guided?'Direction supplied for '+guided+' of '+count(clips.size,'clip'):'Each band shows one clip’s share of the planned time.';
+const seen=new Set();
+for(const c of data.cards){
+  const part=add(by('strip'),'div',undefined,'segment '+c.kind);
+  part.style.flex=String(c.end-c.start);
+  part.title=c.id+' · '+duration(c.end-c.start);
+  for(const view of data.views){
+    if(view.camera_cut&&view.start>c.start&&view.start<c.end){
+      const mark=add(part,'span',undefined,'camera');
+      mark.style.left=100*(view.start-c.start)/(c.end-c.start)+'%';
+      mark.title='Camera cut · '+view.camera_cut+' · Frame '+view.start;
+    }
+  }
+  if(!seen.has(c.kind))add(by('key'),'span',formats[c.kind],c.kind);
+  seen.add(c.kind);
+}
+data.views.forEach((v,i)=>{
+  const article=add(by('pictures'),'article');
+  article.id='view-'+(i+1);
+  article.tabIndex=-1;
+  article.setAttribute('aria-label','View '+(i+1)+' · '+v.clips.join(', '));
+  const index=add(article,'div',undefined,'index');
+  add(index,'div',pad(i+1),'number');
+  add(index,'div',time(v.start)+' · '+duration(v.frames),'clock');
+  add(index,'div',range(v),'range');
+  if(v.camera_cut)add(index,'div','Camera cut · '+v.camera_cut,'hint');
+  if(v.clips.length>1)add(index,'div','Continuous view','hint');
+  if(v.frames<data.fps)add(index,'div','Under one second','hint');
+  const body=add(article,'div');
+  v.parts.forEach(part=>picture(body,part,v.parts.length>1));
+  const label=pad(i+1)+' · '+v.clips.join(' + ')+' · '+range(v);
+  by('jump').add(new Option(label,article.id));
+});
+by('jump').onchange=event=>{
+  const target=by(event.target.value);
+  if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
+  event.target.selectedIndex=0;
+};
+by('lines').textContent=count(data.script.length,'line');
+data.script.forEach((l,i)=>{
+  const article=add(by('words'),'article');
+  add(article,'div',pad(i+1)+' · '+l.id,'id');
+  const body=add(article,'div');
+  add(body,'h3',l.text);
+  evidence(body,l.claims);
+});
+by('count').textContent=count(Object.keys(data.references).length,'record');
+for(const id of Object.keys(data.references)){
+  const article=add(by('records'),'article');
+  add(article,'div',id,'id');
+  reference(article,id);
+}
+for(const [file,hash] of Object.entries(data.inputs)){
+  const item=add(by('inputs'),'li',file);
+  add(item,'code',hash);
+}
+function toggleAll(id,selector,name){
+  const button=by(id),panels=[...document.querySelectorAll(selector)];
+  button.hidden=!panels.length;
+  const allOpen=()=>panels.every(panel=>panel.open);
+  const sync=()=>{button.textContent=(allOpen()?'Close ':'Open ')+name};
+  panels.forEach(panel=>panel.addEventListener('toggle',sync));
+  button.onclick=()=>{
+    const open=!allOpen();
+    panels.forEach(panel=>{panel.open=open});
+    sync();
+  };
+  sync();
+}
+toggleAll('guides','.direction','directions');
+toggleAll('support','.evidence,.terms','evidence');
+let toClose=[];
+window.addEventListener('beforeprint',()=>{
+  toClose=[...document.querySelectorAll('main details:not([open])')];
+  toClose.forEach(p=>{p.open=true});
+});
+window.addEventListener('afterprint',()=>toClose.forEach(p=>{p.open=false}));
+</script>
+</body>
+</html>

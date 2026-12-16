@@ -1,0 +1,433 @@
+<!doctype html><!-- studio.cut_sheet -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Cut sheet · @@TITLE@@</title>
+<style>
+@font-face{font-family:Source;src:url(data:font/ttf;base64,@@FACE@@) format("truetype");font-weight:200 900;font-display:swap}
+:root{--paper:#f5f3eb;--ink:#122f38;--quiet:#485f64;--line:#b6c1bb;--rust:#953f1e;--join:#006662;--nav:0px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.35 Source,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1060px,91%);margin:auto}
+button,select{font:inherit;color:inherit;border:1px solid currentColor;border-radius:4px;background:none;cursor:pointer}
+summary{cursor:pointer;font-weight:610}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:.07em}
+:focus-visible{outline:3px solid #b34e19;outline-offset:3px}
+button:disabled{cursor:default;opacity:.45}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:555;line-height:1.05;letter-spacing:-.035em}
+h1{font-size:clamp(48px,5.2vw,70px);margin-top:20px}
+h2{font-size:clamp(27px,3.2vw,39px);margin-top:6px;overflow-wrap:anywhere}
+h2 a{text-decoration:none}
+h2 a:hover{text-decoration:underline}
+h3{font-size:19px;font-weight:630}
+.mast,.lead,.brand,.numbers,.slate,.reveal,.route,.bar,.loupe{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast{padding:24px 0 13px;border-bottom:2px solid var(--ink)}
+.brand,.kicker,small{font-size:14px;font-weight:730;letter-spacing:.105em;text-transform:uppercase}
+.brand::before{content:"";background:var(--rust);width:26px;height:17px;clip-path:polygon(0 0,100% 0,53% 100%,0 100%)}
+.edition{font-weight:550;color:var(--quiet);overflow-wrap:anywhere}
+.intro{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:end;padding-bottom:23px}
+.intro p{max-width:660px;font-size:clamp(19px,2vw,24px);margin-top:9px;text-wrap:pretty}
+.totals{display:flex;gap:23px;align-items:start}
+.totals>div{display:grid;grid-template-columns:auto;line-height:1.05;color:var(--quiet);font-size:16px}
+.totals b{font-size:34px;letter-spacing:-.05em;font-weight:510;color:var(--ink);margin-bottom:4px}
+.guide{border-top:1px solid var(--line);padding:11px 0 13px}
+.guide summary{font-size:17px}
+.guide p,footer p{max-width:805px;margin:9px 0 12px}
+nav{position:sticky;top:0;z-index:3;background:var(--ink);color:#fffdf5}
+.bar{padding:11px 0;gap:16px}
+.bar button,.bar select,.loupe button{font-size:16px;padding:7px 12px;min-height:42px;border-color:#88a2a4;font-weight:560}
+.bar select{min-width:0;max-width:100%;background:var(--ink);text-overflow:ellipsis}
+.bar button:hover:not(:disabled),.loupe button:hover:not(:disabled){background:#2b505a}
+.bar :focus-visible,dialog :focus-visible{outline-color:#ffd49d}
+.route{gap:8px;min-width:0;flex:1}
+.route select{width:100%}
+.route button{font-size:22px;line-height:1;min-width:43px}
+.tools{display:flex;gap:10px;min-width:0}
+.bar button[aria-pressed=true]{background:#f5e3c0;color:var(--ink);border-color:#f5e3c0}
+.bar button[aria-pressed=true]:hover{background:#faeed8}
+article{padding:30px 0 28px;border-bottom:2px solid var(--ink);scroll-margin-top:var(--nav)}
+article:last-child{border-bottom:0}
+.lead{align-items:end;margin-bottom:18px}
+.lead>div{min-width:0}
+.kicker{color:var(--rust)}
+[data-kind=join] .kicker{color:var(--join)}
+.time{display:grid;text-align:right;font-size:17px;color:var(--quiet);line-height:1.2;flex-shrink:0}
+.time b{font-weight:640;color:var(--ink);font-size:24px}
+.reveal{background:#e8e8da;padding:11px 14px;margin:0 0 16px;font-size:16px;flex-wrap:wrap;gap:4px 14px}
+.reveal strong{font-size:19px;font-weight:575}
+.reveal strong span{color:var(--rust)}
+.timing{display:flex;gap:3px 16px;flex-wrap:wrap}
+.timing span{white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+figure,.missing{min-width:0;position:relative}
+[data-offset="0"]::before{content:"";position:absolute;top:0;bottom:0;left:-10px;border-left:2px solid var(--rust)}
+[data-kind=join] [data-offset="0"]::before{border-color:var(--join);border-left-style:dashed}
+.numbers{font-size:16px;color:var(--quiet);padding:5px 0 7px;gap:4px;flex-wrap:wrap}
+.numbers strong{font-size:19px;font-weight:660;color:var(--ink)}
+[data-offset="0"] .numbers strong{color:var(--rust)}
+[data-kind=join] [data-offset="0"] .numbers strong{color:var(--join)}
+.still{background:var(--ink);border:none;border-radius:0;margin:0;display:block;padding:0;width:100%;cursor:zoom-in}
+.still img{display:block;width:100%;height:auto;aspect-ratio:@@ASPECT@@;object-fit:contain}
+.still:hover{outline:2px solid var(--rust);outline-offset:2px}
+.missing{display:grid;place-content:center;background:#e2e6de;color:var(--quiet)}
+figcaption{overflow-wrap:anywhere}
+.slate{padding:9px 0 8px;gap:1px 6px;flex-wrap:wrap;border-bottom:1px solid var(--line);font-weight:610}
+.slate span{font-weight:530;font-size:16px;color:var(--quiet)}
+.cue,.speech{display:grid;gap:2px;margin-top:10px;font-size:18px;line-height:1.22}
+.cue span{white-space:pre-line;min-height:2.44em}
+small{font-size:12px;color:var(--quiet)}
+.quiet span{color:var(--quiet);font-style:italic}
+.notes{border-top:1px solid var(--line);margin-top:20px;font-size:17px;padding-top:12px}
+.notes p{margin:8px 0;color:var(--quiet)}
+.origins{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px;overflow-wrap:anywhere}
+.origins p{color:var(--ink)}
+.pair .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:610px;margin:auto}
+.pair [data-offset="0"]::before{left:-14px}
+.pair [data-offset="-2"],.pair [data-offset="1"]{display:none}
+footer{background:#e5e8de;padding:24px 0 45px;font-size:16px;overflow-wrap:anywhere}
+footer details{border-top:1px solid #a7b6b0;padding:12px 0}
+footer dl{display:grid;grid-template-columns:160px 1fr;gap:8px 20px}
+dd{margin:0;font:14px/1.35 ui-monospace,monospace}
+pre{white-space:pre-wrap;font:14px/1.4 Source,Arial,sans-serif}
+dialog{width:min(600px,96%);max-height:97dvh;border:1px solid #6b8289;color:#fffdf5;background:#122d36;padding:15px}
+dialog::backdrop{background:#071b23e8}
+dialog img{display:block;margin:12px auto;max-width:100%;max-height:70dvh;object-fit:contain}
+.loupe{gap:7px}
+.loupe strong{font-weight:600;overflow-wrap:anywhere;font-size:18px;margin-right:auto}
+dialog p{font-size:17px;text-align:center;overflow-wrap:anywhere}
+.measure-cut{margin:15px 0 0;padding:9px 15px;font-weight:620;color:var(--join)}
+.measure-cut:hover{background:#cee4db}
+#matcher{width:min(830px,96vw);border-radius:7px;padding:15px;overflow:auto}
+#matcher .loupe{flex-wrap:wrap}
+#matcher p{font-size:16px;line-height:1.3;margin-top:8px}
+#matcher .command{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:11px 0}
+#matcher button:not(.mark-frame){min-height:39px;padding:5px 13px;border-color:#88a2a4;font-size:16px}
+#matcher button[aria-pressed=true],#matcher #save-match{background:#f5e3c0;color:var(--ink);font-weight:650}
+#matcher .marks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:auto;width:min(100%,54dvh)}
+.marks>div{min-width:0;text-align:center}
+.marks b{font-size:15px;font-weight:550;display:block;margin-bottom:5px}
+.mark-frame{position:relative;display:block;width:100%;margin:0;padding:0;border:none;background:#071b23;cursor:crosshair;touch-action:manipulation}
+.mark-frame img{width:100%;height:auto;max-height:none;display:block;margin:0;pointer-events:none}
+.mark-frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#mark-report{min-height:22px;color:#ffe1ae;font-weight:620;display:block;text-align:center;margin-top:10px;font-size:17px}
+#matcher input{font:inherit;font-size:16px;color:var(--ink);background:#f5f3eb;border-radius:4px;border:0;padding:9px;width:100%;min-width:0;flex:1 1 220px}
+#matcher .helper{font-size:15px;color:#cadbdb}
+@media(max-width:430px){#matcher{padding:11px}#matcher .command{gap:6px}#matcher button:not(.mark-frame){padding:5px 9px}}
+@media(max-width:850px){
+ .intro{grid-template-columns:1fr;gap:15px}.totals{gap:18px}.totals>div{display:flex;gap:6px;align-items:baseline}.totals b{font-size:22px}
+ .bar{flex-wrap:wrap;gap:8px}.route,.tools{flex-basis:100%}.tools select{flex:1}.bar button,.bar select{min-height:39px;padding:6px 10px}
+ .slate{display:grid}.numbers{font-size:15px}
+}
+@media(max-width:710px){
+ .wrap{width:min(92%,520px)}.mast{padding-top:17px;flex-wrap:wrap;gap:4px}.brand,.edition{font-size:14px}
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}
+ body:not(.pair) [data-offset="0"]::before{top:-8px;bottom:auto;left:0;width:calc(200% + 12px);border:0;border-top:2px solid var(--rust)}
+ body:not(.pair) [data-kind=join] [data-offset="0"]::before{border-top:2px dashed var(--join)}
+ .bar{padding:8px 0}.guide summary,.numbers,.slate span{font-size:15px}
+ .intro{padding-bottom:15px}.intro p{margin-top:5px}.totals{gap:14px}.totals>div{font-size:15px}
+ .kicker{font-size:12px;letter-spacing:.075em}.time,.cue,.speech{font-size:16px}.time b{font-size:20px}
+ .lead{margin-bottom:11px}article{padding:22px 0}.notes{margin-top:15px}
+ .origins{grid-template-columns:1fr;gap:8px}.reveal{font-size:15px}.reveal strong{font-size:17px}
+ footer dl{grid-template-columns:1fr;gap:5px}dd{margin-bottom:9px}
+}
+@media(max-width:370px){
+ .tools,.route{gap:5px}.bar button,.bar select{padding:6px 8px}.totals{flex-wrap:wrap;gap:7px}
+ .numbers{display:grid;font-size:14px;gap:1px}.time{font-size:14px}.loupe button{padding:5px 8px}
+}
+@media print{
+ nav,.guide,dialog,.measure-cut{display:none!important}body{background:white;font-size:14px}.wrap{width:100%}
+ article{break-inside:avoid}.still{outline:none}.notes{font-size:14px}
+ .slate,.slate span,.numbers,.cue,.speech{font-size:13px}.lead{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header class="wrap" id="top">
+ <div class="mast"><div class="brand">Pika Studio</div><div class="edition">@@EPISODE@@ &nbsp; / &nbsp; @@LENGTH@@</div></div>
+ <div class="intro"><div><h1>Cut sheet</h1><p>@@TITLE@@</p></div>
+ <div class="totals"><div><b>@@CUTS@@</b>cuts</div><div><b>@@JOINS@@</b>joins</div><div><b>@@REVEALS@@</b>reveals</div><div><b>@@FPS@@</b>fps</div></div></div>
+ <details class="guide"><summary>How to read the frames and timing</summary>
+ <p>Read two frames before the line and two after. On a phone, read across each row or choose Centre pair to see both sides together. A solid line marks a change of view. A dashed line marks two clips the editor grouped as one uninterrupted shot. The first incoming frame has a colored number.</p>
+ <p>F counts edit frames from zero. Source counts render frames from one, including any trim. The clock shows minutes, seconds and frames at @@FPS@@ fps. Picture status and production notes appear only on this sheet.</p>
+ <p>Caption shows the scheduled text. Voice lists every aligned word overlapping any part of that frame. “No aligned word” allows for breaths, music and sound effects. “Unavailable” means the edit lacks a reviewed word clock.</p>
+ <p>On a reveal, the pause runs from the previous phrase’s end to the cut. The answer offsets are in frames relative to the cut. Negative means early. Word times are estimates from the edited performance. Listen to the master to judge delivery.</p>
+ <p>Choose a picture to enlarge it. Use the arrow keys to move between transitions, or between adjacent pictures in the enlarged view. Escape closes that view.</p>
+ </details>
+</header>
+<nav hidden aria-label="Transition controls">
+ <div class="bar wrap">
+  <div class="route">
+   <button type="button" id="previous" aria-label="Previous transition">←</button>
+   <select id="jump" aria-label="Go to transition">@@OPTIONS@@</select>
+   <button type="button" id="next" aria-label="Next transition">→</button>
+  </div>
+  <div class="tools">
+   <select id="filter" aria-label="Show transitions">
+    <option value="all">All transitions · @@COUNT@@</option>
+    <option value="change">Status changes · @@CHANGES@@</option>
+    <option value="reveal">Reveals · @@REVEALS@@</option>
+    <option value="join">Continuous joins · @@JOINS@@</option>
+   </select>
+   <button type="button" id="pair" aria-pressed="false">Centre pair</button>
+  </div>
+ </div>
+</nav>
+<main class="wrap">@@ARTICLES@@</main>
+<footer><div class="wrap">
+ <h3>@@MOVIE@@</h3>
+ <p>@@SIZE@@ · @@TOTAL@@ frames · @@FPS@@ fps · Captions only</p>
+ <p>These JPEG previews come from consecutive decoded frames at the checked master’s presentation times. Resizing and JPEG compression change fine detail. Use the original movie to assess motion, legibility and sound. A passing picture report cannot establish historical accuracy or audience understanding.</p>
+ <details id="binding"><summary>Files checked for this sheet · SHA-256</summary>
+ <p>This snapshot uses the edit’s current caption schedule and picture notes. The master, cut receipt, technical check and passing picture report matched at export. Recheck after any change.</p>
+ <dl>@@HASHES@@</dl></details>
+ <details><summary>Source Sans 3 · Font license</summary><pre>@@OFL@@</pre></details>
+ <a href="#top">Back to the first cut</a>
+</div></footer>
+<dialog aria-labelledby="frame-title"><div class="loupe">
+ <strong id="frame-title"></strong>
+ <button type="button" id="earlier" aria-label="Previous frame">←</button>
+ <button type="button" id="later" aria-label="Next frame">→</button>
+ <button type="button" id="close">Close</button>
+</div><img alt=""><p id="frame-note"></p></dialog>
+<dialog id="matcher" data-movie="@@DIGEST@@" aria-labelledby="match-title">
+ <div class="loupe"><strong id="match-title">Compare a landmark</strong><button type="button" id="close-match">Close</button></div>
+ <p>Place A on the same end of the shape in both pictures. Select B and mark the other end.</p>
+ <div class="command">
+  <button type="button" id="axis-0" aria-pressed="true">Point A</button>
+  <button type="button" id="axis-1" aria-pressed="false">Point B</button>
+  <button type="button" id="reset-match">Reset</button>
+ </div>
+ <div class="marks">
+  <div><b></b><button class="mark-frame" type="button"><img alt="" draggable="false"><svg aria-hidden="true"></svg></button></div>
+  <div><b></b><button class="mark-frame" type="button"><img alt="" draggable="false"><svg aria-hidden="true"></svg></button></div>
+ </div>
+ <output id="mark-report" aria-live="polite"></output>
+ <div class="command">
+  <input type="text" id="mark-note" maxlength="180" aria-label="What do A and B mean?" placeholder="Name the two ends, in order">
+  <button type="button" id="save-match" disabled>Save note</button>
+ </div>
+ <p class="helper">Use arrows on a picture to move the selected point. Shift moves ten pixels. Save a local JSON file to keep the marks. Nothing is added to the film.</p>
+</dialog>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const nav = document.querySelector("nav"), jump = get("jump"), filter = get("filter");
+const rows = Array.from(document.querySelectorAll("article"));
+const choices = Array.from(jump.options);
+let active = rows;
+function refresh() {
+  const top = nav.offsetHeight + 50;
+  const current = active.filter(row => row.getBoundingClientRect().top <= top).pop() || active[0];
+  jump.value = current.id;
+  get("previous").disabled = current === active[0];
+  get("next").disabled = current === active.at(-1);
+}
+function go(row) {
+  if (!row) return;
+  row.scrollIntoView({block:"start"});
+  refresh();
+}
+function step(d) { go(active[jump.selectedIndex + d]); }
+function show(key) {
+  active = rows.filter(row => {
+    row.hidden = key !== "all" && row.dataset.kind !== key && row.dataset[key] !== "1";
+    return !row.hidden;
+  });
+  jump.replaceChildren(...choices.filter(choice => !get(choice.value).hidden));
+}
+for (const option of filter.options) {
+  const key = option.value;
+  if (key !== "all" && !rows.some(r => r.dataset.kind === key || r.dataset[key] === "1")) option.disabled = true;
+}
+filter.onchange = () => { show(filter.value); go(active[0]); };
+jump.onchange = () => go(get(jump.value));
+get("previous").onclick = () => step(-1);
+get("next").onclick = () => step(1);
+get("pair").onclick = () => {
+  const row = get(jump.value);
+  get("pair").setAttribute("aria-pressed",document.body.classList.toggle("pair"));
+  go(row);
+};
+window.addEventListener("scroll", refresh, {passive:true});
+function followLink() {
+  const row = get(location.hash.slice(1));
+  if (row && rows.includes(row)) {
+    if (row.hidden) { filter.value = "all"; show("all"); }
+    go(row);
+  }
+}
+window.addEventListener("hashchange", followLink);
+if (location.hash) history.scrollRestoration = "manual";
+window.addEventListener("pageshow", event => {
+  if (!event.persisted && location.hash) document.fonts.ready.then(() => requestAnimationFrame(followLink));
+});
+function resizeNav() {
+  document.documentElement.style.setProperty("--nav", (nav.offsetHeight + 3) + "px");
+  refresh();
+}
+nav.hidden = false;
+resizeNav();
+new ResizeObserver(resizeNav).observe(nav);
+
+const dialog = document.querySelector("dialog");
+let nearby, index;
+function inspect(i) {
+  if (!nearby[i]) return;
+  index = i;
+  const figure = nearby[i], image = figure.querySelector("img");
+  get("frame-title").textContent = "F" + figure.dataset.frame + " · " + figure.querySelector(".numbers span").textContent;
+  dialog.querySelector("img").src = image.src;
+  dialog.querySelector("img").alt = image.alt;
+  get("frame-note").textContent = figure.querySelector(".slate").textContent + " · Voice — " + figure.querySelector(".speech span").textContent;
+  get("earlier").disabled = i === 0;
+  get("later").disabled = i === nearby.length - 1;
+}
+document.querySelectorAll(".still").forEach(button => {
+  button.onclick = () => {
+    nearby = Array.from(button.closest("article").querySelectorAll("figure"));
+    inspect(nearby.indexOf(button.closest("figure")));
+    dialog.showModal();
+  };
+});
+get("earlier").onclick = () => inspect(index - 1);
+get("later").onclick = () => inspect(index + 1);
+get("close").onclick = () => dialog.close();
+document.addEventListener("keydown", event => {
+  if (get("matcher").open || event.altKey || event.ctrlKey || event.metaKey || event.target.tagName === "SELECT") return;
+  const d = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+  if (!d) return;
+  event.preventDefault();
+  if (dialog.open) inspect(index + d);
+  else step(d);
+});
+
+const matcher = get("matcher"), marks = [...matcher.querySelectorAll(".mark-frame")];
+const axisButtons = [get("axis-0"), get("axis-1")], note = get("mark-note");
+const labels = ["outgoing", "incoming"], endNames = ["A","B"];
+const marked = new Map();
+let record, selected = 0;
+function position(i, u, v) {
+  record[labels[i]][selected] = [u,v].map((x,j) => Math.round(Math.max(0, Math.min(x,record.size[j])) * 10) / 10);
+  redraw();
+}
+function annotation(svg, tag, attributes, text) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(attributes).forEach(([k,v]) => n.setAttribute(k,v));
+  if (text) n.textContent = text;
+  svg.append(n);
+}
+function redraw() {
+  const [w,h] = record.size;
+  const axes = [];
+  let count = 0;
+  marks.forEach((button,i)=>{
+    const svg = button.querySelector("svg");
+    svg.setAttribute("viewBox","0 0 "+w+" "+h);
+    svg.replaceChildren();
+    const pair = record[labels[i]];
+    if (pair.every(Boolean)) {
+      const [[a,b],[x,y]] = pair;
+      const length = Math.hypot(x-a,y-b);
+      if (length>=1) {
+        axes.push({length, x:(a+x)/2, y:(b+y)/2, angle:Math.atan2(y-b,x-a)*180/Math.PI});
+        for (const [color,stroke] of [["#092431",8],["#ffdda5",4]]) {
+          annotation(svg,"line",{x1:a,y1:b,x2:x,y2:y,stroke:color,"stroke-width":stroke});
+        }
+      }
+    }
+    pair.forEach((xy,j)=>{
+      if (!xy) return;
+      count++;
+      const [x,y]=xy;
+      const fill = j===selected ? "#ffcc77" : "#ccf9ff";
+      annotation(svg,"circle",{cx:x,cy:y,r:10,fill,"stroke-width":4,stroke:"#092431"});
+      annotation(svg,"text",{x:x>w-67?x-46:x+16,y:y<55?y+52:y-10,fill,"font-size":40,"font-weight":"bold","stroke-width":7,
+        "paint-order":"stroke",stroke:"#08222c"},endNames[j]);
+    });
+    const xy = pair[selected];
+    button.setAttribute("aria-label","Frame "+(record.frame-1+i)+", point "+endNames[selected]+(xy?", "+xy.join(" by ")+" pixels":", unset"));
+  });
+  let report = count+" of 4 points marked";
+  if (count===4) report="Separate each pair of endpoints.";
+  if (axes.length===2) {
+    const [a,b]=axes;
+    const d=100*Math.hypot(a.x-b.x,a.y-b.y)/Math.hypot(w,h);
+    const turn=(b.angle-a.angle+540)%360-180;
+    report="Centre shift "+d.toFixed(1)+"% of diagonal · "+(b.length/a.length).toFixed(2)+"× length · "+Math.abs(turn).toFixed(1)+"° "+(turn<0?"counterclockwise":"clockwise");
+  }
+  get("mark-report").textContent=report;
+  get("save-match").disabled=axes.length!==2 || !record.label;
+}
+function selectPoint(j) {
+  selected=j;
+  axisButtons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===j)));
+  redraw();
+}
+axisButtons.forEach((b,j)=>b.onclick=()=>selectPoint(j));
+marks.forEach((button,i)=>{
+  button.onclick = e => {
+    const box=button.getBoundingClientRect();
+    const [x,y]=record[labels[i]][selected] || record.size.map(v=>v/2);
+    if (e.detail===0) return position(i,x,y);
+    position(i,(e.clientX-box.left)*record.size[0]/box.width,(e.clientY-box.top)*record.size[1]/box.height);
+  };
+  button.onkeydown = e => {
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if (!delta || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const [x,y]=record[labels[i]][selected] || record.size.map(v=>v/2);
+    position(i,x+delta[0]*(e.shiftKey?10:1),y+delta[1]*(e.shiftKey?10:1));
+  };
+});
+get("close-match").onclick = () => matcher.close();
+get("reset-match").onclick = () => {
+  for (const s of labels) record[s] = [null,null];
+  selectPoint(0);
+};
+note.oninput=()=>{ record.label=note.value.trim(); redraw(); };
+get("save-match").onclick=()=>{
+  const file=new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"});
+  const a=document.createElement("a");
+  const url=URL.createObjectURL(file);
+  a.href=url;
+  a.download="Match-F"+record.frame+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+if (typeof matcher.showModal==="function") document.querySelectorAll(".measure-cut").forEach(button=>{
+  button.hidden=false;
+  button.onclick=async()=>{
+    const row=button.closest("article");
+    const pair=[-1,0].map(n=>row.querySelector('figure[data-offset="'+n+'"]'));
+    const frame=Number(pair[1].dataset.frame);
+    const images=pair.map(p=>p.querySelector("img"));
+    try {
+      await Promise.all(images.map(img=>img.decode()));
+    } catch (error) {
+      button.textContent="Reload the sheet to read both pictures";
+      return;
+    }
+    if (matcher.open||dialog.open) return;
+    const size=[images[0].naturalWidth,images[0].naturalHeight];
+    if (!marked.has(frame)) marked.set(frame,{schema:"pika-match-v1",movie_sha256:matcher.dataset.movie,frame,size,
+      outgoing:[null,null],incoming:[null,null],label:""});
+    record=marked.get(frame);
+    marks.forEach((b,i)=>{
+      b.querySelector("img").src=images[i].src;
+      b.previousElementSibling.textContent="F"+pair[i].dataset.frame;
+    });
+    get("match-title").textContent="Compare F"+(frame-1)+" and F"+frame;
+    note.value=record.label;
+    selectPoint(0);
+    matcher.showModal();
+    matcher.scrollTop=0;
+  };
+});
+</script>
+</body>
+</html>

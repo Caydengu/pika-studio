@@ -10,7 +10,8 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .compare_edits import _checked, _timeline, RATES
+from . import checked_picture
+from .checked_picture import checked as _checked, _timeline, RATES
 from .project import NAME, digest, executable, fingerprint, need, read, write
 from .provenance import SCHEMA, _sha
 from .screening import FONT, OFL, _safe
@@ -37,10 +38,11 @@ def source(movie, before=None, *, through=None):
     )
     edit = cut["inputs"]
     fps, count, rate = edit["fps"], edit["frames"], edit["sample_rate"]
+    captions_only = edit["mode"] == "captions-only"
     need(
-        edit["mode"] == "captioned"
+        edit["mode"] in ("captioned", "captions-only")
         and edit["captions"] is True
-        and edit["graphics"] is True
+        and edit["graphics"] is (not captions_only)
         and edit["audio"]["kind"] == "house",
         "Use the captioned version with its house mix",
     )
@@ -70,7 +72,15 @@ def source(movie, before=None, *, through=None):
         and (report["width"], report["height"]) == (width, height),
         "Technical report and editor disagree about the media",
     )
-    if report["scope"] == "release":
+    if captions_only:
+        stamps = checked_picture.snapshot(movie)
+        need(
+            stamps["cut_sha256"] == sha256(raw).hexdigest()
+            and stamps["checks_sha256"] == sha256(check_raw).hexdigest(),
+            "Cut or checks changed during inspection",
+        )
+        stage = "captions-only"
+    elif report["scope"] == "release":
         _checked(movie)
         stage = "master"
     else:
@@ -126,6 +136,7 @@ def source(movie, before=None, *, through=None):
         cut=sha256(raw).hexdigest(),
         report=sha256(check_raw).hexdigest(),
         **({"through": through} if through is not None else {}),
+        **({"picture": stamps["picture_sha256"]} if captions_only else {}),
     )
 
 
@@ -342,6 +353,7 @@ def check_key(key):
                 "report",
             }
             | ({"through"} if extended else set())
+            | ({"picture"} if row.get("stage") == "captions-only" else set())
             and (
                 not extended
                 or (
@@ -357,7 +369,11 @@ def check_key(key):
             and isinstance(row["file"], str)
             and Path(row["file"]).name == row["file"]
             and Path(row["file"]).suffix.lower() == ".mp4"
-            and row["stage"] in ("master", "preview")
+            and row["stage"] in ("master", "preview", "captions-only")
+            and (
+                row["stage"] != "captions-only"
+                or (_sha(row["picture"]) and (row["width"], row["height"]) == (1080, 1920))
+            )
             and all(type(row[f]) is int for f in ("fps", "stop", "frames", "rate", "width", "height"))
             and row["fps"] in RATES
             and row["rate"] == 48000

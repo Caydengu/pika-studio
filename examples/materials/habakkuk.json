@@ -1,0 +1,298 @@
+{
+  "schema": "pika-materials-v1",
+  "source": "habakkuk",
+  "bindings": {
+    "scenes/scenic.py": "e0b6803d4fa4715f08314ef86e6dd5f7588b89467570c2931eb990613b1df674",
+    "scenes/ramp.py": "ad53b68dd0d2fd1069b500700c4a5e67f4b235e99ea08c84225790ccdfe55d06",
+    "scenes/carrier.py": "aa268ff642519147ba09d0bad4cf97d470351dc9b7065cf22255c44f300243e2",
+    "scenes/water.py": "5e09b87da24297935e8a3bd524705c72271ec0dba9c3d0ec39b08864c3bbbfb7",
+    "scenes/ocean.py": "b78855998993d3c493448fb6578ca0fb18d64d8dec7d2bda7aef500da797f1df",
+    "scenes/flight.py": "2c15b042073e82110bc360bcb919523188ef3f0a10ed564d31645b0eda3978a6",
+    "scenes/sea_light.py": "822a894b884dbd4c37298755d2748acd076174c32e82b21d1e3eac25413fc1ed",
+    "scenes/patricia.py": "2c3758920c17dc3bd41e8c0a7cb6225af44f778a0a50fe2341c26b20bc76ab13",
+    "scenes/summer.py": "a2a5bf37d01e310219fa1a8d531ecb9e0d10f1015d23044dfeff45721a1dd9ad",
+    "scenes/lakeair.py": "07b7d4c01079cc0abdfc0b4fa5622b77c9b28b33e17e22e272f4d6f87e6f62eb",
+    "scenes/under_roof.py": "be1dd0f7652f2dd52a6f6738fad8a2caa8e25ab830e01942ff6f31ac6eb02ba5",
+    "scenes/rainfall.py": "ff145d0ffdab588ba49efb94206c66d740e613391b2d358ed5d3b94be032cefb",
+    "scenes/bow_wave.py": "baff1c2bf4c9d0658e282274c89137ed0d4efa2feb4cc12010cdfb11e0165695",
+    "scenes/marine_layer.py": "b33ee487edfee27e8e95a66159c5e6fe5f72ce93e582a06619c67ca6fd2c94bb"
+  },
+  "sets": {
+    "asphalt_02": {
+      "credit": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": [
+        3000,
+        3000
+      ],
+      "maps": {
+        "colour": {
+          "file": "assets/ocean/asphalt_02_diff_2k.jpg",
+          "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+          "space": "sRGB"
+        },
+        "normal_gl": {
+          "file": "assets/ocean/asphalt_02_nor_gl_2k.jpg",
+          "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21",
+          "space": "Non-Color"
+        },
+        "roughness": {
+          "file": "assets/ocean/asphalt_02_rough_2k.jpg",
+          "sha256": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c",
+          "space": "Non-Color"
+        }
+      },
+      "uses": [
+        {
+          "label": "Wet runway",
+          "maps": [
+            "colour",
+            "roughness",
+            "normal_gl"
+          ],
+          "mapping": "World XY on a flat deck",
+          "cycles_per_m": [
+            0.097,
+            0.097
+          ],
+          "intent": "Treat aggregate as a damp, broken surface. Test the scan scale against the boots before moving closer.",
+          "normal_space": "OBJECT"
+        }
+      ]
+    },
+    "rock_face_03": {
+      "credit": "Dario Barresi, Rico Cilliers",
+      "source": "https://polyhaven.com/a/rock_face_03",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": [
+        2700,
+        2700
+      ],
+      "maps": {
+        "height": {
+          "file": "assets/ocean/rock_face_03_disp_2k.jpg",
+          "sha256": "5d24ec5a7f4f7333bcf9c158f63d0059d9a3ba234eeff7570a5f6cf2f4522cd5",
+          "space": "Non-Color"
+        }
+      },
+      "uses": [
+        {
+          "label": "Ice wall",
+          "maps": [
+            "height"
+          ],
+          "mapping": "World box, horizontal and vertical axes",
+          "cycles_per_m": [
+            0.116,
+            0.146
+          ],
+          "intent": "Interpret an enlarged rock pattern as variation within a layered wall. The scan is unrelated to the physical material."
+        }
+      ]
+    },
+    "rusty_painted_metal": {
+      "credit": "Amal Kumar",
+      "source": "https://polyhaven.com/a/rusty_painted_metal",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": [
+        2200,
+        2200
+      ],
+      "maps": {
+        "colour": {
+          "file": "assets/ocean/rusty_painted_metal_diff_1k.jpg",
+          "sha256": "b086937b45c3628116a838363364a29bd3c5d2542cff906ec1d92d681ee80e15",
+          "space": "sRGB"
+        },
+        "roughness": {
+          "file": "assets/ocean/rusty_painted_metal_rough_1k.jpg",
+          "sha256": "2d1c355c793c5886ef9dcecfc06da354e30218a84a9fe28de37741d2f2ed5aaa",
+          "space": "Non-Color"
+        }
+      },
+      "uses": [
+        {
+          "label": "Coaming",
+          "maps": [
+            "colour",
+            "roughness"
+          ],
+          "mapping": "World box, horizontal and vertical axes",
+          "cycles_per_m": [
+            0.19,
+            0.18
+          ],
+          "intent": "Both channels share the same lookup. Check prominent patches against the height of the deck rail."
+        }
+      ]
+    },
+    "snow_02": {
+      "credit": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/snow_02",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": [
+        2000,
+        2000
+      ],
+      "maps": {
+        "colour": {
+          "file": "assets/ocean/snow_02_diff_2k.jpg",
+          "sha256": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98",
+          "space": "sRGB"
+        },
+        "height": {
+          "file": "assets/ocean/snow_02_disp_2k.jpg",
+          "sha256": "c3fe9fe26907138e23e685c53c43152858f27042b802931e0f71bc0c62286fdd",
+          "space": "Non-Color"
+        }
+      },
+      "uses": [
+        {
+          "label": "Deck frost",
+          "maps": [
+            "colour"
+          ],
+          "mapping": "World XY",
+          "cycles_per_m": [
+            0.08,
+            0.08
+          ],
+          "intent": "A broad colour breakup below the snow mask. Never infer crystal size from the coloured layer."
+        },
+        {
+          "label": "Ice wall",
+          "maps": [
+            "height"
+          ],
+          "mapping": "World box",
+          "cycles_per_m": [
+            0.32,
+            0.32
+          ],
+          "intent": "Use the height as breakup. Do not treat the sky-facing snow and vertical wall as the same scan in two aligned layers."
+        }
+      ]
+    },
+    "citrus_orchard_road_puresky": {
+      "credit": "Dimitrios Savva, Jarod Guest",
+      "source": "https://polyhaven.com/a/citrus_orchard_road_puresky",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": null,
+      "maps": {
+        "environment": {
+          "file": "assets/ocean/citrus_orchard_road_puresky_4k.hdr",
+          "sha256": "89c6067c9961fb70cd7a529ce4ded64610ab29c916bdc75e0d9e9bd59720a3da",
+          "space": "Linear Rec.709"
+        }
+      },
+      "uses": [
+        {
+          "label": "Break preset",
+          "peak_x": 2374,
+          "key_altitude_deg": null,
+          "intent": "Check the original sky preset. Inclusion in a source directory does not prove use in the edit."
+        }
+      ]
+    },
+    "industrial_sunset_puresky": {
+      "credit": "Jarod Guest, Sergej Majboroda",
+      "source": "https://polyhaven.com/a/industrial_sunset_puresky",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": null,
+      "maps": {
+        "environment": {
+          "file": "assets/ocean/industrial_sunset_puresky_4k.hdr",
+          "sha256": "c9fdbde395195c112bffeef8e89842677ed3f9f798477ec01baf170608051cd6",
+          "space": "Linear Rec.709"
+        }
+      },
+      "uses": [
+        {
+          "label": "Opening",
+          "peak_x": 2462,
+          "key_altitude_deg": 9.3,
+          "intent": "Compare camera-only sky perturbation and haze against the water reflection."
+        },
+        {
+          "label": "Deck reveal",
+          "peak_x": 2462,
+          "key_altitude_deg": 10.69,
+          "intent": "Compare the bright sky edge with wet-deck reflections and cast shadows."
+        },
+        {
+          "label": "Convoy",
+          "peak_x": 2462,
+          "key_altitude_deg": 7.1,
+          "intent": "Compare the dim glint with the angle of the bow wave and the separate authored key."
+        },
+        {
+          "label": "Runway measurement",
+          "peak_x": 2462,
+          "key_altitude_deg": 9.0,
+          "intent": "Check that the long move reads as one time of day."
+        },
+        {
+          "label": "Flight",
+          "peak_x": 2462,
+          "key_altitude_deg": 8.2,
+          "intent": "Watch the highlight cross the banked wing before the cloud masks it."
+        }
+      ]
+    },
+    "kloppenheim_01_puresky": {
+      "credit": "Greg Zaal, Jarod Guest",
+      "source": "https://polyhaven.com/a/kloppenheim_01_puresky",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": null,
+      "maps": {
+        "environment": {
+          "file": "assets/ocean/kloppenheim_01_puresky_4k.hdr",
+          "sha256": "e667700214b1141dd0890c6e45decf9c84964b3c6596b717a48c56e3d893bde3",
+          "space": "Linear Rec.709"
+        }
+      },
+      "uses": [
+        {
+          "label": "Rain preset",
+          "peak_x": 2450,
+          "key_altitude_deg": null,
+          "intent": "Check the original sky preset before borrowing the light."
+        }
+      ]
+    },
+    "kloppenheim_06_puresky": {
+      "credit": "Greg Zaal, Jarod Guest",
+      "source": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "terms": "https://polyhaven.com/license",
+      "patch_mm": null,
+      "maps": {
+        "environment": {
+          "file": "assets/patricia/kloppenheim_06_puresky_4k.hdr",
+          "sha256": "1bebd7cbbfb5c48a642f03d93bffbabb2c42d0b109061f37a72259d1cbdb3053",
+          "space": "Linear Rec.709"
+        }
+      },
+      "uses": [
+        {
+          "label": "Match and lake",
+          "peak_x": null,
+          "key_altitude_deg": 21.88951,
+          "intent": "The base lookup rotates by −1.96 radians with saturation 1.19. Follow the daylight through the opening."
+        },
+        {
+          "label": "Summer",
+          "peak_x": null,
+          "key_altitude_deg": 33.67741,
+          "intent": "July overrides the lookup to +0.655 radians and saturation 1.38. Check the transition from winter against the sky and shadows."
+        },
+        {
+          "label": "Lake after cancellation",
+          "peak_x": null,
+          "key_altitude_deg": 27.60861,
+          "intent": "Rain shifts the lookup to +1.27 radians with saturation 0.303. Inspect the reflected landscape against the softened light."
+        }
+      ]
+    }
+  }
+}

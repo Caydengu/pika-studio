@@ -14,6 +14,7 @@ Pika Studio is a production kit for short 3D documentaries. The pilot combines a
 
 | I want to… | Start here |
 |---|---|
+| Plan a 60–90 second history film | [One-command review](docs/HISTORY.md) · [Eight-page brief](research/audit/History-Shorts.pdf) · [What the studio audit changed](research/audit/README.md) · [77 repository decisions](research/audit/REPOSITORIES.md) |
 | Explore the carrier | [Download the Blender set](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-carrier.blend) · [Choose one of seven still cameras](docs/STILLS.md) · [Study the shaders](docs/MATERIALS.md) |
 | Edit the film | [Open the final Blender timeline](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v2/Habakkuk-Final-edit.zip) · [Open the edit](docs/TIMELINE.md) · [Find a scene](docs/DELIVERY.md#find-the-right-blender-frame) |
 | Check shots before a full render | [First release picture board](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Board.html) · [Make a board from the camera frames](docs/BOARD.md) |
@@ -46,6 +47,7 @@ source .venv/bin/activate
 This is enough for the [Cape Hatteras story exercise](docs/START.md#try-one-before-writing-your-own). To see the pilot’s sources, dialogue, caption checks and sound mix, continue below.
 
 ```sh
+python -m studio.history --recipe examples/history/habakkuk.json
 python -m studio --episode habakkuk@breath plan
 python -m studio.pacing --episode habakkuk@breath
 python -m studio --episode habakkuk@breath evidence --story

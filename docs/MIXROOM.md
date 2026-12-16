@@ -52,3 +52,14 @@ The layout supports one to six stereo tracks and up to twelve passages, each at 
 - The desk makes no changes to the edit. For a new mix, use the [Blender timeline](TIMELINE.md) or [WAV tracks](NULL_TEST.md). For a new performance, compare [anonymous reads](VOICE.md) and review the [word clock](SYNC.md).
 
 Run `python -m pytest -q tests/test_mixroom.py` for the export checks. With Playwright available, set `PIKA_CHROME` to the Chrome executable and run `python -m pytest -q tests/browser_mixroom.py`. These tests render a controlled stereo signal through the page's Web Audio graph, seek one frame inside a passage and compare the output across two loop boundaries, outside the short fades. They cover the master, isolated voice, isolated effects, mono and silence.
+
+## Reopen a captions-only cut
+
+The listening room accepts the HD master with a passing picture report, technical checks and matching cut receipt. It checks the current edition, captions and locally verified house mix before building the page and checks all inputs again afterwards. A labelled master still uses its usual release check. Changing a mix, a caption, the picture report or the movie makes the prior combination invalid.
+
+```bash
+python -m studio.mixroom build/habakkuk/edits/breath/Habakkuk-Final.mp4 \
+  --episode habakkuk@breath --out build/habakkuk/edits/breath/Listening.html
+```
+
+For a read-only preflight, call `studio.mixroom.inputs(ep, movie)` to verify the stems and picture before exporting a listening page.

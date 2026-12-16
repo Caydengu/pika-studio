@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from .project import Episode, need, read
+from .project import Episode, digest, need, read
 
 
 def _continuations(ep):
@@ -32,16 +32,88 @@ def _continuations(ep):
     return joins
 
 
+def camera_path(ep):
+    """Artist clock shared by all edits. The original edit and movie receipts remain unchanged."""
+    return (getattr(ep, "parent", None) or ep).home / "edit/camera_cuts.json"
+
+
+def inputs(ep):
+    """Bind optional annotations to any review that depends on the visible views."""
+    paths = {
+        "edit/pacing.json": ep.home / "edit/pacing.json",
+        ("parent/" if ep.parent else "") + "edit/camera_cuts.json": camera_path(ep),
+    }
+    result = {}
+    for label, path in paths.items():
+        if path.exists() or path.is_symlink():
+            need(path.is_file() and path.resolve() == path, "Use local timing files")
+            result[label] = digest(path)
+    return result
+
+
+def camera_cuts(ep):
+    """Map explicitly directed cuts within an original clip to this edit's first new frame."""
+    path = camera_path(ep)
+    if not path.exists() and not path.is_symlink():
+        return {}
+    need(path.is_file() and path.resolve() == path, "Keep camera cuts inside the source episode")
+    data = read(path)
+    need(
+        isinstance(data, dict) and data.keys() == {"cuts"} and isinstance(data["cuts"], list),
+        "List camera changes as cuts",
+    )
+    source = ep.parent or ep
+    takes = {s.id: s for s in source.shots + source.pickups}
+    active = {s.id: s for s in ep.shots}
+    seen = set()
+    result = {}
+    for row in data["cuts"]:
+        need(
+            isinstance(row, dict) and row.keys() == {"clip", "local_frame", "event"},
+            "Check camera fields",
+        )
+        key, n, event = row["clip"], row["local_frame"], row["event"]
+        need(
+            isinstance(key, str)
+            and key in takes
+            and isinstance(event, str)
+            and event
+            and type(n) is int
+            and 1 < n <= takes[key].count,
+            "Check camera clip, local frame and event",
+        )
+        need((key, n) not in seen, "Duplicate camera change in a source clip")
+        seen.add((key, n))
+        origin = source.data.get("events", {}).get(event)
+        need(type(origin) is int and origin == takes[key].start + n - 1, "Source camera mark moved")
+        if key not in active:
+            continue
+        shot = active[key]
+        _, skip = ep.take(shot)
+        frame = shot.start + n - 1 - skip
+        if shot.start < frame < shot.end:
+            at = ep.data.get("events", {}).get(event)
+            need(
+                at is None or (type(at) is int and at == frame),
+                "Edit camera mark moved relative to source",
+            )
+            result[frame] = event
+    return dict(sorted(result.items()))
+
+
 def report(ep):
-    """Treat only editor-confirmed continuations as a single shot. End frames are exclusive."""
+    """Count visible camera changes, combining only confirmed continuations. Ends are exclusive."""
     joins = _continuations(ep)
+    changes = camera_cuts(ep)
     shots = []
     for clip in ep.shots:
-        if shots and (shots[-1]["clips"][-1], clip.id) in joins:
-            shots[-1]["clips"].append(clip.id)
-            shots[-1]["end"] = clip.end
-        else:
-            shots.append(dict(clips=[clip.id], start=clip.start, end=clip.end))
+        limits = [clip.start, *(n for n in changes if clip.start < n < clip.end), clip.end]
+        for start, end in zip(limits, limits[1:]):
+            if shots and start == clip.start and (shots[-1]["clips"][-1], clip.id) in joins:
+                shots[-1]["clips"].append(clip.id)
+                shots[-1]["end"] = end
+            else:
+                shots.append(dict(clips=[clip.id], start=start, end=end))
 
     warnings = []
     for shot in shots:

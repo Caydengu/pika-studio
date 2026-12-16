@@ -10,7 +10,7 @@ import subprocess
 import cv2
 import numpy as np
 
-from . import graphics, titles
+from . import checked_picture, graphics, titles
 from .caption_parity import _probe
 from .project import (
     ROOT,
@@ -52,36 +52,35 @@ def _destination(ep, path):
     return out
 
 
-def _inputs(ep):
+def _inputs(ep, *, graphics=True):
     need(read(_local(ep.home / "episode.json")) == ep.data, "Reload the current edit")
     return dict(
         edit_sha256=fingerprint(ep.data),
         captions_sha256=digest(_local(ep.home / "edit/captions.json")),
         font_sha256=digest(_local(titles.FACE)),
-        style={k: v for k, v in role_hashes(True, True).items() if k != "measurement"},
+        style={k: v for k, v in role_hashes(True, graphics).items() if k != "measurement"},
         engine={
             name: digest(ROOT / "studio" / name) for name in ("titles.py", "graphics.py", "style.py")
         },
     )
 
 
-def _receipt(ep, movie, sha, size, required, inputs):
+@dataclass(frozen=True)
+class _Receipt:
+    status: str
+    inputs: dict
+    cut: str | None = None
+    picture: dict | None = None
+
+
+def _receipt(ep, movie, sha, size, required):
     """Flag stale plate geometry even on previews where a release check would be inappropriate."""
     path = _local(movie.with_suffix(".cut.json"))
-    if required:
-        from .provenance import check_release
-
-        need(size in (ep.size(100), ep.size(200)), "Expected release dimensions")
-        need(path.is_file(), "Missing cut receipt")
-        before = digest(path)
-        need(
-            check_release(ep, movie, "captioned", size) == sha and digest(path) == before, "Cut changed"
-        )
-        return "Current captioned release cut receipt checked.", before
     if not path.exists():
-        return (
+        need(not required and not movie.with_suffix(".picture.json").exists(), "Missing cut receipt")
+        return _Receipt(
             "No cut receipt. Confirm that this movie uses the current edit, lettering and positions.",
-            None,
+            _inputs(ep),
         )
     need(path.is_file(), "Expected a regular cut receipt")
     before = digest(path)
@@ -96,9 +95,24 @@ def _receipt(ep, movie, sha, size, required, inputs):
         data.get("episode") == ep.name
         and data.get("variant") == ep.variant
         and data.get("size") == list(size)
-        and data.get("mode") == "captioned",
+        and data.get("mode") in ("captioned", "captions-only"),
         "Use a matching captioned movie",
     )
+    inputs = _inputs(ep, graphics=data["mode"] == "captioned")
+    picture = None
+    if data["mode"] == "captions-only":
+        for suffix in (".checks.json", ".picture.json"):
+            _local(movie.with_suffix(suffix))
+        picture = checked_picture.snapshot(movie, ep if required else None)
+        need(picture["movie_sha256"] == sha and picture["cut_sha256"] == before, "Cut changed")
+    elif required:
+        from .provenance import check_release
+
+        need(size in (ep.size(100), ep.size(200)), "Expected release dimensions")
+        need(
+            check_release(ep, movie, "captioned", size) == sha and digest(path) == before, "Cut changed"
+        )
+        return _Receipt("Current captioned release cut receipt checked.", inputs, before)
     changed = []
     for key, value in inputs.items():
         if isinstance(value, dict):
@@ -108,12 +122,21 @@ def _receipt(ep, movie, sha, size, required, inputs):
                     changed.append(name + " style" if key == "style" else name)
         elif data.get(key) != value:
             changed.append(key.removesuffix("_sha256"))
+    if picture:
+        need(not changed, "Captions-only plate inputs differ from the current edit")
+        scope = "Current edit and house mix checked." if required else "Saved receipts checked."
+        return _Receipt(
+            f"Captions only. Technical and picture reports passed. {scope}", inputs, before, picture
+        )
     if changed:
-        return (
+        return _Receipt(
             f"Plate inputs differ ({', '.join(changed)}). Rankings may be misleading. Recut before judging.",
+            inputs,
             before,
         )
-    return "Preview. Plate inputs match the cut receipt. Release checks skipped.", before
+    return _Receipt(
+        "Preview. Plate inputs match the cut receipt. Release checks skipped.", inputs, before
+    )
 
 
 def _decode(movie, size, count):
@@ -251,7 +274,7 @@ def _card(hold, fps):
 
 
 def _html(ep, movie, source, phone, sha, receipt, holds):
-    status, receipt_sha = receipt
+    status, receipt_sha = receipt.status, receipt.cut
     name = escape(ep.name + (f" · {ep.variant}" if ep.variant else ""))
     html = [
         f"""{MARKER}
@@ -273,6 +296,10 @@ readability in motion. Changing plate geometry can invalidate the masks. Compare
     ]
     if receipt_sha:
         html.append(f"<p>Cut receipt SHA-256<br><code>{receipt_sha}</code></p>")
+    if receipt.picture:
+        for name in ("checks", "picture"):
+            stamp = receipt.picture[name + "_sha256"]
+            html.append(f"<p>{name.title()} report SHA-256<br><code>{stamp}</code></p>")
     html.append("</details>")
     for context, role, prompt in (
         (
@@ -308,20 +335,29 @@ def report(ep, movie, out, *, width=270, require_receipts=False):
         "Choose a phone width of 160–720 px within the movie width",
     )
     phone = width, round(width * source[1] / source[0])
-    inputs = _inputs(ep)
-    receipt = _receipt(ep, movie, sha, source, require_receipts, inputs)
+    receipt = _receipt(ep, movie, sha, source, require_receipts)
     cues = titles.load(ep)
     need(cues, "Expected captions")
     holds = [Hold(c, False, i) for i, c in enumerate(cues, 1)]
-    holds.extend(Hold(titles.Cue(*row), True, i) for i, row in enumerate(label_schedule(ep), 1))
+    if receipt.picture:
+        need(receipt.picture["captions"] == len(cues), "Picture report and caption count disagree")
+    else:
+        holds.extend(Hold(titles.Cue(*row), True, i) for i, row in enumerate(label_schedule(ep), 1))
     _scan(holds, source, phone, _decode(movie, phone, ep.total))
     html = _html(ep, movie, source, phone, sha, receipt, holds)
     need(
-        digest(_local(movie)) == sha and inputs == _inputs(ep),
+        digest(_local(movie)) == sha and receipt.inputs == _inputs(ep, graphics=receipt.picture is None),
         "Movie or plate inputs changed during review",
     )
     path = _local(movie.with_suffix(".cut.json"))
-    need((digest(path) if path.is_file() else None) == receipt[1], "Receipt changed during review")
+    need((digest(path) if path.is_file() else None) == receipt.cut, "Receipt changed during review")
+    if receipt.picture:
+        checked_picture.check_sidecars(movie, receipt.picture)
+        if require_receipts:
+            need(
+                checked_picture.snapshot(movie, ep=ep) == receipt.picture,
+                "Assembly changed during review",
+            )
     with atomic_output(_destination(ep, out)) as stream:
         stream.write(html.encode("utf-8"))
     return holds
@@ -336,7 +372,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--width", type=int, default=270)
     parser.add_argument(
-        "--require-receipts", action="store_true", help="Check current captioned release cut"
+        "--require-receipts",
+        action="store_true",
+        help="Check the current captioned release or audited captions-only master",
     )
     args = parser.parse_args()
     cv2.setNumThreads(1)

@@ -1,0 +1,9 @@
+{
+  "schema": "pika-match-v1",
+  "movie_sha256": "5a7c3e50a5918b5251e663f1daddb3233555aea0b7c00534f734af7cf93d4c6f",
+  "frame": 700,
+  "size": [432, 768],
+  "label": "Estimated deck centreline to roof ridge, far end toward near end",
+  "outgoing": [[119, 134], [337, 473]],
+  "incoming": [[126, 94], [310, 443]]
+}

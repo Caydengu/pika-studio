@@ -12,7 +12,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
-from . import evidence, retention
+from . import checked_picture, evidence, retention
 from .project import ROOT, Episode, digest, fingerprint, need, read
 
 TEMPLATE = Path(__file__).with_suffix(".html")
@@ -135,13 +135,22 @@ def snapshot(movie, notes=None):
     cut = retention.snapshot(movie)
     job = read(receipt)["inputs"]
     need(digest(receipt) == receipt_hash, "Receipt changed while loading the notes")
+    receipts = cut.get("picture_receipts")
     need(
-        cut["mode"] == "captioned"
-        and job["mode"] == cut["mode"]
+        job["mode"] == cut["mode"]
         and job["episode"] == cut["episode"]
-        and job["captions"]
-        and job["graphics"],
-        "Use a captioned release with its graphics",
+        and job["captions"] is True
+        and (
+            (cut["mode"] == "captioned" and job["graphics"] is True and receipts is None)
+            or (
+                cut["mode"] == "captions-only"
+                and job["graphics"] is False
+                and receipts
+                and receipts["movie_sha256"] == cut["sha256"]
+                and receipts["cut_sha256"] == receipt_hash
+            )
+        ),
+        "Use a captioned release or a checked captions-only master",
     )
     ep = Episode(cut["episode"], variant=job["variant"])
     index = evidence.build(ep)
@@ -157,6 +166,9 @@ def snapshot(movie, notes=None):
     config = notes or (ep.parent or ep).home / "source/screening.json"
     notes_blob = Path(config).read_bytes()
     program = layout(index, json.loads(notes_blob))
+    if receipts:
+        checked_picture.check_sidecars(movie, receipts)
+        program["picture_receipts"] = receipts
     return dict(
         **program,
         movie=cut["sha256"],

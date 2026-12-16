@@ -1,0 +1,64 @@
+{
+  "schema": "pika-surface-probe-v1",
+  "material_sha256": "7747e08109891373f811a7743ca6940a474bea9eb37c30160762774ea09eb5dd",
+  "bindings": {
+    "scenes/edge_weather.py": "3dfd8e1c0737755374e6ede0410e23dc2d110a3b37b44eb5a49211d241267abb",
+    "scenes/deck_life.py": "b91b5a97bf302a5eef3eb7f53e1d4fece669d07c6c19732c3733bb0650fa51ce",
+    "scenes/island_view.py": "eee18c0aea0c6728a46da7b04821121815bc95f4af385061c0748104dbec31ef",
+    "scenes/framing.py": "d26b26f26cd30a7d03937343e136fc5d18088ae0ed29c1f752dabbda04a40dad",
+    "scenes/ocean.py": "b78855998993d3c493448fb6578ca0fb18d64d8dec7d2bda7aef500da797f1df",
+    "scenes/camera.py": "8be6685de36ab60e77c33fc5d8c7ca7328041e13b6474a0fe4eb06d42b42678d",
+    "scenes/scenic.py": "e0b6803d4fa4715f08314ef86e6dd5f7588b89467570c2931eb990613b1df674",
+    "scenes/ramp.py": "ad53b68dd0d2fd1069b500700c4a5e67f4b235e99ea08c84225790ccdfe55d06",
+    "scenes/carrier.py": "aa268ff642519147ba09d0bad4cf97d470351dc9b7065cf22255c44f300243e2",
+    "scenes/glaze.py": "32d4fbbfb5baef174ce68ea1881f60e4b86a0797c48e2adeff5c749298779380"
+  },
+  "shot": "island",
+  "source_frame": 1,
+  "source_scale": 200,
+  "set": "asphalt_02",
+  "use": "Wet runway",
+  "camera": {
+    "eye": [
+      34.26,
+      -231,
+      19.57
+    ],
+    "aim": [
+      0,
+      -217,
+      18.65
+    ],
+    "roll_deg": 0.25816831016894465,
+    "lens_mm": 32.56,
+    "height_mm": 36
+  },
+  "u": [
+    1,
+    0,
+    0
+  ],
+  "v": [
+    0,
+    1,
+    0
+  ],
+  "samples": [
+    {
+      "label": "Near depression",
+      "point": [
+        23.24,
+        -226.7,
+        15.8
+      ]
+    },
+    {
+      "label": "Far depression",
+      "point": [
+        18.1,
+        -220.2,
+        15.8
+      ]
+    }
+  ]
+}

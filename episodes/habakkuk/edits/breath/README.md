@@ -39,7 +39,7 @@ python -m studio.holds --episode "$ep"
 python -m studio.sync_report --episode "$ep"
 ```
 
-Open `sync.html` in the output folder. Read the questions in [the pilot debrief](../../../../review/PILOT.md) alongside the shots. The five pause checks use the end of the spoken phrase. The 19 source intervals form 17 continuous views. Use [the small proof](../../../../README.md#build-the-entire-proof) to try another timing.
+Open `sync.html` in the output folder. Read the questions in [the pilot debrief](../../../../review/PILOT.md) alongside the shots. The five pause checks use the end of the spoken phrase. The 19 source intervals form 18 continuous views. The original pacing count of 17 missed [the camera change](../../edit/camera_cuts.json) at frame 487 inside the specimen shot. Use [the small proof](../../../../README.md#build-the-entire-proof) to try another timing.
 
 ### Assemble and check the picture
 

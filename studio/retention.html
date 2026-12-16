@@ -33,6 +33,7 @@ dt,.meta,.label { font:500 12px/1.6 var(--mono); text-transform:uppercase; lette
 figure { align-self:start }
 figcaption { font:13px/1.7 var(--mono); padding:13px 0; color:var(--dim) }
 button,select,input { font:inherit; color:inherit; border-radius:5px; border:1px solid #50555c; padding:8px 13px; background:var(--deep) }
+a{color:#b9dfe7}#views,#words{overflow-wrap:anywhere}
 button { cursor:pointer; font-size:14px; background:transparent }
 button:hover:enabled { color:var(--light); border-color:var(--light) }
 button:disabled { opacity:.4; cursor:default }
@@ -140,7 +141,9 @@ input[type=file] { width:100%; padding:10px }
       </nav>
     </div>
     <dl class="detail" aria-live="polite">
-      <dt>Shots</dt><dd id="shots"></dd>
+      <dt>Clips</dt><dd id="shots"></dd>
+      <dt id="viewlabel" hidden>Views</dt><dd hidden id="views"></dd>
+      <dt id="wordlabel" hidden>Voice</dt><dd hidden id="words"></dd>
       <dt>Captions</dt><dd id="captions"></dd>
       <dt>Events</dt><dd id="beats"></dd>
     </dl>
@@ -151,7 +154,8 @@ input[type=file] { width:100%; padding:10px }
       <p class="dim">Views of each interval divided by total views. Replays can take this above 100%. Changes are in percentage points from the previous interval. A spike may mean people needed another look.</p>
       <div class="changes"><button id="save">Save linked report</button><button id="clear">Clear data</button></div>
     </div>
-    <p class="note">The picture shows the midpoint. The list includes every shot and caption in the interval. Use the arrow keys to step through the film.</p>
+    <p class="note">The picture shows the midpoint. The list includes every source clip and caption in the interval. Use the arrow keys to step through the film.</p>
+    <p class="note" id="clock-note" hidden>F numbers count from zero. Source frames start at one. View numbers match the story board. Cut links open the exact change in a new tab. Voice includes words already in progress and uses the recording’s pronunciation spellings. Read the captions for editorial spelling.</p>
   </section>
 </main>
 <footer>
@@ -280,7 +284,22 @@ function select(n) {
   $("back").disabled = slot === 0;
   $("next").disabled = slot === 99;
   write("counter",current+" / 100");
-  write("frame","Edit frame "+(row.frame+1));
+  const context = cut.review_context;
+  write("frame",context ? "F"+row.frame+" · midpoint" : "Edit frame "+(row.frame+1));
+  if (context) {
+    for (const name of ["viewlabel","views","wordlabel","words","clock-note"]) $(name).hidden=false;
+    const item=context.spans[slot];
+    write("views", item.views.join(" → "));
+    for (const frame of item.changes) {
+      const jump=el("a");
+      jump.href="Cut-Review.html#f"+frame;
+      jump.target="_blank";
+      jump.rel="noopener noreferrer";
+      jump.textContent="Inspect F"+frame;
+      $("views").append(" · ",jump);
+    }
+    write("words",item.words===null?"Alignment unavailable":(item.words.join(" ")||"No aligned word"));
+  }
   write("source",row.picture+" · "+row.local);
   write("range",stamp(slot)+"–"+stamp(current)+" s");
   write("shots",row.shots.join("  →  "));
@@ -318,7 +337,7 @@ function draw() {
   svg = $("graph");
   svg.replaceChildren();
   $("graphbox").hidden = !report;
-  for (const s of cut.shots) {
+  for (const s of (cut.review_context?.views || cut.shots)) {
     const x = s.start*1000/cut.frames;
     paint("line",{x1:x,x2:x,y1:0,y2:160,stroke:"#2c3036","stroke-width":1.6});
   }
@@ -444,14 +463,20 @@ for (const pct of [0,25,50,75,100]) {
   mark.textContent = stamp(pct,2)+"s";
   $("axis").append(mark);
 }
-for (const shot of cut.shots) {
+for (const shot of (cut.review_context?.views || cut.shots)) {
   const block = el("div");
   const k = Math.min(99,Math.floor(50*(shot.start+shot.end)/cut.frames));
   block.style.flex = String(shot.end-shot.start);
   block.style.backgroundImage = "url(data:image/jpeg;base64,"+cut.strip[cut.intervals[k].frame]+")";
   $("strip").append(block);
 }
+function visitInterval() {
+  const match = /^#i([1-9][0-9]?|100)$/.exec(location.hash);
+  if (match) select(Number(match[1])-1);
+}
 draw();
+visitInterval();
+window.addEventListener("hashchange",visitInterval);
 </script>
 </body>
 </html>

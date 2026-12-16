@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .compare_edits import _checked
+from . import checked_picture
 from .project import NAME, digest, need, write
 from .provenance import _sha
 from .retention import pictures
@@ -42,13 +42,15 @@ class Film:
             and digest(self.path.with_suffix(".checks.json")) == self.info["checks_sha256"],
             "Movie or receipt changed while preparing the handoff",
         )
+        if stamps := self.info.get("picture_receipts"):
+            checked_picture.check_sidecars(self.path, stamps)
 
 
 def film(path):
     path = Path(path).resolve(strict=True)
     raw = path.with_suffix(".cut.json").read_bytes()
     checks = digest(path.with_suffix(".checks.json"))
-    (episode, source, fps), movie, index, _ = _checked(path)
+    (episode, source, fps), movie, index, _ = checked_picture.checked(path, allow_captions=True)
     record = json.loads(raw)
     cfg = record["inputs"]
     need(cfg["variant"] is None or isinstance(cfg["variant"], str), "Check the variant name")

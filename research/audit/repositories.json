@@ -1,0 +1,1542 @@
+{
+  "schema": "pika-upstream-inventory-v1",
+  "observed_utc": "2026-12-16",
+  "entries": [
+    {
+      "name": "doorlessai/explainer-video",
+      "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+      "committed": "2026-12-16T04:54:22Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Review a single mute cause and effect before committing to 3D. The style catalogue is a reference index.",
+      "detail": "WORKFLOW.md",
+      "mentions": [
+        {
+          "source": "Marcelo",
+          "slot": 1,
+          "status": "https://x.com/MarceloDevBR/status/2132465225320243200",
+          "url": "https://github.com/doorlessai/explainer-video",
+          "target": "https://github.com/doorlessai/explainer-video/tree/ed9397ac0e5b65c9c1f586845cf77d11e664e83c"
+        },
+        {
+          "source": "Avery",
+          "slot": 1,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/doorlessai/explainer-video",
+          "target": "https://github.com/doorlessai/explainer-video/tree/ed9397ac0e5b65c9c1f586845cf77d11e664e83c"
+        },
+        {
+          "source": "Avery essay",
+          "slot": 1,
+          "status": "https://x.com/AveryRunsAI/status/2129862667384897708",
+          "url": "https://github.com/kaomei/explainer-video",
+          "target": "https://github.com/doorlessai/explainer-video/tree/ed9397ac0e5b65c9c1f586845cf77d11e664e83c"
+        }
+      ]
+    },
+    {
+      "name": "maobao-ai/banana3-25d-parallax",
+      "commit": "a78e63015e6cb18a83f02917c18af2d3cd704623",
+      "committed": "2026-12-15T15:16:27Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Measure edge reveal and re-composition on a paper exhibit. Keep a photograph on one physical plane.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Marcelo",
+          "slot": 2,
+          "status": "https://x.com/MarceloDevBR/status/2132465225320243200",
+          "url": "https://github.com/maobao-ai/banana3-25d-parallax",
+          "target": "https://github.com/maobao-ai/banana3-25d-parallax/tree/a78e63015e6cb18a83f02917c18af2d3cd704623"
+        }
+      ]
+    },
+    {
+      "name": "zhenbai123/GPT-code-video-skills",
+      "commit": "ef323efe68a14e215307f067cc45782fcab9a279",
+      "committed": "2026-12-12T10:33:24Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Capture viewing status, rights and citations for style research. Never equate a catalogue entry with a watched film.",
+      "detail": "WORKFLOW.md",
+      "mentions": [
+        {
+          "source": "Marcelo",
+          "slot": 3,
+          "status": "https://x.com/MarceloDevBR/status/2132465225320243200",
+          "url": "https://github.com/zhenbai123/GPT-code-video-skills",
+          "target": "https://github.com/zhenbai123/GPT-code-video-skills/tree/ef323efe68a14e215307f067cc45782fcab9a279"
+        }
+      ]
+    },
+    {
+      "name": "ui-layouts/uilayouts",
+      "commit": "9fc82686b4252048201f9276728634daa8f9a8a0",
+      "committed": "2026-12-09T20:45:24Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A hover reveal would conceal part of a print on a phone.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 2,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/ui-layouts/uilayouts",
+          "target": "https://github.com/ui-layouts/uilayouts/tree/9fc82686b4252048201f9276728634daa8f9a8a0"
+        }
+      ]
+    },
+    {
+      "name": "educlopez/smoothui",
+      "commit": "c3f0c815a544cec5a99938a8e4d9931883ec9fe6",
+      "committed": "2026-12-14T13:13:47Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Require acknowledgement of a saved note and a retry path on failure.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 3,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/educlopez/smoothui",
+          "target": "https://github.com/educlopez/smoothui/tree/c3f0c815a544cec5a99938a8e4d9931883ec9fe6"
+        }
+      ]
+    },
+    {
+      "name": "DavidHDev/canvas-ui",
+      "commit": "004b8332a4cc63b49a0d56c62a5f34e1245c75ee",
+      "committed": "2026-12-02T11:34:48Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A DOM texture adds a fallback and cannot recover missing geometry.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 4,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/DavidHDev/canvas-ui",
+          "target": "https://github.com/DavidHDev/canvas-ui/tree/004b8332a4cc63b49a0d56c62a5f34e1245c75ee"
+        }
+      ]
+    },
+    {
+      "name": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "committed": "2026-12-09T00:18:38Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Tie a spatial note to scene, local frame and pixel coordinates.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 5,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "target": "https://github.com/iart-ai/motion-skills/tree/eaa73411fc299ef205c89ada88f0d74f018378d1"
+        }
+      ]
+    },
+    {
+      "name": "nateherkai/scroll-craft",
+      "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+      "committed": "2026-09-30T13:31:41Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Confirm the painted frame after navigation before reviewing a cut.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 6,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/nateherkai/scroll-craft",
+          "target": "https://github.com/nateherkai/scroll-craft/tree/75d81f74e83692add18cd7a8a8e078b8a887a579"
+        }
+      ]
+    },
+    {
+      "name": "cth9191/animate",
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "committed": "2026-10-05T20:31:47Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Check repeated random seeks and hash the resolved output.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 7,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/cth9191/animate",
+          "target": "https://github.com/cth9191/animate/tree/7e5eb56feb2dd573f890e1b7b34748af43d58263"
+        }
+      ]
+    },
+    {
+      "name": "subframe7536/maple-font",
+      "commit": "ca6ddbae9fddddb5ab906352ee35752ac8e9f420",
+      "committed": "2026-12-15T17:33:15Z",
+      "license": "OFL-1.1",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Test only for literal contemporary terminal evidence, with ligatures reviewed.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 8,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/subframe7536/maple-font",
+          "target": "https://github.com/subframe7536/maple-font/tree/ca6ddbae9fddddb5ab906352ee35752ac8e9f420"
+        }
+      ]
+    },
+    {
+      "name": "github/mona-sans",
+      "commit": "4bc6ba8b354c36b4fb66d32cd67b4c1f2beb0a06",
+      "committed": "2026-09-29T23:16:58Z",
+      "license": "OFL-1.1",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Compare a troublesome date at equal letter height before a font change.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 9,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/github/mona-sans",
+          "target": "https://github.com/github/mona-sans/tree/4bc6ba8b354c36b4fb66d32cd67b4c1f2beb0a06"
+        }
+      ]
+    },
+    {
+      "name": "rektdeckard/departure-mono",
+      "commit": "75152a3f1e6dacdd248a6c397c97dbf27e33eea0",
+      "committed": "2025-05-25T21:19:14Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A pixel display face loses regularity under fractional video scaling.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 10,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/rektdeckard/departure-mono",
+          "target": "https://github.com/rektdeckard/departure-mono/tree/75152a3f1e6dacdd248a6c397c97dbf27e33eea0"
+        }
+      ]
+    },
+    {
+      "name": "rvanwijnen/spectral.js",
+      "commit": "bb2b05c9d1e65ae824d47e3b1cc17ea32c8ee68f",
+      "committed": "2026-01-01T16:12:50Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Test pigment mixing on an original chart only. A monochrome scan contains no colour proof.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Avery",
+          "slot": 11,
+          "status": "https://x.com/AveryRunsAI/status/2132612135179939846",
+          "url": "https://github.com/rvanwijnen/spectral.js",
+          "target": "https://github.com/rvanwijnen/spectral.js/tree/bb2b05c9d1e65ae824d47e3b1cc17ea32c8ee68f"
+        }
+      ]
+    },
+    {
+      "name": "LottieFiles/motion-design-skill",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "committed": "2026-11-19T09:52:19Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Separate elapsed time from the eased path of an attention cue.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 1,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "target": "https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 13,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "target": "https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb"
+        }
+      ]
+    },
+    {
+      "name": "emilkowalski/skills",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "committed": "2026-12-13T12:40:03Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Let reviewers interrupt navigation and keep reduced motion available.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 2,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/emilkowalski/skills",
+          "target": "https://github.com/emilkowalski/skills/tree/8660acef2380863cd8a6f40febd208e4f396d0d2"
+        }
+      ]
+    },
+    {
+      "name": "greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "committed": "2026-04-21T23:47:02Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Name cues on the edit clock and recheck them after retiming.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 3,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/greensock/gsap-skills",
+          "target": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760"
+        }
+      ]
+    },
+    {
+      "name": "juliangarnier/anime",
+      "commit": "bfe397900d3a6309f39c82213e82b86d54a9b0bb",
+      "committed": "2026-12-08T16:31:54Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Pause and suppress callbacks before seeking through a web study.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 4,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/juliangarnier/anime",
+          "target": "https://github.com/juliangarnier/anime/tree/bfe397900d3a6309f39c82213e82b86d54a9b0bb"
+        }
+      ]
+    },
+    {
+      "name": "motiondivision/motion",
+      "commit": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "committed": "2026-12-15T11:20:10Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Mark subject arrivals as explicit times. Validate mechanical movement physically.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 5,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/motiondivision/motion",
+          "target": "https://github.com/motiondivision/motion/tree/95c12c662dafdc03a923567d930a132b33e585f4"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 15,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/motiondivision/motion",
+          "target": "https://github.com/motiondivision/motion/tree/95c12c662dafdc03a923567d930a132b33e585f4"
+        }
+      ]
+    },
+    {
+      "name": "pmndrs/react-spring",
+      "commit": "40c3ce882117b05f8f597e00026ba385d218bc04",
+      "committed": "2026-12-14T10:47:16Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A transport position needs no velocity history or spring.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 6,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/pmndrs/react-spring",
+          "target": "https://github.com/pmndrs/react-spring/tree/40c3ce882117b05f8f597e00026ba385d218bc04"
+        },
+        {
+          "source": "Sammy",
+          "slot": 16,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/pmndrs/react-spring",
+          "target": "https://github.com/pmndrs/react-spring/tree/40c3ce882117b05f8f597e00026ba385d218bc04"
+        }
+      ]
+    },
+    {
+      "name": "finktheartist/sakuga-vfx",
+      "commit": "7528b254aad27dbb60273ad37961457139da6680",
+      "committed": "2026-12-10T21:37:35Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Cancel stale effects and report failed saves independently.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 7,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/finktheartist/sakuga-vfx",
+          "target": "https://github.com/finktheartist/sakuga-vfx/tree/7528b254aad27dbb60273ad37961457139da6680"
+        }
+      ]
+    },
+    {
+      "name": "motion-canvas/motion-canvas",
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "committed": "2026-07-02T20:01:32Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Prototype one difficult route at constant path speed with a measured arrival.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 8,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/motion-canvas/motion-canvas",
+          "target": "https://github.com/motion-canvas/motion-canvas/tree/7b91435c301d530351dcf5ebb91dd139c002e405"
+        }
+      ]
+    },
+    {
+      "name": "ManimCommunity/manim",
+      "commit": "637c86fd63af247eee6adde55fb9280a8e2ac422",
+      "committed": "2026-11-30T10:10:34Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Reserve for a genuinely abstract diagram. Avoid morphing between two historical objects.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 9,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/ManimCommunity/manim",
+          "target": "https://github.com/ManimCommunity/manim/tree/637c86fd63af247eee6adde55fb9280a8e2ac422"
+        }
+      ]
+    },
+    {
+      "name": "alexgreensh/anidoodle",
+      "commit": "4c782c89199ed27ab6394b9b1a744eb61e9fc159",
+      "committed": "2026-12-07T17:40:31Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "decision": "Use",
+      "action": "Check the right and lower phone edges, then verify actual app playback.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 10,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/alexgreensh/anidoodle",
+          "target": "https://github.com/alexgreensh/anidoodle/tree/4c782c89199ed27ab6394b9b1a744eb61e9fc159"
+        }
+      ]
+    },
+    {
+      "name": "kubai087/kubai-icons",
+      "commit": "6d40863243c900b69fb2f8e1bc908373f3f0264f",
+      "committed": "2026-12-15T11:47:43Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A changing control icon during hover can misstate the active transport state.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 11,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/kubai087/kubai-icons",
+          "target": "https://github.com/kubai087/kubai-icons/tree/6d40863243c900b69fb2f8e1bc908373f3f0264f"
+        }
+      ]
+    },
+    {
+      "name": "Moh4696/inkworks-skill",
+      "commit": "8769b7d4191088a94448294d7bd28ae84d34906c",
+      "committed": "2026-11-25T13:53:29Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Allow a single stable leader when a mechanism is otherwise illegible.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 12,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/Moh4696/inkworks-skill",
+          "target": "https://github.com/Moh4696/inkworks-skill/tree/8769b7d4191088a94448294d7bd28ae84d34906c"
+        }
+      ]
+    },
+    {
+      "name": "splinetool/react-spline",
+      "commit": "0e93b105f2bbb4d0520bf6e98d20bfb650d36408",
+      "committed": "2026-11-05T16:58:52Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Keep interactive Spline scenes out of final footage.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 13,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/splinetool/react-spline",
+          "target": "https://github.com/splinetool/react-spline/tree/0e93b105f2bbb4d0520bf6e98d20bfb650d36408"
+        }
+      ]
+    },
+    {
+      "name": "EL4CTEO/blender-skills",
+      "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+      "committed": "2026-12-15T21:54:29Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Test camera framing with accessories and actual occlusion, beyond bounding boxes.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 14,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/EL4CTEO/blender-skills",
+          "target": "https://github.com/EL4CTEO/blender-skills/tree/1c54784c5d8fa96e542fa0d570c0db1124cf7073"
+        }
+      ]
+    },
+    {
+      "name": "tsparticles/tsparticles",
+      "commit": "814efd3b661df2e0594168430926331ff753a0e6",
+      "committed": "2026-11-18T08:28:09Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Airflow and spray should follow the moving subject and local lighting.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 15,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/tsparticles/tsparticles",
+          "target": "https://github.com/tsparticles/tsparticles/tree/814efd3b661df2e0594168430926331ff753a0e6"
+        }
+      ]
+    },
+    {
+      "name": "Jakubantalik/transitions.dev",
+      "commit": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c",
+      "committed": "2026-12-09T12:43:08Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A short modal entrance already spends six frames at 24 fps.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 16,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/Jakubantalik/transitions.dev",
+          "target": "https://github.com/Jakubantalik/transitions.dev/tree/f76168ee34e4a12b9d88a099c22bfe15aec5c18c"
+        }
+      ]
+    },
+    {
+      "name": "DavidHDev/react-bits",
+      "commit": "59448805081e58b811181878cbf90924fd4bfa74",
+      "committed": "2026-12-16T06:46:35Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Sequential word entrances reduce full-phrase reading time.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 17,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/DavidHDev/react-bits",
+          "target": "https://github.com/DavidHDev/react-bits/tree/59448805081e58b811181878cbf90924fd4bfa74"
+        }
+      ]
+    },
+    {
+      "name": "rive-app/rive-wasm",
+      "commit": "e86028b07343ef074deb2f30317abb262567f5ab",
+      "committed": "2026-12-16T01:07:40Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "An interactive exhibit would require explicit playback state separate from drawing.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 18,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/rive-app/rive-wasm",
+          "target": "https://github.com/rive-app/rive-wasm/tree/e86028b07343ef074deb2f30317abb262567f5ab"
+        }
+      ]
+    },
+    {
+      "name": "storytold/effectcraft",
+      "commit": "40a9e70bf3cf69671cec237faa132309f650643c",
+      "committed": "2026-12-15T12:36:57Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Existing held captions cover the use case with less platform variance.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 19,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/storytold/effectcraft",
+          "target": "https://github.com/storytold/effectcraft/tree/40a9e70bf3cf69671cec237faa132309f650643c"
+        }
+      ]
+    },
+    {
+      "name": "Dakkshin/after-effects-mcp",
+      "commit": "88d5fbf08b7ae9f015ee98e5f8c4904095cf8202",
+      "committed": "2026-04-01T03:20:00Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Revisit for an After Effects handoff after validating its extra playhead keys.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Wluha",
+          "slot": 20,
+          "status": "https://x.com/cryptowluha/status/2132940145829855694",
+          "url": "https://github.com/Dakkshin/after-effects-mcp",
+          "target": "https://github.com/Dakkshin/after-effects-mcp/tree/88d5fbf08b7ae9f015ee98e5f8c4904095cf8202"
+        }
+      ]
+    },
+    {
+      "name": "yihui-dev/awesome-opus5-5-videos",
+      "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+      "committed": "2026-10-13T14:46:40Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Track prompt completeness and creator links on each inspiration lead.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 1,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+          "target": "https://github.com/yihui-dev/awesome-opus5-5-videos/tree/92aee2f586ac0715cb3cbcb6384834f98a33383d"
+        }
+      ]
+    },
+    {
+      "name": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "committed": "2026-11-26T09:48:04Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Use",
+      "action": "Share one clock across different media. Inspect the treatment log and check critical words individually.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 2,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/lemomo-ai/lemo-opuscar",
+          "target": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532"
+        }
+      ]
+    },
+    {
+      "name": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "committed": "2026-10-05T21:24:56Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Compare hand-corrected speech anchors with time-based subtitles on the same recording.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 3,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/mexicat/pdoom-video",
+          "target": "https://github.com/mexicat/pdoom-video/tree/fa164b74fd0b26a99375715b619c55b4a0fb3d05"
+        }
+      ]
+    },
+    {
+      "name": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "committed": "2026-09-25T15:11:03Z",
+      "license": null,
+      "archived": false,
+      "decision": "Use",
+      "action": "Compare subtitle progress with word alignment. Verify cached material before resuming.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 4,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/JohnHeibel/PDoomVideo",
+          "target": "https://github.com/JohnHeibel/PDoomVideo/tree/fa546a38092e75f2b079e6a86d6abc54dd525d17"
+        }
+      ]
+    },
+    {
+      "name": "Vincentwei1021/mg-styles-15",
+      "commit": "d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
+      "committed": "2026-12-14T07:24:43Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Map contacts onto edit time and check audible offsets at sample precision.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 5,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/Vincentwei1021/mg-styles-15",
+          "target": "https://github.com/Vincentwei1021/mg-styles-15/tree/d3b1e16f0a450c3d265ff8d583aabbeff8cc3908"
+        }
+      ]
+    },
+    {
+      "name": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "committed": "2026-09-24T07:41:21Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Inspect a loaded step from three views before the delivery camera.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 6,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/JohnHeibel/ClaudeAnimationBase",
+          "target": "https://github.com/JohnHeibel/ClaudeAnimationBase/tree/0ac8bf2b31942376cb6b8c4074715595d512acd2"
+        }
+      ]
+    },
+    {
+      "name": "athemeroy/awesome-claude-5-5-videos",
+      "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+      "committed": "2026-11-16T10:02:22Z",
+      "license": "CC-BY-4.0",
+      "archived": false,
+      "decision": "Use",
+      "action": "Deduplicate by post ID across catalogues and record which originals remain accessible.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 7,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/athemeroy/awesome-claude-5-5-videos",
+          "target": "https://github.com/athemeroy/awesome-claude-5-5-videos/tree/cf970396622ebe3e0338f5db5678c0614fc99a76"
+        }
+      ]
+    },
+    {
+      "name": "joeseesun/opus-video-prompts",
+      "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+      "committed": "2026-09-27T00:16:06Z",
+      "license": null,
+      "archived": false,
+      "decision": "Use",
+      "action": "Separate a partial prompt, a full prompt and a repeatable source project.",
+      "detail": "CYRIL.md",
+      "mentions": [
+        {
+          "source": "Cyril",
+          "slot": 8,
+          "status": "https://x.com/cyrilXBT/status/2132724847721771439",
+          "url": "https://github.com/joeseesun/opus-video-prompts",
+          "target": "https://github.com/joeseesun/opus-video-prompts/tree/7977c807781d4ba7c235247b8899a72575a30d00"
+        }
+      ]
+    },
+    {
+      "name": "excalidraw/excalidraw",
+      "commit": "0d0121807d4ba7ec50b87f70f2cfcb9dc8817a91",
+      "committed": "2026-12-15T11:00:38Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Compare two candidate camera positions on paper before building complex geometry.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 1,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/excalidraw/excalidraw",
+          "target": "https://github.com/excalidraw/excalidraw/tree/0d0121807d4ba7ec50b87f70f2cfcb9dc8817a91"
+        }
+      ]
+    },
+    {
+      "name": "GrapesJS/grapesjs",
+      "commit": "b2c8cadfd87d22e06a51f62493dc7e68a0707db6",
+      "committed": "2026-11-29T00:00:45Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Avoid a second persistence format for existing review pages.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 2,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/GrapesJS/grapesjs",
+          "target": "https://github.com/GrapesJS/grapesjs/tree/b2c8cadfd87d22e06a51f62493dc7e68a0707db6"
+        }
+      ]
+    },
+    {
+      "name": "style-dictionary/style-dictionary",
+      "commit": "795233d9bee6a7b5787d685d75d626df3399d24d",
+      "committed": "2026-11-03T21:07:37Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Add token aliases only when two distinct house looks require them.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 3,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/style-dictionary/style-dictionary",
+          "target": "https://github.com/style-dictionary/style-dictionary/tree/795233d9bee6a7b5787d685d75d626df3399d24d"
+        }
+      ]
+    },
+    {
+      "name": "unocss/unocss",
+      "commit": "404c41000568ae2e9409d15ee004313bbd0a7987",
+      "committed": "2026-12-16T04:05:18Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A static report does not need token extraction or a CSS build.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 4,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/unocss/unocss",
+          "target": "https://github.com/unocss/unocss/tree/404c41000568ae2e9409d15ee004313bbd0a7987"
+        }
+      ]
+    },
+    {
+      "name": "mantinedev/mantine",
+      "commit": "5630fbd5433ff6fd6d0c8897b5197c220bf8c0e3",
+      "committed": "2026-12-15T19:51:52Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Request the high-resolution crop after scrubbing stops and discard late responses.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 5,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/mantinedev/mantine",
+          "target": "https://github.com/mantinedev/mantine/tree/5630fbd5433ff6fd6d0c8897b5197c220bf8c0e3"
+        }
+      ]
+    },
+    {
+      "name": "chakra-ui/chakra-ui",
+      "commit": "293136e2a890547e88bb65cf7b3edac71842dd07",
+      "committed": "2026-12-13T09:34:12Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Native controls already provide the required range behaviour.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 6,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/chakra-ui/chakra-ui",
+          "target": "https://github.com/chakra-ui/chakra-ui/tree/293136e2a890547e88bb65cf7b3edac71842dd07"
+        }
+      ]
+    },
+    {
+      "name": "adobe/react-spectrum",
+      "commit": "bf802534e866efc78b0b09c77723c3fe6e5f4052",
+      "committed": "2026-12-16T04:01:08Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "decision": "Use",
+      "action": "Keep keyboard-operable native controls with a readable frame and time value.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 7,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/adobe/react-spectrum",
+          "target": "https://github.com/adobe/react-spectrum/tree/bf802534e866efc78b0b09c77723c3fe6e5f4052"
+        }
+      ]
+    },
+    {
+      "name": "mui/base-ui",
+      "commit": "6313cd6f9202eeaa306e214ea7848e97156cb3ad",
+      "committed": "2026-12-16T05:53:43Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Protect nonempty trim ranges and check words at both edges.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 8,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/mui/base-ui",
+          "target": "https://github.com/mui/base-ui/tree/6313cd6f9202eeaa306e214ea7848e97156cb3ad"
+        }
+      ]
+    },
+    {
+      "name": "saadeghi/daisyui",
+      "commit": "6b542047b900ec4c5a864c8397afc7486883b8be",
+      "committed": "2026-12-10T20:21:53Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Compare grades under one fixed neutral surround.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 9,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/saadeghi/daisyui",
+          "target": "https://github.com/saadeghi/daisyui/tree/6b542047b900ec4c5a864c8397afc7486883b8be"
+        }
+      ]
+    },
+    {
+      "name": "react-hook-form/react-hook-form",
+      "commit": "d27da7620125cf0551b06bec60a451d012e015ba",
+      "committed": "2026-12-16T03:31:14Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Defer field-level change tracking until there is a script editor.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 10,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/react-hook-form/react-hook-form",
+          "target": "https://github.com/react-hook-form/react-hook-form/tree/d27da7620125cf0551b06bec60a451d012e015ba"
+        }
+      ]
+    },
+    {
+      "name": "TanStack/table",
+      "commit": "9fd5282b5d7d62401a7b60bcef21e7d0675f49c8",
+      "committed": "2026-12-07T21:03:41Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Keep chronological export stable while sorting review notes by urgency.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 11,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/TanStack/table",
+          "target": "https://github.com/TanStack/table/tree/9fd5282b5d7d62401a7b60bcef21e7d0675f49c8"
+        }
+      ]
+    },
+    {
+      "name": "TanStack/virtual",
+      "commit": "05b247d0728858630c47abc47c64188ebdfd37a0",
+      "committed": "2026-12-16T06:10:22Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Virtualize only after measuring an actual scrolling problem.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 12,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/TanStack/virtual",
+          "target": "https://github.com/TanStack/virtual/tree/05b247d0728858630c47abc47c64188ebdfd37a0"
+        }
+      ]
+    },
+    {
+      "name": "transloadit/uppy",
+      "commit": "5e863ddc6c2f33434ffdb7452fa2053519ee4269",
+      "committed": "2026-12-16T05:01:35Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Revalidate file contents after a metadata-only recovery.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 13,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/transloadit/uppy",
+          "target": "https://github.com/transloadit/uppy/tree/5e863ddc6c2f33434ffdb7452fa2053519ee4269"
+        }
+      ]
+    },
+    {
+      "name": "emilkowalski/vaul",
+      "commit": "3e97aac6a38e4481bade71d7233ed6002e80f9b0",
+      "committed": "2025-10-03T19:25:32Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Avoid swipe-to-dismiss where it risks losing an annotation.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 14,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/emilkowalski/vaul",
+          "target": "https://github.com/emilkowalski/vaul/tree/3e97aac6a38e4481bade71d7233ed6002e80f9b0"
+        }
+      ]
+    },
+    {
+      "name": "nolimits4web/swiper",
+      "commit": "5626b796ebadbefb67d1aaceb3a503e6188fed8e",
+      "committed": "2026-12-02T16:48:43Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Align A/B reviews by shared original frame instead of deck position.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 15,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/nolimits4web/swiper",
+          "target": "https://github.com/nolimits4web/swiper/tree/5626b796ebadbefb67d1aaceb3a503e6188fed8e"
+        }
+      ]
+    },
+    {
+      "name": "phosphor-icons/react",
+      "commit": "81ac06f9bf4b4dedf9b8fead0a1ebd47c41d67ef",
+      "committed": "2026-01-06T21:38:09Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Use visible text where a mirrored or abstract icon is ambiguous.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 17,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/phosphor-icons/react",
+          "target": "https://github.com/phosphor-icons/react/tree/81ac06f9bf4b4dedf9b8fead0a1ebd47c41d67ef"
+        }
+      ]
+    },
+    {
+      "name": "ueberdosis/tiptap",
+      "commit": "635839b6942dcbedf902c48ad3d574f46d8d3211",
+      "committed": "2026-12-15T17:59:43Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Retain structured facts, terms and locators outside rich text.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 18,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/ueberdosis/tiptap",
+          "target": "https://github.com/ueberdosis/tiptap/tree/635839b6942dcbedf902c48ad3d574f46d8d3211"
+        }
+      ]
+    },
+    {
+      "name": "xyflow/xyflow",
+      "commit": "a50bf035631cc993177a5d93745363433bba71ab",
+      "committed": "2026-12-10T14:28:25Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Follow evidence changes to the affected pictures as well as spoken lines.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 19,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/xyflow/xyflow",
+          "target": "https://github.com/xyflow/xyflow/tree/a50bf035631cc993177a5d93745363433bba71ab"
+        }
+      ]
+    },
+    {
+      "name": "testing-library/react-testing-library",
+      "commit": "20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800",
+      "committed": "2026-08-27T17:37:45Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Test the real saved page, reopened, with user-visible controls.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 20,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/testing-library/react-testing-library",
+          "target": "https://github.com/testing-library/react-testing-library/tree/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800"
+        }
+      ]
+    },
+    {
+      "name": "GoogleChrome/lighthouse",
+      "commit": "e63b8150b0ed91b8537705a72b3f2e0f6f683f9b",
+      "committed": "2026-12-16T01:22:51Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Use on a hosted viewer. Measure offline load and seek directly.",
+      "detail": "MOTION.md",
+      "mentions": [
+        {
+          "source": "Sammy",
+          "slot": 21,
+          "status": "https://x.com/dyfwsammy/status/2132451917661933639",
+          "url": "https://github.com/GoogleChrome/lighthouse",
+          "target": "https://github.com/GoogleChrome/lighthouse/tree/e63b8150b0ed91b8537705a72b3f2e0f6f683f9b"
+        }
+      ]
+    },
+    {
+      "name": "flohoeller/affectui",
+      "commit": "b6dd82b676b704ac6fd420f5beca010d9595fe6f",
+      "committed": "2026-12-15T19:16:32Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "Reject time-consuming word reveals and animated intermediate historical counts.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 1,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/flohoeller/affectui",
+          "target": "https://github.com/flohoeller/affectui/tree/b6dd82b676b704ac6fd420f5beca010d9595fe6f"
+        }
+      ]
+    },
+    {
+      "name": "openai/codex",
+      "commit": "45b87b451a4770c15f586c16b14eadedf3765913",
+      "committed": "2026-12-16T06:01:28Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "decision": "Use",
+      "action": "Keep task guidance scoped, versioned and reviewable before execution.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 2,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/codex",
+          "target": "https://github.com/openai/codex/tree/45b87b451a4770c15f586c16b14eadedf3765913"
+        }
+      ]
+    },
+    {
+      "name": "openai/plugins",
+      "commit": "b81fd9eb0c96f5cfa06cab4479560bdec4c52592",
+      "committed": "2026-12-14T22:05:03Z",
+      "license": null,
+      "archived": false,
+      "decision": "Use",
+      "action": "Take the plugin boundaries as a checklist for stills, layout, review and asset validation.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 3,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/plugins",
+          "target": "https://github.com/openai/plugins/tree/b81fd9eb0c96f5cfa06cab4479560bdec4c52592"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 6,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/plugins/tree/main/plugins/remotion",
+          "target": "https://github.com/openai/plugins/tree/b81fd9eb0c96f5cfa06cab4479560bdec4c52592/plugins/remotion"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 7,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/plugins/tree/main/plugins/hyperframes",
+          "target": "https://github.com/openai/plugins/tree/b81fd9eb0c96f5cfa06cab4479560bdec4c52592/plugins/hyperframes"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 9,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/plugins/tree/main/plugins/game-studio",
+          "target": "https://github.com/openai/plugins/tree/b81fd9eb0c96f5cfa06cab4479560bdec4c52592/plugins/game-studio"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 12,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/plugins/tree/main/plugins/figma",
+          "target": "https://github.com/openai/plugins/tree/b81fd9eb0c96f5cfa06cab4479560bdec4c52592/plugins/figma"
+        }
+      ]
+    },
+    {
+      "name": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "committed": "2026-06-24T02:36:12Z",
+      "license": null,
+      "archived": false,
+      "decision": "Use",
+      "action": "Specify the exact input, representation, repair area and acceptance test for each task.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 4,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/skills/tree/main/skills/.system/imagegen",
+          "target": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.system/imagegen"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 5,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/skills/tree/main/skills/.curated/hatch-pet",
+          "target": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/hatch-pet"
+        },
+        {
+          "source": "Stopslop",
+          "slot": 16,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/skills/tree/main/skills/.curated/speech",
+          "target": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech"
+        }
+      ]
+    },
+    {
+      "name": "openai/openai-sora-sample-app",
+      "commit": "1bd8b5cd47064cfd55b1ee31c7c8e7a6c558889b",
+      "committed": "2025-12-16T12:08:47Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A generator request does not preserve measured camera or evidence constraints.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 8,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/openai-sora-sample-app",
+          "target": "https://github.com/openai/openai-sora-sample-app/tree/1bd8b5cd47064cfd55b1ee31c7c8e7a6c558889b"
+        }
+      ]
+    },
+    {
+      "name": "openai/shap-e",
+      "commit": "50131012ee11c9d2617f3886c10f000d3c7a3b43",
+      "committed": "2023-11-08T17:19:41Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "A plausible single-view object still needs verified dimensions and opposing views.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 10,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/shap-e",
+          "target": "https://github.com/openai/shap-e/tree/50131012ee11c9d2617f3886c10f000d3c7a3b43"
+        }
+      ]
+    },
+    {
+      "name": "mrdoob/three.js",
+      "commit": "4cd6a8953e7283bc1044dfa487f96a69838deeaa",
+      "committed": "2026-12-16T04:40:35Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Use for an interactive camera or route rehearsal with explicit colour conversion.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 11,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/mrdoob/three.js",
+          "target": "https://github.com/mrdoob/three.js/tree/4cd6a8953e7283bc1044dfa487f96a69838deeaa"
+        }
+      ]
+    },
+    {
+      "name": "greensock/GSAP",
+      "commit": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "committed": "2026-11-04T00:56:17Z",
+      "license": null,
+      "archived": false,
+      "decision": "Trial",
+      "action": "Sample a paused timeline by integer frame for one exceptional diagram.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 14,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/greensock/GSAP",
+          "target": "https://github.com/greensock/GSAP/tree/5e6c35ff8eedea12d4f229129def635277d8b0f2"
+        }
+      ]
+    },
+    {
+      "name": "openai/openai-fm",
+      "commit": "434b7f7622900c7341bfe9f9737858fcfc310e8f",
+      "committed": "2025-12-04T09:26:33Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Audition speech with fixed-format decoded audio and identical copy.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 17,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/openai-fm",
+          "target": "https://github.com/openai/openai-fm/tree/434b7f7622900c7341bfe9f9737858fcfc310e8f"
+        }
+      ]
+    },
+    {
+      "name": "openai/whisper",
+      "commit": "86098128c0b4f24f0e2aa2994de830614b474227",
+      "committed": "2026-08-31T17:19:19Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Cross-check the printed voice against the script and review low-confidence names manually.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 18,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/whisper",
+          "target": "https://github.com/openai/whisper/tree/86098128c0b4f24f0e2aa2994de830614b474227"
+        }
+      ]
+    },
+    {
+      "name": "openai/openai-apps-sdk-examples",
+      "commit": "18cc38e78a968712c357bacdc3c79fead5bfc6b4",
+      "committed": "2026-04-15T17:01:42Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Pass",
+      "action": "The offline review page works without a chat widget service.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 19,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/openai/openai-apps-sdk-examples",
+          "target": "https://github.com/openai/openai-apps-sdk-examples/tree/18cc38e78a968712c357bacdc3c79fead5bfc6b4"
+        }
+      ]
+    },
+    {
+      "name": "remotion-dev/remotion",
+      "commit": "8a5448d24580cd523fdfdf364f85917f7a9b8873",
+      "committed": "2026-12-15T21:11:07Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Consider isolated diagrams only after frame parity, transparency and terms checks.",
+      "detail": "TOOLS.md",
+      "mentions": [
+        {
+          "source": "Stopslop",
+          "slot": 20,
+          "status": "https://x.com/stopslopai/status/2132502133333242105",
+          "url": "https://github.com/remotion-dev/remotion",
+          "target": "https://github.com/remotion-dev/remotion/tree/8a5448d24580cd523fdfdf364f85917f7a9b8873"
+        }
+      ]
+    },
+    {
+      "name": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "committed": "2026-12-15T10:40:43Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "decision": "Use",
+      "action": "Identify which store and edition actually hold the project before a handoff.",
+      "detail": "WORKFLOW.md",
+      "mentions": [
+        {
+          "source": "Direct",
+          "slot": 1,
+          "url": "https://github.com/krillinai/OpenCreator",
+          "target": "https://github.com/krillinai/OpenCreator/tree/2fc4281cfa34cf5b165c1b2731df5bc74d9c471c"
+        }
+      ]
+    },
+    {
+      "name": "alchaincyf/huashu-motion",
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "committed": "2026-12-10T12:34:04Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Use",
+      "action": "Translate a sentence into a clear visual action on a named word.",
+      "detail": "WORKFLOW.md",
+      "mentions": [
+        {
+          "source": "Direct",
+          "slot": 2,
+          "url": "https://github.com/alchaincyf/huashu-motion",
+          "target": "https://github.com/alchaincyf/huashu-motion/tree/eae3d7ff7195b03eba2c386e9c5f163696abc28e"
+        }
+      ]
+    },
+    {
+      "name": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "committed": "2026-12-15T17:20:16Z",
+      "license": "AGPL-3.0",
+      "archived": false,
+      "decision": "Use",
+      "action": "Separate evidence requirements from asset requests before expensive scene work.",
+      "detail": "WORKFLOW.md",
+      "mentions": [
+        {
+          "source": "Direct",
+          "slot": 3,
+          "url": "https://github.com/OpenMontageInc/OpenMontage",
+          "target": "https://github.com/OpenMontageInc/OpenMontage/tree/5e978c76d30dd8f209f27ef332be02099ec2807e"
+        }
+      ]
+    },
+    {
+      "name": "CharlieDreemur/Anyone3D",
+      "commit": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "committed": "2026-12-16T03:10:31Z",
+      "license": "MIT",
+      "archived": false,
+      "decision": "Trial",
+      "action": "Try an original head through a turn. Check gaze, teeth and collar at phone size.",
+      "detail": "WORKFLOW.md",
+      "mentions": [
+        {
+          "source": "Direct",
+          "slot": 4,
+          "url": "https://github.com/CharlieDreemur/Anyone3D",
+          "target": "https://github.com/CharlieDreemur/Anyone3D/tree/3cb891e30a002d7b62c56559859a10bafbe1e032"
+        }
+      ]
+    }
+  ]
+}

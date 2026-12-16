@@ -1,0 +1,103 @@
+{
+  "checked_utc": "2026-12-16",
+  "source": "Powered by Poly Haven",
+  "credit": "https://polyhaven.com/",
+  "files": [
+    {
+      "file": "assets/ocean/asphalt_02_diff_2k.jpg",
+      "catalog": "https://api.polyhaven.com/files/asphalt_02",
+      "size_bytes": 3075676,
+      "matched_size_and_md5": true,
+      "md5": "336af399fd98a39ab986d8b3bf73b4ff",
+      "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c"
+    },
+    {
+      "file": "assets/ocean/asphalt_02_nor_gl_2k.jpg",
+      "catalog": "https://api.polyhaven.com/files/asphalt_02",
+      "size_bytes": 4943950,
+      "matched_size_and_md5": true,
+      "md5": "77ebd1cc0b020ccaa1c6b58f103d1f75",
+      "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21"
+    },
+    {
+      "file": "assets/ocean/asphalt_02_rough_2k.jpg",
+      "catalog": "https://api.polyhaven.com/files/asphalt_02",
+      "size_bytes": 2230457,
+      "matched_size_and_md5": true,
+      "md5": "6fe669ab38640ef2009d6a28d1ad5ee9",
+      "sha256": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c"
+    },
+    {
+      "file": "assets/ocean/rock_face_03_disp_2k.jpg",
+      "catalog": "https://api.polyhaven.com/files/rock_face_03",
+      "size_bytes": 798149,
+      "matched_size_and_md5": true,
+      "md5": "e7629af66fe9420fe3e73b937f3eba40",
+      "sha256": "5d24ec5a7f4f7333bcf9c158f63d0059d9a3ba234eeff7570a5f6cf2f4522cd5"
+    },
+    {
+      "file": "assets/ocean/rusty_painted_metal_diff_1k.jpg",
+      "catalog": "https://api.polyhaven.com/files/rusty_painted_metal",
+      "size_bytes": 471866,
+      "matched_size_and_md5": true,
+      "md5": "3846f5567b6e7985b275a6b3867a648f",
+      "sha256": "b086937b45c3628116a838363364a29bd3c5d2542cff906ec1d92d681ee80e15"
+    },
+    {
+      "file": "assets/ocean/rusty_painted_metal_rough_1k.jpg",
+      "catalog": "https://api.polyhaven.com/files/rusty_painted_metal",
+      "size_bytes": 318766,
+      "matched_size_and_md5": true,
+      "md5": "4d1a17deece24665d877f818b59b7d38",
+      "sha256": "2d1c355c793c5886ef9dcecfc06da354e30218a84a9fe28de37741d2f2ed5aaa"
+    },
+    {
+      "file": "assets/ocean/snow_02_diff_2k.jpg",
+      "catalog": "https://api.polyhaven.com/files/snow_02",
+      "size_bytes": 1314409,
+      "matched_size_and_md5": true,
+      "md5": "5541e5601951b071691238ddc70632c0",
+      "sha256": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98"
+    },
+    {
+      "file": "assets/ocean/snow_02_disp_2k.jpg",
+      "catalog": "https://api.polyhaven.com/files/snow_02",
+      "size_bytes": 432399,
+      "matched_size_and_md5": true,
+      "md5": "c7c8e7848b76819012cbac660a90a61c",
+      "sha256": "c3fe9fe26907138e23e685c53c43152858f27042b802931e0f71bc0c62286fdd"
+    },
+    {
+      "file": "assets/ocean/citrus_orchard_road_puresky_4k.hdr",
+      "catalog": "https://api.polyhaven.com/files/citrus_orchard_road_puresky",
+      "size_bytes": 18704335,
+      "matched_size_and_md5": true,
+      "md5": "6663e20fb82330be506934c161562f04",
+      "sha256": "89c6067c9961fb70cd7a529ce4ded64610ab29c916bdc75e0d9e9bd59720a3da"
+    },
+    {
+      "file": "assets/ocean/industrial_sunset_puresky_4k.hdr",
+      "catalog": "https://api.polyhaven.com/files/industrial_sunset_puresky",
+      "size_bytes": 16409672,
+      "matched_size_and_md5": true,
+      "md5": "45dde2afb42e42fa7b2f3a3b36bf6a95",
+      "sha256": "c9fdbde395195c112bffeef8e89842677ed3f9f798477ec01baf170608051cd6"
+    },
+    {
+      "file": "assets/ocean/kloppenheim_01_puresky_4k.hdr",
+      "catalog": "https://api.polyhaven.com/files/kloppenheim_01_puresky",
+      "size_bytes": 12968721,
+      "matched_size_and_md5": true,
+      "md5": "6f090dd65ba66ab4fa1120151653cd8f",
+      "sha256": "e667700214b1141dd0890c6e45decf9c84964b3c6596b717a48c56e3d893bde3"
+    },
+    {
+      "file": "assets/patricia/kloppenheim_06_puresky_4k.hdr",
+      "catalog": "https://api.polyhaven.com/files/kloppenheim_06_puresky",
+      "size_bytes": 17385661,
+      "matched_size_and_md5": true,
+      "md5": "63e9826c43b973f8b6ecb07cb6a89227",
+      "sha256": "1bebd7cbbfb5c48a642f03d93bffbabb2c42d0b109061f37a72259d1cbdb3053"
+    }
+  ]
+}

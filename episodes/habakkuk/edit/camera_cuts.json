@@ -1,0 +1,5 @@
+{
+  "cuts": [
+    {"clip": "pulp", "local_frame": 60, "event": "macro"}
+  ]
+}

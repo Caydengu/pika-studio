@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How to make a history Short feel real · Pika Studio</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header id="top">
+ <div class="bar">
+ <a class="brand" href="#top"><b>PIKA</b> STUDIO</a>
+ <nav aria-label="Sections">
+ <a href="#workflow">Workflow</a>
+ <a href="#pilot">Picture</a>
+ <a href="#time">Timing</a>
+ <a href="#sources">Sources</a>
+ <a href="#library">Library</a>
+ </nav>
+ </div>
+</header>
+<noscript><p>Please enable local JavaScript for the chapter reader, search and frame comparisons. No network connection is required.</p></noscript>
+<main id="front">
+<section class="cover">
+ <div class="wide intro">
+  <div>
+   <div class="kicker">Production study &nbsp; / &nbsp; 01</div>
+   <h1>How to make a history Short feel real</h1>
+   <p>Keep Blender Cycles. Find the original record first, then reconstruct the one view it cannot give you.</p>
+   <a class="jump" href="#read-docs-history">Read the workflow →</a>
+  </div>
+  <figure>
+   <img src="data:image/jpeg;base64,@@COVER@@" width="2160" height="1058" alt="Illustrative aerial view of the proposed floating runway on the Atlantic">
+   <figcaption>Project Habakkuk · Proposed full-size airfield, visualized in Blender. Only a test model floated.</figcaption>
+  </figure>
+ </div>
+</section>
+<div class="wide">
+ <aside class="numbers" aria-label="Scope">
+  <a href="#sources" data-show="posts"><b>16</b> supplied posts</a>
+  <a href="#sources" data-show="entries"><b>77</b> linked projects</a>
+  <a href="#sources" data-show="other"><b>35</b> further projects</a>
+  <a href="#read-audit-cameras"><b>89</b> camera records</a>
+  <a href="#read-audit-signal"><b>24,844</b> decoded frames</a>
+ </aside>
+ <section id="workflow" class="part">
+  <div class="kicker">01 &nbsp; / &nbsp; The production decision</div>
+  <div class="pair">
+   <h2>Where the next hour will show</h2>
+   <div>
+    <p class="lead">The pilot spent 54% of its logged frame work on three sequences. One was a photograph.</p>
+    <p>Flight, the pipes and the staged archive print account for only 298 of 1,440 frames. Compare a faithful treatment of the print against the costly staging before asking for another full sequence.</p>
+    <a href="#read-audit-realism--where-the-time-went">Read the render timings →</a>
+   </div>
+  </div>
+  <div class="decisions">
+   <a href="#read-audit-archives"><span>01 &nbsp; Reporting</span><h3>Start with the record</h3><p>Check the item, the actual copy, the crop and the rights. Two listings citing one archive number differ by nearly 25 seconds.</p></a>
+   <a href="#read-audit-posts"><span>02 &nbsp; Direction</span><h3>Carry one object through</h3><p>Borrow Kundel’s attention to a continuous action. Ask the viewer what changed, what survived and why.</p></a>
+   <a href="#read-audit-cameras"><span>03 &nbsp; Camera</span><h3>Keep a second test</h3><p>Twelve landmarks improved on six in 291 of 385 paired trials. The median gain was 0.64 px. Always test the points the fit never saw.</p></a>
+   <a href="#read-audit-realism"><span>04 &nbsp; Surfaces</span><h3>Look at the contact</h3><p>Check the scale of texture, the reflection under a boot and the height of water on a hull. Keep highlights available before grading.</p></a>
+   <a href="#read-audit-sound"><span>05 &nbsp; Delivery</span><h3>Protect the pause</h3><p>Use a continuous voice performance, align the actual words and leave a deliberate gap for the audience to look.</p></a>
+   <a href="#read-audit-motion"><span>06 &nbsp; Editing</span><h3>Keep type off the evidence</h3><p>Use large phrase captions. Give the editor the richer controls for frame comparisons, reading time and contrast at phone size.</p></a>
+  </div>
+  <aside class="recipe">
+    <div><b>Try it in the checkout</b><p>One local review, with no renderer or voice service required. Open the resulting folder in a browser.</p></div>
+    <code>python -m studio.history --recipe examples/history/habakkuk.json --room first</code>
+    <div class="actions"><a href="#read-audit-readme">Read the executive findings</a><a href="@@REPO@@" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  </aside>
+ </section>
+</div>
+<section class="dark" id="pilot">
+ <div class="wide part">
+  <div class="kicker">02 &nbsp; / &nbsp; The pilot at 24 fps</div>
+  <div class="lab">
+   <div>
+    <h2>Watch the line change meaning</h2>
+    <p class="inverse">Compare the view, the words and the caption on either side of a cut. Start at F700, where a proposed runway becomes a roof. Then look at a hidden camera change and a sentence that crosses into the next shot.</p>
+    <div class="switch" id="pick" role="group" aria-label="Compare a boundary">
+     <button type="button" data-f="487">F487</button>
+     <button type="button" aria-pressed="true" data-f="700">F700</button>
+     <button type="button" data-f="1084">F1084</button>
+    </div>
+    <div aria-live="polite" id="inspect"></div>
+    <label class="trace" id="trace"><input id="axes" type="checkbox" checked> Mark the two measured lines</label>
+    <div class="actions">@@REVIEW@@<a href="#read-docs-cut-sheet">How to read a cut →</a></div>
+   </div>
+   <div id="pair">
+    <div id="stills"></div>
+    <div id="fallback"><p>The sample frames require the checked pilot review. The written analysis and all timings are available below.</p></div>
+    <p class="fine" id="figlabel"></p>
+   </div>
+  </div>
+  <div class="clock">
+   <h3>Two films, the same minute</h3>
+   <p>Choose a block to inspect the interval. Block width represents time. The bars compare observed camera changes, with no ranking of audience response.</p>
+   <div class="tracklabel">Habakkuk <span>18 views</span></div><div id="final" class="strip"></div>
+   <div class="tracklabel">Sutro Baths <span>7 views</span></div><div id="sutro" class="strip"></div>
+   <div class="ticks"><span>0 s</span><span>15</span><span>30</span><span>45</span><span>60 s</span></div>
+   <div id="view-read" aria-live="polite"></div>
+   <p class="fine">The pilot contains 19 source clips. Two joins preserve motion and one internal camera switch adds a view. Its fastest opening changes occur inside the second view. <a href="#read-audit-signal">Inspect the measurements →</a></p>
+  </div>
+ </div>
+</section>
+<div class="wide">
+ <section id="time" class="part">
+  <div class="kicker">03 &nbsp; / &nbsp; Working time</div>
+  <div class="pair"><div>
+   <h2>How much room does the story need?</h2>
+   <p>The 60-second film has 131 printed words, 138 expanded speech units and 133 aligned performance tokens. Short gaps stay in the read. The 14.14 seconds reserved include the lead, tail and 16 interior gaps of at least half a second.</p>
+   <p>Start with the shortest version that lets the important moments land. Use extra time for a second source, a stronger complication or a difficult image.</p>
+   <a href="#read-docs-read-budget">How the read is estimated →</a>
+   </div>
+   <div class="calculator">
+    <div id="slots" class="switch" role="group" aria-label="Target duration">
+     <button data-duration="60" aria-pressed="true">60 s</button><button data-duration="75">75 s</button><button data-duration="90">90 s</button>
+    </div>
+    <div class="inputs"><label for="read">Read, seconds<input type="number" id="read" required min="0.01" max="600" step=".01" value="45.86"></label>
+    <label for="rest">Pauses, seconds<input type="number" id="rest" required min="0" max="600" step=".01" value="14.14"></label></div>
+    <div class="meter" aria-hidden="true"><span id="spoken"></span><span id="silence"></span></div>
+    <div class="legend"><span>Read</span><span>Pauses</span><span>Spare</span></div>
+    <output id="remaining" aria-live="polite" for="read rest"></output>
+    <p id="claim"></p>
+    <button class="reset" id="reset-time">Restore measured minute</button>
+   </div>
+  </div>
+  <div class="note"><b>Distribution</b> &nbsp; <a href="https://support.google.com/youtube/answer/15424877?hl=en" target="_blank" rel="noreferrer">YouTube blocks Shorts over one minute with an active Content ID claim.</a> Check every track and source. Use the platform disclosure for realistic reconstructions. <a href="#read-audit-channels">View the release checks →</a></div>
+ </section>
+ <section id="sources" class="part">
+  <div class="kicker">04 &nbsp; / &nbsp; Research register</div>
+  <h2>What earned a place?</h2>
+  <p class="measure">The supplied sources contain 88 entries and 77 distinct projects. “Use” means adopt a specific practice. “Trial” calls for a bounded comparison. “Pass” leaves the project off the default workflow. These are editorial decisions, independent of licence clearance.</p>
+  <div id="groups" class="switch" role="group" aria-label="Choose sources">
+   <button data-show="entries" aria-pressed="true">Projects · 77</button>
+   <button data-show="posts">Posts · 16</button>
+   <button data-show="other">Further studies · 35</button>
+  </div>
+  <div class="filters">
+   <label>Find a source<input id="query" type="search" placeholder="Name, technique or keyword"></label>
+   <label id="status-filter">Decision<select id="choice"><option value="">All decisions</option><option value="Use">Use · 30</option><option value="Trial">Trial · 22</option><option value="Pass">Pass · 25</option></select></label>
+   <label id="from-filter">From<select id="where"><option value="">Every list</option></select></label>
+   <button id="clear" class="reset">Reset</button>
+  </div>
+  <div class="result-label"><span id="count" role="status"></span><a href="#read-audit-repositories">How sources were checked →</a></div>
+  <div id="results"></div>
+  <button class="more" id="more" type="button">Show more</button>
+  <p class="note">The duplicated Cyril link counts once. The visible Pradeep link led to a separate Avery post. Both are here. Direct X access varied. See each record for what was read, sampled or measured. No third-party films are included.</p>
+ </section>
+ <section class="part" id="library">
+  <div class="kicker">05 &nbsp; / &nbsp; Reading room</div>
+  <h2>Follow the evidence</h2>
+  <p class="measure">Research studies, production instructions and the earlier viewing notes are included in this file. The pilot notes retain their original plans and limitations. Use the current production study for final timings. Source links marked ↗ need an internet connection.</p>
+  <div class="filters">
+   <label>Search all chapters<input type="search" id="find" placeholder="Try ‘warmth’, ‘water’ or ‘75 seconds’"></label>
+   <label>Collection<select id="collection"><option value="">Every collection</option><option>Studies</option><option>Workflow</option><option>Pilot notes</option><option>Channels</option></select></label>
+   <button class="reset" id="clear-library">Reset</button>
+  </div>
+  <p id="matches" role="status"></p>
+  <div class="shelf">@@CHAPTERS@@</div>
+ </section>
+</div>
+</main>
+<main id="reader" hidden>
+ <div class="back"><button id="return" type="button">← Return</button><a href="#library">All chapters</a></div>
+ @@NOTES@@
+</main>
+<footer><div class="wide"><p>Pika Studio &nbsp; / &nbsp; December 2026</p><a href="#top">Back to top ↑</a></div></footer>
+<script id="study-data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

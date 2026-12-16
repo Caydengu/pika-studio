@@ -686,7 +686,26 @@ The full cut carries “Ice looked cheap” from the chart into the ice sample. 
 
 The 60-second captions-only cut is the final film. The earlier 58.04-second version stays available to compare the opening. Keep the HD file approved by the editor byte for byte. A shorter filename or a smaller download can otherwise hide which timing was chosen.
 
-- [Check pacing](../docs/START.md) on the first storyboard. Record a continuation only when the viewer sees one uninterrupted move. The final minute has 17 views, ten in the 1.5–3 second range. Review sub-second views individually. A longer look at an action can help the next cut.
+- [Check pacing](../docs/START.md) on the first storyboard. Record a continuation only when the viewer sees one uninterrupted move. The initial count of 17 views and ten in range missed a camera change within a clip. See revision 160 for the corrected count. Review sub-second views individually. A longer look at an action can help the next cut.
 - [Compare the entire delivered picture](../episodes/habakkuk/edits/breath/README.md#assemble-and-check-the-picture) against the graded source, including frames between captions. The 1,440 frames and 34 cues passed. A clean movie underneath transparent caption cards lets the editor turn every word off without covering a label.
 - [Send a small screening copy](../docs/PREVIEW.md) with the final aspect ratio, tempo and sound. Making the 540 × 960 encode twice from HD and the house WAV gave the same 9,565,559 bytes on the production host. Keep the spoken performance at its original speed unless a listening test supports a change.
 - [Carry the lessons forward](PILOT.md). Model reviewers helped choose between openings. The first audience measurements still have to come from the film that gets posted.
+
+## 160 · Review the change the audience actually sees
+
+The [stack audit](../research/audit/README.md) left both released films untouched. These are workflow changes for the next production.
+
+- Joining two continuous passes across 19 clips missed an internal view change at frame 487. The [camera record](../episodes/habakkuk/edit/camera_cuts.json) puts it back on every retained edit. The minute contains **18 views, 17 picture cuts and 12 views in the 1.5–3 s range**. Watch the fast changes inside the second view, too.
+- At frame 700 the test model appears with the answer. At 1084, a cost caption continues over a new picture for 17 frames. Check both sides in [the cut sheet](../docs/CUT_SHEET.md). Keep speech, caption and picture times separate.
+- Some review tools accepted only a labelled master. They now distinguish the [full-picture and technical checks](../docs/CHECKED_PICTURE.md) and can examine the approved captions-only file. A 540 px copy is still a preview.
+- A close fit on six marks sometimes missed the remaining building. Reserve independent [camera checks](../research/audit/CAMERAS.md) before fitting. Compare the [texture scale](../docs/MATERIAL_CHECK.md), [water response](../docs/WATER_FIT.md) and [exposure](../docs/LINEAR.md) before allocating another full-size sequence.
+- A catalogue match could refer to an interview, a different transfer or the same file under another title. Check acquisition, date, rights, exact bytes and chosen interval. The [new review command](../docs/HISTORY.md) brings these decisions together before rendering and again at delivery.
+
+Independent follow-up found three traps. Comparing words alone missed a lost percent sign or changed currency. The evidence check now retains those marks. The 58-second alternate needed the same two continuity annotations as the minute. And a shared caption could hide a change of claim between its two lines. The review now identifies each line and discloses words it cannot place. The camera study separately reports the initial errors and paired changes, since the number of landmarks changes how easy it is for every fit point to pass.
+
+### Checks added after independent review
+
+- Show every line and card over an [archival record](../docs/HISTORY.md#5-inspect-the-actual-master). The pilot’s five-frame caption lead at F180–184 matters even though the next picture fits that line. A claim match at the end of a cut can hide an implication on the first side.
+- Compare the magnitude, sign, currency, percentage and measurement marks in captions. Check shared cards line by line and name any voice spans that could not be placed. A plausible timing offset for the wrong amount is still wrong.
+- Connect [100 review intervals](../docs/RETENTION.md) to exact cuts and the reviewed performance. The midpoint picture can miss the most important moment in its interval. Listen to the voice and inspect the incoming and outgoing frames. Keep the report empty of metrics until the owner supplies measured data.
+- A camera solve can be convincing only in the middle of the picture. Reserve additional landmarks near the edges and at another depth. Validate the live water surface before coupling and check wake size independently. Verify the configured backend and colour data in an exposure study. Numerical controls do not approve a rendered shot.

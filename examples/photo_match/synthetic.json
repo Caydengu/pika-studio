@@ -1,0 +1,156 @@
+{
+  "schema": "pika-photo-match-v1",
+  "reference": {
+    "kind": "synthetic",
+    "label": "Waterline, sample 1 from waterline.json",
+    "sha256": "e2c1eb4493b63d7b266ac16d4035e7c34f80008c846cb9f5e50c0b87fa061383",
+    "size_px": [
+      3840,
+      1920
+    ]
+  },
+  "world_basis": "Waterline virtual controls in Blender metres, Z up. Scale fixed by the source scene.",
+  "calibration": {
+    "basis": "Waterline camera metadata, 52 mm on a 36 mm horizontal gate, shifted.",
+    "model": "pinhole",
+    "focal_px": 5546.666666666667,
+    "principal_px": [
+      1727.999997138977,
+      810.2399969100952
+    ],
+    "distortion": [],
+    "sensor_width_mm": 36.0
+  },
+  "crop_xywh_px": [
+    0,
+    0,
+    3840,
+    1920
+  ],
+  "size_px": [
+    3840,
+    1920
+  ],
+  "controls": [
+    {
+      "id": "P1",
+      "use": "check",
+      "visible": true,
+      "world_m": [
+        30.316259384155273,
+        -220.3936004638672,
+        12.27143383026123
+      ],
+      "observed_px": [
+        768.0001831054688,
+        480.00011444091797
+      ],
+      "tolerance_px": 0.25
+    },
+    {
+      "id": "P2",
+      "use": "fit",
+      "visible": true,
+      "world_m": [
+        42.4412727355957,
+        -169.91831970214844,
+        17.41519546508789
+      ],
+      "observed_px": [
+        1843.1999588012695,
+        470.40000915527344
+      ],
+      "tolerance_px": 0.25
+    },
+    {
+      "id": "P3",
+      "use": "fit",
+      "visible": true,
+      "world_m": [
+        68.4468002319336,
+        -191.94029235839844,
+        15.654650688171387
+      ],
+      "observed_px": [
+        2879.999313354492,
+        441.6001510620117
+      ],
+      "tolerance_px": 0.25
+    },
+    {
+      "id": "P4",
+      "use": "fit",
+      "visible": true,
+      "world_m": [
+        44.229801177978516,
+        -241.06976318359375,
+        3.0155868530273438
+      ],
+      "observed_px": [
+        1228.8000869750977,
+        998.3999061584473
+      ],
+      "tolerance_px": 0.25
+    },
+    {
+      "id": "P5",
+      "use": "fit",
+      "visible": true,
+      "world_m": [
+        62.40272521972656,
+        -132.61102294921875,
+        3.1984646320343018
+      ],
+      "observed_px": [
+        2611.1997985839844,
+        1017.5998878479004
+      ],
+      "tolerance_px": 0.25
+    },
+    {
+      "id": "P6",
+      "use": "fit",
+      "visible": true,
+      "world_m": [
+        21.87954330444336,
+        -197.73426818847656,
+        -6.196536064147949
+      ],
+      "observed_px": [
+        729.6003341674805,
+        1420.799789428711
+      ],
+      "tolerance_px": 0.25
+    },
+    {
+      "id": "P7",
+      "use": "fit",
+      "visible": true,
+      "world_m": [
+        44.442928314208984,
+        -159.39181518554688,
+        -9.983545303344727
+      ],
+      "observed_px": [
+        1958.3999633789062,
+        1478.3996772766113
+      ],
+      "tolerance_px": 0.25
+    },
+    {
+      "id": "P8",
+      "use": "check",
+      "visible": true,
+      "world_m": [
+        73.02239227294922,
+        -204.593017578125,
+        -4.667646884918213
+      ],
+      "observed_px": [
+        3148.799285888672,
+        1420.799732208252
+      ],
+      "tolerance_px": 0.25
+    }
+  ]
+}

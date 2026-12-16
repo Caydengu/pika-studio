@@ -1,8 +1,38 @@
 # Read the cut before rendering every frame
 
+## Plan a new story before captions
+
+From the project root after [setup](../README.md), try a [sourced brief](START.md). Use a new episode name and an unused output name. If you already created `hatteras`, run just the second command.
+
+```sh
+python -m studio.start create hatteras examples/hatteras/brief.json
+python -m studio.board --episode hatteras --story --out build/hatteras/Story.html
+```
+
+Open the HTML file locally with JavaScript enabled. It works offline apart from following the original links. The seven planned views take 44 seconds. Jump to **05 · roof** and open **Evidence**. Can the cut show the tower’s 2,900-foot journey without suggesting that distance measures the new gap to the sea? Read the eight lines under **Untimed script** separately. The board never pairs a line to a clip by order, matching name or shared claim. It ignores captions even if you already have them.
+
+For a longer example, add the optional [director’s notes](DIRECTION.md) for the [60-second edit](../examples/direction/habakkuk.json).
+
+```sh
+python -m studio.board --episode habakkuk@breath --story \
+  --direction examples/direction/habakkuk.json \
+  --out build/habakkuk/edits/breath/Story.html
+```
+
+* **Views** groups the 19 clips into 18 views using the editor’s [explicit continuations](../episodes/habakkuk/edits/breath/edit/pacing.json) and [camera cuts within clips](../episodes/habakkuk/edit/camera_cuts.json). Read the start time, duration and exact film frames. The page includes the first and last frame, counting from zero. The JSON uses an exclusive end.
+* Each coloured band represents a clip. A dark tick inside the `pulp` band marks the cut to **macro**. Jump to **07** and **08**. Both portions share one source clip and its notes. The first covers frames 428–486 and the second 487–545. In **09**, the runway move continues through two clips, each with its own purpose, historical status and interpretation.
+* On **03 · brooklyn**, frames 121–184, the photograph is archival. The chart, lighting and camera move are reconstructed. Check the catalogue entry, planned treatment, credit and terms. Open **Director’s notes** to see the proposed framing, light, change and risks. Compare the acceptance test to the sources under **Evidence**. A creative instruction supplies no historical evidence.
+* **Open directions** shows all supplied notes. A partial sheet marks the clips still missing notes. The board reads a sheet only when passed explicitly with `--direction`. It checks the selected episode, variant and input hashes. For an alternate cut such as `habakkuk@breath`, keep the output under that edit’s own build directory. Pick a new filename on every export.
+
+Story mode checks the sources and interpretations of every planned picture and records input hashes. An archival item still needs its local, verified copy and use record. A `film_only` item can appear here as text. The page contains no picture or sound. It reads no scene code, previews or mix and writes no approvals. Leave off audio and render options. Use the picture board below once there are timed captions and scene code.
+
+## Inspect a timed picture board
+
 [Open the picture board](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Board.html) from a local browser. It contains a listening copy and 114 small pictures. Everything except the original reference links works offline.
 
 Choose **A** to see three samples per shot from the 540 × 960 rehearsal. Choose **B** to see the same instants from the 2160 × 3840 render. Both are reduced to a maximum of 360 × 640 on this page. A tap enlarges the preview. Check [fine detail separately](PREVIEW.md). These pictures come directly from Blender. For captions, graphics, the colour pass and continuous motion use the [finished film and notes](SCREENING.md).
+
+For archive film, a story card distinguishes the parent interval in milliseconds from the inclusive one-based frames retained by this edit at the studio sampling rate. The [archive desk](ARCHIVE_DESK.md) checks the original timestamps and selection against the local copy.
 
 ## Follow the photograph
 
@@ -31,7 +61,7 @@ python -m studio.board --episode habakkuk@feature --scale 50 --samples 24 \
   --compare-scale 200 --audio --out build/habakkuk/edits/feature/Board.html
 ```
 
-The sound is a listening copy. Use [the sync report](SYNC.md) to measure a cue. For footage intended only for the film, check whether separate storyboard distribution is permitted. The exporter refuses archive records marked `film_only` because it creates a portable page with pictures.
+The sound is a listening copy. Use [the sync report](SYNC.md) to measure a cue. For footage intended only for the film, check whether separate storyboard distribution is permitted. The timed picture board refuses archive records marked `film_only` because it creates a portable page with pictures.
 
 ## Find a hole
 

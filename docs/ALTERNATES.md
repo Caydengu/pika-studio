@@ -1,6 +1,6 @@
 # Make another edition from existing takes
 
-The [final minute](../episodes/habakkuk/edits/breath/README.md) uses `habakkuk@breath`. Its 19 source intervals make 17 continuous views. Run `python -m studio.pacing --episode habakkuk@breath` to see the shot lengths. The examples below document its predecessors and how to reuse their picture sources.
+The [final minute](../episodes/habakkuk/edits/breath/README.md) uses `habakkuk@breath`. Its 19 source intervals make 18 continuous views. Two source joins preserve a move, and one [internal camera change](../episodes/habakkuk/edit/camera_cuts.json) divides the specimen shot. Run `python -m studio.pacing --episode habakkuk@breath` to see the shot lengths. The examples below document its predecessors and how to reuse their picture sources.
 
 Use `--episode habakkuk@short` for an edit with its own clock, script, audio and subtitles. Keep a same-duration replacement opening on the existing `--variant` workflow. A named edit takes its pictures from the base episode only.
 

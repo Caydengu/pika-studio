@@ -1,0 +1,91 @@
+# Which picture can carry the next sentence?
+
+**Start with the holding institution and an action the viewer should be able to see.** In the [final minute of Habakkuk](../../episodes/habakkuk/edits/breath/README.md), a 2.67-second photograph gives way to 2.25 seconds of illustrated ships in motion. For a future cut, try finding people at a ship’s rail. A 1942 film description suggests exactly that. Two copies point to the same archival number and disagree by nearly 25 seconds. That discrepancy matters more to an editor than another hundred search results.
+
+I checked [Pika at bfe6579](https://github.com/Caydengu/pika-studio/tree/bfe65797da6c9dfb6f03f852a766ea0600fad571) and public catalogue records on **16 December 2026 UTC**. I searched without keys, read the first page with at most five results and followed selected item records. Counts below are the services’ reported totals at that time. Search ranking and descriptions can change. This audit used metadata only. I did not retrieve, view or time any media, contact archives or determine permission to publish. The [catalogue guide](../../docs/CATALOGUE.md) explains the new search and offline replay tools.
+
+Live searches returned records for both media on the Library and Commons services and for films at Internet Archive. I also replayed saved JSON, including a genuine empty search. Later requests met a Commons `cirrussearch-too-busy-error` inside HTTP 200 and HTTP 503 on the Library’s [nc0432 item endpoint](https://www.loc.gov/item/nc0432/?fo=json&at=item,resources,traditional_knowledge_labels). Both stopped without a report. The Hatteras view numbers below come from the separate caption list.
+
+## One story, two kinds of evidence
+
+### A moving view of the North Atlantic
+
+A [Library of Congress film search](https://www.loc.gov/film-and-videos/?q=%22Atlantic+convoy%22+1942&fo=json&c=5&at=results,pagination) for `"Atlantic convoy" 1942` returned one result. The [Russell Jack Baas collection](https://www.loc.gov/item/afc2001001.43041/) has a 1942 index date. The dates describe his service. The interview was collected on 7 October 2005. It could supply testimony, subject to the collection’s permissions. It cannot supply a contemporaneous view of the voyage.
+
+[Internet Archive’s movie index](https://archive.org/advancedsearch.php?q=mediatype%3Amovies+AND+%22Atlantic+convoy%22+1942&fl%5B%5D=identifier&rows=5&output=json) reported five hits, including two YouTube imports. Narrowing the words to `"North Atlantic Convoy" transports cruisers troops` isolated this pair.
+
+| Upload and catalogue evidence | Listed copies | Consequence |
+|---|---|---|
+| [NPC-16081](https://archive.org/details/NPC-16081) · [metadata](https://archive.org/metadata/NPC-16081) | 1942, creator credited as US Navy. MOV labelled original 388.56 s, MP4 derivative 388.57 s. Uploaded record carries a [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/). | Shot 4 in the supplied description mentions people lining a transport’s rail. Start a viewing log here. The mark is an assertion to check. |
+| [428-npc-16081](https://archive.org/details/428-npc-16081) · [metadata](https://archive.org/metadata/428-npc-16081) | 1942, National Archives credited. MP4 labelled original 413.45 s. Neither `licenseurl` nor `rights` supplied. | The 24.89-second difference between listed originals has no established cause. Compare slates, cuts, speed and audio before choosing a copy. |
+
+Both point to [National Archives identifier 80287](https://catalog.archives.gov/id/80287). That link came from the uploads. I could not independently read the full NARA record. Treat these as one work to check, with separate transfers. “Original” describes a file’s role within an upload. It says nothing about the camera negative. Even if the suggested action is there, it cannot by itself prove a particular convoy, date of departure, gap in air cover or connection to the carrier proposal. Avoid a match cut that implies the two views show the same voyage.
+
+**A second lead has its source links crossed.** The two reels of *Iceland* carry the same report describing late 1941 to early spring 1942. It mentions a convoy bound for Halifax and includes animation. The report cannot locate that action on a particular reel. Compare the title, source field and listed duration together.
+
+| Commons description page checked | Its source link | Archive entry with the matching reel number |
+|---|---|---|
+| [Reel 1, revision 1067325080](https://commons.wikimedia.org/w/index.php?oldid=1067325080) · 582.904 s | [Reel 2](https://archive.org/details/gov.archives.arc.40149.2) | [Reel 1 metadata](https://archive.org/metadata/gov.archives.arc.40149.1) · original 582.88 s |
+| [Reel 2, revision 799204703](https://commons.wikimedia.org/w/index.php?oldid=799204703) · 429.559 s | [Reel 1](https://archive.org/details/gov.archives.arc.40149.1) | [Reel 2 metadata](https://archive.org/metadata/gov.archives.arc.40149.2) · original 429.53 s |
+
+The durations track the titles more closely than the links. Check the slates and reel boundaries against archival number 40149 before assigning a locator. Neither Archive record gave an item date. Both list CC0, while Commons supplies a public-domain claim. Check the basis for the exact copy.
+
+For Canadian context, the National Film Board’s [*Action Stations*](https://www.nfb.ca/film/action_stations/) includes training and battle sequences. Identify the scene’s purpose and production history first. The [NFB licensing desk](https://archives.nfb.ca/faq/) also warns that some SD previews run at 23.976 fps while high-resolution copies are available at 29.97 fps. Resolve music, narration and picture permissions separately and time the delivered copy.
+
+### Which photograph belongs beside it?
+
+The [Navy catalogue for 80-G-2411](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nara-series/80-g/80-G-00001/80-G-2411.html) qualifies the 19 February departure and Belfast destination as probable. [Commons](https://commons.wikimedia.org/wiki/File:G2411_troopship_convoy_1942.jpg) supplies 1942-02-19 in `DateTimeOriginal`, a generic photographer credit and a 2012 upload date. Keep the pilot’s **February 1942** wording. The Navy lists a 6,192 × 4,960 TIFF. The Commons copy is 740 × 505. Their aspect ratios differ. Check the edges before replacing a crop, then register any new file separately. The Navy details came from its indexed catalogue text.
+
+Two [Library photo hits](https://www.loc.gov/photos/?q=%22Atlantic+convoy%22+1942&fo=json&c=5&at=results,pagination) share the title *Atlantic convoy*. [2024665929](https://www.loc.gov/item/2024665929/) has restricted access, an unknown creation date and unevaluated rights. [2017824659](https://www.loc.gov/item/2017824659/) is accessible but warns about copied work. The advisory appeared as a list on one item and a string on the other.
+
+Another [Commons file](https://commons.wikimedia.org/wiki/File:Atlantic_convoy_in_1942.jpg) credits the Office of War Information and reports public domain. Follow `cph.3c32803` to the [Library record](https://www.loc.gov/item/2017877198/). Its notes identify Press Associates as photographer and 445-ZB as an OWI **copy** negative. The exception for material copied from other sources now matters. Keep that alternative on hold.
+
+## Three more tests for future films
+
+### A slide and two splashes in 1897
+
+[Sutro Baths](https://www.loc.gov/film-and-videos/?q=Sutro+Baths&fo=json&c=5&at=results,pagination) produced six Library film matches. The first was [the other view](https://www.loc.gov/item/00694314/) from the same day, digital ID `ntscrm.00045673`. The second was [*Sutro Baths, no. 1*](https://www.loc.gov/item/00694313/), `ntscrm.00045665`. Its notes put Frederick Blechynden behind the camera on 22 August 1897. James H. White has the production credit. The broad collection notice has exceptions and there was no separate item advisory in the response.
+
+| What was measured or reported | Time |
+|---|---|
+| [Library item notes and digital resource](https://www.loc.gov/item/00694313/?fo=json&at=item,resources) | 24 s at 30 fps in the notes, 30 s in the resource |
+| [Earlier Pika examination](../SUTRO.md) of the specific MP4 | 741 pictures at 24 fps, 30.875 s. The selected interval [13,042, 29,875) ms spans 404 pictures. |
+| [Commons WebM](https://commons.wikimedia.org/w/index.php?curid=151042175) citing the same digital ID | 16.833 s at 1,440 × 1,080, strikingly close to the length of that extract |
+
+Equal duration cannot establish identical frames. A centred phone crop in the earlier study lost the slide’s endpoint and could attach one swimmer to another’s splash. Keep the descent and landing visible together. The [Bay Area aerials](https://archive.org/details/0585_Vista_Stock_Shots_Bay_Area_Aerials_II_05_18_47_00) are a different period, circa early 1960s. The description’s reel time exceeds the listed file length. Use a separate clock and label the change of era.
+
+### A lighthouse in transit
+
+[Three Library film matches](https://www.loc.gov/film-and-videos/?q=%22Cape+Hatteras+Lighthouse%22&fo=json&c=5&at=results,pagination) were presentations dated 2011, 2021 and 2023. The [nine picture matches](https://www.loc.gov/photos/?q=%22Cape+Hatteras+Lighthouse%22&fo=json&c=5&at=results,pagination) included an [1869 drawing](https://www.loc.gov/item/2005681532/) and [a photograph indexed 1980-01-01](https://www.loc.gov/item/2011632977/) whose true catalogue range, 1980–2006, spans the move.
+
+Build the sequence around the National Park Service’s [6 April 1999 overview of the route](https://npgallery.nps.gov/AssetDetail/DB7563C9-1DD8-B71B-0BF4BF3D284F2923) and [24 June image in transit](https://npgallery.nps.gov/AssetDetail/DAC4B209-1DD8-B71B-0B8AACD1FFE5E12D). The second is titled *Beach Driving, 1999*. Its caption dates the event, its creation field says 2007 and it was submitted in 2018. Both records declare a public-domain grant. Confirm the photographer and exact credit with NPS. The [move history](https://www.nps.gov/caha/learn/historyculture/themovefaqs.htm) distinguishes the 2,900-foot route over 23 days from the roughly 1,500-foot final setback.
+
+For a before/after pair, the [HABS NC-357 caption list, p. 5](https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0400/nc0432/data/nc0432cap.pdf#page=5) places views 1–32 before the move and 33–53 after. View 33 looks back from the relocated tower to its former site in 2015. For actual movement, [WRAL’s 2019 post](https://www.wral.com/archive/18479558/) describes a 1999 time-lapse. Seek publication terms and disclose compressed time. [Mike Booher’s collection](https://appx.archives.ncdcr.gov/findingaids/AV_5212_Mike_Booher_Photographs.html) offers June and July images in books 4 and 5, with copyright retained by creators or descendants.
+
+### A Canadian lake with competing descriptions
+
+`"Patricia Lake" Jasper` produced zero results in [Library film](https://www.loc.gov/film-and-videos/?q=%22Patricia+Lake%22+Jasper&fo=json&c=5&at=results,pagination), [Library pictures](https://www.loc.gov/photos/?q=%22Patricia+Lake%22+Jasper&fo=json&c=5&at=results,pagination), Commons video and Internet Archive movies. This only rules out that search on that day. Try both *Habakkuk* and *Habbakuk*, agency names and local collections. [A modern lake view](https://commons.wikimedia.org/wiki/File:Pyramid_Mountain_Jasper_Alberta_05-A.jpg) can orient a viewer if visibly dated.
+
+[Ingenium 44878](https://collections.ingenium.ca/fr/id/44878/) lists two negatives, circa 1946, creator and place unknown. Its alternative title refers uncertainly to tests and an artist’s sketch. Its public-domain indication specifies Canada. Ask which negative depicts what. The [Jasper museum’s account](https://jaspermuseum.org/habbakuk-1943-model-ice-sawdust-ship/) links to [photograph enquiries](https://jaspermuseum.org/jasper-archives-photographs/). Ask for accession numbers, original captions and publication scope. [NRC Archives](https://www.nrc.canada.ca/en/research-development/research-collaboration/library-data-collections/nrc-archives) describes attribution, noncommercial and share-alike conditions, exceptions and a commercial route. Keep the [existing source notes](../../episodes/habakkuk/source/NOTES.md) on conflicting hull accounts and on PA-171609’s multi-lake caption. A labelled reconstruction remains appropriate for details the records cannot locate.
+
+## Which services to connect
+
+| Source | Practical fit and limits |
+|---|---|
+| Library of Congress | **First choice for US holdings.** No key. A [query](https://www.loc.gov/apis/json-and-yaml/requests/parameters/) can match transcripts. Read the [item and resources](https://www.loc.gov/apis/json-and-yaml/responses/item-and-resource/) to separate physical work, digital copy, advisory and collection notice. [20 requests per minute](https://www.loc.gov/apis/json-and-yaml/working-within-limits/) can fall under load. Stop on rate limits or CAPTCHA. |
+| Wikimedia Commons | **Cross-check titles, IDs, credits and versions.** Public [Imageinfo](https://www.mediawiki.org/wiki/API:Imageinfo) with small, [type-filtered searches](https://www.mediawiki.org/wiki/Help:CirrusSearch#filetype) worked anonymously. Follow the [agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy). [Template extraction](https://www.mediawiki.org/wiki/Extension:CommonsMetadata#Returned_data) can miss multiple licences. Check custom attribution, file history and the source institution. A busy response arrived as HTTP 200 with an error object. |
+| Internet Archive | **Strong film discovery across collections.** Anonymous [advanced search](https://archive.org/advancedsearch.php) plus [metadata](https://archive.org/developers/md-read.html) exposes file roles and durations. Follow the [bot guidance](https://archive.org/developers/bots.html). Group duplicates by holding number and compare actual transfers. |
+| National Archives | **Priority manual follow-up for US government films.** [API v2](https://www.archives.gov/research/catalog/help/api-getting-started) needs a key. [Its terms](https://www.archives.gov/research/catalog/help/api) specify a default 10,000 queries/month and ask callers to avoid storing results. Keep this outside saved-report adapters. Review [special media permissions](https://www.archives.gov/research/motion-pictures/permissions). |
+| Europeana | **Next candidate for European stories.** Requires an [account and key](https://europeana.atlassian.net/wiki/spaces/EF/pages/2462351393). Use [Search](https://europeana.atlassian.net/wiki/spaces/EF/pages/2385739812) with `qf=TYPE:VIDEO`. Follow `edmIsShownAt` to the contributing institution, retaining provider and rights fields. Preview availability and the reusability filter are discovery aids. |
+| Museum and library aggregators | The [Smithsonian](https://www.si.edu/openaccess/faq) and [DPLA](https://pro.dp.la/developers/policies) require API keys. Check the digital object separately from open catalogue data and [third-party rights](https://dp.la/about/terms-conditions). For specific events, NPS and local finding aids yielded stronger dates here. |
+
+**Treat Openverse as a still-image index.** Four anonymous [image searches](https://api.openverse.org/v1/) worked. Its [2023-indexed credit](https://api.openverse.org/v1/images/149836b2-150e-4ccd-80cd-daa6a42f3178/) suggests circa 1942 and CC BY-SA 3.0. The [Commons revision inspected](https://commons.wikimedia.org/w/index.php?oldid=1255963051) reports 1 January 1941, unknown author and two public-domain templates. Resolve this at the original Canadian archive. On a [Sutro result](https://api.openverse.org/v1/images/af4e77e5-cad4-437f-9b56-cb316c7f0c57/), `mature=false` coexisted with a sensitive-text flag. Neither field establishes what a viewer will see. Check faces, minors, distress, cultural restrictions and potentially harmful captions before using or circulating a crop.
+
+**Implementation precedents.** The Library’s [exploration notebooks](https://github.com/LibraryOfCongress/data-exploration/blob/087065cd1e89bad45c06095933850bb96c3e77b3/README.md#L5-L7) are useful for studying collection variation. The [Internet Archive Python client](https://github.com/jjjake/internetarchive/blob/df3c856136b04d5e3bbe40db6de3b9f5d01b5f15/internetarchive/search.py#L142-L153) retains the identifier when selecting fields. [Openverse](https://github.com/WordPress/openverse/blob/3bfeb014b8f86294226c2b51b673919ad463aa82/api/api/controllers/search_controller.py#L50-L105) shows how descriptive text and link availability affect discovery. For a short, one bounded page and a visible reason to decline each candidate are more useful than automatic pagination.
+
+## Keep the proof with the cut
+
+1. **Write the smallest defensible claim.** Identify the action, date precision, place, viewpoint and nearby words. Check the full frame and the phone crop muted, then with narration. A cut can imply continuity or cause even when both captions are accurate.
+2. **Resolve identity and permission independently.** Save the holding number, locator, exact credit, terms and review date. Check planned platforms, territory, commercial use, alterations, incidental works, audio and any distribution of the source itself. Keep uncertain cases on hold.
+3. **Register the chosen transfer only after review.** [Pika’s record checks](https://github.com/Caydengu/pika-studio/blob/bfe65797da6c9dfb6f03f852a766ea0600fad571/studio/records.py#L65-L129) bind the picture claim, public copy and terms links, declared file and SHA-256. The `film_only` setting blocks source redistribution. It cannot authorize release.
+4. **Retime on the actual copy.** Follow the [archive guide](../../docs/ARCHIVE.md) for the half-open source interval, displayed picture timestamps and plate verification. Review both sides of the cut for false continuity. Recheck [timed evidence](../../studio/evidence.py) and carry credits and reconstruction disclosures into each edition. The [current release description](../../docs/UPLOAD.md) carries these distinctions because the film itself uses spoken captions only.

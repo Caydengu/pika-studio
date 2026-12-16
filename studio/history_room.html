@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@ · Review</title>
+<style>
+:root{--ink:#173335;--green:#00675c;--paper:#f7f6f1;--dim:#455e60;--line:#c8d3cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.54 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header>div,footer{max-width:1100px;padding:0 5%;margin:auto}
+header{padding:2.3rem 0;background:var(--ink);color:var(--paper)}
+header p{margin:0;color:#cbdfdc}header b{font-size:.84rem;letter-spacing:.15em;color:#f3c489}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.027em;font-weight:500;line-height:1.08}
+h1{font-size:clamp(2rem,5.8vw,4.6rem);max-width:22ch;margin:.8rem 0 1.4rem}
+h2{font-size:clamp(1.8rem,3.4vw,2.65rem);margin:0 0 1rem}
+h3{font-size:1.08rem;margin:1.3rem 0 .2rem}
+section{border-bottom:1px solid var(--line);padding:1.8rem 0}
+small,footer,.stats span,.card span,.note{display:block;color:var(--dim);font-size:.94rem}
+p{margin:.7rem 0}a{color:var(--green);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible{outline:3px solid #c55b20;outline-offset:3px}
+.stats,.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.stats strong{display:block;font-size:1.87rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.options,.cards{grid-template-columns:repeat(3,minmax(0,1fr));margin:1.2rem 0}
+.card{border:1px solid var(--line);background:#fffefa;text-decoration:none;padding:1rem;border-radius:5px}
+.card:only-child{grid-column:1/-1}.card:hover{border-color:var(--green)}.card span{padding-top:.3rem}
+#strip{display:flex;gap:2px;margin-top:1.3rem}
+#strip>*{background:#278679;height:2rem}#strip>:nth-child(even){background:#164d4b}#strip a:hover{background:#bb6b27}
+ul{padding-left:1.3rem;margin:.4rem 0}li{margin:.5rem 0}
+.risk{color:#983e18;font-weight:650}
+table{table-layout:fixed;width:100%;border-collapse:collapse;text-align:left;font-size:1rem}
+th,td{padding:.72rem .6rem .72rem 0;vertical-align:top;border-block-end:1px solid var(--line)}
+th:first-child{width:15%}th:nth-child(2){width:21%}tbody tr:last-child>*{border:0}
+summary{cursor:pointer;color:var(--green);font-weight:650}footer{padding-block:1.5rem}
+@media(max-width:730px){
+.stats,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.options{grid-template-columns:repeat(3,minmax(0,1fr))}.options strong{font-size:1.4rem}
+thead{display:none}tbody,table{display:block}tbody tr{display:grid;grid-template-columns:32% 68%;padding:.8rem 0;border-top:1px solid var(--line)}
+td,th{display:block;border:0;padding:.28rem 0}th:first-child{width:auto}
+td:nth-child(3),td:nth-child(4){display:grid;grid-template-columns:32% 68%;grid-column:1/-1}
+td:nth-child(3)::before{content:"Card"}td:nth-child(4)::before{content:"Voice"}
+td small{grid-column:2/3}
+}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.options{grid-template-columns:1fr}.options div{display:flex;align-items:center;gap:1rem}.options strong{min-width:3.5em}.stats strong{font-size:1.45rem}}
+@media print{body,header{background:white;color:black;font-size:11pt}header p,header b{color:#333}header{padding:0}h1{font-size:27pt}tr,li,.card{break-inside:avoid}section{padding:.8rem 0}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div><b>PIKA &nbsp; / &nbsp; EDIT REVIEW</b>
+<h1>@@TITLE@@</h1><p>@@STAMP@@</p></div></header>
+<main>
+<section><div class="stats">@@STATS@@</div>
+<div id="strip" aria-label="Duration of each view from left to right">@@STRIP@@</div>
+<p class="note">@@VIEWS@@</p>
+<nav class="cards" aria-label="Review tools">@@TOOLS@@</nav>
+</section>
+<section><h2>In the screening room</h2>@@QUESTIONS@@</section>
+<section><h2>Room to hear the story</h2><p>@@SPEECH@@</p>
+<div class="stats options">@@OPTIONS@@</div>
+<p class="note">Each slot uses the same script. Spare seconds below zero indicate a squeeze. Check music and other rights for every release. An active Content ID claim can block a Short over one minute worldwide.</p>
+@@PAUSES@@</section>
+<section><h2>Across the cut</h2>
+<p>@@CROSSINGS@@</p>
+<p class="note">The frame shown is the first of the incoming view. The card and voice columns show how long an earlier card or spoken line continues. Amber marks a place to check because the new picture shares no claim ID with that text. Read the evidence to decide what that means. A line can span a pause.</p>
+<table><thead><tr><th>Frame</th><th>Picture</th><th>Card</th><th>Voice</th></tr></thead><tbody>@@RISKS@@</tbody></table></section>
+@@MATERIAL@@
+</main>
+<footer>Private review · <a href="review.json">Edit report</a> · <a href="SHA256SUMS">File checksums</a>
+<p>@@VERSION@@</p></footer>
+</body></html>

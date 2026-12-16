@@ -1,0 +1,1557 @@
+{
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "solver": "ca6fffca8b8b1f74633600c7e1447dbd1aaf70691a10303c3918bcb2cc698204",
+  "protocol": "5028dc63931db1b7a9d889f3daa56b1532f240e7747326c9c469896ba5f8c552",
+  "repeat": 5,
+  "checks": 16,
+  "sets": {
+    "trafalgar": {
+      "source": "https://grail.cs.washington.edu/projects/bal/data/trafalgar/problem-21-11315-pre.txt.bz2",
+      "sha256": "4a4ed35e334af9a60661bf83f1e86842e772f22a967113932456c5ebcf40e5e6",
+      "cameras": 21,
+      "observations": 36455,
+      "points": 11315,
+      "without_duplicates": {
+        "dropped": 7077,
+        "arms": {
+          "random6": {
+            "attempted": 105,
+            "completed": 99,
+            "pass": 15,
+            "clean_fit": 70,
+            "any_check_miss": 84,
+            "missed": 55,
+            "median_error": 3.0033,
+            "median_rms": 5.4556,
+            "errors": {
+              "Place all targets in front of the camera": 6
+            }
+          },
+          "random12": {
+            "attempted": 105,
+            "completed": 105,
+            "pass": 17,
+            "clean_fit": 41,
+            "any_check_miss": 87,
+            "missed": 24,
+            "median_error": 2.9707,
+            "median_rms": 4.8319,
+            "errors": {}
+          },
+          "random24": {
+            "attempted": 105,
+            "completed": 105,
+            "pass": 13,
+            "clean_fit": 20,
+            "any_check_miss": 83,
+            "missed": 7,
+            "median_error": 2.6913,
+            "median_rms": 4.5548,
+            "errors": {}
+          },
+          "centre12": {
+            "attempted": 105,
+            "completed": 46,
+            "pass": 0,
+            "clean_fit": 45,
+            "any_check_miss": 46,
+            "missed": 45,
+            "median_error": 6.6235,
+            "median_rms": 14.2768,
+            "errors": {
+              "Place all targets in front of the camera": 48,
+              "Keep controls on screen": 11
+            }
+          },
+          "spread12": {
+            "attempted": 105,
+            "completed": 105,
+            "pass": 12,
+            "clean_fit": 14,
+            "any_check_miss": 88,
+            "missed": 2,
+            "median_error": 4.2651,
+            "median_rms": 5.2786,
+            "errors": {}
+          },
+          "spread24": {
+            "attempted": 105,
+            "completed": 105,
+            "pass": 9,
+            "clean_fit": 10,
+            "any_check_miss": 86,
+            "missed": 1,
+            "median_error": 3.73,
+            "median_rms": 5.0788,
+            "errors": {}
+          },
+          "lens105": {
+            "attempted": 105,
+            "completed": 100,
+            "pass": 1,
+            "clean_fit": 1,
+            "any_check_miss": 99,
+            "missed": 0,
+            "median_error": 6.8676,
+            "median_rms": 9.3945,
+            "errors": {
+              "Keep controls on screen": 5
+            }
+          }
+        },
+        "paired_rms": {
+          "random12 vs random6": {
+            "pairs": 99,
+            "lower": 84,
+            "equal": 0,
+            "excluded": 6,
+            "cameras": 21,
+            "lower_cameras": 20,
+            "quartiles_difference_px": [
+              -2.1852,
+              -0.7229,
+              -0.1161
+            ]
+          },
+          "random24 vs random12": {
+            "pairs": 105,
+            "lower": 77,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 21,
+            "lower_cameras": 20,
+            "quartiles_difference_px": [
+              -0.7474,
+              -0.238,
+              0.0033
+            ]
+          },
+          "spread12 vs centre12": {
+            "pairs": 46,
+            "lower": 46,
+            "equal": 0,
+            "excluded": 59,
+            "cameras": 8,
+            "lower_cameras": 8,
+            "quartiles_difference_px": [
+              -14.1441,
+              -8.1132,
+              -4.1518
+            ]
+          },
+          "spread12 vs random12": {
+            "pairs": 105,
+            "lower": 41,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 21,
+            "lower_cameras": 6,
+            "quartiles_difference_px": [
+              -0.3722,
+              0.2989,
+              1.1233
+            ]
+          },
+          "spread24 vs random24": {
+            "pairs": 105,
+            "lower": 34,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 21,
+            "lower_cameras": 4,
+            "quartiles_difference_px": [
+              -0.112,
+              0.2176,
+              0.9823
+            ]
+          },
+          "spread24 vs spread12": {
+            "pairs": 105,
+            "lower": 78,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 21,
+            "lower_cameras": 14,
+            "quartiles_difference_px": [
+              -0.6689,
+              -0.2202,
+              0.0114
+            ]
+          },
+          "spread12 vs lens105": {
+            "pairs": 100,
+            "lower": 90,
+            "equal": 0,
+            "excluded": 5,
+            "cameras": 20,
+            "lower_cameras": 19,
+            "quartiles_difference_px": [
+              -8.5413,
+              -4.7626,
+              -1.862
+            ]
+          }
+        }
+      },
+      "arms": {
+        "random6": {
+          "attempted": 105,
+          "completed": 99,
+          "pass": 14,
+          "clean_fit": 69,
+          "any_check_miss": 85,
+          "missed": 55,
+          "median_error": 2.8822,
+          "median_rms": 5.6351,
+          "errors": {
+            "Use unique entries in world_m": 1,
+            "Use unique entries in observed_px": 2,
+            "Keep controls on screen": 1,
+            "Place all targets in front of the camera": 2
+          }
+        },
+        "random12": {
+          "attempted": 105,
+          "completed": 100,
+          "pass": 16,
+          "clean_fit": 41,
+          "any_check_miss": 79,
+          "missed": 25,
+          "median_error": 2.5554,
+          "median_rms": 4.707,
+          "errors": {
+            "Use unique entries in observed_px": 3,
+            "Use unique entries in world_m": 2
+          }
+        },
+        "random24": {
+          "attempted": 105,
+          "completed": 95,
+          "pass": 12,
+          "clean_fit": 19,
+          "any_check_miss": 75,
+          "missed": 7,
+          "median_error": 2.5245,
+          "median_rms": 4.3901,
+          "errors": {
+            "Use unique entries in observed_px": 7,
+            "Use unique entries in world_m": 3
+          }
+        },
+        "centre12": {
+          "attempted": 105,
+          "completed": 28,
+          "pass": 2,
+          "clean_fit": 28,
+          "any_check_miss": 26,
+          "missed": 26,
+          "median_error": 10.2541,
+          "median_rms": 29.9142,
+          "errors": {
+            "Use unique entries in observed_px": 27,
+            "Keep controls on screen": 8,
+            "Place all targets in front of the camera": 16,
+            "Use unique entries in world_m": 26
+          }
+        },
+        "spread12": {
+          "attempted": 105,
+          "completed": 100,
+          "pass": 10,
+          "clean_fit": 13,
+          "any_check_miss": 83,
+          "missed": 3,
+          "median_error": 4.4427,
+          "median_rms": 5.4674,
+          "errors": {
+            "Use unique entries in observed_px": 3,
+            "Use unique entries in world_m": 2
+          }
+        },
+        "spread24": {
+          "attempted": 105,
+          "completed": 98,
+          "pass": 7,
+          "clean_fit": 9,
+          "any_check_miss": 81,
+          "missed": 2,
+          "median_error": 3.8474,
+          "median_rms": 4.9804,
+          "errors": {
+            "Use unique entries in observed_px": 5,
+            "Use unique entries in world_m": 2
+          }
+        },
+        "lens105": {
+          "attempted": 105,
+          "completed": 91,
+          "pass": 0,
+          "clean_fit": 0,
+          "any_check_miss": 91,
+          "missed": 0,
+          "median_error": 6.0895,
+          "median_rms": 9.5726,
+          "errors": {
+            "Keep controls on screen": 9,
+            "Use unique entries in observed_px": 3,
+            "Use unique entries in world_m": 2
+          }
+        }
+      },
+      "paired_rms": {
+        "random12 vs random6": {
+          "pairs": 97,
+          "lower": 72,
+          "equal": 0,
+          "excluded": 8,
+          "cameras": 21,
+          "lower_cameras": 15,
+          "quartiles_difference_px": [
+            -1.7986,
+            -0.3309,
+            0.0066
+          ]
+        },
+        "random24 vs random12": {
+          "pairs": 95,
+          "lower": 67,
+          "equal": 0,
+          "excluded": 10,
+          "cameras": 20,
+          "lower_cameras": 16,
+          "quartiles_difference_px": [
+            -0.8081,
+            -0.2425,
+            0.0277
+          ]
+        },
+        "spread12 vs centre12": {
+          "pairs": 28,
+          "lower": 28,
+          "equal": 0,
+          "excluded": 77,
+          "cameras": 5,
+          "lower_cameras": 5,
+          "quartiles_difference_px": [
+            -90.723,
+            -16.0358,
+            -4.3834
+          ]
+        },
+        "spread12 vs random12": {
+          "pairs": 97,
+          "lower": 34,
+          "equal": 0,
+          "excluded": 8,
+          "cameras": 21,
+          "lower_cameras": 6,
+          "quartiles_difference_px": [
+            -0.1559,
+            0.3375,
+            1.2992
+          ]
+        },
+        "spread24 vs random24": {
+          "pairs": 90,
+          "lower": 29,
+          "equal": 0,
+          "excluded": 15,
+          "cameras": 20,
+          "lower_cameras": 5,
+          "quartiles_difference_px": [
+            -0.082,
+            0.2702,
+            1.1586
+          ]
+        },
+        "spread24 vs spread12": {
+          "pairs": 98,
+          "lower": 75,
+          "equal": 0,
+          "excluded": 7,
+          "cameras": 21,
+          "lower_cameras": 16,
+          "quartiles_difference_px": [
+            -0.9432,
+            -0.2621,
+            -0.0144
+          ]
+        },
+        "spread12 vs lens105": {
+          "pairs": 91,
+          "lower": 82,
+          "equal": 0,
+          "excluded": 14,
+          "cameras": 19,
+          "lower_cameras": 18,
+          "quartiles_difference_px": [
+            -7.747,
+            -4.9287,
+            -1.238
+          ]
+        }
+      }
+    },
+    "dubrovnik": {
+      "source": "https://grail.cs.washington.edu/projects/bal/data/dubrovnik/problem-16-22106-pre.txt.bz2",
+      "sha256": "0d695947deb3fc3026e5434a904151b18fe8e60c0176e430dcb5e7a3da039ca5",
+      "cameras": 16,
+      "observations": 83718,
+      "points": 22106,
+      "without_duplicates": {
+        "dropped": 18596,
+        "arms": {
+          "random6": {
+            "attempted": 80,
+            "completed": 78,
+            "pass": 0,
+            "clean_fit": 40,
+            "any_check_miss": 78,
+            "missed": 40,
+            "median_error": 5.0944,
+            "median_rms": 6.8277,
+            "errors": {
+              "Place all targets in front of the camera": 2
+            }
+          },
+          "random12": {
+            "attempted": 80,
+            "completed": 80,
+            "pass": 0,
+            "clean_fit": 14,
+            "any_check_miss": 80,
+            "missed": 14,
+            "median_error": 4.322,
+            "median_rms": 6.1709,
+            "errors": {}
+          },
+          "random24": {
+            "attempted": 80,
+            "completed": 80,
+            "pass": 0,
+            "clean_fit": 1,
+            "any_check_miss": 79,
+            "missed": 1,
+            "median_error": 3.8863,
+            "median_rms": 5.5758,
+            "errors": {}
+          },
+          "centre12": {
+            "attempted": 80,
+            "completed": 39,
+            "pass": 0,
+            "clean_fit": 34,
+            "any_check_miss": 39,
+            "missed": 34,
+            "median_error": 10.0822,
+            "median_rms": 14.715,
+            "errors": {
+              "Keep controls on screen": 16,
+              "Place all targets in front of the camera": 25
+            }
+          },
+          "spread12": {
+            "attempted": 80,
+            "completed": 80,
+            "pass": 0,
+            "clean_fit": 0,
+            "any_check_miss": 80,
+            "missed": 0,
+            "median_error": 5.1775,
+            "median_rms": 6.7295,
+            "errors": {}
+          },
+          "spread24": {
+            "attempted": 80,
+            "completed": 80,
+            "pass": 0,
+            "clean_fit": 0,
+            "any_check_miss": 79,
+            "missed": 0,
+            "median_error": 4.3693,
+            "median_rms": 6.2357,
+            "errors": {}
+          },
+          "lens105": {
+            "attempted": 80,
+            "completed": 80,
+            "pass": 0,
+            "clean_fit": 0,
+            "any_check_miss": 80,
+            "missed": 0,
+            "median_error": 6.7014,
+            "median_rms": 8.2225,
+            "errors": {}
+          }
+        },
+        "paired_rms": {
+          "random12 vs random6": {
+            "pairs": 78,
+            "lower": 59,
+            "equal": 0,
+            "excluded": 2,
+            "cameras": 16,
+            "lower_cameras": 16,
+            "quartiles_difference_px": [
+              -1.8497,
+              -0.7215,
+              -0.0289
+            ]
+          },
+          "random24 vs random12": {
+            "pairs": 80,
+            "lower": 58,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 16,
+            "lower_cameras": 14,
+            "quartiles_difference_px": [
+              -0.9898,
+              -0.3207,
+              0.0546
+            ]
+          },
+          "spread12 vs centre12": {
+            "pairs": 39,
+            "lower": 38,
+            "equal": 0,
+            "excluded": 41,
+            "cameras": 8,
+            "lower_cameras": 8,
+            "quartiles_difference_px": [
+              -17.7527,
+              -7.1145,
+              -3.6001
+            ]
+          },
+          "spread12 vs random12": {
+            "pairs": 80,
+            "lower": 32,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 16,
+            "lower_cameras": 6,
+            "quartiles_difference_px": [
+              -0.6117,
+              0.3068,
+              1.4676
+            ]
+          },
+          "spread24 vs random24": {
+            "pairs": 80,
+            "lower": 33,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 16,
+            "lower_cameras": 7,
+            "quartiles_difference_px": [
+              -0.3369,
+              0.1845,
+              0.8344
+            ]
+          },
+          "spread24 vs spread12": {
+            "pairs": 80,
+            "lower": 66,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 16,
+            "lower_cameras": 14,
+            "quartiles_difference_px": [
+              -1.0196,
+              -0.5712,
+              -0.0928
+            ]
+          },
+          "spread12 vs lens105": {
+            "pairs": 80,
+            "lower": 72,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 16,
+            "lower_cameras": 15,
+            "quartiles_difference_px": [
+              -4.0133,
+              -2.281,
+              -1.2445
+            ]
+          }
+        }
+      },
+      "arms": {
+        "random6": {
+          "attempted": 80,
+          "completed": 76,
+          "pass": 0,
+          "clean_fit": 38,
+          "any_check_miss": 76,
+          "missed": 38,
+          "median_error": 5.2697,
+          "median_rms": 7.4838,
+          "errors": {
+            "Use unique entries in observed_px": 2,
+            "Use unique entries in world_m": 1,
+            "Place all targets in front of the camera": 1
+          }
+        },
+        "random12": {
+          "attempted": 80,
+          "completed": 77,
+          "pass": 1,
+          "clean_fit": 12,
+          "any_check_miss": 76,
+          "missed": 11,
+          "median_error": 4.7388,
+          "median_rms": 5.7557,
+          "errors": {
+            "Use unique entries in observed_px": 2,
+            "Use unique entries in world_m": 1
+          }
+        },
+        "random24": {
+          "attempted": 80,
+          "completed": 76,
+          "pass": 0,
+          "clean_fit": 2,
+          "any_check_miss": 74,
+          "missed": 2,
+          "median_error": 4.2858,
+          "median_rms": 5.4348,
+          "errors": {
+            "Use unique entries in observed_px": 2,
+            "Use unique entries in world_m": 2
+          }
+        },
+        "centre12": {
+          "attempted": 80,
+          "completed": 12,
+          "pass": 0,
+          "clean_fit": 7,
+          "any_check_miss": 12,
+          "missed": 7,
+          "median_error": 31.1949,
+          "median_rms": 35.3005,
+          "errors": {
+            "Place all targets in front of the camera": 4,
+            "Use unique entries in world_m": 26,
+            "Use unique entries in observed_px": 36,
+            "Keep controls on screen": 2
+          }
+        },
+        "spread12": {
+          "attempted": 80,
+          "completed": 79,
+          "pass": 0,
+          "clean_fit": 0,
+          "any_check_miss": 78,
+          "missed": 0,
+          "median_error": 5.2808,
+          "median_rms": 6.6163,
+          "errors": {
+            "Use unique entries in world_m": 1
+          }
+        },
+        "spread24": {
+          "attempted": 80,
+          "completed": 79,
+          "pass": 0,
+          "clean_fit": 0,
+          "any_check_miss": 77,
+          "missed": 0,
+          "median_error": 4.4855,
+          "median_rms": 5.927,
+          "errors": {
+            "Use unique entries in world_m": 1
+          }
+        },
+        "lens105": {
+          "attempted": 80,
+          "completed": 79,
+          "pass": 0,
+          "clean_fit": 0,
+          "any_check_miss": 79,
+          "missed": 0,
+          "median_error": 6.876,
+          "median_rms": 8.3154,
+          "errors": {
+            "Use unique entries in world_m": 1
+          }
+        }
+      },
+      "paired_rms": {
+        "random12 vs random6": {
+          "pairs": 76,
+          "lower": 59,
+          "equal": 0,
+          "excluded": 4,
+          "cameras": 16,
+          "lower_cameras": 16,
+          "quartiles_difference_px": [
+            -2.5572,
+            -0.9722,
+            -0.2205
+          ]
+        },
+        "random24 vs random12": {
+          "pairs": 76,
+          "lower": 57,
+          "equal": 0,
+          "excluded": 4,
+          "cameras": 16,
+          "lower_cameras": 16,
+          "quartiles_difference_px": [
+            -0.7509,
+            -0.4182,
+            0.0017
+          ]
+        },
+        "spread12 vs centre12": {
+          "pairs": 12,
+          "lower": 12,
+          "equal": 0,
+          "excluded": 68,
+          "cameras": 2,
+          "lower_cameras": 2,
+          "quartiles_difference_px": [
+            -55.6493,
+            -27.5646,
+            -5.394
+          ]
+        },
+        "spread12 vs random12": {
+          "pairs": 77,
+          "lower": 30,
+          "equal": 0,
+          "excluded": 3,
+          "cameras": 16,
+          "lower_cameras": 7,
+          "quartiles_difference_px": [
+            -0.5059,
+            0.2153,
+            1.4814
+          ]
+        },
+        "spread24 vs random24": {
+          "pairs": 76,
+          "lower": 31,
+          "equal": 0,
+          "excluded": 4,
+          "cameras": 16,
+          "lower_cameras": 4,
+          "quartiles_difference_px": [
+            -0.2778,
+            0.1496,
+            0.8823
+          ]
+        },
+        "spread24 vs spread12": {
+          "pairs": 79,
+          "lower": 66,
+          "equal": 0,
+          "excluded": 1,
+          "cameras": 16,
+          "lower_cameras": 14,
+          "quartiles_difference_px": [
+            -1.0376,
+            -0.5238,
+            -0.1744
+          ]
+        },
+        "spread12 vs lens105": {
+          "pairs": 79,
+          "lower": 69,
+          "equal": 0,
+          "excluded": 1,
+          "cameras": 16,
+          "lower_cameras": 15,
+          "quartiles_difference_px": [
+            -3.4319,
+            -2.48,
+            -1.3467
+          ]
+        }
+      }
+    },
+    "venice": {
+      "source": "https://grail.cs.washington.edu/projects/bal/data/venice/problem-52-64053-pre.txt.bz2",
+      "sha256": "f378c9774e92f02b6b97f1e790458ebefb444ea26def60580a7e38224c43a753",
+      "cameras": 52,
+      "observations": 347173,
+      "points": 64053,
+      "without_duplicates": {
+        "dropped": 71103,
+        "arms": {
+          "random6": {
+            "attempted": 260,
+            "completed": 223,
+            "pass": 7,
+            "clean_fit": 145,
+            "any_check_miss": 216,
+            "missed": 138,
+            "median_error": 3.9987,
+            "median_rms": 6.1887,
+            "errors": {
+              "Place all targets in front of the camera": 37
+            }
+          },
+          "random12": {
+            "attempted": 260,
+            "completed": 252,
+            "pass": 6,
+            "clean_fit": 59,
+            "any_check_miss": 239,
+            "missed": 53,
+            "median_error": 3.6501,
+            "median_rms": 5.395,
+            "errors": {
+              "Place all targets in front of the camera": 8
+            }
+          },
+          "random24": {
+            "attempted": 260,
+            "completed": 253,
+            "pass": 4,
+            "clean_fit": 13,
+            "any_check_miss": 236,
+            "missed": 9,
+            "median_error": 3.4269,
+            "median_rms": 5.0973,
+            "errors": {
+              "Place all targets in front of the camera": 7
+            }
+          },
+          "centre12": {
+            "attempted": 260,
+            "completed": 117,
+            "pass": 0,
+            "clean_fit": 83,
+            "any_check_miss": 117,
+            "missed": 83,
+            "median_error": 15.5426,
+            "median_rms": 23.795,
+            "errors": {
+              "Place all targets in front of the camera": 136,
+              "Keep controls on screen": 7
+            }
+          },
+          "spread12": {
+            "attempted": 260,
+            "completed": 260,
+            "pass": 3,
+            "clean_fit": 15,
+            "any_check_miss": 247,
+            "missed": 12,
+            "median_error": 4.4125,
+            "median_rms": 5.7469,
+            "errors": {}
+          },
+          "spread24": {
+            "attempted": 260,
+            "completed": 260,
+            "pass": 2,
+            "clean_fit": 10,
+            "any_check_miss": 246,
+            "missed": 8,
+            "median_error": 3.8682,
+            "median_rms": 5.2186,
+            "errors": {}
+          },
+          "lens105": {
+            "attempted": 260,
+            "completed": 260,
+            "pass": 1,
+            "clean_fit": 5,
+            "any_check_miss": 256,
+            "missed": 4,
+            "median_error": 4.9908,
+            "median_rms": 6.3925,
+            "errors": {}
+          }
+        },
+        "paired_rms": {
+          "random12 vs random6": {
+            "pairs": 221,
+            "lower": 161,
+            "equal": 0,
+            "excluded": 39,
+            "cameras": 47,
+            "lower_cameras": 41,
+            "quartiles_difference_px": [
+              -1.7103,
+              -0.6667,
+              0.0431
+            ]
+          },
+          "random24 vs random12": {
+            "pairs": 250,
+            "lower": 175,
+            "equal": 0,
+            "excluded": 10,
+            "cameras": 50,
+            "lower_cameras": 42,
+            "quartiles_difference_px": [
+              -0.9308,
+              -0.2602,
+              0.0669
+            ]
+          },
+          "spread12 vs centre12": {
+            "pairs": 117,
+            "lower": 112,
+            "equal": 0,
+            "excluded": 143,
+            "cameras": 24,
+            "lower_cameras": 23,
+            "quartiles_difference_px": [
+              -37.5046,
+              -18.182,
+              -9.5066
+            ]
+          },
+          "spread12 vs random12": {
+            "pairs": 252,
+            "lower": 121,
+            "equal": 0,
+            "excluded": 8,
+            "cameras": 50,
+            "lower_cameras": 23,
+            "quartiles_difference_px": [
+              -0.7063,
+              0.0213,
+              0.986
+            ]
+          },
+          "spread24 vs random24": {
+            "pairs": 253,
+            "lower": 109,
+            "equal": 0,
+            "excluded": 7,
+            "cameras": 50,
+            "lower_cameras": 19,
+            "quartiles_difference_px": [
+              -0.3863,
+              0.0963,
+              0.6404
+            ]
+          },
+          "spread24 vs spread12": {
+            "pairs": 260,
+            "lower": 198,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 52,
+            "lower_cameras": 39,
+            "quartiles_difference_px": [
+              -0.8591,
+              -0.3284,
+              -0.0052
+            ]
+          },
+          "spread12 vs lens105": {
+            "pairs": 260,
+            "lower": 177,
+            "equal": 0,
+            "excluded": 0,
+            "cameras": 52,
+            "lower_cameras": 37,
+            "quartiles_difference_px": [
+              -1.365,
+              -0.3413,
+              0.1288
+            ]
+          }
+        }
+      },
+      "arms": {
+        "random6": {
+          "attempted": 260,
+          "completed": 217,
+          "pass": 7,
+          "clean_fit": 154,
+          "any_check_miss": 209,
+          "missed": 147,
+          "median_error": 4.0241,
+          "median_rms": 6.5352,
+          "errors": {
+            "Place all targets in front of the camera": 41,
+            "Use unique entries in observed_px": 2
+          }
+        },
+        "random12": {
+          "attempted": 260,
+          "completed": 250,
+          "pass": 9,
+          "clean_fit": 68,
+          "any_check_miss": 236,
+          "missed": 59,
+          "median_error": 3.6008,
+          "median_rms": 5.5227,
+          "errors": {
+            "Place all targets in front of the camera": 7,
+            "Use unique entries in observed_px": 3
+          }
+        },
+        "random24": {
+          "attempted": 260,
+          "completed": 242,
+          "pass": 4,
+          "clean_fit": 12,
+          "any_check_miss": 228,
+          "missed": 8,
+          "median_error": 3.3449,
+          "median_rms": 5.0474,
+          "errors": {
+            "Place all targets in front of the camera": 9,
+            "Use unique entries in observed_px": 7,
+            "Use unique entries in world_m": 2
+          }
+        },
+        "centre12": {
+          "attempted": 260,
+          "completed": 21,
+          "pass": 0,
+          "clean_fit": 11,
+          "any_check_miss": 21,
+          "missed": 11,
+          "median_error": 12.0355,
+          "median_rms": 24.3189,
+          "errors": {
+            "Use unique entries in world_m": 35,
+            "Use unique entries in observed_px": 170,
+            "Place all targets in front of the camera": 34
+          }
+        },
+        "spread12": {
+          "attempted": 260,
+          "completed": 258,
+          "pass": 1,
+          "clean_fit": 18,
+          "any_check_miss": 248,
+          "missed": 17,
+          "median_error": 4.0735,
+          "median_rms": 5.7241,
+          "errors": {
+            "Use unique entries in observed_px": 2
+          }
+        },
+        "spread24": {
+          "attempted": 260,
+          "completed": 258,
+          "pass": 2,
+          "clean_fit": 9,
+          "any_check_miss": 241,
+          "missed": 7,
+          "median_error": 3.6904,
+          "median_rms": 5.2758,
+          "errors": {
+            "Use unique entries in observed_px": 2
+          }
+        },
+        "lens105": {
+          "attempted": 260,
+          "completed": 258,
+          "pass": 0,
+          "clean_fit": 1,
+          "any_check_miss": 257,
+          "missed": 1,
+          "median_error": 4.895,
+          "median_rms": 6.6044,
+          "errors": {
+            "Use unique entries in observed_px": 2
+          }
+        }
+      },
+      "paired_rms": {
+        "random12 vs random6": {
+          "pairs": 212,
+          "lower": 160,
+          "equal": 0,
+          "excluded": 48,
+          "cameras": 48,
+          "lower_cameras": 41,
+          "quartiles_difference_px": [
+            -1.9961,
+            -0.6199,
+            -0.0059
+          ]
+        },
+        "random24 vs random12": {
+          "pairs": 241,
+          "lower": 182,
+          "equal": 0,
+          "excluded": 19,
+          "cameras": 50,
+          "lower_cameras": 45,
+          "quartiles_difference_px": [
+            -0.8958,
+            -0.309,
+            -0.0121
+          ]
+        },
+        "spread12 vs centre12": {
+          "pairs": 21,
+          "lower": 21,
+          "equal": 0,
+          "excluded": 239,
+          "cameras": 5,
+          "lower_cameras": 5,
+          "quartiles_difference_px": [
+            -22.3634,
+            -14.4049,
+            -11.9314
+          ]
+        },
+        "spread12 vs random12": {
+          "pairs": 250,
+          "lower": 128,
+          "equal": 0,
+          "excluded": 10,
+          "cameras": 50,
+          "lower_cameras": 28,
+          "quartiles_difference_px": [
+            -0.8293,
+            -0.0133,
+            1.023
+          ]
+        },
+        "spread24 vs random24": {
+          "pairs": 242,
+          "lower": 92,
+          "equal": 0,
+          "excluded": 18,
+          "cameras": 50,
+          "lower_cameras": 16,
+          "quartiles_difference_px": [
+            -0.3408,
+            0.1356,
+            0.654
+          ]
+        },
+        "spread24 vs spread12": {
+          "pairs": 258,
+          "lower": 175,
+          "equal": 0,
+          "excluded": 2,
+          "cameras": 52,
+          "lower_cameras": 34,
+          "quartiles_difference_px": [
+            -0.7821,
+            -0.213,
+            0.0539
+          ]
+        },
+        "spread12 vs lens105": {
+          "pairs": 258,
+          "lower": 174,
+          "equal": 0,
+          "excluded": 2,
+          "cameras": 52,
+          "lower_cameras": 35,
+          "quartiles_difference_px": [
+            -1.5075,
+            -0.472,
+            0.2422
+          ]
+        }
+      }
+    }
+  },
+  "starting_poses": {
+    "over5": 166473,
+    "count": 467346,
+    "median_error_px": 3.39972,
+    "max_radial_change_at_observed_radius_px": 9.9825e-05,
+    "focal_range_px": [
+      809.5,
+      12324.81
+    ]
+  },
+  "all": {
+    "arms": {
+      "random6": {
+        "attempted": 445,
+        "completed": 392,
+        "pass": 21,
+        "clean_fit": 261,
+        "any_check_miss": 370,
+        "missed": 240,
+        "median_error": 4.0872,
+        "median_rms": 6.3631,
+        "errors": {
+          "Use unique entries in world_m": 2,
+          "Use unique entries in observed_px": 6,
+          "Keep controls on screen": 1,
+          "Place all targets in front of the camera": 44
+        }
+      },
+      "random12": {
+        "attempted": 445,
+        "completed": 427,
+        "pass": 26,
+        "clean_fit": 121,
+        "any_check_miss": 391,
+        "missed": 95,
+        "median_error": 3.6232,
+        "median_rms": 5.5622,
+        "errors": {
+          "Use unique entries in observed_px": 8,
+          "Use unique entries in world_m": 3,
+          "Place all targets in front of the camera": 7
+        }
+      },
+      "random24": {
+        "attempted": 445,
+        "completed": 413,
+        "pass": 16,
+        "clean_fit": 33,
+        "any_check_miss": 377,
+        "missed": 17,
+        "median_error": 3.3866,
+        "median_rms": 5.1088,
+        "errors": {
+          "Use unique entries in observed_px": 16,
+          "Use unique entries in world_m": 7,
+          "Place all targets in front of the camera": 9
+        }
+      },
+      "centre12": {
+        "attempted": 445,
+        "completed": 61,
+        "pass": 2,
+        "clean_fit": 46,
+        "any_check_miss": 59,
+        "missed": 44,
+        "median_error": 11.7952,
+        "median_rms": 26.8884,
+        "errors": {
+          "Use unique entries in observed_px": 233,
+          "Keep controls on screen": 10,
+          "Place all targets in front of the camera": 54,
+          "Use unique entries in world_m": 87
+        }
+      },
+      "spread12": {
+        "attempted": 445,
+        "completed": 437,
+        "pass": 11,
+        "clean_fit": 31,
+        "any_check_miss": 409,
+        "missed": 20,
+        "median_error": 4.2618,
+        "median_rms": 5.825,
+        "errors": {
+          "Use unique entries in observed_px": 5,
+          "Use unique entries in world_m": 3
+        }
+      },
+      "spread24": {
+        "attempted": 445,
+        "completed": 435,
+        "pass": 9,
+        "clean_fit": 18,
+        "any_check_miss": 399,
+        "missed": 9,
+        "median_error": 3.9165,
+        "median_rms": 5.3672,
+        "errors": {
+          "Use unique entries in observed_px": 7,
+          "Use unique entries in world_m": 3
+        }
+      },
+      "lens105": {
+        "attempted": 445,
+        "completed": 428,
+        "pass": 0,
+        "clean_fit": 1,
+        "any_check_miss": 427,
+        "missed": 1,
+        "median_error": 5.6707,
+        "median_rms": 7.3706,
+        "errors": {
+          "Keep controls on screen": 9,
+          "Use unique entries in observed_px": 5,
+          "Use unique entries in world_m": 3
+        }
+      }
+    },
+    "paired_rms": {
+      "random12 vs random6": {
+        "pairs": 385,
+        "lower": 291,
+        "equal": 0,
+        "excluded": 60,
+        "cameras": 85,
+        "lower_cameras": 72,
+        "quartiles_difference_px": [
+          -1.9952,
+          -0.6369,
+          -0.0112
+        ]
+      },
+      "random24 vs random12": {
+        "pairs": 412,
+        "lower": 306,
+        "equal": 0,
+        "excluded": 33,
+        "cameras": 86,
+        "lower_cameras": 77,
+        "quartiles_difference_px": [
+          -0.8474,
+          -0.3032,
+          0.0072
+        ]
+      },
+      "spread12 vs centre12": {
+        "pairs": 61,
+        "lower": 61,
+        "equal": 0,
+        "excluded": 384,
+        "cameras": 12,
+        "lower_cameras": 12,
+        "quartiles_difference_px": [
+          -36.5476,
+          -14.4049,
+          -6.7101
+        ]
+      },
+      "spread12 vs random12": {
+        "pairs": 424,
+        "lower": 192,
+        "equal": 0,
+        "excluded": 21,
+        "cameras": 87,
+        "lower_cameras": 41,
+        "quartiles_difference_px": [
+          -0.6516,
+          0.1437,
+          1.1631
+        ]
+      },
+      "spread24 vs random24": {
+        "pairs": 408,
+        "lower": 152,
+        "equal": 0,
+        "excluded": 37,
+        "cameras": 86,
+        "lower_cameras": 25,
+        "quartiles_difference_px": [
+          -0.234,
+          0.1745,
+          0.7801
+        ]
+      },
+      "spread24 vs spread12": {
+        "pairs": 435,
+        "lower": 316,
+        "equal": 0,
+        "excluded": 10,
+        "cameras": 89,
+        "lower_cameras": 64,
+        "quartiles_difference_px": [
+          -0.8383,
+          -0.321,
+          0.0169
+        ]
+      },
+      "spread12 vs lens105": {
+        "pairs": 428,
+        "lower": 325,
+        "equal": 0,
+        "excluded": 17,
+        "cameras": 87,
+        "lower_cameras": 68,
+        "quartiles_difference_px": [
+          -2.7088,
+          -1.0674,
+          -0.0181
+        ]
+      }
+    }
+  },
+  "without_duplicates": {
+    "arms": {
+      "random6": {
+        "attempted": 445,
+        "completed": 400,
+        "pass": 22,
+        "clean_fit": 255,
+        "any_check_miss": 378,
+        "missed": 233,
+        "median_error": 3.9585,
+        "median_rms": 6.2708,
+        "errors": {
+          "Place all targets in front of the camera": 45
+        }
+      },
+      "random12": {
+        "attempted": 445,
+        "completed": 437,
+        "pass": 23,
+        "clean_fit": 114,
+        "any_check_miss": 406,
+        "missed": 91,
+        "median_error": 3.5912,
+        "median_rms": 5.4333,
+        "errors": {
+          "Place all targets in front of the camera": 8
+        }
+      },
+      "random24": {
+        "attempted": 445,
+        "completed": 438,
+        "pass": 17,
+        "clean_fit": 34,
+        "any_check_miss": 398,
+        "missed": 17,
+        "median_error": 3.3839,
+        "median_rms": 5.0999,
+        "errors": {
+          "Place all targets in front of the camera": 7
+        }
+      },
+      "centre12": {
+        "attempted": 445,
+        "completed": 202,
+        "pass": 0,
+        "clean_fit": 162,
+        "any_check_miss": 202,
+        "missed": 162,
+        "median_error": 12.812,
+        "median_rms": 20.2504,
+        "errors": {
+          "Place all targets in front of the camera": 209,
+          "Keep controls on screen": 34
+        }
+      },
+      "spread12": {
+        "attempted": 445,
+        "completed": 445,
+        "pass": 15,
+        "clean_fit": 29,
+        "any_check_miss": 415,
+        "missed": 14,
+        "median_error": 4.481,
+        "median_rms": 5.9034,
+        "errors": {}
+      },
+      "spread24": {
+        "attempted": 445,
+        "completed": 445,
+        "pass": 11,
+        "clean_fit": 20,
+        "any_check_miss": 411,
+        "missed": 9,
+        "median_error": 3.9305,
+        "median_rms": 5.3208,
+        "errors": {}
+      },
+      "lens105": {
+        "attempted": 445,
+        "completed": 440,
+        "pass": 2,
+        "clean_fit": 6,
+        "any_check_miss": 435,
+        "missed": 4,
+        "median_error": 5.809,
+        "median_rms": 7.2586,
+        "errors": {
+          "Keep controls on screen": 5
+        }
+      }
+    },
+    "paired_rms": {
+      "random12 vs random6": {
+        "pairs": 398,
+        "lower": 304,
+        "equal": 0,
+        "excluded": 47,
+        "cameras": 84,
+        "lower_cameras": 77,
+        "quartiles_difference_px": [
+          -1.8888,
+          -0.7051,
+          -0.0382
+        ]
+      },
+      "random24 vs random12": {
+        "pairs": 435,
+        "lower": 310,
+        "equal": 0,
+        "excluded": 10,
+        "cameras": 87,
+        "lower_cameras": 76,
+        "quartiles_difference_px": [
+          -0.8751,
+          -0.2632,
+          0.0398
+        ]
+      },
+      "spread12 vs centre12": {
+        "pairs": 202,
+        "lower": 196,
+        "equal": 0,
+        "excluded": 243,
+        "cameras": 40,
+        "lower_cameras": 39,
+        "quartiles_difference_px": [
+          -26.6156,
+          -13.0831,
+          -5.7906
+        ]
+      },
+      "spread12 vs random12": {
+        "pairs": 437,
+        "lower": 194,
+        "equal": 0,
+        "excluded": 8,
+        "cameras": 87,
+        "lower_cameras": 35,
+        "quartiles_difference_px": [
+          -0.633,
+          0.1581,
+          1.0832
+        ]
+      },
+      "spread24 vs random24": {
+        "pairs": 438,
+        "lower": 176,
+        "equal": 0,
+        "excluded": 7,
+        "cameras": 87,
+        "lower_cameras": 30,
+        "quartiles_difference_px": [
+          -0.265,
+          0.1537,
+          0.7718
+        ]
+      },
+      "spread24 vs spread12": {
+        "pairs": 445,
+        "lower": 342,
+        "equal": 0,
+        "excluded": 0,
+        "cameras": 89,
+        "lower_cameras": 67,
+        "quartiles_difference_px": [
+          -0.8648,
+          -0.3077,
+          -0.02
+        ]
+      },
+      "spread12 vs lens105": {
+        "pairs": 440,
+        "lower": 339,
+        "equal": 0,
+        "excluded": 5,
+        "cameras": 88,
+        "lower_cameras": 71,
+        "quartiles_difference_px": [
+          -2.9548,
+          -1.1232,
+          -0.0779
+        ]
+      }
+    }
+  }
+}

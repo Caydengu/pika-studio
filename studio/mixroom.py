@@ -16,7 +16,7 @@ import cv2
 import numpy as np
 import soundfile as sf
 
-from . import archive, compare_edits
+from . import archive, checked_picture, compare_edits
 from .null_test import _decode, UNIT
 from .project import Episode, digest, executable, need, read
 from .provenance import check_release
@@ -180,8 +180,16 @@ def inputs(ep, movie):
         ep.sr == 48000 and ep.fps == 24 and 24 <= ep.total <= 2160 and ep.size(100) == (1080, 1920),
         "Use a 24 fps HD portrait cut between one and 90 seconds with 48 kHz sound",
     )
-    _, identity, _, _ = compare_edits._checked(movie)
-    check_release(ep, movie, "captioned", ep.size(100))
+    _, identity, _, _ = compare_edits._checked(movie, allow_captions=True)
+    receipts = identity.get("picture_receipts")
+    if receipts is not None:
+        need(
+            receipts == checked_picture.snapshot(movie, ep=ep)
+            and receipts["movie_sha256"] == identity["sha256"],
+            "Checked picture or local mix changed during review",
+        )
+    else:
+        check_release(ep, movie, "captioned", ep.size(100))
     sounds = archive.stems(ep)
     notes = read(ep.home / "edit/listen.json")
     rows = sections(notes, ep.total)
@@ -197,6 +205,8 @@ def inputs(ep, movie):
         rate=ep.sr,
         assets={str(k): digest(v) for k, v in sorted(sounds.items()) if k.endswith(".wav")},
     )
+    if receipts is not None:
+        plan["picture_receipts"] = receipts
     return plan, sounds
 
 

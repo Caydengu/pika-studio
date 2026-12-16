@@ -1,0 +1,76 @@
+{
+  "schema": "pika-archive-desk-v1",
+  "episode": "habakkuk@breath",
+  "variant": null,
+  "shot": "brooklyn",
+  "inputs": {
+    "episode.json": "89a10cabe0449c6857a3523e1585f889794b1cbc8fb4bf87fd7a2a68559abc44",
+    "source/claims.json": "12f7c863b6fbf4ea3aa7487ac91ddcacac9faba03e3ab96b130002fca1ae7cb0",
+    "parent/episode.json": "9f94b4fa916e704ae660e4ac09323eb0694d00795476959d9bfbfe6a042b4b8a",
+    "assets/atlantic/G2411_troopship_convoy_1942.jpg": "d64b4a02d971c1940995b1e520702f956f746e55d50d212b41599bdf21757d65"
+  },
+  "leads": [
+    {
+      "provider": "commons",
+      "query": "\"G2411 troopship convoy 1942\"",
+      "retrieved": "2026-12-16T07:04:30Z",
+      "report_sha256": "e9ed63e6919735ff81affdb733027c72b2957b0c95cf734d7611dac33c93e5ac",
+      "id": "17867667",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=17867667",
+      "title": "File:G2411 troopship convoy 1942.jpg",
+      "date": "1942-02-19",
+      "creator": "Military photographer",
+      "credit": "",
+      "description": "An aerial view of a convoy leaving Brooklyn, New York. U.S. Navy photograph 80-G-2411.",
+      "rights": [
+        "LicenseShortName · Public domain",
+        "AttributionRequired · false"
+      ],
+      "notes": [
+        "Description page revision · 1264239178",
+        "File upload · 2012-01-01T02:25:36Z",
+        "File type · image/jpeg",
+        "Listed dimensions · 740 × 505"
+      ],
+      "warnings": [
+        "Edited example. Confirm credit and terms with the holding institution.",
+        "Check the day against the Navy catalogue. It describes the 19 February departure as probable."
+      ]
+    }
+  ],
+  "holding": {
+    "url": "https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nara-series/80-g/80-G-00001/80-G-2411.html",
+    "locator": "Official U.S. Navy photograph 80-G-2411, U.S. National Archives. Convoy out of Brooklyn, New York, February 1942. The date of sailing and destination are qualified in the catalogue.",
+    "title": "Convoy out of Brooklyn, New York, February 1942"
+  },
+  "source": {
+    "file": "assets/atlantic/G2411_troopship_convoy_1942.jpg",
+    "sha256": "d64b4a02d971c1940995b1e520702f956f746e55d50d212b41599bdf21757d65",
+    "media": "photograph",
+    "reference": "brooklyn",
+    "copy": "https://upload.wikimedia.org/wikipedia/commons/1/1d/G2411_troopship_convoy_1942.jpg",
+    "identifier": "80-G-2411",
+    "credit": "Official U.S. Navy photograph, U.S. National Archives, 80-G-2411. Copy via Wikimedia Commons.",
+    "date": "February 1942",
+    "subject": "Convoy out of Brooklyn, New York. Photographed from the air. Precise departure date and destination are uncertain.",
+    "basis": "The Naval History and Heritage Command identifies the photograph as an official U.S. Navy image. Its policy permits reproduction and cropping of official government photographs. The Commons file also carries a public domain designation.",
+    "terms": "https://www.history.navy.mil/content/history/nhhc/about-us/services-and-policies/scan-copyright.html",
+    "use": "redistributable",
+    "treatment": "The upper 21 scan rows contain a later caption and its edge. The print uses the picture below them. Original motion is absent. The 3D chart, lighting, mount and camera move are new."
+  },
+  "picture": {
+    "dimensions": [
+      740,
+      505
+    ],
+    "format": "JPEG"
+  },
+  "interpretation": "The photograph is an official U.S. Navy exposure. The print, camera, chart and light are a reconstruction. We omit the header above the copy. The image was made near the coast, from the air. The coverage problem in the following chart concerns some crossings in general.",
+  "decision": "use_in_edit",
+  "review": {
+    "identity": "The Commons G2411 file and the holding record identify U.S. Navy photograph 80-G-2411. This 740 × 505 copy shows a group of transports seen from above near Brooklyn.",
+    "date": "Use February 1942. The Commons item gives a day while the holding record qualifies the sailing date. The 2012 file upload tells us nothing about departure.",
+    "scope": "The photograph establishes the appearance of one convoy. It cannot identify which of these vessels went without air cover. Keep the following example visibly separate and credit the Navy photograph and National Archives in the description.",
+    "changes": "Remove the later caption and edge in the first 21 scan rows. Leave the photographic field intact on the mount. The moving camera, surroundings and lighting are contemporary reconstructions. The still has no original motion or sound."
+  }
+}

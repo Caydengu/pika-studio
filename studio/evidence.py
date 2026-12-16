@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import quote
 
 from .cuecheck import tokenize
@@ -19,16 +20,51 @@ SCHEMA = "pika-evidence-v1"
 STORY = "pika-story-v1"
 
 
+def _size_quotes(text):
+    # Treat a straight quote attached to a magnitude as a unit mark. A spoken
+    # quotation ending in digits should be reviewed if the typography changes.
+    text = re.sub(r"(?<=\d)'(?=$|[\W\d])", "′", text)
+    text = re.sub(r'(?<=\d)"', "″", text)
+    return text
+
+
 def _owners(items):
     for key, text in items:
-        tokens = tokenize(text)
+        tokens = tokenize(_size_quotes(text))
         need(tokens, f"No words to match in {key}")
         for token in tokens:
             yield token, key
 
 
+def _number_marks(text):
+    """Preserve signs, units and currency at the number they modify across card wraps."""
+    text = unicodedata.normalize("NFC", text.casefold()).translate(
+        str.maketrans({"−": "-", "–": "-", "％": "%"})
+    )
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    text = _size_quotes(text)
+    result = []
+
+    def marks(gap):
+        return "".join(
+            k for k in gap if k in "+-±≈~<>≤≥%‰‱°℃℉×÷/:=≠′″‴" or unicodedata.category(k) == "Sc"
+        )
+
+    for part in re.finditer(r"\.?\d+(?:\.\d+)*", text):
+        before = re.search(r"[^\w]*$", text[: part.start()])[0]
+        after = re.match(r"[^\w]*", text[part.end() :])[0]
+        leading = marks(before)
+        trailing = marks(after)
+        # A hyphen in a number followed by a noun is optional typography.
+        if not re.match(r"\d", text[part.end() + len(after) :]):
+            trailing = trailing.replace("-", "")
+        result.append((leading, part[0], trailing))
+    return result
+
+
 def link_cards(lines, cues):
     """Join on position and word. A repeated word is never searched globally."""
+    lines, cues = list(lines), list(cues)
     script = _owners((line["id"], line["text"]) for line in lines)
     subtitles = _owners((i, cue.text) for i, cue in enumerate(cues, 1))
     groups = {line["id"]: [] for line in lines}
@@ -37,6 +73,11 @@ def link_cards(lines, cues):
         cards = groups[a[1]]
         if not cards or b[1] != cards[-1]:
             cards.append(b[1])
+    expected = _number_marks(" ".join(row["text"] for row in lines))
+    actual = _number_marks(" ".join(c.text for c in cues))
+    need(
+        expected == actual, f"Check numeric signs, amounts and units. Script {expected}, cards {actual}"
+    )
     return groups
 
 
@@ -65,7 +106,12 @@ def build(ep, *, story=False):
     refs, claims = (ep.sources[k] for k in ("references", "claims"))
     for key, claim in claims.items():
         need(
-            claim.get("basis") and claim.get("sources") and set(claim["sources"]) <= refs.keys(),
+            isinstance(claim, dict)
+            and isinstance(claim.get("basis"), str)
+            and claim["basis"].strip()
+            and isinstance(claim.get("sources"), list)
+            and claim["sources"]
+            and all(isinstance(ref, str) and ref in refs for ref in claim["sources"]),
             f"Unresolved source in claim {key}",
         )
     shots = {s.id: dict(start=s.start, end=s.end, kind=s.kind, purpose=s.purpose) for s in ep.shots}

@@ -32,3 +32,14 @@ Publication checks the movie, release receipts, edit, parent edit if present, ca
 ## Check on a phone and desktop
 
 Test both copies with networking disabled. Try a different movie, select the right one, jump from the first shot to the last transcript line, inspect the picture and return to that line. Check a numbered reference, switch back to the film and play through a cut. Save the movie and compare its SHA-256 with the original. The offline programme is for the viewer. Use [the review player](../review/README.md) for frame-specific production notes.
+
+## A master carrying only subtitles
+
+For a film with captions and no corner graphics, keep its MP4, cut receipt, technical checks and passing picture report together. The programme verifies the checked picture, current claims and full script and retains the report hashes. A technical inspection alone is insufficient. The notes still distinguish a reconstruction from a source photograph even when the picture itself is clear of extra typography.
+
+```bash
+python -m studio.screening build/habakkuk/edits/breath/Habakkuk-Final.mp4 \
+  --out build/habakkuk/edits/breath/Programme.html
+```
+
+The default page contains stills and the programme. Choose the exact movie locally for playback. Add `--embed` only when the film may be shared with the page. Neither path re-encodes the movie.

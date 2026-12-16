@@ -1,5 +1,7 @@
 # Screening room
 
+**Start with the [production audit](audit/README.md)** for the current stack, the revised 60–90 second workflow, [all supplied posts](audit/POSTS.md), [repo decisions](audit/REPOSITORIES.md) and [what was actually watched](audit/CHANNELS.md). The original studies below preserve the earlier thinking and shorter experiments.
+
 Start with the [director’s notebook](DIRECTION.md) for the launch-film study, Sutro Baths, wider YouTube and X search, and tests chosen for the pilot. Each report below stands on its own. The reports differ in evidence because some players provided audio and video, some allowed only muted playback and some supplied previews, metadata or transcripts. The viewing notes take precedence over any general impression.
 
 | Question | Report |

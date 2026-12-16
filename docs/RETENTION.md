@@ -14,7 +14,13 @@ Use a new output filename. The page contains small pictures from the checked enc
 
 Click the filmstrip, drag the playhead or use the arrow keys. The blue bars show the time each caption stays on screen. Gold ticks mark events from the episode file. Event names can be shorthand for a score or motion cue. They do not transcribe the narration.
 
-YouTube measures [100 equal parts of a video](https://developers.google.com/youtube/analytics/dimensions#audience-retention). The first point ends at one hundredth of the running time. The end of each interval is exclusive. That gives 0.45 seconds per point for a 45-second film. Each still comes from the frame containing the midpoint. The list includes all shots and cards that overlap any part of that interval, even a fraction of a frame. A word spanning two intervals can appear in both lists. An event on the boundary appears in the second. Displayed edit and source frame numbers start at one. The source frame includes the trim on a shorter edition.
+YouTube measures [100 equal parts of a video](https://developers.google.com/youtube/analytics/dimensions#audience-retention). The first point ends at one hundredth of the running time. The end of each interval is exclusive. That gives 0.45 seconds per point for a 45-second film. Each still comes from the frame containing the midpoint. The list includes all shots and cards that overlap any part of that interval, even a fraction of a frame. A word spanning two intervals can appear in both lists. An event on the boundary appears in the second. In the standalone export, both displayed frame numbers start at one. The source frame includes the trim on a shorter edition.
+
+### Use the history review room
+
+In [the full review](HISTORY.md#5-inspect-the-actual-master), **F numbers are zero-based** to match the cut sheet. A local source frame still starts at one. Follow an interval link from the boundary table, or open `Retention.html#i76` for the pilot example. The 76th interval covers 45.0–45.6 seconds. Its picture is F1087. The camera cut at F1084 and the aligned words “be expensive” are in that same interval. Jump to the actual cut in a separate tab. The room keeps the imported report in its original tab.
+
+The view numbers follow the story board, including the camera change inside a clip. Two clips from one continuous move share a view. On the minute, interval 34 includes F487 and interval 49 includes F700, even though its single picture at F698 still shows the previous view. Read the voice tokens as a guide to sound. They include pronunciation spellings such as “pie-crete.” Use the captions to check the published spelling. An interval with no aligned word can still contain sound.
 
 Use the [review player](../review/README.md) to check actual motion and voices on either side of a change. The 100 samples cannot establish exact viewer exit frames.
 

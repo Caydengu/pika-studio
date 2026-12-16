@@ -1,0 +1,167 @@
+{
+  "schema": "pika-direction-v1",
+  "episode": "habakkuk@breath",
+  "variant": null,
+  "inputs": {
+    "episode.json": "89a10cabe0449c6857a3523e1585f889794b1cbc8fb4bf87fd7a2a68559abc44",
+    "source/claims.json": "12f7c863b6fbf4ea3aa7487ac91ddcacac9faba03e3ab96b130002fca1ae7cb0",
+    "parent/episode.json": "9f94b4fa916e704ae660e4ac09323eb0694d00795476959d9bfbfe6a042b4b8a",
+    "assets/atlantic/G2411_troopship_convoy_1942.jpg": "d64b4a02d971c1940995b1e520702f956f746e55d50d212b41599bdf21757d65",
+    "edit/pacing.json": "8b18e153d7460eed5d747943cdefdc8ca56786b5d09124f9ba5585961d5b635e",
+    "parent/edit/camera_cuts.json": "aff3f8efeed67a4070fee6a6f18ac1a58cf94510ede0149b475a06ab48ce952c"
+  },
+  "shots": {
+    "threshold": {
+      "anchor": "Find the long pale rectangle against the sea. Let aircraft supply the scale.",
+      "cue": "Move in before the narrator has finished asking what Britain planned.",
+      "camera": "Keep the near end low and the far end clear of the horizon. Leave space for the words below the threshold.",
+      "light": "Follow a continuous low sun path across the waves and onto wet paint. Preserve the glint in a linear master.",
+      "risk": "Evenly spaced specks and white water of constant width can turn an ocean into a tabletop.",
+      "check": "At phone size, ask what the picture is about before revealing the ice. Check that the bright path stays on the same side across adjacent frames."
+    },
+    "island": {
+      "anchor": "Hold one aircraft and the small figures below its wing as the deck leaves the frame.",
+      "cue": "Drop past the deck edge as the question reaches the word ice. Carry the surf into the next beat.",
+      "camera": "Use a steady lateral descent. The wall occludes the ocean below before the water returns.",
+      "light": "Cloud cover softens the deck. Keep the bottom face of the ice cooler and darker than the sunlit top.",
+      "risk": "Feet can skate under a moving camera. The thin handrail can shimmer. Spray of uniform size shrinks the wall.",
+      "check": "Check shoe contact on three consecutive source frames, then replay the whole reveal. The plane must remain recognizable until the ice enters."
+    },
+    "brooklyn": {
+      "anchor": "Find one light hull in the real print, then watch it grow as the print comes closer.",
+      "cue": "Show the photograph before saying the year. Let the convoy sentence begin over the last part of the print.",
+      "camera": "Move the camera over a rigid flat print. Keep the edge visible so the viewer knows what is archival.",
+      "light": "Only the paper, mount and surrounding table should catch changes in the room light.",
+      "risk": "Adding wave movement, invented coastline or independent ship parallax would change the historical record.",
+      "check": "Compare the print to Navy photograph 80-G-2411. Check the crop and the credit. No ship can move relative to another within the image."
+    },
+    "convoy": {
+      "anchor": "A dark merchant hull takes the place of a pale silhouette on the print.",
+      "cue": "Hold the ship while the sentence moves from the crossing to the limit of air cover.",
+      "camera": "Fly just above the sea. Keep the main ship away from the caption area as the smaller ships approach the horizon.",
+      "light": "Use a broad sky reflection and broken moving highlights in the wake.",
+      "risk": "A short wave period, a hull that cuts through crests, or a wake that turns with the camera gives away scale.",
+      "check": "Inspect the waterline relative to the bow and stern. Confirm the cut never claims the moving illustration is a continuation of the archival exposure."
+    },
+    "gap": {
+      "anchor": "Follow the one vessel between two pale aircraft on the same chart.",
+      "cue": "The planes turn back. Let the ship continue through empty water before the proposed runway arrives.",
+      "camera": "Use the overhead view to explain distance. Hold orientation while the scale of the problem becomes apparent.",
+      "light": "Paper relief and small contact shadows should keep models connected to the chart.",
+      "risk": "The chart could imply a precise route, fixed coverage or a dated event the sources do not establish.",
+      "check": "Mute the score and read the movement. Ask what keeps going and what turns back. Omit unsupported tracks and dates."
+    },
+    "ice": {
+      "anchor": "Follow a flaw inside a transparent block against the warm bench.",
+      "cue": "Let the viewer see a still intact sample before the sound and the fracture.",
+      "camera": "Hold the framing for the next material comparison. Keep the entering edge of the crack in focus.",
+      "light": "Place a bright source behind the block and a warm bounce on the tabletop. Keep the bench reflection distinct from a crack.",
+      "risk": "A bright animated line can look like a graphic on the surface. A loud snap can sound unrelated.",
+      "check": "Step across the first visible fracture. Check depth behind bubbles, modest onsets in the soundtrack and continuity of the contact shadow."
+    },
+    "pulp": {
+      "anchor": "Read the new block by its irregular fibres and the same outline.",
+      "cue": "Show the change of material before naming it. Follow one hairline fibre toward a bead of water.",
+      "camera": "Keep the bench angle at the cut and move into macro scale only after the comparison reads.",
+      "light": "Carry over the window and let the wet boundary refract the fibres beneath it.",
+      "risk": "Even noise over the faces can resemble a texture pasted on a cube. A continuous morph would imply a transformation experiment.",
+      "check": "Compare the two shapes in silence. Inspect the corners for straight texture seams. Keep the change of sample clear."
+    },
+    "long": {
+      "anchor": "Pick up the deck rectangle again as the passing aircraft clears it.",
+      "cue": "Give the listener the proposed name and qualified length while the complete silhouette is visible.",
+      "camera": "Climb high enough to keep both ends of the runway and its narrow shadow clear of the captions.",
+      "light": "The sun direction should agree with the opening when viewed in the new camera orientation.",
+      "risk": "A hard boundary on the sea can look like an island base. A false precision graphic makes the length sound measured after construction.",
+      "check": "Both ends stay legible while the narrator says nearly. Confirm the proposal remains distinct from the lake experiment."
+    },
+    "afterspan": {
+      "anchor": "Keep the same dark rectangle and its edge against open water.",
+      "cue": "Finish the question and hold the image through the pause.",
+      "camera": "Continue the preceding move without a jump in angular velocity. Match the roof orientation at the exit.",
+      "light": "Keep exposure and the specular path tied to the preceding pass.",
+      "risk": "A tiny gap between source ranges feels like a hidden cut. Early lake imagery gives away the answer.",
+      "check": "Compare frames 659 and 660 for continuous movement. Check the last frame before 700 for an early subtitle or a premature answer."
+    },
+    "match": {
+      "anchor": "The long roof replaces the proposed runway. A small boat is the new scale cue.",
+      "cue": "Show the real scale of the test exactly when the answer starts.",
+      "camera": "Keep the axis of the previous rectangle but change the surrounding water. Allow a short overhead hold before approaching the shore.",
+      "light": "Switch to soft mountain sky reflection on darker water. Keep a readable shadow below the eaves.",
+      "risk": "A match that is too seamless can read as a full-size ship changing shape.",
+      "check": "Compare the two sides of the cut. Ask which object people actually built and what the boat establishes."
+    },
+    "lake": {
+      "anchor": "Keep the same roof visible against the trees and then locate the ice underneath.",
+      "cue": "Allow the exterior to read before peeling back the roof and exposing the cutaway.",
+      "camera": "Use the waterline as a reference while moving from the front gable to the interior.",
+      "light": "Let the shadow under the eaves follow the opening. Maintain a strong value difference between ice and timber.",
+      "risk": "An invented roof detail or arrangement of machinery can look like documentary evidence.",
+      "check": "Compare the exterior with the published historical view. Identify which interior forms are explanatory and ensure the plain ice is clear."
+    },
+    "pipes": {
+      "anchor": "Hold the metal bend across the transition to the closer detail.",
+      "cue": "Allow a breath before the mist becomes legible. The viewer should remember the contour for the dive.",
+      "camera": "Move only enough to expose depth at the bend. Keep the open section above the words.",
+      "light": "Keep the frost rough at grazing angles. The darker interior separates the moving air from the wall.",
+      "risk": "A bright rim might read as an opening in the actual pipe. A single flash may look like a reflection.",
+      "check": "Play silent, then with the spoken explanation. Check the mist remains visible after reading. Confirm the diagrammatic cut edge is continuous."
+    },
+    "summer": {
+      "anchor": "Recognize the same gable, now through sunlit foliage.",
+      "cue": "Give the exterior time to show survival through summer before the cost question.",
+      "camera": "Frame from the shore. Keep the changing waterline and roof together in the middle distance.",
+      "light": "Break up the direct light with leaves and warmer water reflections. Keep the ripples coherent with the mooring.",
+      "risk": "A brighter shot alone can read as a change of exposure instead of a change of season.",
+      "check": "At phone size, ask what has changed since the previous exterior and whether the model is still afloat."
+    },
+    "cost": {
+      "anchor": "The drawing of the long deck brings the scale of the proposal back to the desk.",
+      "cue": "Let the cost of refrigeration land while the drawing is visible.",
+      "camera": "Look down past a pair of dividers. Keep the central shape readable without relying on tiny writing.",
+      "light": "Carry warm angled window light over the paper and leave enough texture inside the highlight.",
+      "risk": "An invented drawing can be mistaken for an original blueprint. Brass can read as polished plastic.",
+      "check": "Avoid false stamps, signatures or quoted figures. Confirm the cost is understood before the cut back to the aircraft."
+    },
+    "reach": {
+      "anchor": "Find the same chart and the same small ship from the first map.",
+      "cue": "The approaching plane now reaches the ship. Allow the viewer to register the reversal.",
+      "camera": "Preserve geography and icon direction. Keep both tokens in view together.",
+      "light": "Copy the earlier chart's raking light and contact shadows.",
+      "risk": "New colours, labels or a changed orientation can force the audience to relearn the whole map.",
+      "check": "Show both chart views without words. Ask which relationship changed. Check that the diagram implies no exact route."
+    },
+    "flight": {
+      "anchor": "Follow the white aircraft from the chart into the cloud break, then down to the convoy.",
+      "cue": "Let the first hull become clear before the explanation ends.",
+      "camera": "Use the cloud layer as a depth cue. Keep the wing from hiding the vessel at the close pass.",
+      "light": "Use the changing sun through cloud to motivate local exposure changes. Keep the hull's white wake below the haze.",
+      "risk": "Flashing silhouettes, repeated cloud patterns and wakes that slide independently can reveal the simulation.",
+      "check": "Inspect the turn at full resolution, then look again at phone width. A viewer should connect the plane and the ship without a line or label."
+    },
+    "lake_end": {
+      "anchor": "The roof is close to the water, in the same landscape as before.",
+      "cue": "Let the words about cooling end at the surface. Leave the dive to introduce the passage of time.",
+      "camera": "Stay low, with the shore and wet roof visible together. Do not imply a recorded, continuous sinking.",
+      "light": "Overcast sky flattens the mountain contrast and leaves a dark, soft reflection beneath the roof.",
+      "risk": "The exact speed and chronology of loss could be mistaken for observed history.",
+      "check": "Check that the last melting caption ends on this view, with neither that line nor an invented date on the wreck."
+    },
+    "wreck": {
+      "anchor": "Recognize the elbow among the timber and other remains.",
+      "cue": "Introduce the time jump underwater. Let the bend emerge as the viewer finishes reading.",
+      "camera": "Approach along the lake bed. Keep the opening visible against darker water.",
+      "light": "Attenuate red with depth. Let particles pass through a soft overhead shaft rather than brightening the entire lake.",
+      "risk": "Uniform particles can look like snow. Repeating the bend could imply a positively identified recovered joint.",
+      "check": "Ask what the divers documented. Keep the interpretation explicit in the description. Inspect contact between silt, pipe and debris."
+    },
+    "linger": {
+      "anchor": "Keep the exposed rim in place while fine silt drifts past.",
+      "cue": "Let the final word finish and the room tone fall away.",
+      "camera": "Continue the last move into a rest. Preserve parallax in the suspended particles.",
+      "light": "Keep the light field continuous through the final frame.",
+      "risk": "A duplicated last frame can feel like a stalled player. A new card would compete with the discovery.",
+      "check": "Check the seam at frame 1424, the end of the last caption and the final sound tail. Listen through the loop."
+    }
+  }
+}

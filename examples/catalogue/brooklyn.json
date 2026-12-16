@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "media": "photograph",
+  "provider": "commons",
+  "query": "\"G2411 troopship convoy 1942\"",
+  "retrieved": "2026-12-16T07:04:30Z",
+  "leads": [
+    {
+      "id": "17867667",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=17867667",
+      "title": "File:G2411 troopship convoy 1942.jpg",
+      "date": "1942-02-19",
+      "creator": "Military photographer",
+      "credit": "",
+      "description": "An aerial view of a convoy leaving Brooklyn, New York. U.S. Navy photograph 80-G-2411.",
+      "rights": [
+        "LicenseShortName · Public domain",
+        "AttributionRequired · false"
+      ],
+      "notes": [
+        "Description page revision · 1264239178",
+        "File upload · 2012-01-01T02:25:36Z",
+        "File type · image/jpeg",
+        "Listed dimensions · 740 × 505"
+      ],
+      "warnings": [
+        "Edited example. Confirm credit and terms with the holding institution.",
+        "Check the day against the Navy catalogue. It describes the 19 February departure as probable."
+      ]
+    }
+  ]
+}

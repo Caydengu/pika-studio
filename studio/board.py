@@ -1,4 +1,4 @@
-"""Make a read-only, offline storyboard of selected takes before a complete render."""
+"""Make an offline story plan or inspect selected takes before a complete render."""
 
 import argparse
 from base64 import b64encode
@@ -13,10 +13,11 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from . import compare_renders, evidence, records, renderer, screening, sound
+from . import compare_renders, evidence, pacing, records, renderer, screening, sound
 from .project import Episode, digest, executable, fingerprint, need
 
 TEMPLATE = Path(__file__).with_suffix(".html")
+STORY = "pika-story-board-v1"
 BAD = (ValueError, OSError, KeyError, TypeError, IndexError, AttributeError, OverflowError)
 
 
@@ -163,8 +164,100 @@ def snapshot(ep, *, scale=50, samples=None, compare=None, audio=False):
     )
 
 
+def story_snapshot(ep, *, direction=None):
+    """Plan pictures and collect untimed narration without consulting any render or caption."""
+    index = evidence.build(ep, story=True)
+
+    def extras():
+        hashes = pacing.inputs(ep)
+        if direction is not None:
+            path = Path(direction)
+            need(path.is_file() and path.stat().st_size <= 4_000_000, "Use a small JSON direction file")
+            hashes["direction.json"] = digest(path)
+        return hashes
+
+    before = extras()
+    views = pacing.report(ep)["shots"]
+    cuts = pacing.camera_cuts(ep)
+    for view in views:
+        # A view can span clips, or an internal camera change can divide one clip.
+        view["parts"] = []
+        for key in view["clips"]:
+            row = index["shots"][key]
+            start, end = max(row["start"], view["start"]), min(row["end"], view["end"])
+            need(start < end, f"Empty view for {key}")
+            view["parts"].append(dict(id=key, start=start, end=end))
+        if view["start"] in cuts:
+            view["camera_cut"] = cuts[view["start"]]
+    notes = {}
+    if direction is not None:
+        from .direction import load
+
+        notes = load(ep, direction)
+
+    cards = []
+    for key, row in index["shots"].items():
+        card = dict(
+            id=key,
+            kind=row["kind"],
+            purpose=row["purpose"],
+            start=row["start"],
+            end=row["end"],
+            claims=row["picture"]["claims"],
+            interpretation=row["picture"]["interpretation"],
+        )
+        if key in notes:
+            card["direction"] = notes[key]
+        if "archive" in row:
+            # The index verified the declared local copy. This board carries only its record.
+            record = row["archive"]
+            card["archive"] = {k: v for k, v in record.items() if k not in {"copy", "file"}}
+            if record["media"] == "film":
+                source = next(s for s in ep.shots if s.id == key)
+                card["archive"].update(
+                    selected_frames=[ep.local(source, n) for n in (source.start, source.end - 1)],
+                    source_fps=(ep.parent or ep).fps,
+                )
+            screening._link(record["terms"])
+        cards.append(card)
+
+    script = [dict(id=k, text=line["text"], claims=line["claims"]) for k, line in index["lines"].items()]
+    claims = {}
+    references = {}
+    for item in cards + script:
+        for key in item["claims"]:
+            claim = index["claims"][key]
+            claims[key] = dict(basis=claim["basis"], sources=claim["sources"])
+            for ref in claim["sources"]:
+                source = index["references"][ref]
+                references[ref] = dict(
+                    title=source.get("title") or ref,
+                    locator=source["locator"],
+                    url=screening._link(source["url"]),
+                )
+    need(
+        index == evidence.build(ep, story=True) and before == extras(),
+        "Story inputs changed. Refresh the board.",
+    )
+    return dict(
+        schema=STORY,
+        title=index["title"],
+        episode=ep.name,
+        variant=ep.variant,
+        fps=ep.fps,
+        total=ep.total,
+        inputs=index["inputs"] | before,
+        views=views,
+        cards=cards,
+        script=script,
+        claims=claims,
+        references=references,
+    )
+
+
 def page(data):
-    text = TEMPLATE.read_text(encoding="utf-8")
+    template = TEMPLATE.with_name("story_board.html") if data["schema"] == STORY else TEMPLATE
+    text = template.read_text(encoding="utf-8")
     values = {
         "@@DATA@@": screening._safe(data),
         "@@OFL@@": escape(screening.OFL.read_text(encoding="utf-8")),
@@ -175,7 +268,7 @@ def page(data):
     return re.sub("|".join(map(re.escape, values)), lambda match: values[match.group()], text)
 
 
-def run(ep, out, **options):
+def run(ep, out, *, story=False, direction=None, **options):
     path = ep.output(Path(out).absolute())
     need(
         path.suffix.lower() == ".html"
@@ -189,7 +282,9 @@ def run(ep, out, **options):
             not path.is_relative_to(item.home) and not path.is_relative_to(item.path("frames")),
             "Keep the board outside source and frame directories",
         )
-    data = snapshot(ep, **options)
+    need(story or direction is None, "Use --direction with --story")
+    need(not story or not options, "Use --story without audio or render settings")
+    data = story_snapshot(ep, direction=direction) if story else snapshot(ep, **options)
     content = page(data).encode("utf-8")
     path.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=path.parent) as tmp:
@@ -199,11 +294,15 @@ def run(ep, out, **options):
     return data
 
 
-def main():
+def main(argv=None):
     cmd = argparse.ArgumentParser(description=__doc__)
     cmd.add_argument("--episode", required=True)
     cmd.add_argument("--variant")
-    cmd.add_argument("--scale", type=int, default=50)
+    cmd.add_argument(
+        "--story", action="store_true", help="Plan before captions, scene code or rendering"
+    )
+    cmd.add_argument("--direction", type=Path, help="Optional shot directions for --story")
+    cmd.add_argument("--scale", type=int, help="Picture board render scale (default 50)")
     cmd.add_argument(
         "--samples", type=int, help="Choose 24 for the pilot rehearsal. Default uses shot settings."
     )
@@ -211,14 +310,25 @@ def main():
     cmd.add_argument("--compare-samples", type=int)
     cmd.add_argument("--audio", action="store_true")
     cmd.add_argument("--out", required=True, type=Path)
-    a = cmd.parse_args()
+    a = cmd.parse_args(argv)
     try:
+        need(a.story or a.direction is None, "Use --direction with --story")
+        if a.story:
+            settings = (a.scale, a.samples, a.compare_scale, a.compare_samples)
+            need(
+                not a.audio and all(s is None for s in settings),
+                "Use --story without audio or render settings",
+            )
+            data = run(Episode(a.episode, variant=a.variant), a.out, story=True, direction=a.direction)
+            print(f"{len(data['views'])} views · {len(data['script'])} untimed lines")
+            print(a.out)
+            return
         need(a.compare_scale is not None or a.compare_samples is None, "Supply a comparison scale")
         pair = None if a.compare_scale is None else (a.compare_scale, a.compare_samples)
         data = run(
             Episode(a.episode, variant=a.variant),
             a.out,
-            scale=a.scale,
+            scale=50 if a.scale is None else a.scale,
             samples=a.samples,
             compare=pair,
             audio=a.audio,

@@ -1,0 +1,108 @@
+{
+  "schema": "pika-surface-sampling-v1",
+  "source_frame": 1,
+  "frame": 54,
+  "shot": "island",
+  "use": "Wet runway",
+  "set": "asphalt_02",
+  "density": [
+    198.656,
+    198.656
+  ],
+  "scale_factor": [
+    3.43643,
+    3.43643
+  ],
+  "samples": [
+    {
+      "label": "Near depression",
+      "point": [
+        23.24,
+        -226.7,
+        15.8
+      ],
+      "source": {
+        "size": [
+          2160,
+          3840
+        ],
+        "at_px": [
+          1020.618,
+          2932.4
+        ],
+        "pixels_per_m": [
+          136.0662,
+          273.7348
+        ],
+        "max_px_per_texel": 1.467158,
+        "min_px_per_texel": 0.463985,
+        "magnified": true
+      },
+      "master": {
+        "size": [
+          1080,
+          1920
+        ],
+        "at_px": [
+          510.309,
+          1466.2
+        ],
+        "pixels_per_m": [
+          68.0331,
+          136.8674
+        ],
+        "max_px_per_texel": 0.733579,
+        "min_px_per_texel": 0.231992,
+        "magnified": false
+      }
+    },
+    {
+      "label": "Far depression",
+      "point": [
+        18.1,
+        -220.2,
+        15.8
+      ],
+      "source": {
+        "size": [
+          2160,
+          3840
+        ],
+        "at_px": [
+          1782.455,
+          2521.41
+        ],
+        "pixels_per_m": [
+          107.9774,
+          154.6947
+        ],
+        "max_px_per_texel": 0.933128,
+        "min_px_per_texel": 0.176326,
+        "magnified": false
+      },
+      "master": {
+        "size": [
+          1080,
+          1920
+        ],
+        "at_px": [
+          891.227,
+          1260.705
+        ],
+        "pixels_per_m": [
+          53.9887,
+          77.3473
+        ],
+        "max_px_per_texel": 0.466564,
+        "min_px_per_texel": 0.088163,
+        "magnified": false
+      }
+    }
+  ],
+  "plan_sha256": "7747e08109891373f811a7743ca6940a474bea9eb37c30160762774ea09eb5dd",
+  "probe_sha256": "70dd312172f8ed83308da1a79b071327afad3b49696b7a3f9b58b0ac9b981ab5",
+  "edit_sha256": "03ffc46306c129ec20c21791531d774c64f2c77a7c967758005a63760ca13a03",
+  "visibility_checked": false,
+  "images": 0,
+  "note": "Ideal pinhole and local tangent. Inspect visibility, masks, filtering, movement and focus in the actual shot."
+}

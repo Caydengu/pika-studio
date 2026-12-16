@@ -6,6 +6,8 @@ Run `python -m studio.pacing --episode NAME` on the plan. Use one second as a pr
 
 A pitch becomes a usable plan when the editor knows what was said, what the camera shows and what each source establishes. The first pass needs two files in the episode. `episode.json` holds the narration, shots and provisional clock. `source/claims.json` holds the evidence and the visual assumptions. The [first lesson](DIRECTOR.md#1--find-a-question-the-camera-can-answer) helps choose the opening.
 
+For a full history episode, use the [60–90 second workflow](HISTORY.md). You can read a brief before creating anything with `python -m studio.history --brief examples/hatteras/brief.json`.
+
 ## Try one before writing your own
 
 From the [project root after setup](../README.md#inspect-a-story-before-rendering-it), use a name you have not used before.

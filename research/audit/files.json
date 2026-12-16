@@ -1,0 +1,2159 @@
+{
+  "schema": "pika-inspection-files-v1",
+  "observed_utc": "2026-12-16",
+  "files": [
+    {
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "path": "LICENSE.txt",
+      "oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "lines": 201
+    },
+    {
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "path": "docs/index.rst",
+      "oid": "87c93170e0d3a3e662894199aedf80f5670dbdee",
+      "lines": 105
+    },
+    {
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "path": "src/opentimelineio/clip.cpp",
+      "oid": "a2e8acced4b0c2b20851018e8ca7a6ed338737bc",
+      "lines": 227
+    },
+    {
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "path": "src/opentimelineio/imageSequenceReference.cpp",
+      "oid": "4ded28af7b33c370b63cea184c1f70d30542f87b",
+      "lines": 271
+    },
+    {
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "path": "src/opentimelineio/marker.cpp",
+      "oid": "28c0ff1f196f47aaa784c08d57799c66bdd9e0c8",
+      "lines": 42
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "episodes/habakkuk/edits/breath/episode.json",
+      "oid": "d28c37ae02a4fcb5f53d17b7470473ada232dcec",
+      "lines": 970
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "episodes/habakkuk/episode.json",
+      "oid": "5ebfb7aeae9ef84f0e664bdaa130398290bf99b3",
+      "lines": 1190
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/angles.py",
+      "oid": "9e683ca6fe83072b699bae5ad6f29d3788637f6b",
+      "lines": 396
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/archive_clip.py",
+      "oid": "1f1bb355af1e51601bd8a99b7316d3d1f4958ea6",
+      "lines": 564
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/board.py",
+      "oid": "a3e1170052cf2cc2a5bfaabc5d81f388f5066d3f",
+      "lines": 236
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/capacity.py",
+      "oid": "9ced63d9364aee18adcbf26748bbe8dc3a700823",
+      "lines": 379
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/caption_parity.py",
+      "oid": "89657fa6f365f947599a5b1ede813967ecf292ef",
+      "lines": 367
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/edit_events.py",
+      "oid": "52a6e357e729a23ca44d4b8cdc347190c2c3e88f",
+      "lines": 61
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/events.py",
+      "oid": "b42b4fea0957ce6b1d151aaf3ef86e8eb1cae721",
+      "lines": 78
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/evidence.py",
+      "oid": "abd9aea5647d547af94fefaacb810a986eb57769",
+      "lines": 340
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/frame_manifest.py",
+      "oid": "33e3cbd5925a000947c83d8cb6773713a0d987db",
+      "lines": 116
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/holds.py",
+      "oid": "2b15a2ae47fe9060202deba999db3543b854c766",
+      "lines": 140
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/masters.py",
+      "oid": "b770fb4bf9db573315fb7940463b79eeb0d56559",
+      "lines": 293
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/material_sheet.py",
+      "oid": "d78aa9994f82a999afff360780235d685cb75786",
+      "lines": 159
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/motion_audit.py",
+      "oid": "f591fb22ee5045ec6af0a9b4dded9974aaa5ce0e",
+      "lines": 185
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/pacing.py",
+      "oid": "9249915520a2f707887a8399db52d3f6bdd6e2de",
+      "lines": 91
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/project.py",
+      "oid": "52c871312276dd3096390863027b63f183deb19d",
+      "lines": 468
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/provenance.py",
+      "oid": "350604fee54a4e8a973b78cb9688902fe02b7864",
+      "lines": 270
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/records.py",
+      "oid": "407b5eadfdc3ed5e943f1d53544f022ce7685da1",
+      "lines": 173
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/renderer.py",
+      "oid": "d5b16cd1caba7c196637ad38a62ff3db2d32f989",
+      "lines": 265
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/sound.py",
+      "oid": "aaba2c4e4437674dc47e6151731f0f80a3ff9f7b",
+      "lines": 258
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/start.py",
+      "oid": "fce0391e0438798a2a5f84b8bba80ab7e7a46dd5",
+      "lines": 345
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/sync_report.py",
+      "oid": "ae352dbb43e9a60845cde9eaf8b172b2e172a39e",
+      "lines": 394
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/takes.py",
+      "oid": "9676bc58298c6223beee5563394edfda4bb886a4",
+      "lines": 116
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/timeline.py",
+      "oid": "f1d0ca19608627c07f0438c0f1d3abdc9e007796",
+      "lines": 388
+    },
+    {
+      "repo": "Caydengu/pika-studio",
+      "commit": "bfe65797da6c9dfb6f03f852a766ea0600fad571",
+      "path": "studio/vse.py",
+      "oid": "3344f9a4333bc7cae53c7bc9be1ab9c3230f2468",
+      "lines": 269
+    },
+    {
+      "repo": "CharlieDreemur/Anyone3D",
+      "commit": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "path": "LICENSE",
+      "oid": "e6bfba0db903aa58fdd1f4f0a4809a4a0f55236f",
+      "lines": 21
+    },
+    {
+      "repo": "CharlieDreemur/Anyone3D",
+      "commit": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "path": "README.md",
+      "oid": "a01a6c84678e6f2f81c994eb6ee9b56a518d34dc",
+      "lines": 81
+    },
+    {
+      "repo": "CharlieDreemur/Anyone3D",
+      "commit": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "path": "examples/sam/README.md",
+      "oid": "5306447115847fb9d6c3e20d6962d266d821aa80",
+      "lines": 72
+    },
+    {
+      "repo": "CharlieDreemur/Anyone3D",
+      "commit": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "path": "scripts/head.py",
+      "oid": "f308f4926913c3cd382da6bcef7f07ecaf54400c",
+      "lines": 244
+    },
+    {
+      "repo": "CharlieDreemur/Anyone3D",
+      "commit": "3cb891e30a002d7b62c56559859a10bafbe1e032",
+      "path": "scripts/studio.py",
+      "oid": "4d36e231d5faae3c0735484564ebf6904049062d",
+      "lines": 154
+    },
+    {
+      "repo": "DLR-RM/BlenderProc",
+      "commit": "76bd8b82ee19489843578ff045298642197bf883",
+      "path": "README.md",
+      "oid": "be6b8da9ee0bcabe1792e3b10e49efdfdc3fbe67",
+      "lines": 250
+    },
+    {
+      "repo": "DLR-RM/BlenderProc",
+      "commit": "76bd8b82ee19489843578ff045298642197bf883",
+      "path": "examples/basics/camera_sampling/main.py",
+      "oid": "b7af115587d10131b334d611511371a8ed157ccc",
+      "lines": 41
+    },
+    {
+      "repo": "Dakkshin/after-effects-mcp",
+      "commit": "88d5fbf08b7ae9f015ee98e5f8c4904095cf8202",
+      "path": "src/index.ts",
+      "oid": "10645e9d3b8d3ac92a36f676ee0232adb56518f8",
+      "lines": 963
+    },
+    {
+      "repo": "Dakkshin/after-effects-mcp",
+      "commit": "88d5fbf08b7ae9f015ee98e5f8c4904095cf8202",
+      "path": "src/scripts/mcp-bridge-auto.jsx",
+      "oid": "09dca98fa5b2a2c3e510fe711aeb5c5e47a398e8",
+      "lines": 1773
+    },
+    {
+      "repo": "DavidHDev/canvas-ui",
+      "commit": "004b8332a4cc63b49a0d56c62a5f34e1245c75ee",
+      "path": "LICENSE.md",
+      "oid": "b139dc58a9749d387da4e0cf6f638bb0b246b9a9",
+      "lines": 28
+    },
+    {
+      "repo": "DavidHDev/canvas-ui",
+      "commit": "004b8332a4cc63b49a0d56c62a5f34e1245c75ee",
+      "path": "README.md",
+      "oid": "32313607d34291e10a9223d0d8df0e23f61af9e0",
+      "lines": 278
+    },
+    {
+      "repo": "DavidHDev/canvas-ui",
+      "commit": "004b8332a4cc63b49a0d56c62a5f34e1245c75ee",
+      "path": "src/lib/html-in-canvas.ts",
+      "oid": "51bd8c1e28001a604a7d11936ddb506e40ffe25c",
+      "lines": 75
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "commit": "004aaf75e1490ef0dae42e8d104fb9aa82a9b884",
+      "path": "LICENSE.md",
+      "oid": "4069ce9d0ef1a712c93d6ce48ade5d5667e0f5ee",
+      "lines": 29,
+      "index_commit": "59448805081e58b811181878cbf90924fd4bfa74",
+      "index_blob": "4069ce9d0ef1a712c93d6ce48ade5d5667e0f5ee"
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "commit": "004aaf75e1490ef0dae42e8d104fb9aa82a9b884",
+      "path": "src/content/TextAnimations/BlurText/BlurText.jsx",
+      "oid": "45d5549d36549a3b2426b41fc8ea1324b34aba6d",
+      "lines": 397,
+      "index_commit": "59448805081e58b811181878cbf90924fd4bfa74",
+      "index_blob": "45d5549d36549a3b2426b41fc8ea1324b34aba6d"
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "commit": "004aaf75e1490ef0dae42e8d104fb9aa82a9b884",
+      "path": "src/demo/TextAnimations/BlurTextDemo.jsx",
+      "oid": "6b5d73e9f3e6ab44e0e25ae13da3b7dd5dba314b",
+      "lines": 436,
+      "index_commit": "59448805081e58b811181878cbf90924fd4bfa74",
+      "index_blob": "6b5d73e9f3e6ab44e0e25ae13da3b7dd5dba314b"
+    },
+    {
+      "repo": "DepthAnything/Depth-Anything-V2",
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+      "path": "README.md",
+      "oid": "c3bb68dd1b8798ac17b02b9181c431953be1cfae",
+      "lines": 201
+    },
+    {
+      "repo": "DepthAnything/Depth-Anything-V2",
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+      "path": "depth_anything_v2/dpt.py",
+      "oid": "18d3e6f8b5c973aea5d4927ef783d43053ba6429",
+      "lines": 221
+    },
+    {
+      "repo": "EL4CTEO/blender-skills",
+      "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+      "path": "skills/blender-camera-framing/SKILL.md",
+      "oid": "aa8c6929120e56dd05b631e9e29edb9c2a31b804",
+      "lines": 54
+    },
+    {
+      "repo": "EL4CTEO/blender-skills",
+      "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+      "path": "skills/blender-camera-framing/scripts/camera_frame.py",
+      "oid": "53e3e60d22adde7b0810f482a5a9bf9e1fd89c71",
+      "lines": 258
+    },
+    {
+      "repo": "GoogleChrome/lighthouse",
+      "commit": "317a8e792219c37dc9054bb46d1c35f87ddf6434",
+      "path": "core/computed/resource-summary.js",
+      "oid": "b700a5de9dc449cd120f8d4df579059c6b8ece9d",
+      "lines": 111,
+      "index_commit": "e63b8150b0ed91b8537705a72b3f2e0f6f683f9b",
+      "index_blob": "b700a5de9dc449cd120f8d4df579059c6b8ece9d"
+    },
+    {
+      "repo": "GrapesJS/grapesjs",
+      "commit": "b2c8cadfd87d22e06a51f62493dc7e68a0707db6",
+      "path": "packages/core/src/storage_manager/index.ts",
+      "oid": "677b5be754dc4637bb06ed22bbd6f5295bc3debd",
+      "lines": 388
+    },
+    {
+      "repo": "Jakubantalik/transitions.dev",
+      "commit": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c",
+      "path": "LICENSE",
+      "oid": "6766f806ca46e99d7bb16c3aba9dbe8af9fafa51",
+      "lines": 101
+    },
+    {
+      "repo": "Jakubantalik/transitions.dev",
+      "commit": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c",
+      "path": "transitions/modal-open-close/index.html",
+      "oid": "1df69e2e465e6ad61cce75ed78d2b5f9de5ea0f8",
+      "lines": 295
+    },
+    {
+      "repo": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "path": "LICENSE",
+      "oid": "1215a850be1ff927938e0cbd7d633cc68c9a397d",
+      "lines": 21
+    },
+    {
+      "repo": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "path": "src/clawd.js",
+      "oid": "138e16a125187ac617d83f5449514e152098a235",
+      "lines": 644
+    },
+    {
+      "repo": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "path": "src/core.js",
+      "oid": "f6d43a21879f279002986e110b902ed0abab3f68",
+      "lines": 326
+    },
+    {
+      "repo": "JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+      "path": "src/sheets.js",
+      "oid": "86897a9eb8329914c51614b96ff3247fcee60c23",
+      "lines": 43
+    },
+    {
+      "repo": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "path": "README.md",
+      "oid": "6218e6b7265c54e17a73bd2dee96412e2d422ef3",
+      "lines": 59
+    },
+    {
+      "repo": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "path": "package.json",
+      "oid": "16706d3a39fec3707488fee1a272ef0a38cfc350",
+      "lines": 17
+    },
+    {
+      "repo": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "path": "render.mjs",
+      "oid": "5f8b2f17802a2a0f2996708a2e61e5cc07b81529",
+      "lines": 113
+    },
+    {
+      "repo": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "path": "src/core.js",
+      "oid": "613943dbf04747e674599e68650c670639f0a970",
+      "lines": 229
+    },
+    {
+      "repo": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "path": "src/lyrics.js",
+      "oid": "4c4d485199c3b5878aa83efdaa074d0b93ed66df",
+      "lines": 20
+    },
+    {
+      "repo": "JohnHeibel/PDoomVideo",
+      "commit": "fa546a38092e75f2b079e6a86d6abc54dd525d17",
+      "path": "src/timeline.js",
+      "oid": "88dbb6dd467ba5627261a1112ddf00ae580a4915",
+      "lines": 118
+    },
+    {
+      "repo": "KhalidAbdelaty/gpt-6-3-astra-video-analysis-api",
+      "commit": "ffe3a547eef7e60106d2af1b38cf00f7e4bf92dd",
+      "path": "data/reference_timeline.json",
+      "oid": "ad0a41e242e8a009ad23a31dbcbaef54bff3cf65",
+      "lines": 93
+    },
+    {
+      "repo": "KhalidAbdelaty/gpt-6-3-astra-video-analysis-api",
+      "commit": "ffe3a547eef7e60106d2af1b38cf00f7e4bf92dd",
+      "path": "data/reviewer_judgments.json",
+      "oid": "a1b06aa4ab8c52061309b72de3109f91dfdd4efd",
+      "lines": 83
+    },
+    {
+      "repo": "KhalidAbdelaty/gpt-6-3-astra-video-analysis-api",
+      "commit": "ffe3a547eef7e60106d2af1b38cf00f7e4bf92dd",
+      "path": "frameiq/evaluate.py",
+      "oid": "0dbed49d59e646aad1869322a2c5d3974621bdf1",
+      "lines": 103
+    },
+    {
+      "repo": "KhalidAbdelaty/gpt-6-3-astra-video-analysis-api",
+      "commit": "ffe3a547eef7e60106d2af1b38cf00f7e4bf92dd",
+      "path": "runs/2026-12-15/evaluation.json",
+      "oid": "c9133b66fb5fc20e4554710800d00a04ea7df751",
+      "lines": 55
+    },
+    {
+      "repo": "KhalidAbdelaty/gpt-6-3-astra-video-analysis-api",
+      "commit": "ffe3a547eef7e60106d2af1b38cf00f7e4bf92dd",
+      "path": "runs/2026-12-15/events.json",
+      "oid": "2b2b88b9d894911690ad4671a2caadb795212e6b",
+      "lines": 1005
+    },
+    {
+      "repo": "LibraryOfCongress/data-exploration",
+      "commit": "087065cd1e89bad45c06095933850bb96c3e77b3",
+      "path": "README.md",
+      "oid": "6b9f491464abe5ab528932d72296496cf80f877c",
+      "lines": 9
+    },
+    {
+      "repo": "LottieFiles/motion-design-skill",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "path": "skills/motion-design/reference/timing-easing-tables.md",
+      "oid": "810de35c9923d8f43ffc37aeef70faebb7e5bbfc",
+      "lines": 106
+    },
+    {
+      "repo": "ManimCommunity/manim",
+      "commit": "637c86fd63af247eee6adde55fb9280a8e2ac422",
+      "path": "manim/animation/transform.py",
+      "oid": "0a924601caaf94ac22e80f123e5caf9d9aa98d95",
+      "lines": 958
+    },
+    {
+      "repo": "Moh4696/inkworks-skill",
+      "commit": "8769b7d4191088a94448294d7bd28ae84d34906c",
+      "path": "skills/inkworks/kit/js/sheet.js",
+      "oid": "3f47bfb77435950c2c5de717777e8bcc14597cf9",
+      "lines": 699
+    },
+    {
+      "repo": "Moh4696/inkworks-skill",
+      "commit": "8769b7d4191088a94448294d7bd28ae84d34906c",
+      "path": "skills/inkworks/kit/tools/record.py",
+      "oid": "737b8670ab5915dbaf5e069445947571f5409447",
+      "lines": 248
+    },
+    {
+      "repo": "Obrais-cloud/shotgen",
+      "commit": "0504aab7beaacb7f06945702c7cdbe41c7e13e54",
+      "path": "README.md",
+      "oid": "6bcb73553a4012e924ac40581f2afa1b12794de5",
+      "lines": 111
+    },
+    {
+      "repo": "Obrais-cloud/shotgen",
+      "commit": "0504aab7beaacb7f06945702c7cdbe41c7e13e54",
+      "path": "shotgen.py",
+      "oid": "26e5deec4ddd99d28b7c9782ba760df9167c9205",
+      "lines": 996
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "LICENSE",
+      "oid": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+      "lines": 661
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "backlot/state.py",
+      "oid": "7c37d99a2392b251d90b4fcc7ab1a8933d09983a",
+      "lines": 742
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "lib/checkpoint.py",
+      "oid": "e85ccb7557134b9459473ff6e1e8ea4cfcceb48a",
+      "lines": 660
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "lib/corpus.py",
+      "oid": "068d617a1d6472f929ddc58de420f6b9f5ab29fb",
+      "lines": 431
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "lib/delivery_promise.py",
+      "oid": "9f3bad39d34f5d8593bb35b2eb5bd870fc437a8a",
+      "lines": 247
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "lib/shot_prompt_builder.py",
+      "oid": "ca154f16ca21024baa683d08be18a640e68d5685",
+      "lines": 166
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "lib/variation_checker.py",
+      "oid": "47829f1086a81250b65a8d4755730479c7e8becb",
+      "lines": 176
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "pipeline_defs/documentary-montage.yaml",
+      "oid": "2b7ef65c9aaf71783cd12c086da978ce29ffea03",
+      "lines": 178
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "tools/video/clip_search.py",
+      "oid": "a141a6d3e0652290cc01b0b4e4aec46c98c3c7fc",
+      "lines": 356
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "tools/video/corpus_builder.py",
+      "oid": "82eefe58066a43454bf2bba57658f1b39849a2ee",
+      "lines": 760
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
+      "path": "tools/video/stock_sources/archive_org.py",
+      "oid": "e74a337ddcf02e63997ef5a65bc43001b3bb4599",
+      "lines": 543
+    },
+    {
+      "repo": "Poly-Haven/Public-API",
+      "commit": "a9237895924ecef0bc4eb4412e44d8571ef27330",
+      "path": "README.md",
+      "oid": "73d92c63bc92b6052cb796608c1a2eea74ff5a4c",
+      "lines": 13
+    },
+    {
+      "repo": "Poly-Haven/Public-API",
+      "commit": "a9237895924ecef0bc4eb4412e44d8571ef27330",
+      "path": "routes/files.ts",
+      "oid": "066be496e34c40c56a48aae790f3a33fc278bb6d",
+      "lines": 60
+    },
+    {
+      "repo": "Poly-Haven/Public-API",
+      "commit": "a9237895924ecef0bc4eb4412e44d8571ef27330",
+      "path": "routes/info.ts",
+      "oid": "27c9440b9e0695e71ea5cc8c98392f0322370aff",
+      "lines": 61
+    },
+    {
+      "repo": "Poly-Haven/polyhavenassets",
+      "commit": "014da32f2e3a3ac81782451c802efbdc5a00de93",
+      "path": "operators/tex_scale_fix.py",
+      "oid": "9d08d72cac870bf764c7f4320a4cf42e80b1aa19",
+      "lines": 114
+    },
+    {
+      "repo": "Poly-Haven/polyhavenassets",
+      "commit": "014da32f2e3a3ac81782451c802efbdc5a00de93",
+      "path": "utils/download_file.py",
+      "oid": "ed4d2e20df7fa97a4769725750074f893493c6ec",
+      "lines": 94
+    },
+    {
+      "repo": "RodZill4/material-maker",
+      "commit": "8ab66fa760e241a125cfcacf54a204778d349f51",
+      "path": "README.md",
+      "oid": "a444cbc0b605c87956b7c28b20a64a8b65da2d9c",
+      "lines": 60
+    },
+    {
+      "repo": "TanStack/table",
+      "commit": "9fd5282b5d7d62401a7b60bcef21e7d0675f49c8",
+      "path": "packages/table-core/src/features/row-sorting/createSortedRowModel.ts",
+      "oid": "0ba7126c57fd9d4cf63586aa25fa62dcaf45013d",
+      "lines": 194
+    },
+    {
+      "repo": "TanStack/virtual",
+      "commit": "05b247d0728858630c47abc47c64188ebdfd37a0",
+      "path": "packages/virtual-core/src/index.ts",
+      "oid": "7f3017939f1a5fee0b6e0292d5473eeaaceccae1",
+      "lines": 3526
+    },
+    {
+      "repo": "TanStack/virtual",
+      "commit": "24c225db1e5ed4504605d6bbd83ee70a1958554f",
+      "path": "packages/virtual-core/src/index.ts",
+      "oid": "5e0db80fa360c9afe034937f1320894ca0613e76",
+      "lines": 3444,
+      "index_commit": "05b247d0728858630c47abc47c64188ebdfd37a0",
+      "index_blob": "7f3017939f1a5fee0b6e0292d5473eeaaceccae1"
+    },
+    {
+      "repo": "Tencent-Hunyuan/Hunyuan3D-2.1",
+      "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+      "path": "LICENSE",
+      "oid": "40add23d41f73047640976aa7c8ac69b7b7776fb",
+      "lines": 83
+    },
+    {
+      "repo": "Tencent-Hunyuan/Hunyuan3D-2.1",
+      "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+      "path": "hy3dpaint/textureGenPipeline.py",
+      "oid": "a582892ad838be3924637e57b2d8910b31877a2a",
+      "lines": 192
+    },
+    {
+      "repo": "VAST-AI-Research/TripoSR",
+      "commit": "107cefdc244c39106fa830359024f6a2f1c78871",
+      "path": "README.md",
+      "oid": "b52bfb251b850f13a8b8565b52914f2bc9ede2e3",
+      "lines": 79
+    },
+    {
+      "repo": "VAST-AI-Research/TripoSR",
+      "commit": "107cefdc244c39106fa830359024f6a2f1c78871",
+      "path": "tsr/system.py",
+      "oid": "bcdb69b2e5c85b3c0ffebd7ff82fc4fe7b3d543e",
+      "lines": 205
+    },
+    {
+      "repo": "Vincentwei1021/mg-styles-15",
+      "commit": "d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
+      "path": "LICENSE",
+      "oid": "e51cbfbfba7627c7d0ee34a152c6b8afaf1d3039",
+      "lines": 21
+    },
+    {
+      "repo": "Vincentwei1021/mg-styles-15",
+      "commit": "d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
+      "path": "README.md",
+      "oid": "fd005b94e541124ff73c6bea09933ec457ef5225",
+      "lines": 175
+    },
+    {
+      "repo": "Vincentwei1021/mg-styles-15",
+      "commit": "d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
+      "path": "demos/04-3d-render/audio.py",
+      "oid": "bea3ea11a1ef5f7878bd38faeba02a078d488050",
+      "lines": 163
+    },
+    {
+      "repo": "Vincentwei1021/mg-styles-15",
+      "commit": "d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
+      "path": "demos/04-3d-render/blender/sim.py",
+      "oid": "937c4f39255f887db5069863e69bf6d18a5ec195",
+      "lines": 517
+    },
+    {
+      "repo": "Vincentwei1021/mg-styles-15",
+      "commit": "d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
+      "path": "demos/04-3d-render/out/events.json",
+      "oid": "dd4f16ffa4574bf43c1d22073fc980329236e6cc",
+      "lines": 20130
+    },
+    {
+      "repo": "Vincentwei1021/mg-styles-15",
+      "commit": "d3b1e16f0a450c3d265ff8d583aabbeff8cc3908",
+      "path": "rubric.md",
+      "oid": "8a401ab436f32ba9c5b40a0c6b212cc63025da40",
+      "lines": 51
+    },
+    {
+      "repo": "Wan-Video/Wan2.2",
+      "commit": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "path": "LICENSE.txt",
+      "oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "lines": 201
+    },
+    {
+      "repo": "Wan-Video/Wan2.2",
+      "commit": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "path": "README.md",
+      "oid": "c656fa3b1d124935b7190845ac88764157f09f88",
+      "lines": 508
+    },
+    {
+      "repo": "Wan-Video/Wan2.2",
+      "commit": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "path": "generate.py",
+      "oid": "3a5cbcdd208e0acbe5c2c90478551660407ea26c",
+      "lines": 575
+    },
+    {
+      "repo": "Wan-Video/Wan2.2",
+      "commit": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "path": "wan/configs/__init__.py",
+      "oid": "5a0ec3e7e03a940a623a7980c4df5ad29d59999e",
+      "lines": 50
+    },
+    {
+      "repo": "Wan-Video/Wan2.2",
+      "commit": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "path": "wan/configs/wan_ti2v_5B.py",
+      "oid": "d5d5aed0d5a6c88b58b5661538d575036b22caa2",
+      "lines": 36
+    },
+    {
+      "repo": "Wan-Video/Wan2.2",
+      "commit": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "path": "wan/textimage2video.py",
+      "oid": "67e9fd29acc2300eac0f0d070de135f6a9383879",
+      "lines": 619
+    },
+    {
+      "repo": "WordPress/openverse",
+      "commit": "3bfeb014b8f86294226c2b51b673919ad463aa82",
+      "path": "api/api/controllers/search_controller.py",
+      "oid": "6febe62fa98fd7e92afdbf337fdfad247b83b9af",
+      "lines": 665
+    },
+    {
+      "repo": "adobe/react-spectrum",
+      "commit": "399190c7f6bfd486764b99e721b680a78d62c49d",
+      "path": "packages/react-aria/src/slider/useSliderThumb.ts",
+      "oid": "100b713eb182c726c77e1319db50956d743e56ad",
+      "lines": 321,
+      "index_commit": "bf802534e866efc78b0b09c77723c3fe6e5f4052",
+      "index_blob": "100b713eb182c726c77e1319db50956d743e56ad"
+    },
+    {
+      "repo": "alchaincyf/huashu-motion",
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "path": "LICENSE",
+      "oid": "1ea2ec32da72b1cb829068e8fee385f79527d665",
+      "lines": 21
+    },
+    {
+      "repo": "alchaincyf/huashu-motion",
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "path": "THIRD_PARTY.md",
+      "oid": "eee93e2f232247834f5400db171719a75e8b603d",
+      "lines": 16
+    },
+    {
+      "repo": "alchaincyf/huashu-motion",
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "path": "cli/lib/check.js",
+      "oid": "295ca2e5b59952b842ec6c2fdff36755d6eb81ae",
+      "lines": 370
+    },
+    {
+      "repo": "alchaincyf/huashu-motion",
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "path": "runtime/clip/cues.js",
+      "oid": "e035edcb9d39f0255cf66d3b8c17679b14285a90",
+      "lines": 71
+    },
+    {
+      "repo": "alexgreensh/anidoodle",
+      "commit": "4c782c89199ed27ab6394b9b1a744eb61e9fc159",
+      "path": "NOTICE",
+      "oid": "f4a3b95fed8ce0fc61d16daf6f62555f7c71a4ea",
+      "lines": 38
+    },
+    {
+      "repo": "alexgreensh/anidoodle",
+      "commit": "4c782c89199ed27ab6394b9b1a744eb61e9fc159",
+      "path": "skills/anidoodle/engine/tools/textrules.mjs",
+      "oid": "19d896793e2b3ace93891af7c47947de76d487f5",
+      "lines": 58
+    },
+    {
+      "repo": "apple-aiml-research/ml-sharp",
+      "commit": "aed6527499ef91cba3b54c18d49a870f25947190",
+      "path": "LICENSE_MODEL",
+      "oid": "22e945c55e627f6404522074b153cdbfc1611af8",
+      "lines": 88
+    },
+    {
+      "repo": "apple-aiml-research/ml-sharp",
+      "commit": "aed6527499ef91cba3b54c18d49a870f25947190",
+      "path": "src/sharp/cli/predict.py",
+      "oid": "8914bb5610443e5dedcf46202d2868602c1be0e2",
+      "lines": 206
+    },
+    {
+      "repo": "ashlikesai/unbuilt-empires",
+      "commit": "0e39894a591ca36cb069308c418ce84389f6ab27",
+      "path": "Raising-Helios-Production/audit.py",
+      "oid": "8b561a4aaf3ad7dad47e1a0b2ac8ef561c12dbae",
+      "lines": 99
+    },
+    {
+      "repo": "ashlikesai/unbuilt-empires",
+      "commit": "0e39894a591ca36cb069308c418ce84389f6ab27",
+      "path": "Raising-Helios-Production/work/Raising-Helios-scene-check.json",
+      "oid": "c0159359f3867be3133b397621e49d1cfd708ab3",
+      "lines": 179
+    },
+    {
+      "repo": "ashlikesai/unbuilt-empires",
+      "commit": "0e39894a591ca36cb069308c418ce84389f6ab27",
+      "path": "Unbuilt-Empires-Collection/4K-Fast/render_fast_4k.py",
+      "oid": "1001c01d63afc109c254822ef620369215c5ed03",
+      "lines": 348
+    },
+    {
+      "repo": "ashlikesai/unbuilt-empires",
+      "commit": "0e39894a591ca36cb069308c418ce84389f6ab27",
+      "path": "Unbuilt-Empires-Collection/edit.py",
+      "oid": "29a6c811b140e020a33d311e23411f27a3f281fa",
+      "lines": 42
+    },
+    {
+      "repo": "ashlikesai/unbuilt-empires",
+      "commit": "0e39894a591ca36cb069308c418ce84389f6ab27",
+      "path": "Verification/Frames.json",
+      "oid": "45628ce77e9a9e0cc22b955f5488a5ade4518279",
+      "lines": 1
+    },
+    {
+      "repo": "ashlikesai/unbuilt-empires",
+      "commit": "0e39894a591ca36cb069308c418ce84389f6ab27",
+      "path": "Verification/Live-scene-edit.json",
+      "oid": "56ce8dd4aa9b3950c05b30e47fdad280f83c34d2",
+      "lines": 155
+    },
+    {
+      "repo": "ashlikesai/unbuilt-empires",
+      "commit": "0e39894a591ca36cb069308c418ce84389f6ab27",
+      "path": "Verification/Unbuilt-Empires-4K-Fast-QC.json",
+      "oid": "d5880a451d52fea6ab5f1a2c0b48f72516f0cf75",
+      "lines": 14
+    },
+    {
+      "repo": "athemeroy/awesome-claude-5-5-videos",
+      "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+      "path": "LICENSE",
+      "oid": "da6ab6cc8f333d7e89a99812866df8f24374d47c",
+      "lines": 396
+    },
+    {
+      "repo": "athemeroy/awesome-claude-5-5-videos",
+      "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+      "path": "README.md",
+      "oid": "d9302bb9703c277ee327861cd777dbd26e703620",
+      "lines": 171
+    },
+    {
+      "repo": "athemeroy/awesome-claude-5-5-videos",
+      "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+      "path": "THIRD_PARTY.md",
+      "oid": "5f29440a193af8358451ca9aba4dc17d95404b93",
+      "lines": 23
+    },
+    {
+      "repo": "athemeroy/awesome-claude-5-5-videos",
+      "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+      "path": "data/cases.csv",
+      "oid": "41c7fe9a65868a61369541a94908fd86a7e052af",
+      "lines": 169
+    },
+    {
+      "repo": "athemeroy/awesome-claude-5-5-videos",
+      "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+      "path": "data/collection-index.csv",
+      "oid": "b344dafab90b150b2732e4f692d4d076f11bae1c",
+      "lines": 598
+    },
+    {
+      "repo": "athemeroy/awesome-claude-5-5-videos",
+      "commit": "cf970396622ebe3e0338f5db5678c0614fc99a76",
+      "path": "scripts/collection/loader.py",
+      "oid": "60c9bd3f6abab3a9fa4a24509b0284a49ff84ead",
+      "lines": 201
+    },
+    {
+      "repo": "az9713/gpt-6.3-astra-video-editing",
+      "commit": "aaac99c3567f167ea9091a2c77b61afa90aac3c5",
+      "path": "data/decisions.json",
+      "oid": "d51a62f8ac7e24a2da36e8f076dd6ef3b74bc4f6",
+      "lines": 159
+    },
+    {
+      "repo": "az9713/gpt-6.3-astra-video-editing",
+      "commit": "aaac99c3567f167ea9091a2c77b61afa90aac3c5",
+      "path": "data/final-edit.json",
+      "oid": "bf0d640bf955a33faa80c2282a5a49e0c15c4f6b",
+      "lines": 104
+    },
+    {
+      "repo": "az9713/gpt-6.3-astra-video-editing",
+      "commit": "aaac99c3567f167ea9091a2c77b61afa90aac3c5",
+      "path": "review.html",
+      "oid": "7f77a85068691023b8e91b5a7a97ada8de3c43e6",
+      "lines": 120
+    },
+    {
+      "repo": "bfeist/apolloinrealtime.org",
+      "commit": "a6d51c20f9bc529bb36b8fa2c1c25da28a97757d",
+      "path": "src/data/videoSegmentData.ts",
+      "oid": "cb606714b16c52a5d0450f3e9560408e4331b24a",
+      "lines": 86
+    },
+    {
+      "repo": "bfeist/apolloinrealtime.org",
+      "commit": "a6d51c20f9bc529bb36b8fa2c1c25da28a97757d",
+      "path": "tests/unit/timeIndex.test.ts",
+      "oid": "eb338eb31f3a8cbadf1de0a10b8d49cdf807873f",
+      "lines": 84
+    },
+    {
+      "repo": "chakra-ui/chakra-ui",
+      "commit": "293136e2a890547e88bb65cf7b3edac71842dd07",
+      "path": "packages/react/src/components/slider/slider.tsx",
+      "oid": "497164f6f9ccef45f19341d7f16081b07ad14f89",
+      "lines": 234
+    },
+    {
+      "repo": "colmap/colmap",
+      "commit": "3062d18a62b5e1f9cdde73226bf2f4067ed01c75",
+      "path": "doc/tutorial.rst",
+      "oid": "4b35fc82e18ed8693446ef0c8de5b827dd52f3f0",
+      "lines": 584
+    },
+    {
+      "repo": "colmap/colmap",
+      "commit": "3062d18a62b5e1f9cdde73226bf2f4067ed01c75",
+      "path": "src/colmap/estimators/solvers/absolute_pose.h",
+      "oid": "0b40102b8557919d4dd0bfc2ccb702cdec97e60c",
+      "lines": 149
+    },
+    {
+      "repo": "cth9191/animate",
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "path": "plugins/animate/skills/animate/kit/core.js",
+      "oid": "6929ea37e41bb6f85bf8ea16e0427c1e5c836fb9",
+      "lines": 530
+    },
+    {
+      "repo": "cth9191/animate",
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "path": "plugins/animate/skills/animate/tools/framehash.mjs",
+      "oid": "30222843deff6948adce4805fd0a86d77d0256ed",
+      "lines": 43
+    },
+    {
+      "repo": "domlysz/BlenderGIS",
+      "commit": "2add45ffec547f419cc77563a7fe976fd6c8f0c4",
+      "path": "README.md",
+      "oid": "36fb7e718f58b6b539c8ce1acf24ab70b7706806",
+      "lines": 25
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+      "path": "LICENSE",
+      "oid": "9f31015804175604dcb05ac00c39d6dc7d450854",
+      "lines": 21
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+      "path": "core/audio/tts_align.py",
+      "oid": "7336eb1fdede881b13b8aabba1876c63f31399f1",
+      "lines": 234
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+      "path": "core/build-film.mjs",
+      "oid": "1b01f103933a2f33e248be38fad1faf69f487147",
+      "lines": 155
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+      "path": "core/render/readcheck.mjs",
+      "oid": "3def09a6ce84507d17002814e536611dc574e696",
+      "lines": 178
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+      "path": "core/runtime/motion.js",
+      "oid": "c6144497aaca9622c36520077a1559ebe3fa383f",
+      "lines": 238
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+      "path": "skills/explainer-video/references/director-playbook.md",
+      "oid": "5a2ce7c124bf62b9e8b82cf2b07c23fb58c2d44c",
+      "lines": 59
+    },
+    {
+      "repo": "dungnotnull/documentary-storyboard-archival-finder",
+      "commit": "7126b6a7b52929a0060cfc6f2ee3308473b1a615",
+      "path": "tools/rights_classifier.py",
+      "oid": "b5510f74200d624c80904fb5979716e612247fbf",
+      "lines": 158
+    },
+    {
+      "repo": "dungnotnull/documentary-storyboard-archival-finder",
+      "commit": "7126b6a7b52929a0060cfc6f2ee3308473b1a615",
+      "path": "tools/scoring_engine.py",
+      "oid": "3433307e421f001b8fe35fe8c4fe7baa7e83242e",
+      "lines": 89
+    },
+    {
+      "repo": "educlopez/smoothui",
+      "commit": "c3f0c815a544cec5a99938a8e4d9931883ec9fe6",
+      "path": "packages/smoothui/components/button-copy/__tests__/button-copy.test.tsx",
+      "oid": "1943c54158e42915024eb28a9372a29ae5e75467",
+      "lines": 59
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "path": "skills/animate/SKILL.md",
+      "oid": "79647a4431bb2e8eadc34be91568fd895755374f",
+      "lines": 213
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "path": "skills/interrupt-ui/SKILL.md",
+      "oid": "73f66c569ad8f1ff52940cbba3cdfac103f4d318",
+      "lines": 74
+    },
+    {
+      "repo": "emilkowalski/vaul",
+      "commit": "3e97aac6a38e4481bade71d7233ed6002e80f9b0",
+      "path": "src/index.tsx",
+      "oid": "21780408f5e0a0d769857be0b5390886d52b7feb",
+      "lines": 1148
+    },
+    {
+      "repo": "excalidraw/excalidraw",
+      "commit": "a97628b79786b2c42dd044c5bcb587a1edc72960",
+      "path": "packages/element/src/frame.ts",
+      "oid": "04cbed33592eeea9b9c14d2b63c64a21ad2ab9aa",
+      "lines": 1154,
+      "index_commit": "0d0121807d4ba7ec50b87f70f2cfcb9dc8817a91",
+      "index_blob": "04cbed33592eeea9b9c14d2b63c64a21ad2ab9aa"
+    },
+    {
+      "repo": "facebookresearch/sam-3d-objects",
+      "commit": "f91db411c50efee93d8db7aeb323885650f6f722",
+      "path": "LICENSE",
+      "oid": "e58d758cc3d92e6d1a57b52f7e4d203d02a67e98",
+      "lines": 52
+    },
+    {
+      "repo": "facebookresearch/sam-3d-objects",
+      "commit": "f91db411c50efee93d8db7aeb323885650f6f722",
+      "path": "notebook/inference.py",
+      "oid": "94e99a7f92aeb147ae85c705c666dca6b4aeb3b3",
+      "lines": 414
+    },
+    {
+      "repo": "facebookresearch/sam2",
+      "commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "path": "README.md",
+      "oid": "85a7eb958bced5495ff990c2bcbe7d99662c660f",
+      "lines": 224
+    },
+    {
+      "repo": "finktheartist/sakuga-vfx",
+      "commit": "7528b254aad27dbb60273ad37961457139da6680",
+      "path": "copy/copy.js",
+      "oid": "ddd72061fa8374a7b549eeb1a37f919e96701dde",
+      "lines": 2790
+    },
+    {
+      "repo": "flohoeller/affectui",
+      "commit": "b6dd82b676b704ac6fd420f5beca010d9595fe6f",
+      "path": "motion/number-ticker.tsx",
+      "oid": "e39517bedd7432adc888fbfaecb4bc1daddd45a1",
+      "lines": 248
+    },
+    {
+      "repo": "flohoeller/affectui",
+      "commit": "b6dd82b676b704ac6fd420f5beca010d9595fe6f",
+      "path": "motion/text-reveal.tsx",
+      "oid": "755228a51b0c8701ff8affdcb324354073603c70",
+      "lines": 172
+    },
+    {
+      "repo": "github/mona-sans",
+      "commit": "4bc6ba8b354c36b4fb66d32cd67b4c1f2beb0a06",
+      "path": "LICENSE",
+      "oid": "c2bdb909219ed8ff5cba25941c40e6cf376ca4a5",
+      "lines": 93
+    },
+    {
+      "repo": "github/mona-sans",
+      "commit": "4bc6ba8b354c36b4fb66d32cd67b4c1f2beb0a06",
+      "path": "OFL.txt",
+      "oid": "ccc02aabb5b4e7bacc17eaac508ac45220c4518c",
+      "lines": 93
+    },
+    {
+      "repo": "github/mona-sans",
+      "commit": "4bc6ba8b354c36b4fb66d32cd67b4c1f2beb0a06",
+      "path": "README.md",
+      "oid": "cd91238b9098533bf13e1ce0045f7831b559e5f2",
+      "lines": 137
+    },
+    {
+      "repo": "graphdeco-inria/gaussian-splatting",
+      "commit": "54c035f7834b564019656c3e3fcc3646292f727d",
+      "path": "LICENSE.md",
+      "oid": "18445c6d34aedbf1ab9d282223f8f10ce38cd79a",
+      "lines": 91
+    },
+    {
+      "repo": "greensock/GSAP",
+      "commit": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "path": "package.json",
+      "oid": "10b168f1a5da51b7b3713b4ee039779f2e3bc095",
+      "lines": 75
+    },
+    {
+      "repo": "greensock/GSAP",
+      "commit": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "path": "src/gsap-core.js",
+      "oid": "4d6b05fbfa696a9fdf3e6f3241316613a8d97b38",
+      "lines": 3276
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "path": "LICENSE",
+      "oid": "fa2fe218371ee47b741db9d0fa7cf17cddc03eb8",
+      "lines": 21
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "path": "skills/gsap-timeline/SKILL.md",
+      "oid": "1fed372b0e5276b2a207d80bc23f81180a0dff55",
+      "lines": 107
+    },
+    {
+      "repo": "iart-ai/map-animation-skills",
+      "commit": "b612231d0c3b084dca47cc244c6802728d68d4c1",
+      "path": "scripts/contact-sheet.sh",
+      "oid": "d0032c4d920b8e3369898bb754f96c8ed8afe0d9",
+      "lines": 17
+    },
+    {
+      "repo": "iart-ai/map-animation-skills",
+      "commit": "b612231d0c3b084dca47cc244c6802728d68d4c1",
+      "path": "skills/map-animation/references/vector-maps.md",
+      "oid": "838295a8a7975b2eee849146af997303a8cddf35",
+      "lines": 210
+    },
+    {
+      "repo": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "path": "packages/iart-local/web/index.html",
+      "oid": "0fec991201f2dded17a37b612fb7763711f1e2c8",
+      "lines": 872
+    },
+    {
+      "repo": "jjjake/internetarchive",
+      "commit": "df3c856136b04d5e3bbe40db6de3b9f5d01b5f15",
+      "path": "internetarchive/search.py",
+      "oid": "e6ad04c43c01ca77aad6cc132112da2a5ab0e8c6",
+      "lines": 413
+    },
+    {
+      "repo": "joeseesun/opus-video-prompts",
+      "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+      "path": "README.md",
+      "oid": "25acd3c800a1cb175a39596f767fc5f781ae05e5",
+      "lines": 527
+    },
+    {
+      "repo": "joeseesun/opus-video-prompts",
+      "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+      "path": "cases.json",
+      "oid": "8602fa36c19e9af694950dd36d8385a87ba2bdcf",
+      "lines": 434
+    },
+    {
+      "repo": "joeseesun/opus-video-prompts",
+      "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+      "path": "prompts/04-opus-1984-ad.md",
+      "oid": "51279ddbccdefd97569dc438e6d8048de6768061",
+      "lines": 23
+    },
+    {
+      "repo": "joeseesun/opus-video-prompts",
+      "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+      "path": "prompts/06-room-to-quarks-zoom.md",
+      "oid": "3f0f9098bba1cdf8f219069f24cbc7500a20c753",
+      "lines": 19
+    },
+    {
+      "repo": "joeseesun/opus-video-prompts",
+      "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+      "path": "prompts/10-talking-head-to-lineart.md",
+      "oid": "303ff440887417658f0be2755e3214fd166e16d0",
+      "lines": 27
+    },
+    {
+      "repo": "joeseesun/opus-video-prompts",
+      "commit": "7977c807781d4ba7c235247b8899a72575a30d00",
+      "path": "prompts/14-saas-launch-real-assets.md",
+      "oid": "af8b49367bae425a6347861c62bbc003d2b59bf9",
+      "lines": 23
+    },
+    {
+      "repo": "juliangarnier/anime",
+      "commit": "bfe397900d3a6309f39c82213e82b86d54a9b0bb",
+      "path": "src/timer/timer.js",
+      "oid": "d7e4051781e8255eb07971597d1fd063fc170d7d",
+      "lines": 572
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "LICENSE",
+      "oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "lines": 202
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/api/server.ts",
+      "oid": "b68cecc2a67a55620de9adae6a712ee0314ae55e",
+      "lines": 2016
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/creator/artifact-publisher.ts",
+      "oid": "4fa8fbb5a51bdef1febc3001e1a2f63effd12c24",
+      "lines": 73
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/creator/result-snapshots.ts",
+      "oid": "e348dc4b2a211dddb30e13a556f55f29ceaa2d5c",
+      "lines": 174
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/creator/short-video-script/executor.ts",
+      "oid": "beb9b5e2fa9d180f4ef96d712c30a755fa6f97af",
+      "lines": 237
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/creator/stage-runner.ts",
+      "oid": "80651842997367d5a0696bb6d1b983126d70d376",
+      "lines": 1033
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/creator/stage-scheduler.ts",
+      "oid": "444b90c84dea6f93ef7c157a2f51e2c9b9937662",
+      "lines": 100
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/creator/stickman/legacy-migration.ts",
+      "oid": "6e6bc8b0cd793f05a9d9ad3d6e146a8857b29459",
+      "lines": 193
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/src/startup.ts",
+      "oid": "85f61fcd28dfcf635e382b0fa8665cced1b1ff1e",
+      "lines": 159
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "apps/daemon/test/integration/creator-artifact-versions.test.ts",
+      "oid": "6b077bc04df71411c8ed4c10c2b581f4ab0bf82c",
+      "lines": 74
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "packages/config/src/index.ts",
+      "oid": "bb6fe880b24a9aa5e3e854d6b7164c7eec7a8e7d",
+      "lines": 480
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "packages/stickman-remotion/src/timeline.ts",
+      "oid": "1d8a3b5196d9eb34aef77695092b2d595f1d7576",
+      "lines": 86
+    },
+    {
+      "repo": "krillinai/OpenCreator",
+      "commit": "2fc4281cfa34cf5b165c1b2731df5bc74d9c471c",
+      "path": "scripts/verify-subtitle-render-parity.ts",
+      "oid": "087237491900f7033a0598097fe65f4e12ca03ef",
+      "lines": 71
+    },
+    {
+      "repo": "kubai087/kubai-icons",
+      "commit": "6d40863243c900b69fb2f8e1bc908373f3f0264f",
+      "path": "LICENSING.md",
+      "oid": "fa2e056c40c4c3caab253668f414b1acdfcb51db",
+      "lines": 30
+    },
+    {
+      "repo": "kubai087/kubai-icons",
+      "commit": "6d40863243c900b69fb2f8e1bc908373f3f0264f",
+      "path": "README.md",
+      "oid": "ac930ee5e7411d40cb9ba18197eb0a2382836714",
+      "lines": 361
+    },
+    {
+      "repo": "kubai087/kubai-icons",
+      "commit": "6d40863243c900b69fb2f8e1bc908373f3f0264f",
+      "path": "icons/play.js",
+      "oid": "51540deae93d6a116e382abc1d01ae2e8bf430e7",
+      "lines": 17
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "LICENSE",
+      "oid": "ccf4f6a1d81111fc2d609874e0e08f6955209a3d",
+      "lines": 65
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "plugin/skills/lemo-opuscar/SKILL.md",
+      "oid": "7bc1e0320773c18f698503d9c1de69c98c477369",
+      "lines": 24
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styleboard/catalog.json",
+      "oid": "0bdd6b3763f0e2ceb6272cd3d4bcbe67868c98fc",
+      "lines": 1854
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styles/_template/style.json",
+      "oid": "b1554a59d2194f7b38a83340bfb240a0a5b158db",
+      "lines": 19
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styles/archive-lighttable/demo/FACTS.md",
+      "oid": "87492e033fba12324394208f3c3dff91d3075dbc",
+      "lines": 32
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styles/archive-lighttable/demo/build.sh",
+      "oid": "94bc43bd3b20eb9804fb28fce2a4ac488ee5e57f",
+      "lines": 56
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styles/archive-lighttable/demo/film.js",
+      "oid": "4ad9a3c1a722d8625588760a7f9de9393d08e3a3",
+      "lines": 730
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styles/visual-investigation/demo/FACTS.md",
+      "oid": "f6ad791bc67803bde1e6a4375586f75aabfc91c4",
+      "lines": 63
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styles/visual-investigation/demo/index.html",
+      "oid": "5874bb83572f66b1f5b67baa7430abcc68970808",
+      "lines": 477
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "path": "styles/visual-investigation/demo/tools/final_asr.py",
+      "oid": "ce7ab652565335afa16bc2d915b2587483f46eb9",
+      "lines": 23
+    },
+    {
+      "repo": "mantinedev/mantine",
+      "commit": "79c9c23cac7b9c7576f39c0fd359365504a64124",
+      "path": "packages/@mantine/core/src/components/Slider/Slider/Slider.tsx",
+      "oid": "864f3e239598f4498d8427982f7968e564b560f6",
+      "lines": 547,
+      "index_commit": "5630fbd5433ff6fd6d0c8897b5197c220bf8c0e3",
+      "index_blob": "864f3e239598f4498d8427982f7968e564b560f6"
+    },
+    {
+      "repo": "maobao-ai/banana3-25d-parallax",
+      "commit": "a78e63015e6cb18a83f02917c18af2d3cd704623",
+      "path": "scripts/render_25d_parallax.py",
+      "oid": "1e34d09fa821a5b791c1f8525cf58d950e469c9f",
+      "lines": 705
+    },
+    {
+      "repo": "maobao-ai/banana3-25d-parallax",
+      "commit": "a78e63015e6cb18a83f02917c18af2d3cd704623",
+      "path": "scripts/verify_layers.py",
+      "oid": "d66b86e489f9dacaec146cdcf42026634c9e37e4",
+      "lines": 813
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "LICENSE",
+      "oid": "ecc957d3fdff1a77e9c4b30ac61ef4a07ccfcdff",
+      "lines": 21
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "README.md",
+      "oid": "b7de7037ebb1d366099dffabb13086fbf6989c8c",
+      "lines": 100
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "analysis/align.py",
+      "oid": "e2e7a075c9822d27ba1063bb209d4f3ecf648e0a",
+      "lines": 430
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "app/scripts/render.ts",
+      "oid": "000d4fff6571db3daefff6ad2e1f3189408204ed",
+      "lines": 352
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "app/src/engine/engine.ts",
+      "oid": "4bfb3c85507dacb7330ffcf6b79c19ffb4d3ee6f",
+      "lines": 683
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "app/src/engine/lyrics.ts",
+      "oid": "5d556d93c9ab411f94988ed40db3b7801f7d3ab0",
+      "lines": 121
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "app/src/timeline.ts",
+      "oid": "3464c25ddd33a93904af12a76e9035f5bd9b569a",
+      "lines": 82
+    },
+    {
+      "repo": "mexicat/pdoom-video",
+      "commit": "fa164b74fd0b26a99375715b619c55b4a0fb3d05",
+      "path": "data/lyrics.json",
+      "oid": "34721511cb45dc41b77c18cd8fcbbbb37d6386c2",
+      "lines": 1971
+    },
+    {
+      "repo": "microsoft/TRELLIS.2",
+      "commit": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+      "path": "README.md",
+      "oid": "1c0ad06b5dcb3f0ed57ec83bda599c7b00559325",
+      "lines": 334
+    },
+    {
+      "repo": "microsoft/TRELLIS.2",
+      "commit": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+      "path": "trellis2/pipelines/trellis2_image_to_3d.py",
+      "oid": "a7b84b988f996875d895432c27848dfa0ad08a6c",
+      "lines": 595
+    },
+    {
+      "repo": "motion-canvas/motion-canvas",
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "path": "packages/2d/src/lib/components/Curve.ts",
+      "oid": "a134f30633e59f1b809eaf2b2e4cd2b0c1475134",
+      "lines": 455
+    },
+    {
+      "repo": "motion-canvas/motion-canvas",
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "path": "packages/core/src/flow/scheduling.ts",
+      "oid": "a73c38f2762066414184da6d79d3170efd9f9269",
+      "lines": 66
+    },
+    {
+      "repo": "motiondivision/motion",
+      "commit": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "path": "packages/motion-dom/src/animation/generators/keyframes.ts",
+      "oid": "9b24cf093c0a3379777aa6341d1065ed8feb3751",
+      "lines": 163
+    },
+    {
+      "repo": "motiondivision/motion",
+      "commit": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "path": "packages/motion-dom/src/animation/generators/spring.ts",
+      "oid": "8e9ddce77cde07ab4434e94abafc862de6c19ef4",
+      "lines": 531
+    },
+    {
+      "repo": "mrdoob/three.js",
+      "commit": "4cd6a8953e7283bc1044dfa487f96a69838deeaa",
+      "path": "src/renderers/WebGLRenderer.js",
+      "oid": "566539b67da908efabca66ffe63378e4387f66b1",
+      "lines": 3818
+    },
+    {
+      "repo": "mui/base-ui",
+      "commit": "6dbf15825f5b2d06bf13d5bf334eeb27e8a9b90e",
+      "path": "packages/react/src/slider/root/SliderRoot.tsx",
+      "oid": "9907836c626ec17ac50b527a16851e7ae8f18d93",
+      "lines": 586,
+      "index_commit": "6313cd6f9202eeaa306e214ea7848e97156cb3ad",
+      "index_blob": "9907836c626ec17ac50b527a16851e7ae8f18d93"
+    },
+    {
+      "repo": "nateherkai/scroll-craft",
+      "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+      "path": "plugins/nateherk-design/skills/scroll-craft/scripts/shoot.mjs",
+      "oid": "7962f765cc5bac9de2f232167db60471980b3843",
+      "lines": 657
+    },
+    {
+      "repo": "nerfstudio-project/gsplat",
+      "commit": "512d366b67073d77ca099ede742683c165dfc23b",
+      "path": "README.md",
+      "oid": "5221bc52d30daaa80185ef0b9e5009cf5e45a46e",
+      "lines": 146
+    },
+    {
+      "repo": "nolimits4web/swiper",
+      "commit": "5626b796ebadbefb67d1aaceb3a503e6188fed8e",
+      "path": "src/modules/a11y/a11y.ts",
+      "oid": "3c3740b51acf209fead223f3e9d4af65644f4ad0",
+      "lines": 656
+    },
+    {
+      "repo": "openai/codex",
+      "commit": "45b87b451a4770c15f586c16b14eadedf3765913",
+      "path": "codex-rs/ext/skills/src/loader/discovery.rs",
+      "oid": "2a00d4503f583f3495af438b9cf05831cc0b557e",
+      "lines": 222
+    },
+    {
+      "repo": "openai/openai-apps-sdk-examples",
+      "commit": "18cc38e78a968712c357bacdc3c79fead5bfc6b4",
+      "path": "README.md",
+      "oid": "b4b55370f3bbb7cf7b3e9e63a634d03db444ee19",
+      "lines": 241
+    },
+    {
+      "repo": "openai/openai-apps-sdk-examples",
+      "commit": "18cc38e78a968712c357bacdc3c79fead5bfc6b4",
+      "path": "kitchen_sink_server_python/main.py",
+      "oid": "2a019d8001b14dc1b6484af6a759418dae50a07b",
+      "lines": 157
+    },
+    {
+      "repo": "openai/openai-fm",
+      "commit": "434b7f7622900c7341bfe9f9737858fcfc310e8f",
+      "path": "src/app/api/generate/route.ts",
+      "oid": "3a2c30a4b670488813770c74625b1653a96b4e55",
+      "lines": 129
+    },
+    {
+      "repo": "openai/openai-sora-sample-app",
+      "commit": "1bd8b5cd47064cfd55b1ee31c7c8e7a6c558889b",
+      "path": "app/api/generate-video/route.ts",
+      "oid": "707bfffe4c46d277778d3d166a6564267c2c9292",
+      "lines": 143
+    },
+    {
+      "repo": "openai/plugins",
+      "commit": "b81fd9eb0c96f5cfa06cab4479560bdec4c52592",
+      "path": "README.md",
+      "oid": "e901b40b9d643a5f878157158759fa0a6d3e2909",
+      "lines": 22
+    },
+    {
+      "repo": "openai/plugins",
+      "commit": "b81fd9eb0c96f5cfa06cab4479560bdec4c52592",
+      "path": "plugins/figma/README.md",
+      "oid": "f3680ca735155e042a93985b420602aff249bbbd",
+      "lines": 74
+    },
+    {
+      "repo": "openai/plugins",
+      "commit": "b81fd9eb0c96f5cfa06cab4479560bdec4c52592",
+      "path": "plugins/game-studio/skills/web-3d-asset-pipeline/SKILL.md",
+      "oid": "d0fde630c0cbae52b52aa22f43c8df9eb7989212",
+      "lines": 78
+    },
+    {
+      "repo": "openai/plugins",
+      "commit": "b81fd9eb0c96f5cfa06cab4479560bdec4c52592",
+      "path": "plugins/hyperframes/README.md",
+      "oid": "a210b746268f51beed5c1da412475e3a43c6618d",
+      "lines": 26
+    },
+    {
+      "repo": "openai/plugins",
+      "commit": "b81fd9eb0c96f5cfa06cab4479560bdec4c52592",
+      "path": "plugins/remotion/.codex-plugin/plugin.json",
+      "oid": "2f5a0e7d4a3bb365eef985647dabe624f5c6ab35",
+      "lines": 50
+    },
+    {
+      "repo": "openai/shap-e",
+      "commit": "50131012ee11c9d2617f3886c10f000d3c7a3b43",
+      "path": "model-card.md",
+      "oid": "14977a4212b55dd6a53c85d21ecb545295e7c295",
+      "lines": 66
+    },
+    {
+      "repo": "openai/shap-e",
+      "commit": "50131012ee11c9d2617f3886c10f000d3c7a3b43",
+      "path": "shap_e/diffusion/sample.py",
+      "oid": "f8a58dd1d1374aba311d3621a0d0901252a3e4e4",
+      "lines": 90
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/hatch-pet/SKILL.md",
+      "oid": "5f6e79a444d2a1ccb38cec02fa6830c7bb2521ba",
+      "lines": 539
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/speech/SKILL.md",
+      "oid": "54727b1f84831739e7262b4db8271ada026d20c7",
+      "lines": 144
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.system/imagegen/SKILL.md",
+      "oid": "88195882efdedbfab56e0eb2570dd4fd6d9e8610",
+      "lines": 279
+    },
+    {
+      "repo": "openai/whisper",
+      "commit": "86098128c0b4f24f0e2aa2994de830614b474227",
+      "path": "whisper/timing.py",
+      "oid": "2340000bc450b127911b5c53080042b60cd79520",
+      "lines": 388
+    },
+    {
+      "repo": "openai/whisper",
+      "commit": "86098128c0b4f24f0e2aa2994de830614b474227",
+      "path": "whisper/transcribe.py",
+      "oid": "56b29fbc888dd607c464ca90c427cf633b24f147",
+      "lines": 623
+    },
+    {
+      "repo": "perarnia/fSpy",
+      "commit": "702189ec5acbbd2c8ba492db0e52ecb5fc908f5c",
+      "path": "project_file_format.md",
+      "oid": "d1f379b039b952d71942eb1be526015b4cb682bc",
+      "lines": 32
+    },
+    {
+      "repo": "perarnia/fSpy",
+      "commit": "702189ec5acbbd2c8ba492db0e52ecb5fc908f5c",
+      "path": "src/gui/solver/solver.ts",
+      "oid": "9abc756c3dfb2ff48e7e6a673b069c6f15763821",
+      "lines": 839
+    },
+    {
+      "repo": "phosphor-icons/react",
+      "commit": "81ac06f9bf4b4dedf9b8fead0a1ebd47c41d67ef",
+      "path": "src/lib/IconBase.tsx",
+      "oid": "a14e0c11c5fa692f8ec3fe2dfcc67acb0a0ebec8",
+      "lines": 53
+    },
+    {
+      "repo": "pmndrs/react-spring",
+      "commit": "40c3ce882117b05f8f597e00026ba385d218bc04",
+      "path": "packages/core/src/SpringValue.ts",
+      "oid": "c0a6c33fde3f2b7dccd7ca66fd175747e1d4b02c",
+      "lines": 1169
+    },
+    {
+      "repo": "princeton-vl/infinigen",
+      "commit": "3a33ea7191a9cece395eb572ee6136643b3c2a80",
+      "path": "src/infinigen/assets/materials/metal/brushed_metal.py",
+      "oid": "99d6b9bdfe81f3c2cb922ffa7ae2624a412247dc",
+      "lines": 181
+    },
+    {
+      "repo": "princeton-vl/infinigen",
+      "commit": "3a33ea7191a9cece395eb572ee6136643b3c2a80",
+      "path": "src/infinigen/terrain/assets/ocean.py",
+      "oid": "0d762c7890716bc3b6dc69aa46d3e0cfdced7dc0",
+      "lines": 108
+    },
+    {
+      "repo": "prs-eth/Marigold",
+      "commit": "2bfbdeae5d10a50b71f1ba20c865d46e480f6010",
+      "path": "README.md",
+      "oid": "d011faee23be15104b7e78670efa09fb823a780b",
+      "lines": 496
+    },
+    {
+      "repo": "pydoit/doit",
+      "commit": "645510f842b65cf7025a26a32cd401fca1e56fb6",
+      "path": "LICENSE",
+      "oid": "b680a3da2aa7c4a2d3f19209a964022f81922936",
+      "lines": 23
+    },
+    {
+      "repo": "pydoit/doit",
+      "commit": "645510f842b65cf7025a26a32cd401fca1e56fb6",
+      "path": "doit/dependency.py",
+      "oid": "2b98816be25fb963ecff75329eac7f92d17e6bcb",
+      "lines": 748
+    },
+    {
+      "repo": "pydoit/doit",
+      "commit": "645510f842b65cf7025a26a32cd401fca1e56fb6",
+      "path": "doit/tools.py",
+      "oid": "ef3680079f43df346271273a3aeda9902e959ce9",
+      "lines": 313
+    },
+    {
+      "repo": "react-hook-form/react-hook-form",
+      "commit": "b38ffe507de977f65405c50a61b2180cf215eda8",
+      "path": "src/logic/createFormControl.ts",
+      "oid": "1807f7b4033ed388079b2084badd07b814fb198a",
+      "lines": 2807,
+      "index_commit": "d27da7620125cf0551b06bec60a451d012e015ba",
+      "index_blob": "992245160a6f0225047bb48d50d9e38ebabd9113"
+    },
+    {
+      "repo": "react-hook-form/react-hook-form",
+      "commit": "d27da7620125cf0551b06bec60a451d012e015ba",
+      "path": "src/logic/createFormControl.ts",
+      "oid": "992245160a6f0225047bb48d50d9e38ebabd9113",
+      "lines": 2804
+    },
+    {
+      "repo": "rektdeckard/departure-mono",
+      "commit": "75152a3f1e6dacdd248a6c397c97dbf27e33eea0",
+      "path": "LICENSE",
+      "oid": "3caa96296bcd012157a8560594c5a546c62d941d",
+      "lines": 21
+    },
+    {
+      "repo": "rektdeckard/departure-mono",
+      "commit": "75152a3f1e6dacdd248a6c397c97dbf27e33eea0",
+      "path": "README.md",
+      "oid": "135e6f5f7affd3d2a24760bfd763aeaec3d2fcb0",
+      "lines": 66
+    },
+    {
+      "repo": "rektdeckard/departure-mono",
+      "commit": "75152a3f1e6dacdd248a6c397c97dbf27e33eea0",
+      "path": "public/assets/LICENSE",
+      "oid": "de52476183807bbfc04e8ae7bced1dc9cbcbfd2f",
+      "lines": 93
+    },
+    {
+      "repo": "remotion-dev/remotion",
+      "commit": "8a5448d24580cd523fdfdf364f85917f7a9b8873",
+      "path": "LICENSE.md",
+      "oid": "b0ad889f2b3eaee020de507ca6e98f1f1b664c9d",
+      "lines": 49
+    },
+    {
+      "repo": "remotion-dev/remotion",
+      "commit": "8a5448d24580cd523fdfdf364f85917f7a9b8873",
+      "path": "packages/renderer/src/render-frames.ts",
+      "oid": "ec2f8d1b47b14827d9a74f890de70e6e9beefae5",
+      "lines": 919
+    },
+    {
+      "repo": "rive-app/rive-wasm",
+      "commit": "0279ed2200096d7eada06c1cd087225ec1b37304",
+      "path": "js/src/rive.ts",
+      "oid": "8a98451856e697fecd58de9b285c5425c6cf560c",
+      "lines": 6910,
+      "index_commit": "e86028b07343ef074deb2f30317abb262567f5ab",
+      "index_blob": "8a98451856e697fecd58de9b285c5425c6cf560c"
+    },
+    {
+      "repo": "rive-app/rive-wasm",
+      "commit": "0279ed2200096d7eada06c1cd087225ec1b37304",
+      "path": "js/src/runtimeLoader.ts",
+      "oid": "5fa6cb52fbaf73cbb8fa33732ead1c900315f454",
+      "lines": 809,
+      "index_commit": "e86028b07343ef074deb2f30317abb262567f5ab",
+      "index_blob": "5fa6cb52fbaf73cbb8fa33732ead1c900315f454"
+    },
+    {
+      "repo": "rossark0/rossark-viral-scout",
+      "commit": "311f4d070a61fa5c146230d068de808c667051ee",
+      "path": "references/formats-and-niches.md",
+      "oid": "261996e36dd67098caedc2e6f7fad557a974140a",
+      "lines": 43
+    },
+    {
+      "repo": "rossark0/rossark-viral-scout",
+      "commit": "311f4d070a61fa5c146230d068de808c667051ee",
+      "path": "references/rules.md",
+      "oid": "3f7177d9c6dc6b58885ecf02edd2e7afc0cd2ec1",
+      "lines": 99
+    },
+    {
+      "repo": "rossark0/rossark-viral-scout",
+      "commit": "311f4d070a61fa5c146230d068de808c667051ee",
+      "path": "scripts/build_viral_formats.py",
+      "oid": "e324eb972b394df860c68c157272526f22e68315",
+      "lines": 238
+    },
+    {
+      "repo": "rvanwijnen/spectral.js",
+      "commit": "bb2b05c9d1e65ae824d47e3b1cc17ea32c8ee68f",
+      "path": "spectral.js",
+      "oid": "b38bd396372e4ce368fd5cd32c855b3ed8d7dff3",
+      "lines": 820
+    },
+    {
+      "repo": "saadeghi/daisyui",
+      "commit": "6b542047b900ec4c5a864c8397afc7486883b8be",
+      "path": "packages/daisyui/functions/themePlugin.js",
+      "oid": "3d65b10ce9eee858d682bf4cb91cf8ed2c56e619",
+      "lines": 62
+    },
+    {
+      "repo": "splinetool/react-spline",
+      "commit": "0e93b105f2bbb4d0520bf6e98d20bfb650d36408",
+      "path": "src/Spline.tsx",
+      "oid": "2d02aa8a60739b7d8354d94533e3f686eea88c36",
+      "lines": 195
+    },
+    {
+      "repo": "storytold/effectcraft",
+      "commit": "40a9e70bf3cf69671cec237faa132309f650643c",
+      "path": "README.md",
+      "oid": "c6a99710d8d7d8121c781c4aca2b9320cbef6cc6",
+      "lines": 426
+    },
+    {
+      "repo": "storytold/effectcraft",
+      "commit": "40a9e70bf3cf69671cec237faa132309f650643c",
+      "path": "crates/keyframe/src/lib.rs",
+      "oid": "7d3bfbc4c7a7df2e7dc4ff0554c237e086cd78a2",
+      "lines": 797
+    },
+    {
+      "repo": "style-dictionary/style-dictionary",
+      "commit": "795233d9bee6a7b5787d685d75d626df3399d24d",
+      "path": "lib/utils/references/resolveReferences.js",
+      "oid": "38d02a447225603be6f902875a3d7d63df4f73bf",
+      "lines": 179
+    },
+    {
+      "repo": "subframe7536/maple-font",
+      "commit": "ca6ddbae9fddddb5ab906352ee35752ac8e9f420",
+      "path": "OFL.txt",
+      "oid": "65ea5300f7aeafc4bd5fd9e818478bf3b1147d6a",
+      "lines": 93
+    },
+    {
+      "repo": "subframe7536/maple-font",
+      "commit": "ca6ddbae9fddddb5ab906352ee35752ac8e9f420",
+      "path": "documentation/opentype-features.md",
+      "oid": "4ac04d4a419617caef0f11136bd30c6940da8ed4",
+      "lines": 161
+    },
+    {
+      "repo": "testing-library/react-testing-library",
+      "commit": "20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800",
+      "path": "src/pure.js",
+      "oid": "3ea36bfe4da8d3aa3fb205476f3a64c0e3dd851f",
+      "lines": 373
+    },
+    {
+      "repo": "transloadit/uppy",
+      "commit": "d4575dee0f7bb7883f1537a16c83a5b210fc9ba9",
+      "path": "packages/@uppy/golden-retriever/src/index.ts",
+      "oid": "01be533b75118b2ed01834172e98d51d43dd50a9",
+      "lines": 442,
+      "index_commit": "5e863ddc6c2f33434ffdb7452fa2053519ee4269",
+      "index_blob": "01be533b75118b2ed01834172e98d51d43dd50a9"
+    },
+    {
+      "repo": "transloadit/uppy",
+      "commit": "d4575dee0f7bb7883f1537a16c83a5b210fc9ba9",
+      "path": "packages/@uppy/tus/src/index.ts",
+      "oid": "12db0f456446d66562a300ba43f3d265e0f31118",
+      "lines": 695,
+      "index_commit": "5e863ddc6c2f33434ffdb7452fa2053519ee4269",
+      "index_blob": "12db0f456446d66562a300ba43f3d265e0f31118"
+    },
+    {
+      "repo": "tsparticles/tsparticles",
+      "commit": "814efd3b661df2e0594168430926331ff753a0e6",
+      "path": "engine/src/Core/Container.ts",
+      "oid": "5bd4262af97edef912bc9cc61c748e5b69fdf6a3",
+      "lines": 826
+    },
+    {
+      "repo": "tsparticles/tsparticles",
+      "commit": "814efd3b661df2e0594168430926331ff753a0e6",
+      "path": "presets/snow/src/options.ts",
+      "oid": "84927892e4e98961dba2572a267ea8575c005d16",
+      "lines": 30
+    },
+    {
+      "repo": "ueberdosis/tiptap",
+      "commit": "b5c747b5034774f4f66a2f3942f80eddf49fc248",
+      "path": "packages/extension-link/src/link.ts",
+      "oid": "0b2b0ad875e9058dada0239a6f1e4bdddba609a8",
+      "lines": 555,
+      "index_commit": "635839b6942dcbedf902c48ad3d574f46d8d3211",
+      "index_blob": "0b2b0ad875e9058dada0239a6f1e4bdddba609a8"
+    },
+    {
+      "repo": "ui-layouts/uilayouts",
+      "commit": "9fc82686b4252048201f9276728634daa8f9a8a0",
+      "path": "apps/ui-layout/registry/components/image-reveal/image-reveal.tsx",
+      "oid": "5cd13bdfa121d9c9bb4153436c1762c4a1447a18",
+      "lines": 104
+    },
+    {
+      "repo": "uklibraries/ohms-viewer",
+      "commit": "3343b7884d5e18b5925681d84ea0dab8bb165038",
+      "path": "README.md",
+      "oid": "dbbd2b3572fcea12b8d963f282bd7aef7d9d1bda",
+      "lines": 176
+    },
+    {
+      "repo": "uklibraries/ohms-viewer",
+      "commit": "3343b7884d5e18b5925681d84ea0dab8bb165038",
+      "path": "js/viewer_other.js",
+      "oid": "efb4845528116d93beb12cffca4b7d3efb12969e",
+      "lines": 105
+    },
+    {
+      "repo": "unocss/unocss",
+      "commit": "519dd805053ee90359da0d53a2b5d95998406f9a",
+      "path": "packages-engine/core/src/generator.ts",
+      "oid": "6c0208b8381b48be477bba19550c139d1fe1e479",
+      "lines": 2999,
+      "index_commit": "404c41000568ae2e9409d15ee004313bbd0a7987",
+      "index_blob": "6c0208b8381b48be477bba19550c139d1fe1e479"
+    },
+    {
+      "repo": "w1379/Edinburgh-Through-the-Lens",
+      "commit": "1bc516634d71f6487d7174be3d831fadf5babc07",
+      "path": "README.en.md",
+      "oid": "7f4083b5eea564faba9afbcc3c60e6abec12d48f",
+      "lines": 128
+    },
+    {
+      "repo": "w1379/Edinburgh-Through-the-Lens",
+      "commit": "1bc516634d71f6487d7174be3d831fadf5babc07",
+      "path": "docs/camera.md",
+      "oid": "3d22d10fc6f3b7bfde2250f96dbfe7914d927609",
+      "lines": 24
+    },
+    {
+      "repo": "xyflow/xyflow",
+      "commit": "a50bf035631cc993177a5d93745363433bba71ab",
+      "path": "packages/system/src/utils/graph.ts",
+      "oid": "1023a4a836ff28c02dbc9981d5267935992fe293",
+      "lines": 594
+    },
+    {
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+      "path": "LICENSE",
+      "oid": "1301a3ca1e892ff02809ba4f418ea63bc042bb01",
+      "lines": 21
+    },
+    {
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+      "path": "README.md",
+      "oid": "d6a22a120bc2e3b1b4ec9bc549f98c8af4655eb6",
+      "lines": 113
+    },
+    {
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+      "path": "data/videos.json",
+      "oid": "16e709d66382fdac71185aeecbcdd42ca8b08153",
+      "lines": 11481
+    },
+    {
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+      "path": "prompts/alexalbert-274839.md",
+      "oid": "68bb64788fe79fbdca2dbfb8d68aea8deaf03b21",
+      "lines": 21
+    },
+    {
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+      "path": "prompts/bradmillscan-839974.md",
+      "oid": "b48ec4238b3abe2e223298270824ad0e52e9cdda",
+      "lines": 22
+    },
+    {
+      "repo": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "path": "skills/create-blender-story-video/references/reference-gates.md",
+      "oid": "0a11cb3b2c57c9feecf8c04e181c6bc59b3ad41f",
+      "lines": 86
+    },
+    {
+      "repo": "yoruuuchan/create-blender-story-video",
+      "commit": "ac5a9d56f147cf449df5028e7da1a51a6e624f2d",
+      "path": "skills/create-blender-story-video/scripts/pngcheck.py",
+      "oid": "a1056e2c39abe1a59baf8e75ee57bd9d5c52048f",
+      "lines": 150
+    },
+    {
+      "repo": "zhenbai123/GPT-code-video-skills",
+      "commit": "ef323efe68a14e215307f067cc45782fcab9a279",
+      "path": "LICENSE",
+      "oid": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "lines": 21
+    },
+    {
+      "repo": "zhenbai123/GPT-code-video-skills",
+      "commit": "ef323efe68a14e215307f067cc45782fcab9a279",
+      "path": "NOTICE",
+      "oid": "a60992e25fac64ef6008e2136590a372409cd7ab",
+      "lines": 17
+    },
+    {
+      "repo": "zhenbai123/GPT-code-video-skills",
+      "commit": "ef323efe68a14e215307f067cc45782fcab9a279",
+      "path": "scripts/query_skills.py",
+      "oid": "fc5d083159236ffdd4e27abdd4b395719b94328f",
+      "lines": 132
+    },
+    {
+      "repo": "zhenbai123/GPT-code-video-skills",
+      "commit": "ef323efe68a14e215307f067cc45782fcab9a279",
+      "path": "scripts/reverse_video_probe.py",
+      "oid": "db50d31ef1f3c7901ca8f876b8cb8290740661c6",
+      "lines": 365
+    }
+  ]
+}

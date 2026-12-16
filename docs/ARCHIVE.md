@@ -2,7 +2,9 @@
 
 A photograph can do something a reconstruction cannot. It can establish that a particular thing looked a particular way on a particular occasion. Write down that sentence before you decide how to frame the picture.
 
-In *Habakkuk* the [photograph](https://commons.wikimedia.org/wiki/File:G2411_troopship_convoy_1942.jpg) establishes that transports left Brooklyn in convoy in February 1942. It offers no view of the proposed ice carrier. It cannot tell us where these vessels lost air cover. The next ship is an illustration, and the moving chart explains the wider problem. The lower caption identifies the convoy the instant the photograph appears. The upper caption ends at the cut to the moving ship.
+In *Habakkuk* the [photograph](https://commons.wikimedia.org/wiki/File:G2411_troopship_convoy_1942.jpg) establishes that transports left Brooklyn in convoy in February 1942. It offers no view of the proposed ice carrier. It cannot tell us where these vessels lost air cover. The next ship is an illustration, and the moving chart explains the wider problem. The earlier labelled edition used an upper caption. The selected [60-second cut](../episodes/habakkuk/edits/breath/README.md) uses speech captions alone. The photograph enters at F121. The date appears at F130. The words “some Atlantic convoys” begin at F180 and continue across the change to the illustrative ship at F185. Check the two images separately when deciding what that sentence proves.
+
+Use the [catalogue](CATALOGUE.md) to find leads, then the [archive desk](ARCHIVE_DESK.md) to compare the exact local copy with each item record.
 
 ## Before cutting
 

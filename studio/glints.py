@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from . import compare_edits
+from . import checked_picture
 from .project import need, read, digest
 
 
@@ -118,11 +118,17 @@ def _checked(movie):
     raw = movie.with_suffix(".cut.json")
     report_path = movie.with_suffix(".checks.json")
     identity = [digest(raw), digest(report_path)]
+    _, info, _, _ = checked_picture.checked(movie, allow_captions=True)
     data = read(raw)["inputs"]
     report = read(report_path)
-    _, info, _, _ = compare_edits._checked(movie)
     need(identity == [digest(raw), digest(report_path)], "Reports changed during inspection")
-    entries = report["motion"]["authored_cuts"]
+    motion = report.get("motion")
+    need(isinstance(motion, dict), "Missing motion report")
+    entries = motion.get("authored_cuts")
+    need(
+        isinstance(entries, list) and all(isinstance(e, dict) and "frame" in e for e in entries),
+        "Missing motion boundaries",
+    )
     cuts = [item["frame"] for item in entries]
     shots = data["shots"]
     need(
@@ -133,15 +139,34 @@ def _checked(movie):
     )
     sizes = data["size"]
     need(
-        data["mode"] in {"clean", "graphics-only", "captioned"}
+        data["mode"] in {"clean", "graphics-only", "captioned", "captions-only"}
         and all(type(s) is int for s in sizes)
         and min(sizes) >= 128,
         "Choose a complete master",
     )
+    stamps = info.get("picture_receipts")
+    if stamps:
+        checked_picture.check_sidecars(movie, stamps)
+        # MotionAudit records at most one internal camera change, the macro cue.
+        need(
+            type(motion.get("fps")) is int
+            and motion["fps"] == data["fps"]
+            and type(motion.get("frames")) is int
+            and motion["frames"] == info["frames"]
+            and len(cuts) <= len(shots),
+            "Check the motion clock and authored camera changes",
+        )
+        marks = {entry["frame"]: entry for entry in entries}
     sections = []
     bounds_by_cut = [0, *sorted(cuts), info["frames"]]
     for start, stop in zip(bounds_by_cut, bounds_by_cut[1:]):
         s = next(s for s in shots if s["start"] <= start < s["end"])
+        if stamps and start:
+            need(
+                marks[start].get("shot") == s["id"]
+                and marks[start].get("mark") == (s["id"] if start == s["start"] else "macro"),
+                "Check motion marks against the shot list",
+            )
         sections.append(
             dict(
                 shot=s["id"], start=start, end=stop, source_in=s.get("source_in", 0) + start - s["start"]
@@ -260,6 +285,9 @@ def scan(movie):
 
 def html(report, tiles):
     name = escape(report["mode"])
+    audit = ""
+    if stamps := report.get("picture_receipts"):
+        audit = f"<code>Picture audit SHA-256 &nbsp; {escape(stamps['picture_sha256'])}</code>"
     width, height = report["size"]
     panels = []
     seen = 0
@@ -329,7 +357,7 @@ input{{width:19px;height:19px;accent-color:#ffc27c;margin:0 8px 0 0;vertical-ali
 <p>Read left to right. Each group shows one moment to inspect in a continuous shot. The outlined area on the small picture locates the three crops. Play that spot at normal speed in the original film before changing it.</p>
 <p>Higher numbers mean a greater one-frame change in grey levels in a {report["window"]}-pixel square. A second reading follows local movement when the surrounding picture matches. It helps to distinguish flicker from a moving reflection. The pictures always stay at fixed coordinates. Foam, reflections and new lettering can all produce legitimate peaks.</p>
 <p>{rows:,} comparisons &nbsp; / &nbsp; {seen} selections &nbsp; / &nbsp; {report["fps"]} fps</p>
-<code>Film SHA-256 &nbsp; {escape(report["sha256"])}</code>
+<code>Film SHA-256 &nbsp; {escape(report["sha256"])}</code>{audit}
 <input id="marks" type="checkbox"><label for="marks">Outline the measured square</label>
 {"".join(panels)}
 </main></body></html>"""
@@ -342,6 +370,8 @@ def export(movie, out):
     need(all(not p.exists() and not p.is_symlink() for p in (target, record)), "Use fresh file names")
     report, tiles = scan(Path(movie))
     body = html(report, tiles)
+    if stamps := report.get("picture_receipts"):
+        checked_picture.recheck(movie, stamps)
     target.parent.mkdir(exist_ok=True, parents=True)
     # Both writes use exclusive creation. A previous report is never replaced.
     with record.open("x", encoding="utf8") as f:
@@ -354,11 +384,14 @@ def export(movie, out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("movie", type=Path)
+    p.add_argument("movie", type=Path, help="Checked release or audited captions-only HD master")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     cv2.setNumThreads(2)
-    result = export(a.movie, a.out)
+    try:
+        result = export(a.movie, a.out)
+    except (OSError, ValueError, cv2.error) as exc:
+        p.error(str(exc))
     rows = sum(len(s["probes"]) for s in result["results"])
     print(f"Checked {rows} triplets in {result['frames']} frames. Open {a.out}")
 
