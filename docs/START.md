@@ -1,5 +1,9 @@
 # Start with a new story
 
+Read [the pilot debrief](../review/PILOT.md) before picking a subject. Write the opening question and the last picture together. Find the evidence or visual detail that makes the last picture answer the question. Make a timed rough cut with a scratch read, captions and a sketch of the sound before committing to long renders.
+
+Run `python -m studio.pacing --episode NAME` on the plan. Use one second as a practical minimum and aim for 1.5–3 seconds for most new views. An unusually brief flash deserves a specific reason. Keep longer shots when a changing map, demonstration or reveal earns the time. If a continuous move spans two files, list the adjacent clip IDs under `continuations` in [edit/pacing.json](../episodes/habakkuk/edits/breath/edit/pacing.json). Check the [pauses](../episodes/habakkuk/edits/breath/edit/holds.json) against speech, picture and captions after the mix. Listen through the next complete phrase before deciding whether the cut works.
+
 A pitch becomes a usable plan when the editor knows what was said, what the camera shows and what each source establishes. The first pass needs two files in the episode. `episode.json` holds the narration, shots and provisional clock. `source/claims.json` holds the evidence and the visual assumptions. The [first lesson](DIRECTOR.md#1--find-a-question-the-camera-can-answer) helps choose the opening.
 
 ## Try one before writing your own

@@ -1,10 +1,12 @@
 # Make another edition from existing takes
 
+The [final minute](../episodes/habakkuk/edits/breath/README.md) uses `habakkuk@breath`. Its 19 source intervals make 17 continuous views. Run `python -m studio.pacing --episode habakkuk@breath` to see the shot lengths. The examples below document its predecessors and how to reuse their picture sources.
+
 Use `--episode habakkuk@short` for an edit with its own clock, script, audio and subtitles. Keep a same-duration replacement opening on the existing `--variant` workflow. A named edit takes its pictures from the base episode only.
 
 ## The photo and the lake
 
-The recommended film is [habakkuk@feature](../episodes/habakkuk/edits/feature/episode.json). It has 1,393 frames at 24 fps, just over 58 seconds. Its 19 takes include the 15 original scenes. Use the full episode name for editing, audio and delivery. The base name `habakkuk` alone selects the earlier, 57-second source edit.
+The first labelled release was [habakkuk@feature](../episodes/habakkuk/edits/feature/episode.json). It has 1,393 frames at 24 fps, just over 58 seconds. Its 19 takes include the 15 original scenes. Use the full episode name for editing, audio and delivery. The base name `habakkuk` alone selects the earlier, 57-second source edit.
 
 ```sh
 python -m studio --episode habakkuk@feature evidence

@@ -671,3 +671,22 @@ Reading [OpenMontage](../research/OPENMONTAGE.md) suggested a board that joins t
 ## 157 · Follow the engine across the cut
 
 Widening the lens softened the flash at the cut but left the next action far to the right. Three independent model reviewers chose [a 44 mm move](DECK.md#from-the-engine-to-the-raised-hand) from three sampled edits. The glove begins almost under the engine rim, then overlaps the cap. A [projection check](../docs/ANGLES.md#check-the-silhouette) now locates the strongest overlaps before rendering. All 60 measurements agreed with a separate OpenCV calculation within 0.005 percentage points. Look at the whole shot as well as its first frame.
+
+## 158 · Give the photograph time to register
+
+A request for just the spoken captions led to two exports. The first keeps the 58.04-second picture and mix. The [60-second edit](../episodes/habakkuk/edits/breath/README.md) makes room for the date by using more of the original photograph move. The voice begins a quarter second into the picture. The surf carries the pause after the first question.
+
+Three model reviewers heard both opening proofs and sampled the pictures in two viewing orders. All preferred the new opening. One would shorten the pause after the year. We kept it so that the photograph has a moment before the next line of text. Both proofs stopped during a sentence, so check the transition to the ice sample in the complete cut. For future comparisons let an audio excerpt continue until the end of a phrase, even when a visual change comes earlier.
+
+Use the shorter of the two exports to judge the removal of labels independently. For timing changes compare the two versions with the same caption treatment. Keep the source notes and credits with any captions-only copy.
+
+The full cut carries “Ice looked cheap” from the chart into the ice sample. The pause before the answer on Patricia Lake lasts 0.60 seconds. Both caption-only exports passed the picture check. When comparing a graded RGB source against a compressed frame, extract the stored BT.709 luma and expand its video range. Automatic grayscale conversion changed the apparent brightness of the blue-green water in the check.
+
+## 159 · Publish the minute and keep it editable
+
+The 60-second captions-only cut is the final film. The earlier 58.04-second version stays available to compare the opening. Keep the HD file approved by the editor byte for byte. A shorter filename or a smaller download can otherwise hide which timing was chosen.
+
+- [Check pacing](../docs/START.md) on the first storyboard. Record a continuation only when the viewer sees one uninterrupted move. The final minute has 17 views, ten in the 1.5–3 second range. Review sub-second views individually. A longer look at an action can help the next cut.
+- [Compare the entire delivered picture](../episodes/habakkuk/edits/breath/README.md#assemble-and-check-the-picture) against the graded source, including frames between captions. The 1,440 frames and 34 cues passed. A clean movie underneath transparent caption cards lets the editor turn every word off without covering a label.
+- [Send a small screening copy](../docs/PREVIEW.md) with the final aspect ratio, tempo and sound. Making the 540 × 960 encode twice from HD and the house WAV gave the same 9,565,559 bytes on the production host. Keep the spoken performance at its original speed unless a listening test supports a change.
+- [Carry the lessons forward](PILOT.md). Model reviewers helped choose between openings. The first audience measurements still have to come from the film that gets posted.

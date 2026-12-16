@@ -11,8 +11,8 @@ from PIL import Image
 import pytest
 import soundfile as sf
 
-from studio import archive, timeline, titles
-from studio.project import Episode, digest, ff
+from studio import archive, provenance, timeline, titles
+from studio.project import Episode, digest, ff, write
 
 
 @pytest.mark.parametrize("background", [(0, 0, 0), (242, 229, 191), (38, 67, 126)])
@@ -119,6 +119,7 @@ def test_picker_preserves_trimmed_scene_coordinates(tmp_path, monkeypatch, name)
     movie, pic, wav = stub_pair(monkeypatch, tmp_path)
     plan, files = timeline.sources(ep, movie)
     assert files["Picture.mp4"] == pic and files["Sound/dialogue.wav"] == wav
+    assert plan["picture_mode"] == "graphics-only" and "graphics movie" in timeline.guide(plan)
     assert plan["frames"] == ep.total and plan["sha256"]["Picture.mp4"] == digest(pic)
     for s, row in zip(ep.shots, plan["shots"], strict=True):
         assert row["first_blender_frame"] == ep.take(s)[1] + 1
@@ -138,6 +139,103 @@ def test_picker_preserves_trimmed_scene_coordinates(tmp_path, monkeypatch, name)
     else:
         assert plan["archives"] == {}
         assert "## Archive material" not in timeline.guide(plan)
+
+
+def clean_pair(ep, tmp_path, monkeypatch, change=None):
+    """Build genuine cut receipts with stand-ins for encoded video and the house mix."""
+    audio = dict(kind="house", sha256="a" * 64, receipt_sha256="b" * 64)
+    monkeypatch.setattr(provenance, "audio_input", lambda ep: audio)
+    monkeypatch.setattr(timeline.sizes, "_audio", lambda p: "same" if change != "sound" else p.name)
+    sound = tmp_path / "dialogue.wav"
+    sound.write_bytes(b"track")
+    stamp = tmp_path / "master.json"
+    stamp.write_bytes(b"{}")
+    monkeypatch.setattr(archive, "stems", lambda ep: {"master.json": stamp, "dialogue.wav": sound})
+    movie = tmp_path / "Final.mp4"
+    picture = tmp_path / "Final-clean.mp4"
+    for file, mode in ((movie, "captions-only"), (picture, "clean")):
+        stage = tmp_path / "encode.mp4"
+        stage.write_bytes(mode.encode())
+        crf = 15 if file == picture and change == "crf" else 14
+        inputs = provenance.cut_inputs(ep, ep.shots, mode, 200, None, False, crf, audio)
+        frame_hash = "d" * 64 if file == picture and change == "frames" else "c" * 64
+        status = "approved" if file == picture and change == "approval" else "rendered"
+        rows = [
+            [frame_hash, "e" * 64 if shot.locators else None, status]
+            for shot in ep.shots
+            for _ in range(shot.count)
+        ]
+        provenance.publish(file, stage, inputs, [frame_hash] * ep.total, {}, rows)
+        cut_hash = digest(file.with_suffix(".cut.json"))
+        checks = dict(
+            kind="master",
+            sha256=digest(file),
+            bytes=file.stat().st_size,
+            decoded_frames=ep.total,
+            fps=ep.fps,
+            duration=ep.seconds,
+            width=ep.width,
+            height=ep.height,
+            rate=ep.sr,
+            samples_per_channel=ep.mix_samples,
+        )
+        if file == movie:
+            checks.update(scope="technical")
+            if change == "checks":
+                checks["sha256"] = "0" * 64
+            audit = dict(
+                schema="pika-caption-picture-v1",
+                episode=ep.name,
+                status="review" if change == "review" else "pass",
+                flags=[],
+                frames=ep.total,
+                captions=len(titles.load(ep)),
+                cut_sha256="0" * 64 if change == "stale" else cut_hash,
+                movie_sha256=digest(file),
+            )
+            write(file.with_suffix(".picture.json"), audit)
+        else:
+            checks.update(
+                scope="release",
+                delivery_verified=change != "unchecked",
+                release="clean",
+                cut_receipt_sha256=cut_hash,
+            )
+        write(file.with_suffix(".checks.json"), checks)
+    return movie, picture
+
+
+def test_final_edit_has_a_clean_picture_and_separate_captions(tmp_path, monkeypatch):
+    ep = Episode("habakkuk@breath")
+    movie, clean = clean_pair(ep, tmp_path, monkeypatch)
+    with pytest.raises(ValueError, match="verify --release"):
+        timeline.sources(ep, movie)
+    plan, files = timeline.sources(ep, movie, captions_only=True)
+    assert files["Picture.mp4"] == clean
+    assert plan["picture_mode"] == "clean"
+    assert len(plan["captions"]) == 34 and plan["frames"] == 1440
+    assert "clean movie without captions" in timeline.guide(plan)
+    assert plan["archives"]["brooklyn"]["record"]["identifier"] == "80-G-2411"
+
+
+@pytest.mark.parametrize(
+    "change, error",
+    [
+        ("review", "studio.caption_delivery"),
+        ("stale", "studio.caption_delivery"),
+        ("checks", "technical checks"),
+        ("unchecked", "verify --release"),
+        ("crf", "matched source"),
+        ("frames", "matched source"),
+        ("approval", "matched source"),
+        ("sound", "Different decoded sound"),
+    ],
+)
+def test_reject_unmatched_clean_pair(tmp_path, monkeypatch, change, error):
+    ep = Episode("greenwich")
+    movie, _ = clean_pair(ep, tmp_path, monkeypatch, change)
+    with pytest.raises(ValueError, match=error):
+        timeline.sources(ep, movie, captions_only=True)
 
 
 def test_editorial_use_includes_source_note_without_original(tmp_path, monkeypatch):
@@ -198,7 +296,7 @@ def test_edit_opens_after_move_with_stems_and_two_caption_modes(tmp_path, monkey
             dict(text="The plan?", start=12, end=24),
         ],
     )
-    monkeypatch.setattr(timeline, "sources", lambda ep, movie: (plan, files))
+    monkeypatch.setattr(timeline, "sources", lambda ep, movie, *, captions_only: (plan, files))
     result = timeline.export(ep, movie, tmp_path / "new film.zip")
     members = archive.inspect_archive(result)
     assert members["Picture.mp4"] == digest(pic)

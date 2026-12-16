@@ -1,5 +1,7 @@
 # Check and deliver a cut
 
+**For the 60-second Habakkuk master**, follow [the captions-only recipe](../episodes/habakkuk/edits/breath/README.md#rebuild-the-final-film). It uses `habakkuk@breath`, `cut --no-graphics` and `studio.caption_delivery`. The lake reveal is film frame 700, or frame 701 in the Blender timeline. The following examples describe the original labelled editions.
+
 Use the same episode, variant and build root throughout. Work from the project root after setup. These commands assume complete 100% renders at each shot's own sample budget. The mix and caption commands prepare the house soundtrack and SRT.
 
 ```sh
@@ -154,7 +156,7 @@ Use the [evidence index](EVIDENCE.md) to read the passages behind the script. Re
 | Default | Yes | Yes | `habakkuk.mp4` | `--release captioned` |
 | `--clean` | No | No | `habakkuk-clean.mp4` | `--release clean` |
 | `--graphics-only` | No | Yes | `habakkuk-graphics-only.mp4` | `--release graphics-only` |
-| `--no-graphics` | Yes | No | `habakkuk-captions-only.mp4` | Technical review only |
+| `--no-graphics` | Yes | No | `habakkuk-captions-only.mp4` | Separate `studio.caption_delivery` picture audit |
 
 All four keep the house soundtrack by default. Graphics include the projected measurement and any editorial labels. The clean cut retains lettering photographed in the 3D scene. Variants, shot ranges, nonstandard scales, sample overrides, native output, alternate CRFs, silent reviews and external mixes get distinct filenames. `cut --output FILE.mp4` overrides that naming protection. Use a fresh path to keep an earlier version.
 

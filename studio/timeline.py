@@ -1,4 +1,4 @@
-"""Create an editable HD Blender timeline from a checked captioned master and its graphics copy."""
+"""Create an editable HD Blender timeline from a checked master and its matching picture track."""
 
 import argparse
 from dataclasses import asdict
@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 import soundfile as sf
 
-from . import archive, caption_parity, compare_edits, style, titles
+from . import archive, caption_delivery, caption_parity, compare_edits, provenance, sizes, style, titles
 from .null_test import _residual
 from .project import ROOT, Episode, need, read, digest, write, executable
 from .records import record_for
@@ -32,12 +32,64 @@ def caption_image(text, target):
     Image.fromarray(rgba).save(target, compress_level=3)
 
 
-def sources(ep, movie):
-    paths = [movie, movie.with_name(movie.stem + "-graphics.mp4")]
+def _clean_pair(ep, movie, picture):
+    """Use the caption audit and a verified clean release without relying on the render cache."""
+    cuts = [p.with_suffix(".cut.json") for p in (movie, picture)]
+    hashes = [digest(path) for path in cuts]
+    film_hash = caption_delivery.check_inputs(ep, movie)
+    audit = read(movie.with_suffix(".picture.json"))
+    need(
+        audit["schema"] == "pika-caption-picture-v1"
+        and audit["episode"] == ep.name
+        and audit["status"] == "pass"
+        and audit["flags"] == []
+        and audit["movie_sha256"] == film_hash
+        and audit["cut_sha256"] == hashes[0]
+        and audit["frames"] == ep.total
+        and audit["captions"] == len(titles.load(ep)),
+        "Run studio.caption_delivery on this captions-only movie and cut",
+    )
+    checks = read(movie.with_suffix(".checks.json"))
+    need(
+        checks["scope"] == "technical"
+        and checks["kind"] == "master"
+        and checks["sha256"] == film_hash
+        and checks["bytes"] == movie.stat().st_size
+        and checks["decoded_frames"] == ep.total
+        and checks["duration"] == ep.seconds
+        and checks["fps"] == ep.fps
+        and (checks["width"], checks["height"]) == ep.size(100)
+        and checks["rate"] == ep.sr
+        and checks["samples_per_channel"] == ep.mix_samples,
+        "Expected technical checks for the same HD master",
+    )
+    compare_edits._checked(picture)
+    clean_hash = provenance.check_release(ep, picture, "clean", ep.size(100))
+    film, clean = map(read, cuts)
+    # Font, style and compositor inputs differ by design. Both receipts above
+    # were checked separately against the current checkout for their own mode.
+    shared = ("shots", "audio", "scale", "samples_override", "native", "crf", "size")
+    need(
+        clean_hash != film_hash
+        and all(film["inputs"][k] == clean["inputs"][k] for k in shared)
+        and film["png_sha256"] == clean["png_sha256"]
+        and film["source_frames"] == clean["source_frames"],
+        "Use matched source frames, approvals, mix and encoding settings",
+    )
+    need(sizes._audio(movie) == sizes._audio(picture), "Different decoded sound on the clean copy")
+    need(hashes == [digest(path) for path in cuts], "Cut receipt changed during the check")
+
+
+def sources(ep, movie, *, captions_only=False):
     need(ep.size(100) == (1080, 1920) and ep.sr == 48000, "Use an HD portrait edit at 48 kHz")
-    for p in paths:
-        compare_edits._checked(p)
-    caption_parity._release_pair(ep, paths, ep.size(100))
+    if captions_only:
+        picture = movie.with_name(movie.stem + "-clean.mp4")
+        _clean_pair(ep, movie, picture)
+    else:
+        picture = movie.with_name(movie.stem + "-graphics.mp4")
+        for p in (movie, picture):
+            compare_edits._checked(p)
+        caption_parity._release_pair(ep, [movie, picture], ep.size(100))
     sounds = archive.stems(ep)
     tracks = [p.stem for k, p in sounds.items() if k.endswith(".wav") and k != "master.wav"]
     order = ["dialogue", "score", "wire", "foley"]
@@ -49,7 +101,7 @@ def sources(ep, movie):
         "Use short distinct audio names",
     )
     files = {
-        "Picture.mp4": paths[1],
+        "Picture.mp4": picture,
         "Typeface/SourceSans3.ttf": titles.FACE,
         "Typeface/OFL.txt": titles.FACE.with_name("OFL.txt"),
         **{"Sound/" + k + ".wav": sounds[k + ".wav"] for k in tracks},
@@ -94,6 +146,7 @@ def sources(ep, movie):
         episode=ep.name,
         title=ep.data["title"],
         captioned_sha256=digest(movie),
+        picture_mode="clean" if captions_only else "graphics-only",
         frames=ep.total,
         fps=ep.fps,
         rate=ep.sr,
@@ -114,6 +167,13 @@ def sources(ep, movie):
 
 
 def guide(plan):
+    if plan["picture_mode"] == "clean":
+        picture = (
+            "uses the clean movie without captions, source labels or a measurement line. "
+            "Keep the archive credit and reconstruction details in the description."
+        )
+    else:
+        picture = "uses the graphics movie with source labels and any measurement line."
     records = ""
     if plan["archives"]:
         records = "## Archive material\n\n"
@@ -132,7 +192,7 @@ Open Edit.blend in Blender 4.2.9 with automatic script execution off. Keep this 
 
 ## Choose a track
 
-- **Picture** holds the finished image, the source labels and any measurement line. The {len(plan["shots"])} strips use different ranges of the same graphics movie. Its audio is not routed. A trim beyond a cut reveals the neighbouring shot. Use the original scenes to make new frames.
+- **Picture** {picture} The {len(plan["shots"])} strips use different ranges of the same file. Its audio is not routed. A trim beyond a cut reveals the neighbouring shot. Use the original scenes to make new frames.
 - **Captions** shows the finished transparent artwork. Move each card as one strip or switch that channel off.
 - **Live · lower** and **Live · upper** are muted. To rewrite words, mute Captions, enable both Live channels, select a text strip, press N and edit Text under Strip. Each line is separate. A single line uses the lower channel. Blender approximates the studio lettering. Check line breaks and contrast again. Use the repository for a final typeset pass.
 - **Sound** runs from frame 1 at unity. Each stem is stereo at {plan["rate"]:,} Hz and includes the original level moves. The approved mix is available separately. Do not add the sound from Picture.mp4 to these tracks.
@@ -222,7 +282,7 @@ def compare_frames(folder, scratch, plan):
     result = []
     source = cv2.VideoCapture(str(folder / "Picture.mp4"), cv2.CAP_FFMPEG, [cv2.CAP_PROP_N_THREADS, 2])
     try:
-        need(source.isOpened(), "Cannot decode graphics track")
+        need(source.isOpened(), "Cannot decode picture track")
         for n in range(plan["frames"]):
             need(source.grab(), f"Missing picture {n}")
             if n not in targets:
@@ -256,7 +316,7 @@ def _preview(file):
         return cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
 
 
-def export(ep, movie, target):
+def export(ep, movie, target, *, captions_only=False):
     target = Path(target).absolute()
     need(
         target.suffix.lower() == ".zip"
@@ -267,7 +327,7 @@ def export(ep, movie, target):
         "Choose a new ZIP in build or outside the checkout",
     )
     ep.output(target)
-    plan, files = sources(ep, Path(movie))
+    plan, files = sources(ep, Path(movie), captions_only=captions_only)
     target.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(prefix="sequence-", dir=target.parent) as temp:
         scratch = Path(temp).resolve()
@@ -297,7 +357,10 @@ def export(ep, movie, target):
         result["comparison"] = compare_frames(moved, scratch, plan)
         result["blend_sha256"] = digest(moved / "Edit.blend")
         write(moved / "Playback.json", result)
-        need(plan == sources(ep, Path(movie))[0], "Source changed during export")
+        need(
+            plan == sources(ep, Path(movie), captions_only=captions_only)[0],
+            "Source changed during export",
+        )
         need(all(digest(moved / k) == v for k, v in plan["sha256"].items()), "Changed media")
         members = {p.relative_to(moved).as_posix(): p for p in moved.rglob("*") if p.is_file()}
         return archive.publish(target, members)
@@ -305,8 +368,11 @@ def export(ep, movie, target):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("movie", type=Path, help="HD master beside its matching picture track and receipts")
     p.add_argument(
-        "movie", type=Path, help="Captioned HD release MP4 beside matching -graphics.mp4 and receipts"
+        "--captions-only",
+        action="store_true",
+        help="Use the audited captions-only master and -clean.mp4 instead of the labelled pair with -graphics.mp4",
     )
     p.add_argument("--episode", required=True)
     p.add_argument("--build-root", type=Path)
@@ -314,7 +380,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     ep = Episode(a.episode, a.variant, a.build_root)
-    path = export(ep, a.movie, a.out)
+    path = export(ep, a.movie, a.out, captions_only=a.captions_only)
     print(digest(path), path)
 
 

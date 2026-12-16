@@ -1,5 +1,7 @@
 # Edit the film in Blender
 
+[Download the final 60-second Blender edit](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v2/Habakkuk-Final-edit.zip). Unzip the complete folder and open `Edit.blend`. The 19 picture strips use a clean movie. Switch the Captions channel off to see the unobstructed frames. The final timeline has 34 caption cards and four stereo stems. [Build this edition](../episodes/habakkuk/edits/breath/README.md#rebuild-the-final-film). The Greenwich exercise and the labelled v1 files below illustrate the other workflows.
+
 For a first change, unzip `Greenwich-edit.zip` into its own folder. Keep the directories beside `Edit.blend`. Open that file in Blender 4.2.9 LTS with **Load UI** enabled and automatic script execution disabled. Save a copy in the same directory. You can try this exercise without a GPU, a speech model or the production checkout.
 
 ## Try a five-minute edit

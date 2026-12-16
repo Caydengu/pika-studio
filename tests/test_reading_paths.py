@@ -44,6 +44,9 @@ def test_reading_paths_and_release_links():
     plan = validate(read(ROOT / "episodes/habakkuk/art/collection.json"))
     names = {name for name, _ in plan["files"]} | {"Pika-Studio.html"}
     prefix = f"https://github.com/{plan['repository']}/releases/download/{plan['tag']}/"
+    final = ROOT / "episodes/habakkuk/edits/breath/SHA256SUMS"
+    final_names = {row.split("  ", 1)[1] for row in final.read_text().splitlines()}
+    final_prefix = f"https://github.com/{plan['repository']}/releases/download/habakkuk-v2/"
     main = ROOT / "README.md"
     for _, link, _ in plan["resources"]:
         _local(main, link)
@@ -62,5 +65,7 @@ def test_reading_paths_and_release_links():
         for link in _links(page):
             if link.startswith(prefix):
                 assert link.removeprefix(prefix) in names, (page, link)
+            elif link.startswith(final_prefix):
+                assert link.removeprefix(final_prefix) in final_names, (page, link)
             elif not urlsplit(link).scheme:
                 _local(page, link)

@@ -1,5 +1,7 @@
 # From a prompt to a directed cut
 
+For the decisions that survived production, see [what we learned from the pilot](../review/PILOT.md). For the next film, start with [the production steps](../docs/START.md). This page records the earlier reference studies.
+
 **Recommendation for Pika Studio** · Keep [Kundel’s launch film](DIRECTION.md) as the directing reference. Use Wood’s course to specify how to test the director’s choices. Use the basement short linked by Isagi for one lesson in explanation. A surprising action raises a question, a smaller demonstration lets us predict the answer, and the return to the original scene tests our prediction.
 
 [Open the working prompts](../docs/DIRECTOR.md) · [Read the pilot’s historical notes](../episodes/habakkuk/source/NOTES.md)

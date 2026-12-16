@@ -1,5 +1,7 @@
 # Where the extra six seconds went
 
+These are the trials leading to the first release. [Watch the final minute with an editor](PILOT.md#watch-the-minute-with-an-editor) for the later timing changes and the comparison without labels.
+
 Two independent model reviewers watched the picture and voice tracks of two edits in opposite orders. Each made a first pass before seeing the other. These were unscored timing studies, using some retimed silent preview footage and new 3D studies. The tests can identify confusing edits. They cannot measure audience retention. The narrator and wording changed together, so this comparison cannot isolate the effect of runtime alone.
 
 | Board | Length | What changed |

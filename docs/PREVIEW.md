@@ -1,5 +1,9 @@
 # A smaller copy for a first viewing
 
+[The final minute for sharing](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v2/Habakkuk-Share.mp4) is 9,565,559 bytes at 540 × 960. It keeps all 1,440 frames and the burned English captions. The two-pass H.264 encode targets 1,100 kb/s. The AAC audio comes directly from the 48 kHz stereo mix. [Use the captions-only workflow](../episodes/habakkuk/edits/breath/README.md#rebuild-the-final-film) to make another copy.
+
+## Earlier labelled edition
+
 The [14.28 MB preview](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-preview.mp4) has every shot, label and caption in the 58-second film. The original AAC track travels with it. For publication or a final texture review use the [179.57 MB HD film](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk.mp4) or [4K original](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-4K.mp4). A preview is a second encode.
 
 ## Try it with the finished film

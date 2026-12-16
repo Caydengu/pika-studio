@@ -1,6 +1,6 @@
 PIKA STUDIO     /     PROJECT HABAKKUK
 
-Suggested upload     Habakkuk.mp4    •    58 seconds    •    1080 × 1920
+Suggested upload     Habakkuk-Final.mp4    •    60 seconds    •    1080 × 1920
 Cover                Habakkuk-Cover.jpg or frame 104 at 4.33 seconds
 AI use               Yes
 
@@ -62,9 +62,9 @@ github.com/Caydengu/pika-studio
 
 EDITOR’S NOTES
 
-• Start with the longer film. It has the photograph and a beat before the roof reveal.
-• The name without a suffix has captions. Select the graphics version with its matching SRT if you prefer selectable captions. Keep the clean picture for editing.
-• Check the labels, captions, final word and loop in a private phone screening before posting.
+• Share Habakkuk-Share.mp4 for a small preview. Use Habakkuk-Final.mp4 for publication.
+• The final film has the spoken captions in the picture. Keep the SRT for editing and avoid a second row during playback. Keep the photograph and reconstruction credits with the film.
+• Check the framing, captions, final word and loop in a private phone screening before posting.
 • For an accessible source trail, the repository link can also go on the channel profile.
 • No upload has been made to a channel.
 

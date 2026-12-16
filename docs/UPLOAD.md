@@ -1,6 +1,6 @@
 # Package the Habakkuk short
 
-I would open the channel with **Habakkuk.mp4**, the 58-second portrait film. It gives the viewer a moment to wonder what floated, then shows the roof. The plane reaches the same ship we saw crossing the chart. We return to the lake after that problem is solved. The [editorial record](../review/TEMPO.md#put-the-question-the-answer-and-the-evidence-in-order) explains the choice. The shorter cut offers an independent 45-second treatment if a placement requires it.
+Use **Habakkuk-Final.mp4**, the [60-second HD film](../episodes/habakkuk/edits/breath/README.md). It gives the print room before the convoy starts moving and holds the lake reveal until the question is over. The only text is the spoken captions. Keep the proposal, real experiment, archival credit and reconstruction disclosures with every public copy. The smaller **Habakkuk-Share.mp4** is a convenient viewing copy. The 45-second treatment is available from the first release for a fixed slot.
 
 Copy the [two prepared descriptions](../episodes/habakkuk/art/upload.txt) with their separate source lists. The highlighted bend connects two shots. The [archaeology](https://www.erudit.org/en/journals/scientia/1986-v10-n2-scientia3221/800233ar.pdf#page=10) establishes what the pipes were part of. It cannot identify the individual elbow.
 
@@ -8,7 +8,7 @@ Copy the [two prepared descriptions](../episodes/habakkuk/art/upload.txt) with t
 
 Britain’s Plan for an Aircraft Carrier Made of Ice
 
-## Description for the 58-second cut
+## Description for the final minute
 
 ```text
 The runway on paper stretched nearly 2,000 feet. What actually floated on a lake in Canada in 1943?
@@ -55,27 +55,27 @@ Use this as an optional pinned comment after publication. The [survey](https://w
 
 | Captioned movie | Time | Zero-based frame at 24 fps | Visible caption |
 |---|---:|---:|---|
-| Habakkuk.mp4 | 4.33 s | 104 | made of ice? |
+| Habakkuk-Final.mp4 | 4.33 s | 104 | made of ice? |
 | Habakkuk-45.mp4 | 3.50 s | 84 | made of ice. |
 
-Both are frame 51 of the second source shot, counting from one. Leave the plane, “Proposal in 3D” and as much of the water as possible in view.
+Both are frame 51 of the second source shot, counting from one. Leave the plane, ice and as much of the water as possible in view. The first release also had a proposal label.
 
 ## Before making it public
 
-1. Choose the **1080 × 1920** file for the [mobile Shorts upload](https://support.google.com/youtube/answer/10343433?hl=en). Preserve the 2160 × 3840 master for future edits. The plain movie name has visible English captions. The `-graphics` version keeps the context labels and can take the matching SRT for selectable captions. Preview with captions enabled to catch a double row. The `-clean` study omits the historical labels. Keep it in the editing room.
+1. Choose the **1080 × 1920** file for the [mobile Shorts upload](https://support.google.com/youtube/answer/10343433?hl=en). English captions are already visible. Leave the additional SRT track off for playback and check for a double row. The clean file is for editing. The 4K movie from the first release follows a different clock.
 2. Select **Yes** for [AI use](https://support.google.com/youtube/answer/14328491?hl=en). The lifelike ocean scene depicts a proposed ship that never existed. The narration is original and synthetic. The photograph in the longer cut is credited independently.
 3. Keep the printed identifiers even when adding a profile link. [YouTube’s linking guide](https://support.google.com/youtube/answer/13748639?hl=en) lists URLs in Shorts comments and descriptions as plain text. A channel profile link to [the sources](https://github.com/Caydengu/pika-studio/blob/main/episodes/habakkuk/source/NOTES.md) can give a viewer the article and page numbers in one visit.
-4. Screen the processed private copy on a phone. Check the ice question, the transition into the print in the longer edit, the 60-foot model, the last word and the loop. Confirm that the audio stays clear through a small speaker and that the app controls leave the proposal label and captions readable. Record the file hash and any changes made by the platform before choosing visibility.
+4. Screen the processed private copy on a phone. Check the ice question, the transition into the print in the longer edit, the 60-foot model, the last word and the loop. Confirm that the audio stays clear through a small speaker and that the app controls leave the subject visible and captions readable. Record the file hash and any changes made by the platform before choosing visibility.
 
 ## Decide what the second film should learn
 
-Use one public cut for the first reading. Two uploads at different times reach different audiences. The other cut is available for a [blind comparison](FIRST_LOOK.md) or a later re-edit. Compare the [choice to keep watching](https://support.google.com/youtube/answer/12220281?hl=en) with the [retention trace](RETENTION.md) on the exact edition that was posted.
+Use one public cut for the first reading. Two uploads at different times reach different audiences. The other cut is available for a [timing comparison](../review/PILOT.md#how-to-decide-when-to-cut) or a later re-edit. Compare the [choice to keep watching](https://support.google.com/youtube/answer/12220281?hl=en) with the [retention trace](RETENTION.md) on the exact edition that was posted.
 
 | Point in the longer edit | Editorial question |
 |---|---|
 | First five seconds | Do viewers stay for the change from a normal-looking runway to an ice wall? |
 | First photograph, about five seconds in | Does the convoy print keep attention as we move from the proposal to the historical problem? |
-| About 28 seconds | Does the change from the huge runway to the little roof answer the opening question clearly? |
+| 29.17 seconds | Does the change from the huge runway to the little roof answer the opening question clearly? |
 | Last five seconds | Does the final underwater cut reward someone who remembers the cooling pipes? |
 
 Read comments about what was built separately from the numerical trace. [A retention peak](https://support.google.com/youtube/answer/9314415?hl=en) alone cannot tell interest from confusion. Keep the image credit and distinction between the proposal and the test in every experiment. These files contain no public audience results.

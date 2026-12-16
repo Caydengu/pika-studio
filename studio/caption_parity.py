@@ -63,8 +63,12 @@ def _probe(path, ep):
 
 
 @contextmanager
-def _decoder(path, w, top, bottom):
+def _decoder(path, w, top, bottom, *, video_luma=False):
     """Stream one byte per pixel. Converting after crop avoids copying full 4K RGB frames."""
+    # Compare a graded BT.709 plate with the encoded Y plane directly. A conversion
+    # through generic grayscale may change the matrix on saturated material.
+    convert = "extractplanes=y" if video_luma else "scale=out_range=full,format=gray"
+    lut = np.rint(np.clip((np.arange(256) - 16) * 255 / 219, 0, 255)).astype(np.uint8)
     cmd = [
         executable("ffmpeg"),
         "-nostdin",
@@ -81,7 +85,7 @@ def _decoder(path, w, top, bottom):
         "-filter_threads",
         "1",
         "-vf",
-        f"crop={w}:{bottom - top}:0:{top},scale=out_range=full,format=gray",
+        f"crop={w}:{bottom - top}:0:{top},{convert}",
         "-fps_mode",
         "passthrough",
         "-threads",
@@ -96,7 +100,8 @@ def _decoder(path, w, top, bottom):
             count = w * (bottom - top)
             buf = proc.stdout.read(count)
             need(len(buf) == count, f"Short decode at frame {n} in {path}")
-            return np.frombuffer(buf, np.uint8).reshape(-1, w)
+            plane = np.frombuffer(buf, np.uint8).reshape(-1, w)
+            return cv2.LUT(plane, lut) if video_luma else plane
 
         try:
             yield frame
