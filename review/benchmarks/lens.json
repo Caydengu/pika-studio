@@ -1,0 +1,79 @@
+{
+  "source_sha256": "e2c1eb4493b63d7b266ac16d4035e7c34f80008c846cb9f5e50c0b87fa061383",
+  "source_fbx_sha256": "dcf3beebf1ade227fb1c84b022975fc31a4221960abd4dfd4acabe789203b124",
+  "blender": "4.2.9 LTS",
+  "fbx_reimport": {
+    "position_m": {
+      "frame": 1,
+      "error": 0.0
+    },
+    "focus_m": {
+      "frame": 1,
+      "error": 7.62939453125e-06
+    },
+    "lens_mm": {
+      "frame": 1,
+      "error": 0.0
+    },
+    "shift": {
+      "frame": 1,
+      "error": 0.0
+    },
+    "rotation_axis": {
+      "frame": 2,
+      "error": 3.2782554626464844e-07
+    },
+    "target_px": {
+      "frame": 2,
+      "error": 0.0026252906220141136
+    }
+  },
+  "n_frames": 54,
+  "fps": 24,
+  "size_px": [
+    3840,
+    1920
+  ],
+  "reference_metres": {
+    "targets_1_to_2_m": 52.165392747518524,
+    "camera_start_to_end_m": 15.323592613433329,
+    "first_focus_m": 94.32002258300781,
+    "last_focus_m": 86.0012435913086
+  },
+  "project_in_numpy": {
+    "samples": 432,
+    "max_px": 0.0012405824182305215,
+    "rms_px": 0.0003374363898226681,
+    "frame": 37,
+    "target": 8
+  },
+  "zero_shift": {
+    "samples": 432,
+    "max_px": 243.50076829990212,
+    "rms_px": 243.49968669546593,
+    "frame": 37,
+    "target": 8
+  },
+  "one_frame_late_except_last": {
+    "samples": 424,
+    "max_px": 6.983614088797007,
+    "rms_px": 4.26447317691497,
+    "frame": 1,
+    "target": 8
+  },
+  "hundred_times_larger": {
+    "samples": 432,
+    "max_px": 0.0012405824181637114,
+    "rms_px": 0.00033743638982135807,
+    "frame": 37,
+    "target": 8
+  },
+  "hundred_times_larger_metres": {
+    "targets_1_to_2_m": 5216.539274751853,
+    "camera_start_to_end_m": 1532.3592613433327,
+    "first_focus_m": 9432.002258300781,
+    "last_focus_m": 8600.12435913086
+  },
+  "reference_sha256": "ceaa0cca2eb63e8fe29384bfbd5ef5454b5f9e76799d0b35fb046832acc6572d",
+  "samples_per_pixel": 96
+}

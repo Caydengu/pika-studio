@@ -635,3 +635,7 @@ At the original distance an angular shadow passed for a person. In the large air
 ## 148 · Separate surface detail from the wave
 
 The [interactive sheet](../docs/MATERIALS.md) keeps geometry, camera, seed and light together when a shader input changes. Wind ripples broke broad highlights into short glints. Removing the two foam fields left some spray, and removing subsurface scattering did little to the blue base. The largest change on deck came from wet roughness and coat. Check the unparented basis of inactive print cameras against the shot plan. The first inventory reported the identity matrix twice. Compare the exported pixels and inspect the mobile layout in both orientations.
+
+## 149 · Test physical distance as well as framing
+
+One frame late displaced a fixed point by almost seven pixels. Removing the shift cost more than 243 pixels. A reviewer then proposed a test that would leave every projected point in place. Scaling camera positions and the world together by 100 did exactly that. The [moving camera handoff](../docs/LENS.md) now includes a known distance, the camera displacement and two focus distances. Verify a new import in a clean file before moving on to the material work. Blender reimport and the independent projection cover 54 frame centres. A receiving engine still needs its own test.

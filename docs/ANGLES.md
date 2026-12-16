@@ -11,6 +11,8 @@ A director can compare camera moves after the waves and spray have been recorded
 | `at_sea` | 32 mm | Climb and drift across the end of the runway. The scale of the distant island becomes clearer as the horizon rises. |
 | `wash` | 56 mm | Follow the fractures at the corner and watch the water retreat. This is an alternative to the low shot. |
 
+For a different engine, start with the [2.25-second waterline camera](LENS.md). Compare all 54 frames and check physical scale separately.
+
 ## Open an artist copy
 
 Keep `Views.blend`, `manifest.json` and `cache/` together. Leave Auto Run Python Scripts off. In the Outliner open **Moving cameras**. Select the intended camera and use **Ctrl Numpad 0** to switch the scene camera. Set Resolution Percentage to 25 for a small test. Press **F12**. Scrub between 1 and 54 with the original frame rate. The recording includes an extra sample on each side for motion blur. Keep an untouched copy for verification. Renders or edits made inside the verified folder will change its inventory.

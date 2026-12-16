@@ -57,6 +57,8 @@ Change the device to `cpu` if needed. Use `--inspect` on the Blender command alo
 
 ## Would Unreal help?
 
+The [waterline camera test](LENS.md) gives the receiving editor a 52 mm camera, a silent 4K reference and eight points to check at every frame.
+
 I would try Unreal first for camera and lighting decisions on a set the channel will use again. The repeat test matters. Measure time from an empty project to the first acceptable sequence, then from a director requesting a change to seeing a revised one. Include material rebuilding, imports, warm-up, render, denoising and review. An editor who can try five camera positions in a minute has gained something even if the finished frame takes just as long. No Unreal renders or timings are part of this release.
 
 - **Interactive lighting.** [Epic’s Lumen guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine) describes dynamic indirect light and reflections. It specifies mirror reflections for Single Layer Water and lower quality illumination for volumetric fog and lit translucency. Compare the moving bright track and the grey troughs together. [Single Layer Water](https://dev.epicgames.com/documentation/en-us/unreal-engine/single-layer-water-shading-model-in-unreal-engine) has its own scattering, absorption and refraction controls. The surface used here is opaque. Match its appearance from the camera before adding new optical effects.
