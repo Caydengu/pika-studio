@@ -18,6 +18,7 @@ Start with the [director’s notebook](DIRECTION.md) for the launch-film study, 
 | Can a motion graphics engine improve the edit without rendering the film? | [Huashu Motion and a timing test](HUASHU.md) |
 | How much of the cause of a splash survives a vertical crop? | [Sutro Baths on film in 1897](SUTRO.md) |
 | How do light, water, hair and sound give a scene weight? | [Kevin Ngo’s breakdown](CRAFT.md) |
+| What should we check before commissioning a render or accepting a search hit? | [OpenMontage, scene boards and archival leads](OPENMONTAGE.md) |
 | How could a close-up use an editable expression? | [Anyone3D and an adult crew test](PEOPLE.md) |
 | What should survive a move from Cycles to Unreal? | [Seven matched material comparisons](../docs/MATERIALS.md) |
 | What makes an independent example worth revisiting? | [Five more short films from X](channels/astra-films.md) |
