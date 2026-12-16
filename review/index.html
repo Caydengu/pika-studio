@@ -159,9 +159,11 @@ article .actions .history{color:var(--dim);font-variant-numeric:tabular-nums}
 #alignment{gap:12px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--line)}
 #alignment .row{gap:1px;padding:2px;background:var(--well);border:1px solid var(--line);border-radius:8px;flex:none}
 #alignment button{min-height:29px;padding:4px 10px;font-size:12px}
-#matchInfo{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#matchInfo{margin-left:auto;text-align:right;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:31px;line-height:1.2;font-size:13px;font-variant-numeric:tabular-nums}
+#matchInfo button{min-width:60px;padding:3px 7px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--type)}
+#matchText{flex:1 1 auto}
 #matchInfo[data-gap=true]{color:var(--accent)}
-@media(max-width:590px){#alignment{display:grid;gap:5px;justify-items:center;padding-bottom:6px;margin-bottom:6px}#matchInfo{font-size:11px;margin:0;text-align:center}#alignment button{padding-inline:8px}}
+@media(max-width:590px){#alignment{display:grid;gap:5px;justify-items:center;padding-bottom:6px;margin-bottom:6px}#matchInfo{font-size:13px;margin:0;text-align:center;justify-content:center}#alignment button{padding-inline:8px}}
 </style>
 </head>
 <body>
@@ -212,7 +214,11 @@ article .actions .history{color:var(--dim);font-variant-numeric:tabular-nums}
         <button id="elapsed" aria-pressed="true" title="Switch at the same elapsed time (S)">Elapsed time</button>
         <button id="sourceFrame" aria-pressed="false" title="Pause on the same source frame (S)" disabled>Source frame</button>
       </div>
-      <span id="matchInfo" class="small dim" title="Shot and source frame → destination cut and review frame"></span>
+      <span id="matchInfo" class="dim">
+        <span id="matchText" title="Shot and source frame → destination cut and review frame"></span>
+        <button id="priorMatch" class="line" hidden>Previous match</button>
+        <button id="laterMatch" class="line" hidden>Next match</button>
+      </span>
     </div>
     <div id="controls">
       <div id="counter" class="row">
@@ -792,6 +798,25 @@ function counterpart(f){
  const delta=f-run[i];
  return {frame:run[1-i]+delta,shot:run[3],local:run[4]+delta};
 }
+function nearestMatches(f){
+ // Runs are sorted for the first movie. After a reorder, the second
+ // movie can present them in a different order.
+ const index=editions.films[0].sha256===clip.sha256?0:1;
+ let prior=-1,later=Infinity;
+ for(const row of editions.runs){
+  const start=row[index],end=start+row[2]-1;
+  if(end<f)prior=Math.max(prior,end);
+  if(start>f)later=Math.min(later,start);
+ }
+ return [prior,later];
+}
+function jumpMatch(direction){
+ if(!bySource||alignmentIssue()||counterpart(frame))return;
+ const target=nearestMatches(frame)[direction];
+ if(!Number.isInteger(target)||target<0||target>last)return;
+ seek(target);
+ $('sourceFrame').focus({preventScroll:true});
+}
 function updateAlignment(){
  const issue=alignmentIssue();
  const hit=issue?null:counterpart(frame),other=active==='A'?'B':'A';
@@ -800,10 +825,22 @@ function updateAlignment(){
  $('elapsed').setAttribute('aria-pressed',String(!bySource));
  if(clip)$('fps').disabled=clip.checking||bySource;
  const status=$('matchInfo');
+ const gap=bySource&&!issue&&!hit;
  status.dataset.gap=String(!issue&&!hit);
- const label=issue||(!hit?'No shared frame in '+other:bySource?
+ const label=issue||(!hit?(gap?'Only in '+active:'No shared frame in '+other):bySource?
   hit.shot+' · '+pad(hit.local,3)+'  →  '+other+' F '+pad(hit.frame,4):'Pair matched · S for source');
- if(status.textContent!==label)status.textContent=label;
+ if($('matchText').textContent!==label)$('matchText').textContent=label;
+ const targets=gap?nearestMatches(frame):[];
+ for(const [dir,key] of ['priorMatch','laterMatch'].entries()){
+  const next=targets[dir],button=$(key);
+  const available=Number.isInteger(next)&&next>=0&&next<=last;
+  if(button.hidden===available)button.hidden=!available;
+  if(!available)continue;
+  const distance=Math.abs(next-frame);
+  button.textContent=dir?distance+'f →':'← '+distance+'f';
+  button.title=(dir?'Next':'Previous')+' shared frame · F '+pad(next,4);
+  button.setAttribute('aria-label',button.title+' · '+distance+(distance===1?' frame':' frames')+(dir?' forward':' back'));
+ }
 }
 function alignment(useSource){
  const issue=alignmentIssue();
@@ -814,6 +851,8 @@ if(editions){
  $('alignment').hidden=false;
  $('elapsed').onclick=()=>alignment(false);
  $('sourceFrame').onclick=()=>alignment(true);
+ $('priorMatch').onclick=()=>jumpMatch(0);
+ $('laterMatch').onclick=()=>jumpMatch(1);
  $('compareHelp').textContent='Switch cuts';
  const shortcut=item('dt','','');shortcut.append(item('kbd','','S'));
  $('compareHelp').after(shortcut,item('dd','','Toggle elapsed time and source frame'));
@@ -830,7 +869,12 @@ function compare(id=active==='A'?'B':'A'){
   const issue=alignmentIssue();
   if(issue){notice(issue);return}
   const f=clip.video.paused?frame:fAt(clip.video.currentTime),hit=counterpart(f);
-  if(!hit){seek(f);notice('No shared source frame here. Step to a match or press S for elapsed time.');return}
+  if(!hit){
+   seek(f);
+   const near=[$('priorMatch'),$('laterMatch')].find(button=>!button.hidden);
+   near?.focus({preventScroll:true});
+   return;
+  }
   changeCut(id,hit.frame/editions.fps);
  }else changeCut(id,clip.video.paused?frame/rate:clip.video.currentTime,!clip.video.paused);
 }

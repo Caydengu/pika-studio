@@ -615,3 +615,7 @@ A first-time reader found two timelines in the lighthouse lesson. In one, **firs
 ## 143 · Say what the viewer is looking at
 
 A final silent read caught a problem in the opening. “The proposal” could sit just as easily on an archive image. Three readers compared four shorter wordings in different orders. Two favoured “Proposal in 3D”. Check the gap between the letters and the moving wing, then watch the caption clear before the test model appears. The [new comparison](../docs/DELIVERY.md#change-a-disclosure-after-screening) checks the episode plans, the underlying frames and the decoded sound. Use it on each export. A change to a picture credit must also leave the clean movie intact.
+
+## 144 · Put a missing picture in context
+
+The 1942 photograph belongs only to the longer edit. A warning still covered the upper controls on a 320-pixel display when the viewer reached the next shared frame. The [review player](README.md#compare-the-same-picture-in-two-editions) now shows exact distances back and forward to the nearest matching picture. No warning follows the editor into the next shot. Checked 1,057 shared positions, both movie orders in a reordered fixture, five rapid switches, the selected note, the Play button and a phone with reduced motion selected. [Five reviewers](../research/movement/README.md) examined all 20 additional repositories. No external animation code was installed.

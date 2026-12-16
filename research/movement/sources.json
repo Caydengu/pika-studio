@@ -1,0 +1,534 @@
+{
+  "source": "https://x.com/cryptowluha/status/2132940145829855694",
+  "date_utc": "2026-12-16",
+  "repositories": [
+    {
+      "repo": "LottieFiles/motion-design-skill",
+      "revision": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "reading": "EASING.md",
+      "evidence": [
+        {
+          "path": "skills/motion-design/reference/timing-easing-tables.md#L43-L60",
+          "blob": "810de35c9923d8f43ffc37aeef70faebb7e5bbfc"
+        },
+        {
+          "path": "skills/motion-design/director/choreography.md#L75-L88",
+          "blob": "8b0322efe715247e4e120c561d2023308d2273a2"
+        },
+        {
+          "path": "LICENSE#L1-L12",
+          "blob": "cf29711a87aa93532c1253aa71c8c9815938abe2"
+        }
+      ]
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "revision": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "reading": "EASING.md",
+      "evidence": [
+        {
+          "path": "skills/animate/SKILL.md#L39-L48",
+          "blob": "79647a4431bb2e8eadc34be91568fd895755374f"
+        },
+        {
+          "path": "skills/animate/SKILL.md#L98-L110",
+          "blob": "79647a4431bb2e8eadc34be91568fd895755374f"
+        },
+        {
+          "path": "skills/interrupt-ui/SKILL.md#L32-L53",
+          "blob": "73f66c569ad8f1ff52940cbba3cdfac103f4d318"
+        },
+        {
+          "path": "LICENSE#L1-L12",
+          "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+        }
+      ]
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "reading": "EASING.md",
+      "evidence": [
+        {
+          "path": "skills/gsap-timeline/SKILL.md#L24-L42",
+          "blob": "1fed372b0e5276b2a207d80bc23f81180a0dff55"
+        },
+        {
+          "path": "skills/gsap-timeline/SKILL.md#L60-L71",
+          "blob": "1fed372b0e5276b2a207d80bc23f81180a0dff55"
+        },
+        {
+          "path": "LICENSE#L1-L12",
+          "blob": "fa2fe218371ee47b741db9d0fa7cf17cddc03eb8"
+        }
+      ]
+    },
+    {
+      "repo": "juliangarnier/anime",
+      "revision": "bfe397900d3a6309f39c82213e82b86d54a9b0bb",
+      "reading": "EASING.md",
+      "evidence": [
+        {
+          "path": "tests/playground/tl-seek-test/index.js#L7-L30",
+          "blob": "f225cf3d9d7cd9af2301e3167b5cdf6e811e2dc8"
+        },
+        {
+          "path": "src/timer/timer.js#L468-L476",
+          "blob": "d7e4051781e8255eb07971597d1fd063fc170d7d"
+        },
+        {
+          "path": "src/timer/timer.js#L124-L137",
+          "blob": "d7e4051781e8255eb07971597d1fd063fc170d7d"
+        },
+        {
+          "path": "LICENSE.md#L1-L9",
+          "blob": "f999fa58ebdda6d8d0f3ae581ebdfe821f09603a"
+        }
+      ]
+    },
+    {
+      "repo": "motiondivision/motion",
+      "revision": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "reading": "RESPONSE.md",
+      "evidence": [
+        {
+          "path": "packages/motion-dom/src/animation/generators/spring.ts#L362-L425",
+          "blob": "8e9ddce77cde07ab4434e94abafc862de6c19ef4"
+        },
+        {
+          "path": "packages/motion-dom/src/animation/generators/keyframes.ts#L139-L162",
+          "blob": "9b24cf093c0a3379777aa6341d1065ed8feb3751"
+        },
+        {
+          "path": "dev/html/public/playwright/animate/mini.html#L39-L67",
+          "blob": "272e0e306c03cb3b375c61139f4431f2ba33bc19"
+        },
+        {
+          "path": "packages/motion/package.json#L14-L25",
+          "blob": "a7ad49f07d5c65a32066660a4cf95ff9739bf55f"
+        },
+        {
+          "path": "LICENSE.md#L1-L21",
+          "blob": "81110442c72270dd317667cc52181522647401f2"
+        }
+      ]
+    },
+    {
+      "repo": "pmndrs/react-spring",
+      "revision": "40c3ce882117b05f8f597e00026ba385d218bc04",
+      "reading": "RESPONSE.md",
+      "evidence": [
+        {
+          "path": "packages/core/src/SpringValue.ts#L292-L339",
+          "blob": "c0a6c33fde3f2b7dccd7ca66fd175747e1d4b02c"
+        },
+        {
+          "path": "packages/core/src/SpringValue.ts#L240-L275",
+          "blob": "c0a6c33fde3f2b7dccd7ca66fd175747e1d4b02c"
+        },
+        {
+          "path": "demo/src/sandboxes/springy-boxes/src/App.tsx#L34-L39",
+          "blob": "cbb0acb99c2168a0e482ef8fa239804c6f002163"
+        },
+        {
+          "path": "targets/web/package.json#L42-L52",
+          "blob": "b34daf7d692995908e0fb430f6d11f3f4ccee42e"
+        },
+        {
+          "path": "packages/shared/src/hooks/useReducedMotion.ts#L13-L33",
+          "blob": "1b067b4fc63b6c7083c2684de9f501f8024433de"
+        },
+        {
+          "path": "LICENSE#L1-L21",
+          "blob": "a926771a85a09870f8799e988d8f191ef00ae44a"
+        }
+      ]
+    },
+    {
+      "repo": "finktheartist/sakuga-vfx",
+      "revision": "7528b254aad27dbb60273ad37961457139da6680",
+      "reading": "RESPONSE.md",
+      "evidence": [
+        {
+          "path": "copy/copy.js#L73-L126",
+          "blob": "ddd72061fa8374a7b549eeb1a37f919e96701dde"
+        },
+        {
+          "path": "copy/copy.js#L232-L247",
+          "blob": "ddd72061fa8374a7b549eeb1a37f919e96701dde"
+        },
+        {
+          "path": "copy/copy.js#L270-L286",
+          "blob": "ddd72061fa8374a7b549eeb1a37f919e96701dde"
+        },
+        {
+          "path": "README.md#L119-L123",
+          "blob": "263846fffcc7b0034a2e33eabc7b1fc2494aa181"
+        },
+        {
+          "path": "LICENSE#L1-L21",
+          "blob": "bf2147a1d5a077081d8e9e4492f5510a007f0717"
+        }
+      ]
+    },
+    {
+      "repo": "motion-canvas/motion-canvas",
+      "revision": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "reading": "DRAWING.md",
+      "evidence": [
+        {
+          "path": "packages/2d/src/lib/components/Curve.ts#L266-L288",
+          "blob": "a134f30633e59f1b809eaf2b2e4cd2b0c1475134"
+        },
+        {
+          "path": "packages/docs/docs/getting-started/time-events.mdx#L27-L50",
+          "blob": "aa6f358f5f9a40742a27b7a316fda79303126d29"
+        },
+        {
+          "path": "packages/core/src/flow/scheduling.ts#L5-L30",
+          "blob": "a73c38f2762066414184da6d79d3170efd9f9269"
+        },
+        {
+          "path": "LICENSE#L1-L17",
+          "blob": "b30f04e173f68773714b7d9e2652caecbeec53f9"
+        }
+      ]
+    },
+    {
+      "repo": "ManimCommunity/manim",
+      "revision": "637c86fd63af247eee6adde55fb9280a8e2ac422",
+      "reading": "DRAWING.md",
+      "evidence": [
+        {
+          "path": "example_scenes/basic.py#L74-L84",
+          "blob": "a94d17bd02537e39d97089abc82e030be284c4b6"
+        },
+        {
+          "path": "manim/animation/transform.py#L198-L213",
+          "blob": "0a924601caaf94ac22e80f123e5caf9d9aa98d95"
+        },
+        {
+          "path": "manim/animation/transform.py#L243-L249",
+          "blob": "0a924601caaf94ac22e80f123e5caf9d9aa98d95"
+        },
+        {
+          "path": "manim/animation/composition.py#L318-L339",
+          "blob": "4add0e0bc579fc38e505f25e30d7d388c1c32ecc"
+        },
+        {
+          "path": "manim/animation/composition.py#L137-L169",
+          "blob": "4add0e0bc579fc38e505f25e30d7d388c1c32ecc"
+        },
+        {
+          "path": "LICENSE#L1-L17",
+          "blob": "774f5965700a59c2c7df2d4c234209d1da333c3e"
+        },
+        {
+          "path": "LICENSE.community#L1-L17",
+          "blob": "c1c149f1eb3dc7482fc221311f88707a5f0c24c6"
+        }
+      ]
+    },
+    {
+      "repo": "alexgreensh/anidoodle",
+      "revision": "4c782c89199ed27ab6394b9b1a744eb61e9fc159",
+      "reading": "DRAWING.md",
+      "evidence": [
+        {
+          "path": "skills/anidoodle/engine/src/canvas-core/drawingMarks.ts#L42-L49",
+          "blob": "30ac95bb1b28e5b2fcd49a9eddda75240bc5d8a1"
+        },
+        {
+          "path": "skills/anidoodle/example/src/canvas-core/butterfly/act1cues.ts#L1-L23",
+          "blob": "8f768cadfc09ff9332a48cc9f2d6928e58eb5d28"
+        },
+        {
+          "path": "skills/anidoodle/engine/tools/textrules.mjs#L11-L37",
+          "blob": "19d896793e2b3ace93891af7c47947de76d487f5"
+        },
+        {
+          "path": "LICENSE#L1-L6",
+          "blob": "9fb19f714da74472d435279eebc1a8e51c45e16e"
+        },
+        {
+          "path": "NOTICE#L7-L28",
+          "blob": "f4a3b95fed8ce0fc61d16daf6f62555f7c71a4ea"
+        }
+      ]
+    },
+    {
+      "repo": "kubai087/kubai-icons",
+      "revision": "6d40863243c900b69fb2f8e1bc908373f3f0264f",
+      "reading": "DRAWING.md",
+      "evidence": [
+        {
+          "path": "icons/play.js#L8-L17",
+          "blob": "51540deae93d6a116e382abc1d01ae2e8bf430e7"
+        },
+        {
+          "path": "README.md#L25-L29",
+          "blob": "ac930ee5e7411d40cb9ba18197eb0a2382836714"
+        },
+        {
+          "path": "LICENSING.md#L3-L22",
+          "blob": "fa2e056c40c4c3caab253668f414b1acdfcb51db"
+        }
+      ]
+    },
+    {
+      "repo": "Moh4696/inkworks-skill",
+      "revision": "8769b7d4191088a94448294d7bd28ae84d34906c",
+      "reading": "DIMENSION.md",
+      "evidence": [
+        {
+          "path": "skills/inkworks/kit/js/sheet.js#L420-L456",
+          "blob": "3f47bfb77435950c2c5de717777e8bcc14597cf9"
+        },
+        {
+          "path": "skills/inkworks/kit/tools/clips/pump_figure.py#L1-L12",
+          "blob": "11dca232a1b535d0312fc2b72439ba8332313ca0"
+        },
+        {
+          "path": "skills/inkworks/kit/tools/record.py#L15-L22",
+          "blob": "737b8670ab5915dbaf5e069445947571f5409447"
+        },
+        {
+          "path": "skills/inkworks/kit/tools/record.py#L199-L222",
+          "blob": "737b8670ab5915dbaf5e069445947571f5409447"
+        },
+        {
+          "path": "LICENSE#L1-L13",
+          "blob": "bb43009054187c306fc88ead35a7621f08c2fecf"
+        },
+        {
+          "path": "README.md#L113-L115",
+          "blob": "5798c2ab2b840a8b4c3a06bcc026a69d7f8bc2ee"
+        }
+      ]
+    },
+    {
+      "repo": "splinetool/react-spline",
+      "revision": "0e93b105f2bbb4d0520bf6e98d20bfb650d36408",
+      "reading": "DIMENSION.md",
+      "evidence": [
+        {
+          "path": "README.md#L43-L67",
+          "blob": "de346c5e79f144024cf2cd6391b90d53c46cbf3f"
+        },
+        {
+          "path": "src/Spline.tsx#L136-L168",
+          "blob": "2d02aa8a60739b7d8354d94533e3f686eea88c36"
+        },
+        {
+          "path": "package.json#L29-L34",
+          "blob": "3e5bdd943257d5edaadda4828cd343947a77d99e"
+        },
+        {
+          "path": "src/Spline.tsx#L68-L74",
+          "blob": "2d02aa8a60739b7d8354d94533e3f686eea88c36"
+        },
+        {
+          "path": "src/Spline.tsx#L13-L26",
+          "blob": "2d02aa8a60739b7d8354d94533e3f686eea88c36"
+        },
+        {
+          "path": "LICENSE#L1-L13",
+          "blob": "76d8efe661a96cea73815f997df300b362abd029"
+        }
+      ]
+    },
+    {
+      "repo": "EL4CTEO/blender-skills",
+      "revision": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+      "reading": "DIMENSION.md",
+      "evidence": [
+        {
+          "path": "skills/blender-camera-framing/scripts/camera_frame.py#L110-L137",
+          "blob": "53e3e60d22adde7b0810f482a5a9bf9e1fd89c71"
+        },
+        {
+          "path": "tests/test_camera.py#L25-L57",
+          "blob": "ef17d700300a1071737b49cec5a9b220847cf354"
+        },
+        {
+          "path": "skills/blender-camera-framing/SKILL.md#L50-L54",
+          "blob": "aa8c6929120e56dd05b631e9e29edb9c2a31b804"
+        },
+        {
+          "path": "README.md#L51-L54",
+          "blob": "03c8845c85978524875caa85075594901570a320"
+        },
+        {
+          "path": "LICENSE#L1-L13",
+          "blob": "3f709c423026e30972b83813fc8a58a71495abf0"
+        }
+      ]
+    },
+    {
+      "repo": "tsparticles/tsparticles",
+      "revision": "814efd3b661df2e0594168430926331ff753a0e6",
+      "reading": "DIMENSION.md",
+      "evidence": [
+        {
+          "path": "presets/snow/README.md#L13-L22",
+          "blob": "c8e00e5dab01d100a8bff634d50f946963026360"
+        },
+        {
+          "path": "presets/snow/src/options.ts#L3-L29",
+          "blob": "84927892e4e98961dba2572a267ea8575c005d16"
+        },
+        {
+          "path": "engine/src/Core/Container.ts#L786-L805",
+          "blob": "5bd4262af97edef912bc9cc61c748e5b69fdf6a3"
+        },
+        {
+          "path": "LICENSE#L1-L13",
+          "blob": "bdc05f528fa76c20578b5d4e98637a3ffafe0804"
+        }
+      ]
+    },
+    {
+      "repo": "Jakubantalik/transitions.dev",
+      "revision": "f76168ee34e4a12b9d88a099c22bfe15aec5c18c",
+      "reading": "INTERFACES.md",
+      "evidence": [
+        {
+          "path": "README.md#L11-L19",
+          "blob": "fcff0470781bd34591c46ff24a5245244367aa2e"
+        },
+        {
+          "path": "transitions/modal-open-close/index.html#L147-L181",
+          "blob": "1df69e2e465e6ad61cce75ed78d2b5f9de5ea0f8"
+        },
+        {
+          "path": "cli/free/modal.md#L80-L92",
+          "blob": "87b2a5407f39835eebb88bc4bfe207015550b3e1"
+        },
+        {
+          "path": "LICENSE#L4-L18",
+          "blob": "6766f806ca46e99d7bb16c3aba9dbe8af9fafa51"
+        },
+        {
+          "path": "LICENSE#L30-L42",
+          "blob": "6766f806ca46e99d7bb16c3aba9dbe8af9fafa51"
+        }
+      ]
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "revision": "004aaf75e1490ef0dae42e8d104fb9aa82a9b884",
+      "reading": "INTERFACES.md",
+      "evidence": [
+        {
+          "path": "README.md#L35-L46",
+          "blob": "fd22237656cdc3191daf09ffe966abc3acafef41"
+        },
+        {
+          "path": "src/demo/TextAnimations/BlurTextDemo.jsx#L24-L39",
+          "blob": "6b5d73e9f3e6ab44e0e25ae13da3b7dd5dba314b"
+        },
+        {
+          "path": "src/content/TextAnimations/BlurText/BlurText.jsx#L229-L249",
+          "blob": "45d5549d36549a3b2426b41fc8ea1324b34aba6d"
+        },
+        {
+          "path": "src/content/TextAnimations/BlurText/BlurText.jsx#L305-L315",
+          "blob": "45d5549d36549a3b2426b41fc8ea1324b34aba6d"
+        },
+        {
+          "path": "LICENSE.md#L1-L19",
+          "blob": "4069ce9d0ef1a712c93d6ce48ade5d5667e0f5ee"
+        }
+      ]
+    },
+    {
+      "repo": "rive-app/rive-wasm",
+      "revision": "0279ed2200096d7eada06c1cd087225ec1b37304",
+      "reading": "RESPONSE.md",
+      "evidence": [
+        {
+          "path": "js/examples/_frameworks/out_of_band_example/index.ts#L167-L177",
+          "blob": "8750a08d322e763538f0441b222069e81a96959a"
+        },
+        {
+          "path": "js/src/rive.ts#L5094-L5121",
+          "blob": "8a98451856e697fecd58de9b285c5425c6cf560c"
+        },
+        {
+          "path": "js/src/rive.ts#L4459-L4470",
+          "blob": "8a98451856e697fecd58de9b285c5425c6cf560c"
+        },
+        {
+          "path": "js/npm/canvas/package.json#L27-L33",
+          "blob": "6300d64a3d96bd48521ead97d0309323f11902c5"
+        },
+        {
+          "path": "js/src/runtimeLoader.ts#L190-L209",
+          "blob": "5fa6cb52fbaf73cbb8fa33732ead1c900315f454"
+        },
+        {
+          "path": "js/src/runtimeLoader.ts#L526-L560",
+          "blob": "5fa6cb52fbaf73cbb8fa33732ead1c900315f454"
+        },
+        {
+          "path": "LICENSE#L1-L21",
+          "blob": "92a1c4bf6fe93178fba99689f4002fd37909c940"
+        }
+      ]
+    },
+    {
+      "repo": "storytold/effectcraft",
+      "revision": "40a9e70bf3cf69671cec237faa132309f650643c",
+      "reading": "INTERFACES.md",
+      "evidence": [
+        {
+          "path": "README.md#L18-L30",
+          "blob": "c6a99710d8d7d8121c781c4aca2b9320cbef6cc6"
+        },
+        {
+          "path": "README.md#L247-L259",
+          "blob": "c6a99710d8d7d8121c781c4aca2b9320cbef6cc6"
+        },
+        {
+          "path": "docs/user/guides/animate-with-keyframes.md#L14-L30",
+          "blob": "53ef7882ee568c6a1a50daca5ce7564d9a062eb9"
+        },
+        {
+          "path": "crates/keyframe/src/lib.rs#L663-L688",
+          "blob": "7d3bfbc4c7a7df2e7dc4ff0554c237e086cd78a2"
+        },
+        {
+          "path": "README.md#L406-L409",
+          "blob": "c6a99710d8d7d8121c781c4aca2b9320cbef6cc6"
+        }
+      ]
+    },
+    {
+      "repo": "Dakkshin/after-effects-mcp",
+      "revision": "88d5fbf08b7ae9f015ee98e5f8c4904095cf8202",
+      "reading": "INTERFACES.md",
+      "evidence": [
+        {
+          "path": "README.md#L157-L175",
+          "blob": "9f648c50d910814f2e95c67aa7c37d5a779c149e"
+        },
+        {
+          "path": "LICENSE#L1-L9",
+          "blob": "55cf7739f5faa2a492b95d0faa3d7714c7d673b9"
+        },
+        {
+          "path": "README.md#L63-L66",
+          "blob": "9f648c50d910814f2e95c67aa7c37d5a779c149e"
+        },
+        {
+          "path": "src/index.ts#L446-L469",
+          "blob": "10645e9d3b8d3ac92a36f676ee0232adb56518f8"
+        },
+        {
+          "path": "src/scripts/mcp-bridge-auto.jsx#L785-L798",
+          "blob": "09dca98fa5b2a2c3e510fe711aeb5c5e47a398e8"
+        }
+      ]
+    }
+  ]
+}

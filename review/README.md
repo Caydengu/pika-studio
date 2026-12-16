@@ -26,7 +26,7 @@ Open `compare.html` offline. Choose either MP4, then press **B** and choose the 
 
 - **Elapsed time** starts selected. **B** switches at the same elapsed time and clamps at the other film's end.
 - **S** toggles **Source frame**. Press **B** or choose the other slot to pause at the matching picture. The readout shows the shot, one-based render number and the other cut's zero-based review frame. A match requires the same shot ID, render recipe, original local frame and PNG digest. Sound, captions and final encoding can differ.
-- If the frame was trimmed or its source changed, switching pauses on the current frame. Step to a shared frame or press **S** for elapsed time. Replacing a film returns to elapsed time.
+- If the frame was trimmed or its source changed, switching pauses on the current frame. In **Source frame**, the arrow buttons show how many frames back or forward the nearest match lies. Choose either arrow to move within this movie. Press **B** again to see that picture in the other cut. No arrow appears in a direction without a match. Press **S** for elapsed time. Replacing a film returns to elapsed time.
 - Each film keeps its own notes, pins and history. Source matching changes navigation only. Copying notes between films still uses elapsed time. Export notes before changing HTML files because local browser storage can be scoped to a page.
 
 The map provides review coordinates. Browser seeks can land on a neighboring picture. Use decoded frames to settle exact timing questions. Checksums detect changes, and authorship still depends on the source of the files.
