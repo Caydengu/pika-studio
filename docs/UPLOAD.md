@@ -52,7 +52,7 @@ The title names the impossible-sounding proposal. The first two sentences in the
 | Habakkuk.mp4 | 4.33 s | 104 | made of ice? |
 | Habakkuk-45.mp4 | 3.50 s | 84 | made of ice. |
 
-Both are frame 51 of the second source shot, counting from one. Leave the plane, “The proposal” and as much of the water as possible in view.
+Both are frame 51 of the second source shot, counting from one. Leave the plane, “Proposal in 3D” and as much of the water as possible in view.
 
 ## Before making it public
 

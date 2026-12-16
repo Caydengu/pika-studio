@@ -224,7 +224,7 @@
     {
       "first": 0,
       "stop": "convoy",
-      "text": "The proposal"
+      "text": "Proposal in 3D"
     },
     {
       "first": "convoy",
@@ -239,7 +239,7 @@
     {
       "first": "runway",
       "stop": "roof_top",
-      "text": "The proposal"
+      "text": "Proposal in 3D"
     },
     {
       "first": "roof_top",
@@ -301,7 +301,7 @@
     "divers found those pipes": "wreck"
   },
   "context_rules": {
-    "proposal": "The proposal",
+    "proposal": "Proposal in 3D",
     "reconstruction": "Reconstruction",
     "illustration": "3D illustration"
   },

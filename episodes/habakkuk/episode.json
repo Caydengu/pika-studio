@@ -950,12 +950,12 @@
     {
       "first": 0,
       "stop": "convoy",
-      "text": "The proposal"
+      "text": "Proposal in 3D"
     },
     {
       "first": "runway",
       "stop": "roof_top",
-      "text": "The proposal"
+      "text": "Proposal in 3D"
     },
     {
       "first": "roof_top",
@@ -979,7 +979,7 @@
     }
   ],
   "context_rules": {
-    "proposal": "The proposal",
+    "proposal": "Proposal in 3D",
     "reconstruction": "Reconstruction",
     "archive": "1942 convoy photo"
   },

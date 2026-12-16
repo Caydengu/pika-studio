@@ -99,7 +99,7 @@ def test_photo_edit_distinguishes_image_sources_and_preserves_pauses(tmp_path):
     labels = label_schedule(ep)
     assert (118, 161, "1942 convoy photo") in labels
     assert (161, 207, "3D illustration") in labels
-    assert (514, 668, "The proposal") in labels
+    assert (514, 668, "Proposal in 3D") in labels
     assert (770, 948, "Cooling test · cutaway") in labels
     assert next(c.start for c in cues if "survived" in c.text) == ep.select("summer")[0].start
     assert next(c.end for c in cues if "ice melted" in c.text) == ep.select("wreck")[0].start

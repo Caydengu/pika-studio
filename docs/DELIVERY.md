@@ -91,6 +91,20 @@ Use this for a change in surface, set dressing or light within a single scene. T
 
 The [lake example](../review/TEMPO.md#when-the-boat-looks-too-small) preserves the pause as the camera crosses from the paper runway to the roof. If the revision calls for trimming or changing the narration, use the [two-edition player](../review/README.md) to compare the resulting edits.
 
+## Change a disclosure after screening
+
+A label can pass a width check and still leave a viewer unsure whether a scene is photographic. Use the [cover test](../review/TEMPO.md#what-the-cover-has-to-say) on the first image and where the nearest object passes the text. Keep the old edition, its reports and its exact episode JSON before changing the label in the parent episode and its edits. Rebuild under a fresh name.
+
+```sh
+python -m studio.relabel old/Film.mp4 new/Film.mp4 \
+  --prior old/episodes --current episodes --kind proposal \
+  --pictures --out build/label-comparison.json
+```
+
+Use the **episodes directory** as the argument, with the episode and edit subdirectories inside it. Each movie needs both adjacent receipts from a release checked against the source frames. The check compares the actual JSON bytes with the receipts. The plan may change one context rule and the matching cues. Source pictures, approvals, caption design, projected graphics, clocks, audio inputs and the decoded stereo must match. On a clean export the MP4 itself must match.
+
+For a labelled movie, `--pictures` decodes both films and compares the union of the two label boxes at 270 pixels wide. The JSON gives the weakest change during the label, the strongest difference in that region outside the cue and the largest change elsewhere in the picture. Read the individual frames in context. The values measure average differences in RGB code values between two lossy encodes. A large change can still be a misspelling. Check the lettering and clearance on a phone.
+
 ## Take a clean excerpt
 
 The four-shot lake review reached the right exterior, but the final eight frames began the next caption. Start with the desired first shot. Keep its `.cut.json` beside the movie. From a built copy of the selected edit, try the following.

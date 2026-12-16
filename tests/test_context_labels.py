@@ -11,8 +11,8 @@ from studio.project import Episode
 def test_changing_look_preserves_context(version):
     ep = Episode("habakkuk", version)
     assert label_schedule(ep) == [
-        (0, 121, "The proposal"),
-        (584, 698, "The proposal"),
+        (0, 121, "Proposal in 3D"),
+        (584, 698, "Proposal in 3D"),
         (698, 800, "Reconstruction"),
         (800, 978, "Illustrative cutaway"),
         (978, 1030, "Reconstruction"),
@@ -29,7 +29,7 @@ def test_no_unmarked_transition_or_mistaken_image_source(change):
     if change == "missing":
         cues.pop(2)
     if change == "wrong":
-        cues[2]["text"] = "The proposal"
+        cues[2]["text"] = "Proposal in 3D"
     if change == "straddle":
         cues[1]["stop"] = ep.data["events"]["roof_top"] + 1
         cues[2]["first"] = cues[1]["stop"]
@@ -38,7 +38,7 @@ def test_no_unmarked_transition_or_mistaken_image_source(change):
     if change == "short":
         cues[1]["stop"] = ep.data["events"]["runway"] + ep.fps - 1
     if change == "duplicate":
-        ep.data["context_rules"]["reconstruction"] = "The proposal"
+        ep.data["context_rules"]["reconstruction"] = "Proposal in 3D"
     if change == "typo":
         ep.data["context_rules"]["recon"] = "R"
     if change == "bad-type":
@@ -67,7 +67,7 @@ def test_cutaway_stays_identified_at_both_scales():
 
 @pytest.mark.parametrize("width", [540, 1080, 2160])
 @pytest.mark.parametrize(
-    "label", ["The proposal", "Illustrative cutaway", "Reconstruction", "1942 convoy photo"]
+    "label", ["Proposal in 3D", "Illustrative cutaway", "Reconstruction", "1942 convoy photo"]
 )
 def test_local_shadow_fades_away_and_survives_reduction(width, label):
     x, y, transmittance, tint = context_label(label, width, round(width * 16 / 9))

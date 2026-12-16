@@ -252,7 +252,7 @@
     {
       "first": 0,
       "stop": "photo",
-      "text": "The proposal"
+      "text": "Proposal in 3D"
     },
     {
       "first": "photo",
@@ -272,7 +272,7 @@
     {
       "first": "runway",
       "stop": "roof_top",
-      "text": "The proposal"
+      "text": "Proposal in 3D"
     },
     {
       "first": "roof_top",
@@ -359,7 +359,7 @@
     "of planes from shore": "gap"
   },
   "context_rules": {
-    "proposal": "The proposal",
+    "proposal": "Proposal in 3D",
     "reconstruction": "Reconstruction",
     "archive": "1942 convoy photo",
     "illustration": "3D illustration"

@@ -405,7 +405,7 @@ def sound(b):
     b.heading("A pause you can hear", 123, 55)
     b.par("“So what actually floated?”", M, 185, CW, size=34, face="Book", last=192)
     b.par(
-        "The last syllable ends at about 27.397 seconds. The answer starts at the cut to the roof at 27.833. Listen once with your eyes closed.",
+        "The last syllable ends at about 27.40 seconds. The roof and the first word of the answer arrive together at 27.83. Listen once with your eyes closed.",
         M,
         232,
         CW,
@@ -475,7 +475,7 @@ def sound(b):
         (
             188,
             "Name the evidence",
-            "“The proposal” stays in the same place as the camera moves. The viewer can see what kind of picture this is.",
+            "“Proposal in 3D” stays in the same place as the camera moves. The viewer can see what kind of picture this is.",
         ),
         (
             390,

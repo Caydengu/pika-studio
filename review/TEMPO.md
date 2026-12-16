@@ -293,3 +293,24 @@ The camera follows a corner of the proposed flight deck into a corner of the tes
 Two further reviewers inspected the 39-frame alternatives under blind names, in opposite orders. Both preferred the broken ripples, with moderate confidence. Each still saw orange flecks under the open door and very little motion of the tethered skiff. They inspected sequences of stills and crops. The final judgement also used motion and the high-resolution frames. The improvement is modest over 1.625 seconds. In the next film, check the surface at the smallest familiar object in the first, middle and last frames. Then watch what follows it as it moves.
 
 The [replacement check](../docs/DELIVERY.md#replace-one-camera-after-screening) lets the picture change without disturbing the sound or the edit.
+
+## What actually floated?
+
+Six fresh model reviews covered the HD cut after the lake change. The story review sampled the film out of order, so the more useful comparison for tempo came from a viewer who saw the 45-second version first, then watched the complete longer version with sound and sampled pictures. These are editorial judgments. There are no audience analytics yet.
+
+- At 0–5 seconds, “How far did Britain get?” invites a guess. The ice is visible early. The plane and the face of the ice give us scale as we come clear of the deck. Use frame 104 as the opening picture for a still preview.
+- At 5 seconds the archival print shows a real convoy near Brooklyn. It introduces the people who faced the crossing. The print cannot establish that this particular group sailed out of aircraft range. The narration says “some Atlantic convoys”. See [the print record and sources](../episodes/habakkuk/source/NOTES.md).
+- At 15–17 seconds the comparison of ice and pykrete is abrupt. On a new film, if two samples share the same frame, try one continuous camera move in which the changed sample enters the shot. Preserve the audible crack.
+- At 21 seconds the comparative reviewer would have cut “The plan?” The words change the subject from material to scale and give “Project Habakkuk” an entrance, so we kept them. There is a short audible break before the name.
+- At 25–31 seconds, the long cut asks the whole question over the proposed runway. The voice ends 10.48 frames before the lake appears. The text clears eight frames before the cut. At 24 fps this leaves one third of a second during which a muted viewer can form an answer. The tighter version starts to show the answer during the question.
+- At 36–39 seconds the haze in the cutaway can look like smoke. It illustrates moving cold air. Match the material note to the spoken sentence and keep the label on it. At the next rehearsal, try fewer visible particles and see if a small change in the light on the pipe can show the flow.
+- At 41–53 seconds, keeping a ship frozen has a cost, the aircraft return on the chart and the model loses its cooling. The longer read makes the link to the melt clear. The separate listener heard a rehearsed cadence in the question, liked the precise crack and found the underwater decay intelligible under the last line.
+- At 53–58 seconds, “those same pipes” refers to the cooling system as a whole. The matched elbow is a visual connection made for this reconstruction. The available survey does not establish the identity of that individual joint. Leave time to see it after the last word.
+
+### What the cover has to say
+
+The type reviewer could follow all the captions at small size, but “The proposal” on the aerial could leave a viewer wondering if they were looking at historical footage. “Proposed design · 3D illustration” needed too much space. The shorter “Proposed design · 3D” approached the moving wing. We compared a further four labels on the same pictures, varying the order for three independent readers.
+
+![Four versions of the disclosure over the same images](plates/disclosure.jpg)
+
+Two chose **Proposal in 3D** for its natural reading. The third preferred “Proposal · 3D” for the extra clearance as the wing passes. “3D proposal” could imply that the builders made a digital model. We inspected the intervening frames and took the majority choice. It stays with the ship in both passages, including the frame before the cut to the lake. Compare [the disclosure check](../docs/DELIVERY.md#change-a-disclosure-after-screening) before changing the next film.

@@ -59,9 +59,9 @@ Retime or rebreak the card, or move the cut, then check reading speed and voice 
 
 ## Mark the first image of a reconstruction
 
-The pilot’s `episode.json` includes two independent fields. `editorial_labels` sets what appears and for how long. The optional `context_rules` maps an image kind to the exact words the viewer needs to see when that kind first appears. For example, `{"proposal":"The proposal","reconstruction":"Reconstruction"}` makes the first lake image carry “Reconstruction”. The same rule applies after a different kind of picture interrupts the sequence.
+The pilot’s `episode.json` includes two independent fields. `editorial_labels` sets what appears and for how long. The optional `context_rules` maps an image kind to the exact words the viewer needs to see when that kind first appears. For example, `{"proposal":"Proposal in 3D","reconstruction":"Reconstruction"}` makes the first lake image carry “Reconstruction”. The same rule applies after a different kind of picture interrupts the sequence.
 
-The label begins at the cut and remains for at least one second. In the pilot, hold “The proposal” across the measurement and through the final frame before the answer. When the roof appears, change to “Reconstruction” on that frame. At 66 pixels on the 1080-wide canvas, the shorter phrase leaves room for the moving wingtip. The gold rule ties it to the measurement. A label covered by a rule cannot spill onto a different kind of image. Ungoverned labels such as a place name can still have their own timing.
+The label begins at the cut and remains for at least one second. In the pilot, hold “Proposal in 3D” across the measurement and through the final frame before the answer. When the roof appears, change to “Reconstruction” on that frame. At 66 pixels on the 1080-wide canvas, the shorter phrase leaves room for the moving wingtip. The gold rule ties it to the measurement. A label covered by a rule cannot spill onto a different kind of image. Ungoverned labels such as a place name can still have their own timing.
 
 These rules validate editorial intent. Watch the actual encoded frame on a phone to judge attention, legibility and platform controls. The clean export omits every label and belongs in an editor, where the context can be restored.
 
