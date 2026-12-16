@@ -98,7 +98,7 @@ The [full script and shots](episodes/habakkuk/edits/feature/episode.json), [narr
 | Job | Read |
 |---|---|
 | Review production decisions | [Revision log](review/REVISIONS.md) · [Screening room](review/README.md) · [Send a note to Blender](docs/PINS.md) |
-| Explore camera motion | [Moving cameras](docs/ANGLES.md) · [Exchange a lens](docs/LENS.md) · [Blender and Unreal](docs/MATERIALS.md#would-unreal-help) |
+| Explore camera motion | [Six views of the deck](review/DECK.md#a-drop-on-the-runway) · [Moving cameras](docs/ANGLES.md) · [Exchange a lens](docs/LENS.md) · [Blender and Unreal](docs/MATERIALS.md#would-unreal-help) |
 | Test what a shot means | [Picture alone, with words, then in context](docs/CONTEXT.md) |
 | Organise the downloads | [Offline collection](docs/COLLECTION.md) · [Rebuild the illustrated guide](examples/field_guide/README.md) |
 | Plan the next episode | [Six pitches](research/NEXT_FILMS.md) and [production workflow](research/WORKFLOWS.md) |

@@ -198,4 +198,18 @@ Three fresh model reviewers saw frames 69, 70, 75, 85, 90 and 100 in strips with
 
 Here are ungraded crops from frames 70, 76, 86 and 96. On entry the spread fingers stand out against the runway. The forearm soon runs into the line of the head. The [projection check](../docs/ANGLES.md#check-the-silhouette) puts the greatest overlap with the whole head at frame 86 and with the cap at 96. The overlap is substantial in the latter half of this 1.25-second shot. Keep the early, clear gesture and follow the person with the bag as the arm comes down. For a longer close-up stage the arm farther out. A collision check cannot catch this problem.
 
+For a shot about the hand itself the choice would be different. Running the same test on the [48 mm rehearsal](benchmarks/rehearsal-48.csv) found no glove overlap with the head at the 30 frame centres. In the [35 mm rehearsal](benchmarks/rehearsal-35.csv) the highest overlap was 5.16% of the glove. The [selected shot](benchmarks/signal.csv) reaches 68.28%. Here the gesture draws the eye across the cut and yields to the approaching bag. If a later story depends on reading the fingers, favour the separated poses.
+
 The three visible heel plants are now 46.3%, 47.6% and 50.6% of the way across the frame. All four footfalls retain their original timing. The new sound archive contains the selected 44 mm plan. Its six WAVs match the previous ones byte for byte.
+
+## A drop on the runway
+
+![Six shots in order from the first puddle under a tyre to the distant outline of the imagined carrier](plates/runway.jpg)
+
+[Play the ten-second camera study](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-runway.mp4) with sound. Start with the tyre touching the wet deck. At the end you can still pick out a white plane on the long deck, but the people have disappeared into the distance. This is an imagined morning on the proposed carrier. The six views reuse a short stretch of animation. The study has no voice or captions. The [portrait film](../README.md) tells the historical story.
+
+The strip samples the exported movie at frames 21, 58, 81, 135, 175 and 223. The edit lasts 240 frames at 24 fps and 3,840 × 1,920 pixels. The [render log](benchmarks/six-cameras.json) covers every selected picture and adds up to **6 h 9 min 14 s**. That sum includes overlapping jobs on one graphics card. Rehearsals and rejected views are separate. The 30 pictures of the selected walk account for 43 min 42 s.
+
+The decoded stereo track measured −16.01 LUFS and an estimated peak of −3.57 dBTP. Neither the rapid brightness reversal check nor the motion check flagged a frame for inspection. The overlap of hand and hat is one example of a problem these checks can miss.
+
+[Open the camera plan and rebuild the edit](../docs/ANGLES.md#revise-the-exterior-while-keeping-the-deck) · [Five stems and master](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-runway-sound.zip) · [Frame list, timings and technical report](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-runway-review.zip)

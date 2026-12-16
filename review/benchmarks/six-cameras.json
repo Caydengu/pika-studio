@@ -1,0 +1,32 @@
+{
+  "rain": {
+    "selected": 46,
+    "timed": 46,
+    "render_seconds": 5892.459
+  },
+  "wing": {
+    "selected": 24,
+    "timed": 24,
+    "render_seconds": 1900.509
+  },
+  "ground": {
+    "selected": 30,
+    "timed": 30,
+    "render_seconds": 2621.764
+  },
+  "waterline": {
+    "selected": 54,
+    "timed": 54,
+    "render_seconds": 4480.202
+  },
+  "wash": {
+    "selected": 32,
+    "timed": 32,
+    "render_seconds": 2741.346
+  },
+  "at_sea": {
+    "selected": 54,
+    "timed": 54,
+    "render_seconds": 4517.875
+  }
+}
