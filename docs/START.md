@@ -17,7 +17,7 @@ Open `build/hatteras/story.md`. Find the shot called **roof**. The film covers 2
 
 The written sentence uses 1870. The [recording copy](../examples/hatteras/spoken.txt) spells it out as “eighteen seventy.” Check the proposed reading of each date before recording.
 
-This makes a 44-second plan. The seven shots use 1,056 frames at 24 fps. The first two are reconstructions, the third is a distance illustration and the remaining four are reconstructions. Check the two long disclosure labels in `episodes/hatteras/episode.json`. A label can remain across consecutive shots. Keep it readable for at least one second.
+This makes a 44-second plan. The supplied Blender scene stages only its final four seconds. The seven shots use 1,056 frames at 24 fps. The first two are reconstructions, the third is a distance illustration and the remaining four are reconstructions. Check the two long disclosure labels in `episodes/hatteras/episode.json`. A label can remain across consecutive shots. Keep it readable for at least one second.
 
 ## Direct the last four seconds
 
@@ -41,30 +41,30 @@ Try a separate, single-shot exercise from the [same source](https://www.nps.gov/
 
 To look around first, download [Hatteras-start.zip](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Hatteras-start.zip) and follow the [camera exercise](../examples/first/README.md).
 
-From the project root after setup, with Blender and FFmpeg available, run these lines once for a fresh `newfilm` folder.
+From the project root after setup, with Blender and FFmpeg available, run these lines once for a fresh `practice` folder.
 
 ```sh
-python -m studio.start create newfilm examples/first/brief.json
-python -m studio --episode newfilm plan
-python -m studio --episode newfilm evidence --story
-cp examples/first/tableau.py episodes/newfilm/scenes/
-python -m studio --episode newfilm doctor
-python -m studio --episode newfilm render --shots first --scale 30 --samples 12 --blend
-python -m studio --episode newfilm cut --shots first --scale 30 --samples 12 --silent --graphics-only --output build/newfilm/motion.mp4
+python -m studio.start create practice examples/first/brief.json
+python -m studio --episode practice plan
+python -m studio --episode practice evidence --story
+cp examples/first/tableau.py episodes/practice/scenes/
+python -m studio --episode practice doctor
+python -m studio --episode practice render --shots first --scale 30 --samples 12 --blend
+python -m studio --episode practice cut --shots first --scale 30 --samples 12 --silent --graphics-only --output build/practice/motion.mp4
 ```
 
-Watch `build/newfilm/motion.mp4` before reading the script. Is the tower still in relation to the board? Does the keeper’s house finish clear of the base? Can you read “Reconstruction” throughout? To adjust the movement, edit the two location keys in `quarters` in [tableau.py](../examples/first/tableau.py) in your episode and repeat only the render and cut. Blender also saves a packed `first.blend` in the render directory printed by the command. Use the Python file to reproduce a change.
+Watch `build/practice/motion.mp4` before reading the script. Is the tower still in relation to the board? Does the keeper’s house finish clear of the base? Can you read “Reconstruction” throughout? To adjust the movement, edit the two location keys in `quarters` in [tableau.py](../examples/first/tableau.py) in your episode and repeat only the render and cut. Blender also saves a packed `first.blend` in the render directory printed by the command. Use the Python file to reproduce a change.
 
 Add two example cards to the newly created exercise, then watch the same motion with the words in place.
 
 ```sh
-cp examples/first/captions.json episodes/newfilm/edit/
-python -m studio --episode newfilm captions
-python -m studio --episode newfilm cut --shots first --scale 30 --samples 12 --silent --output build/newfilm/words.mp4
-python -m studio --episode newfilm evidence
+cp examples/first/captions.json episodes/practice/edit/
+python -m studio --episode practice captions
+python -m studio --episode practice cut --shots first --scale 30 --samples 12 --silent --output build/practice/words.mp4
+python -m studio --episode practice evidence
 ```
 
-These are silent timing proofs. When a voice arrives, revisit the card boundaries. The studio keeps proofs separate from checked releases. The film selection defaults to Habakkuk, so keep `--episode newfilm` before the command throughout this exercise.
+These are silent timing proofs. When a voice arrives, revisit the card boundaries. The studio keeps proofs separate from checked releases. The film selection defaults to Habakkuk, so keep `--episode practice` before the command throughout this exercise.
 
 ## Make a blank brief
 
@@ -72,7 +72,7 @@ These are silent timing proofs. When a voice arrives, revisit the card boundarie
 python -m studio.start blank build/my_story.json
 ```
 
-Choose another episode name in the examples below if you already created `newfilm`. Keep your existing work. Fill out the file using the [worked brief](../examples/hatteras/brief.json) as a model. Each ID for a shot or a line starts with a lowercase letter. Use lowercase letters, digits and underscores. Keep a separate row for every line and shot. They do not have to correspond one to one.
+The following examples reserve `newfilm` for your own story. Leave the `practice` and `hatteras` projects intact. If `newfilm` already exists, choose another unused name. Fill out the file using the [worked brief](../examples/hatteras/brief.json) as a model. Each ID for a shot or a line starts with a lowercase letter. Use lowercase letters, digits and underscores. Keep a separate row for every line and shot. They do not have to correspond one to one.
 
 | Field | Decision to make |
 |---|---|

@@ -42,6 +42,12 @@ C. J. Mackenzie’s preliminary comparison with steel, in C. P. Stacey, Arms, Me
 
 The title names the impossible-sounding proposal. The first two sentences in the description ask what floated, so a reader who expands the description still has a reason to follow the experiment. The closing image is deliberately left out. Keep the word **plan** even if the rest of the title changes. See [YouTube’s title guidance](https://support.google.com/youtube/answer/12340300?hl=en), [our historical notes](../episodes/habakkuk/source/NOTES.md) and [the print record](../episodes/habakkuk/source/NOTES.md#the-convoy-print).
 
+## A comment for viewers who stayed to the end
+
+> The pipes were real. The precise bend you see twice in the film is our reconstruction. Divers documented the cooling system at Patricia Lake. Susan Langley’s survey shows what remained underwater on pages 127–129.
+
+Use this as an optional pinned comment after publication. The [survey](https://www.erudit.org/fr/revues/scientia/1986-v10-n2-scientia3221/800233ar.pdf#page=10) supports the identification of the system. The camera cannot establish that the two shots show the same recovered joint.
+
 ## Choose a picture
 
 - For a verified account, check for **Upload file** under **Studio → Content → Shorts → Edit → Thumbnail** on desktop. Use **Habakkuk-Cover.jpg**, a 2160 × 3840 portrait. The words “Britain’s proposal” keep the image honest. See [desktop thumbnail instructions and limits](https://support.google.com/youtube/answer/72431?hl=en). The [cover editor](COVER.md) can adjust the question if the title changes.

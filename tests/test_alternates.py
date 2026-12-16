@@ -321,9 +321,12 @@ def test_cli_rejects_artist_commands_and_parent_output_aliases(edit, tmp_path):
         result = subprocess.run(cmd, cwd=tmp_path, text=True, capture_output=True, timeout=20)
         assert result.returncode and reason in result.stderr and "Traceback" not in result.stderr
         assert read(sentinel) == {"protected": True}
+        return result.stderr
 
-    reject("studio", "render", "--blend")
-    reject("studio", "doctor")
+    assert "python -m studio.takes --episode demo@short --render" in reject(
+        "studio", "render", "--blend"
+    )
+    assert "python -m studio --episode demo doctor" in reject("studio", "doctor")
     reject("studio.package_motion", "--shot", "b")
     reject("studio.archive", "--native", "--out", builds / "artist.zip")
     reject("studio.mask_check")

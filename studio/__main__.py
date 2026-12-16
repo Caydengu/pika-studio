@@ -23,7 +23,7 @@ def parser():
     evidence.add_argument("--source", help="Focus the reading copy on one reference ID")
     evidence.add_argument("--against", type=Path, help="Find changes since a saved evidence JSON")
     sub.add_parser("plan", help="Validate claims, coverage and clock, then print the edit")
-    sub.add_parser("doctor", help="Find rendering tools and check all listed scene inputs")
+    sub.add_parser("doctor", help="Check rendering tools and scene inputs on a source episode")
     transcript = sub.add_parser(
         "transcript", help="Check the reviewed English take, script and dry word clock"
     )
@@ -112,8 +112,16 @@ def parser():
 
 def run(a):
     ep = Episode(a.episode, a.variant, a.build_root)
-    if a.cmd in {"render", "doctor"}:
-        ep.require_source()
+    if a.cmd in {"render", "doctor"} and ep.parent is not None:
+        # Keep the source assets protected and give the editor a working next step.
+        if a.cmd == "doctor":
+            raise ValueError(
+                f"Check the source episode with python -m studio --episode {ep.parent.name} doctor"
+            )
+        raise ValueError(
+            f"Render the source episode for this edit with python -m studio.takes --episode {ep.name} --render. "
+            "Use --shots, --scale and --samples to limit the work."
+        )
     if a.cmd == "evidence":
         from .evidence import export
 

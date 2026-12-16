@@ -1,0 +1,378 @@
+{
+  "source": {
+    "name": "Habakkuk.mp4",
+    "sha256": "a5a05eeaa9bda496f811839ea32faaf2552ba1f7c3aa5c317dfc8c328713d122",
+    "bytes": 179566460
+  },
+  "ffmpeg": "ffmpeg version n8.0.1-48-g0592be14ff-20260116 Copyright (c) 2000-2025 the FFmpeg developers",
+  "frames": 1393,
+  "fps": 24,
+  "encoder": "libx264 High 4.0, two passes, GOP 48, max B 3, 6 threads",
+  "zones": "Half-open ranges [first, stop, relative weight]",
+  "screen": "Decode both movies independently. Scale to the listed width at 9:16 with Lanczos, accurate_rnd, full_chroma_int, BT.709 TV. libvmaf default model and float_ssim over aligned decoded frames.",
+  "selected": "H",
+  "preview": {
+    "scope": "viewing copy",
+    "source": {
+      "sha256": "a5a05eeaa9bda496f811839ea32faaf2552ba1f7c3aa5c317dfc8c328713d122",
+      "frames": 1393
+    },
+    "sha256": "293df8b5f1f314221a1cecb964ea329cf730aaa7a7c6545926addb480f6c6dbe",
+    "bytes": 14275497,
+    "dimensions": [
+      720,
+      1280
+    ],
+    "fps": 24,
+    "frames": 1393,
+    "video_kbps": 1640,
+    "encoder_zones_inclusive": "0,53,b=1.27/161,206,b=1.1/513,667,b=1.1",
+    "decoded_stereo_f32le": {
+      "samples_per_channel": 2786304,
+      "sha256": "c5db4f139dd96c39088e865b08f713ea5961b41192ff48538309ad12fe8d453c"
+    }
+  },
+  "trials": [
+    {
+      "label": "A",
+      "width": 540,
+      "video_kbps": 968,
+      "audio": "copy",
+      "preset": "slow",
+      "zones": [],
+      "bytes": 9453114,
+      "sha256": "63b7b448d78c001e4a88266f65d769b9d49304fa28a7de5db35638fd3de104bd",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 97.7754,
+          "vmaf_first_54_mean": 96.5016,
+          "vmaf_p05": 95.8081,
+          "vmaf_min": 92.5279,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.98436
+        },
+        "540": {
+          "vmaf_mean": 95.767,
+          "vmaf_first_54_mean": 92.9015,
+          "vmaf_p05": 92.5873,
+          "vmaf_min": 86.2669,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.984891
+        }
+      }
+    },
+    {
+      "label": "B",
+      "width": 540,
+      "video_kbps": 1120,
+      "audio": "176k",
+      "preset": "slow",
+      "zones": [],
+      "bytes": 9514707,
+      "sha256": "85f7754a7ff37692ce7b5469d2527993e12ed03a383f322338982b9d2d719cf9",
+      "matches_decoded_audio": false,
+      "screens": {
+        "270": {
+          "vmaf_mean": 98.1007,
+          "vmaf_first_54_mean": 97.2028,
+          "vmaf_p05": 96.3069,
+          "vmaf_min": 93.6815,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.986543
+        },
+        "540": {
+          "vmaf_mean": 96.5484,
+          "vmaf_first_54_mean": 94.3373,
+          "vmaf_p05": 93.6944,
+          "vmaf_min": 88.5918,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.987108
+        }
+      }
+    },
+    {
+      "label": "C",
+      "width": 432,
+      "video_kbps": 968,
+      "audio": "copy",
+      "preset": "slow",
+      "zones": [],
+      "bytes": 9450460,
+      "sha256": "9b13dcd80ea053de8c0956dba528ed294c3cf432255793ce93c8fa8f3310aee5",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 98.1804,
+          "vmaf_first_54_mean": 97.792,
+          "vmaf_p05": 96.4293,
+          "vmaf_min": 94.5517,
+          "vmaf_min_frame": 667,
+          "float_ssim_mean": 0.986104
+        },
+        "540": {
+          "vmaf_mean": 94.3762,
+          "vmaf_first_54_mean": 92.5565,
+          "vmaf_p05": 91.4065,
+          "vmaf_min": 87.7384,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.985743
+        }
+      }
+    },
+    {
+      "label": "D",
+      "width": 720,
+      "video_kbps": 968,
+      "audio": "copy",
+      "preset": "slow",
+      "zones": [],
+      "bytes": 9461737,
+      "sha256": "8e86b186bae093b92b4b7cf6388935d389622683a5067bea569cd7890c3fa041",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 97.0753,
+          "vmaf_first_54_mean": 94.7061,
+          "vmaf_p05": 94.3929,
+          "vmaf_min": 88.911,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.981122
+        },
+        "540": {
+          "vmaf_mean": 94.7218,
+          "vmaf_first_54_mean": 90.369,
+          "vmaf_p05": 90.5191,
+          "vmaf_min": 81.1204,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.981698
+        }
+      }
+    },
+    {
+      "label": "E",
+      "width": 720,
+      "video_kbps": 1640,
+      "audio": "copy",
+      "preset": "slow",
+      "zones": [],
+      "bytes": 14312550,
+      "sha256": "dd91abd97e340f8704ac37afdbd397b2269dfe039701d566c966416214a4a61c",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 98.3928,
+          "vmaf_first_54_mean": 97.8323,
+          "vmaf_p05": 96.7124,
+          "vmaf_min": 95.4516,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.989286
+        },
+        "540": {
+          "vmaf_mean": 97.6512,
+          "vmaf_first_54_mean": 96.234,
+          "vmaf_p05": 95.2735,
+          "vmaf_min": 91.6562,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.98992
+        },
+        "720": {
+          "vmaf_mean": 96.521,
+          "vmaf_first_54_mean": 94.0772,
+          "vmaf_p05": 93.5095,
+          "vmaf_min": 88.1765,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.991849
+        },
+        "1080": {
+          "vmaf_mean": 89.7957,
+          "vmaf_first_54_mean": 84.5613,
+          "vmaf_p05": 85.4655,
+          "vmaf_min": 77.5493,
+          "vmaf_min_frame": 47,
+          "float_ssim_mean": 0.990614
+        }
+      }
+    },
+    {
+      "label": "F",
+      "width": 540,
+      "video_kbps": 1020,
+      "audio": "copy",
+      "preset": "veryslow",
+      "zones": [
+        [
+          0,
+          54,
+          1.27
+        ],
+        [
+          161,
+          207,
+          1.1
+        ],
+        [
+          513,
+          668,
+          1.1
+        ]
+      ],
+      "bytes": 9812175,
+      "sha256": "5340ca4b527c3fb71081a77591d3d065f11950486bd18626e87f78545c0fa52b",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 97.9745,
+          "vmaf_first_54_mean": 97.8917,
+          "vmaf_p05": 96.1818,
+          "vmaf_min": 92.9127,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.985147
+        },
+        "540": {
+          "vmaf_mean": 96.2105,
+          "vmaf_first_54_mean": 95.7374,
+          "vmaf_p05": 93.516,
+          "vmaf_min": 87.9505,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.985767
+        }
+      }
+    },
+    {
+      "label": "G",
+      "width": 540,
+      "video_kbps": 1020,
+      "audio": "copy",
+      "preset": "veryslow",
+      "zones": [],
+      "bytes": 9823676,
+      "sha256": "2d03059fbe5c2b305d9861b13ff95fb6c174d21a052f70850ffa532a57b65b56",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 98.0076,
+          "vmaf_first_54_mean": 97.0862,
+          "vmaf_p05": 96.2082,
+          "vmaf_min": 93.113,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.985356
+        },
+        "540": {
+          "vmaf_mean": 96.3043,
+          "vmaf_first_54_mean": 93.8852,
+          "vmaf_p05": 93.4012,
+          "vmaf_min": 87.6966,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.985951
+        }
+      }
+    },
+    {
+      "label": "H",
+      "width": 720,
+      "video_kbps": 1640,
+      "audio": "copy",
+      "preset": "veryslow",
+      "zones": [
+        [
+          0,
+          54,
+          1.27
+        ],
+        [
+          161,
+          207,
+          1.1
+        ],
+        [
+          513,
+          668,
+          1.1
+        ]
+      ],
+      "bytes": 14275497,
+      "sha256": "293df8b5f1f314221a1cecb964ea329cf730aaa7a7c6545926addb480f6c6dbe",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 98.4677,
+          "vmaf_first_54_mean": 98.4648,
+          "vmaf_p05": 96.8454,
+          "vmaf_min": 95.1258,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.989194
+        },
+        "540": {
+          "vmaf_mean": 97.784,
+          "vmaf_first_54_mean": 97.7592,
+          "vmaf_p05": 95.5662,
+          "vmaf_min": 91.8394,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.989851
+        },
+        "720": {
+          "vmaf_mean": 96.6818,
+          "vmaf_first_54_mean": 96.2676,
+          "vmaf_p05": 93.8487,
+          "vmaf_min": 88.7336,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.991796
+        },
+        "1080": {
+          "vmaf_mean": 89.9467,
+          "vmaf_first_54_mean": 87.5469,
+          "vmaf_p05": 85.9737,
+          "vmaf_min": 78.4037,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.990548
+        }
+      }
+    },
+    {
+      "label": "I",
+      "width": 540,
+      "video_kbps": 1640,
+      "audio": "copy",
+      "preset": "veryslow",
+      "zones": [],
+      "bytes": 14306346,
+      "sha256": "c2c64115f0cba9eeacf2482a912d5f9687644d98f87e69c1a4ec753e33d343f4",
+      "matches_decoded_audio": true,
+      "screens": {
+        "270": {
+          "vmaf_mean": 98.7228,
+          "vmaf_first_54_mean": 98.7968,
+          "vmaf_p05": 97.0905,
+          "vmaf_min": 95.7415,
+          "vmaf_min_frame": 667,
+          "float_ssim_mean": 0.990845
+        },
+        "540": {
+          "vmaf_mean": 98.0837,
+          "vmaf_first_54_mean": 97.7257,
+          "vmaf_p05": 96.0028,
+          "vmaf_min": 93.1728,
+          "vmaf_min_frame": 667,
+          "float_ssim_mean": 0.991561
+        },
+        "720": {
+          "vmaf_mean": 94.8404,
+          "vmaf_first_54_mean": 93.1501,
+          "vmaf_p05": 91.966,
+          "vmaf_min": 87.9794,
+          "vmaf_min_frame": 667,
+          "float_ssim_mean": 0.993009
+        },
+        "1080": {
+          "vmaf_mean": 86.9347,
+          "vmaf_first_54_mean": 82.604,
+          "vmaf_p05": 83.1217,
+          "vmaf_min": 77.3042,
+          "vmaf_min_frame": 53,
+          "float_ssim_mean": 0.991913
+        }
+      }
+    }
+  ]
+}

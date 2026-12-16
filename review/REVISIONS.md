@@ -643,3 +643,11 @@ One frame late displaced a fixed point by almost seven pixels. Removing the shif
 ## 150 · Ask what is cooling what
 
 Reading the direction of a moving light does not prove a viewer knows what it means. Eight independent model reviewers looked at [four different treatments](../docs/CONTEXT.md) before hearing the words. Two separate readings in context confirmed the story. Kept the full volume and added an offline test that separates silent picture, captioned line and finished extract. The four spoken extracts share the same decoded soundtrack. Checked a forced version, the anonymous notes download, comparison without a response and playback at five window sizes.
+
+## 151 · Follow the first page from a fresh checkout
+
+A new checkout exposed three traps. A reader could build the earlier 57-second version, check the tools on an edit that did not own the scenes, or put the excerpt outside its protected directory. The [first page](../README.md) now follows the recommended film all the way from story to proof. The command line suggests the matching source or edit when the selection is wrong. The two lighthouse exercises use separate project names. A [fresh rebuild](RENDER.md#what-came-back-from-github) reproduced both complete WAVs, the 118-frame opening and the desk film, with small measured differences in the individual PNGs. Rehearsed the Hatteras plan, two Blender scenes, three 96-frame exports and blank brief in the same checkout.
+
+## 152 · Keep the wave detail when the download gets smaller
+
+Nine encodes of the same film show why the largest frame can lose fine water detail under a tight bit budget. [The comparison](../docs/PREVIEW.md) includes four display widths for the last three candidates. Keep H, the 720 × 1280 copy, for sharing. The new exporter reads the two reports from the review ZIP, lets the editor weight difficult sections and rechecks the picture clock and decoded soundtrack. Running it with the delivery files reproduced the exact 14,275,497-byte result.

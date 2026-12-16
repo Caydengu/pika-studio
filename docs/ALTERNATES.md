@@ -33,10 +33,11 @@ The submerged elbow is a visual rhyme. The reconstruction cannot establish the i
 
 Keep the picture labels on both distribution cuts. The convoy, block test, drafting desk and flying aircraft carry “3D illustration” throughout. The two chart views already read as graphics. The [upload descriptions](../episodes/habakkuk/art/upload.txt) distinguish the real photograph from the created scenes and qualify the matching pipe bend. The shorter version has a separate Canadian source for the line about steel.
 
-[The short edit](../episodes/habakkuk/edits/short/episode.json) uses all fifteen source shots, a dedicated voice performance and 27 caption cues. It runs for 1,080 frames. A quiet view of the roof separates the decision from the dive. “Decades later” starts on the first underwater frame. For a half-resolution rebuild after the [episode render](../README.md#build-the-entire-proof), run
+[The short edit](../episodes/habakkuk/edits/short/episode.json) uses all fifteen source shots, a dedicated voice performance and 27 caption cues. It runs for 1,080 frames. A quiet view of the roof separates the decision from the dive. “Decades later” starts on the first underwater frame. For a half-resolution build, use the commands below. After the [58-second proof](../README.md#build-the-entire-proof) the render command will fill the 23 missing frames. On a fresh setup it will render the whole short.
 
 ```sh
 python -m studio --episode habakkuk@short mix
+python -m studio.takes --episode habakkuk@short --scale 50 --samples 24 --render
 python -m studio --episode habakkuk@short cut --scale 50 --samples 24 \
   --output build/habakkuk/edits/short/proof.mp4
 python -m studio --episode habakkuk@short verify build/habakkuk/edits/short/proof.mp4 --proof-scale 50

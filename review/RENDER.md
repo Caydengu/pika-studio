@@ -51,3 +51,15 @@ No time in the table covers research, modelling, scene compilation, recording, r
 3. Let a fast review render expose missing frames. If one shot runs out of time, continue its motion or change the edit. Do not slow all the footage to fit.
 4. Use the [ordered survey](../docs/CAPACITY.md#price-a-second-length) after choosing the story. A new voice, caption position or grade often leaves every expensive camera frame untouched. A revised camera path changes the rendering work. Check a shot's start, middle and end at full size before booking the rest.
 5. Judge the second version at speed. Budget separately for a redrafted script, recorded read, timed captions, effects, music, finished outputs and a phone screening. A count of reused PNGs alone says nothing about retention.
+
+## What came back from GitHub?
+
+We cloned [the production checkout](https://github.com/Caydengu/pika-studio/tree/488a9da2f6f7c7f753dd5baa48a5cff8266c32a4), extracted its tracked files into an empty folder and installed the frozen environment using the local uv package cache. The test used the same Linux host and tool binaries with no existing project build directory. This tests the delivered sources. It does not establish portability to a different Blender version or operating system.
+
+* **Habakkuk.** Following the [quick start](../README.md#see-five-seconds-in-motion) rebuilt the full 58-second mix, compiled the wave code and rendered all 118 frames of the opening on OptiX at 540 × 960, 24 samples. A repeated render request used all 118 cached frames. The cut contains 236,000 audio samples per channel over the programme interval.
+* **Greenwich.** We rendered [the entire desk film](../episodes/greenwich/README.md) on CPU at 324 × 576 and 14 samples. The 384-frame edit passed its technical checks. The production cache at that preview setting held three reference images per camera, so there are twelve direct picture comparisons.
+* **Sound.** Both rebuilt mix WAVs matched their production versions byte for byte.
+
+Both image readers agreed on the [rebuild measurements](benchmarks/rebuild.json). Comparing individual red, green and blue values on a scale of 0 to 255 gave a mean absolute difference of 0.0112 in the carrier opening and 0.00012 on the desk. The largest changes were 10 and 2 respectively. None of the compared PNGs matched exactly. The readers worked on the full raster before colour finishing. An embedded metadata warning in one decoder had no effect on the comparison.
+
+For an unchanged delivery use the released movie and check its hash. When rebuilding a shot, compare it visually and make a fresh record of its actual frames. Substituting the old approval because the scene recipe matches would break the [source frame checks](../docs/FRAME_APPROVAL.md). The [smaller viewing copy](../docs/PREVIEW.md) starts from the checked movie and can be made without rerendering the scenes.

@@ -554,3 +554,80 @@ def test_delivery_formats(active_edit, tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Match the edit"):
         sizes.export(reduced, native, tmp_path / "x")
     assert not (tmp_path / "x").exists()
+
+
+def test_viewing_copy_uses_same_sound_and_clock(pair, tmp_path):
+    from studio import preview
+
+    movie = pair[1]
+    out = tmp_path / "other folder" / "on phone.mp4"
+    preview.main(
+        [
+            str(movie),
+            "--out",
+            str(out),
+            "--width",
+            "144",
+            "--boost",
+            "0",
+            "14",
+            "1.2",
+            "--boost",
+            "14",
+            "36",
+            "1.3",
+        ]
+    )
+    info = read(out.with_suffix(".preview.json"))
+    assert info["encoder_zones_inclusive"] == "0,13,b=1.2/14,35,b=1.3"
+    assert info["frames"] == 36 and info["dimensions"] == [144, 256]
+    assert info["sha256"] == digest(out) and info["source"]["sha256"] == digest(movie)
+    assert info["decoded_stereo_f32le"] == preview._audio(movie)
+    assert sorted(p.suffix for p in out.parent.iterdir()) == [".json", ".mp4"]
+    with pytest.raises(ValueError, match="already exists"):
+        preview.make(movie, out, width=144)
+    out.unlink()
+    with pytest.raises(ValueError, match="already exists"):
+        preview.make(movie, out, width=144)
+    assert not out.exists()
+
+
+def test_preview_rejects_changed_master_and_sound(pair, tmp_path, monkeypatch):
+    from studio import preview
+
+    movie = pair[0]
+    out = tmp_path / "view.mp4"
+    with pytest.raises(ValueError, match="smaller width"):
+        preview.make(movie, out, width=216)
+    with pytest.raises(ValueError, match="smaller width"):
+        preview.make(movie, out, width=149)
+    with pytest.raises(ValueError, match="kilobits"):
+        preview.make(movie, out, width=144, rate=-1)
+    real = preview._audio
+    monkeypatch.setattr(preview, "_audio", lambda p: {} if p == movie else real(p))
+    with pytest.raises(ValueError, match="Decoded sound"):
+        preview.make(movie, out, width=144)
+    with movie.open("ab") as stream:
+        stream.write(b"changed")
+    with pytest.raises(ValueError, match="Movie differs"):
+        preview.make(movie, out, width=144)
+    assert not out.exists() and not out.with_suffix(".preview.json").exists()
+
+
+def test_preview_weights_stay_inside_the_cut():
+    from studio.preview import _zones
+
+    assert _zones([], 9) == ""
+    assert _zones([(0, 1, 1.27), (8, 9, 2)], 9) == "0,0,b=1.27/8,8,b=2"
+    for rows in [
+        [(-1, 2, 1.3)],
+        [(4, 10, 1.2)],
+        [(1, 1, 1.2)],
+        [(0, 3, 1.2), (2, 4, 1.3)],
+        [(0, 2, float("nan"))],
+        [(0, 2, 1)],
+        [(1, 2, 2.1)],
+        [(1.0, 2, 1.5)],
+    ]:
+        with pytest.raises(ValueError):
+            _zones(rows, 9)

@@ -1,0 +1,49 @@
+{
+  "checkout": "488a9da2f6f7c7f753dd5baa48a5cff8266c32a4",
+  "setup": "GitHub archive from a fresh clone. No existing builds. Python 3.12.3 with uv frozen, cached packages. Blender 4.2.9 LTS on same Linux host.",
+  "blender_inputs": "Original production recipe and corresponding new recipe matched. These are preview renders.",
+  "pixels": "Mean absolute channel differences from 8-bit RGB before grading. Two readers, OpenCV and Pillow, agreed.",
+  "hashes": "SHA-256 over raw 32-byte SHA-256 digests in play order. First field uses every fresh PNG. The reference field uses only the compared frames.",
+  "comparisons": {
+    "habakkuk@feature": {
+      "episode": "habakkuk@feature",
+      "width": 540,
+      "height": 960,
+      "samples": 24,
+      "frames": 118,
+      "render_backend": "OptiX",
+      "compared_frames": 118,
+      "png_identical": 0,
+      "pixels_identical": 0,
+      "mean_channel_abs_difference": 0.01115879,
+      "peak_channel_abs_difference": 10,
+      "fraction_channels_changed": 0.01112703,
+      "fraction_channels_changed_over_two": 0.00000396,
+      "rebuild_png_sequence_sha256": "13bb3733dbd774b03d9e303cfaa9cd77515c4491e3d31b8fa9d50769ccb64d9e",
+      "compared_reference_png_sequence_sha256": "3d02dff9f6b114f1ddc084674411cd35e1eeb8519f1b07af06fb816209657721",
+      "compared": "All 118 opening frames in threshold and island",
+      "preview_movie_sha256": "c61a20191dde6fbbc0d70be2e29bab58c3f6b8ecd4bbb483619cdb68d002f81d",
+      "mix_matches_original_sha256": "bee369ec98e9c28758a6f6ef2d0aa79012a02f1832c3ad5932a59d95b5089584"
+    },
+    "greenwich": {
+      "episode": "greenwich",
+      "width": 324,
+      "height": 576,
+      "samples": 14,
+      "frames": 384,
+      "render_backend": "CPU",
+      "compared_frames": 12,
+      "png_identical": 0,
+      "pixels_identical": 0,
+      "mean_channel_abs_difference": 0.00012071,
+      "peak_channel_abs_difference": 2,
+      "fraction_channels_changed": 0.00011967,
+      "fraction_channels_changed_over_two": 0,
+      "rebuild_png_sequence_sha256": "649bc8311f1be0acbf2fb8a9cae46aa6c9ce784e8abf909e79f1ac636da5d9fd",
+      "compared_reference_png_sequence_sha256": "6ed0f451380e800c603ce94b090308f848296df9123b6ce15a6c1b656d574d85",
+      "compared": "First, middle and last of each of four shots. All 384 new frames passed the preview media checks.",
+      "preview_movie_sha256": "801c0a240471e1c2b3a2c5e70e12660903ff93cab4408ce42242857ec10f56c6",
+      "mix_matches_original_sha256": "7ed398a6f75c3d14c63e53f2518e8e13f510f1e05d428b629d0d4dab876f3289"
+    }
+  }
+}
