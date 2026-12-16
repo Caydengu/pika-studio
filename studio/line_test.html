@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; font-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>The moving line · Pika Studio</title>
+<style>
+@font-face{font-family:Source;src:url("data:font/ttf;base64,@@FONT@@") format("truetype");font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#0c171d;--paper:#faf2de;--accent:#f2bf70;--hint:#b3c7cd;--wire:#395059;--ink:#14242b}
+body{margin:0;background:var(--bg);color:var(--paper);font:18px/1.39 Source,sans-serif;min-height:100svh}
+h1,h2,p{margin:0}
+main{width:min(1010px,95%);margin:0 auto;padding:22px 16px 44px}
+header,.row,.brand,.transport,.group,.stats,.reading{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--wire);padding-bottom:15px;margin-bottom:32px;font-size:16px;font-weight:580}
+.brand{gap:13px}
+.brand b{font-weight:850;letter-spacing:.07em;color:var(--accent)}
+.brand span{padding-left:13px;border-left:1px solid var(--wire)}
+#duration{font-variant-numeric:tabular-nums;color:var(--hint)}
+section{display:grid;grid-template-columns:min(42%,41svh) 1fr;gap:clamp(28px,6.1vw,85px);align-items:center}
+.screen{aspect-ratio:9/16;overflow:hidden;isolation:isolate;position:relative;background:#05090b;box-shadow:0 18px 42px #0004;cursor:pointer}
+video{width:300%;max-width:none;height:100%;display:block;position:absolute;top:0;left:0;pointer-events:none;object-fit:fill}
+button,input{font:inherit}
+button{color:inherit;background:transparent;min-height:46px;cursor:pointer;border:1px solid var(--wire);border-radius:4px;padding:6px 14px;font-size:17px;font-weight:650;white-space:nowrap}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #96dff6;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+#play{background:var(--paper);color:var(--ink);border-color:var(--paper);min-width:88px}
+#play:hover{background:var(--accent);border-color:var(--accent)}
+.group{gap:8px;flex:1}
+.group button{flex:1;font-size:20px;min-height:50px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.transport{gap:7px}
+.transport button{padding:8px 12px}
+#mute{margin-left:auto}
+#track{width:100%;min-height:39px;margin:0;accent-color:var(--accent);cursor:pointer}
+.reading{justify-content:space-between;gap:6px;color:var(--hint);font-size:16px;font-weight:520;padding:0 0 2px}
+output,#frame,.stats{font-variant-numeric:tabular-nums}
+#frame{color:var(--paper)}
+#frame,#clock{white-space:nowrap}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.032em;line-height:1.06}
+h1{font-size:clamp(42px,4.8vw,62px);margin-bottom:10px}
+.lede{margin-bottom:24px;color:#cee0e3;max-width:41ch}
+#talk{min-height:56px;margin:18px 0 16px;color:var(--hint);font-size:18px}
+.legend{border-top:1px solid var(--wire);padding-top:20px;margin-top:24px}
+#key{width:100%}
+#notes{font-size:16px;color:var(--hint);margin-top:12px}
+#notes p{padding-top:8px}
+.stats{display:grid;grid-template-columns:1.5em minmax(0,1fr) 4em;gap:14px;align-items:center;font-size:17px;line-height:1.2;padding:7px 0}
+.stats strong{color:var(--accent)}
+.stats b{font-weight:500}
+.stats.active b{color:var(--accent)}
+.stats output{text-align:right}
+.rail{height:3px;background:var(--wire);margin-top:7px}
+.rail i{display:block;height:100%;background:var(--hint)}
+.active .rail i{background:var(--accent)}
+aside{margin-top:36px;padding:16px 0;border-top:1px solid var(--wire);display:flex;flex-wrap:wrap;column-gap:20px;row-gap:8px;justify-content:space-between;color:var(--hint);font-size:16px}
+details{max-width:100%}
+summary{cursor:pointer;color:var(--paper)}
+details p{padding:8px 0;max-width:64ch}
+.license{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;max-width:68ch}
+#status:empty{display:none}
+#status{padding:10px 0;color:var(--accent)}
+@media(max-width:759px){
+main{padding:12px 10px 22px;width:min(480px,100%)}
+header{margin:0 0 12px;padding-bottom:10px;font-size:15px}
+section{display:block}
+.screen{width:min(100%,max(196px,calc(56.25svh - 136px)));margin:0 auto 13px}
+section>div:last-child{display:flex;flex-direction:column}
+#talk{order:1}
+#status{order:2}
+.legend{order:3}
+.group{margin-bottom:8px}
+h1,.lede{display:none}
+.transport button{padding:6px 9px;font-size:16px}
+.transport{gap:5px}
+.group button{min-height:44px;font-size:18px}
+#play{min-width:73px}
+#talk{font-size:17px;margin:12px 0;min-height:48px}
+#track{min-height:32px}
+.legend{padding-top:13px;margin-top:12px}
+#frame,#clock{font-size:15px}
+aside{margin-top:20px}
+.stats{gap:9px}
+.brand{gap:8px}
+.brand span{padding-left:8px}
+}
+@media(max-width:365px){.brand span{display:none}.transport button{padding:5px 8px}#talk{font-size:16px}}
+@media(min-width:600px) and (max-height:570px){
+ main{width:min(920px,100%);padding:12px 15px;margin:auto}
+ header{padding-bottom:8px;margin-bottom:13px}
+ section{display:grid;grid-template-columns:min(37%,calc(56.25svh - 39px)) 1fr;gap:22px;align-items:start}
+ .screen{width:100%;margin:0;position:sticky;top:10px}
+ section>div:last-child{padding-top:12px;display:flex;flex-direction:column}
+ h1,.lede{display:none}
+ .group{margin:0 0 14px}
+ #talk{order:1;margin:12px 0 0;font-size:17px}
+ .legend{order:2;margin-top:8px;padding-top:12px}
+ .transport button{padding:6px 10px}
+ #track{min-height:34px}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b>PIKA STUDIO</b><span>Motion study</span></div><span id="duration"></span></header>
+<section>
+<div class="screen" title="Play or pause">
+<video id="film" preload="auto" playsinline disablepictureinpicture disableremoteplayback aria-label="Three versions of an excerpt with the same narration and open captions"></video>
+</div>
+<div>
+<h1>The moving line</h1>
+<p class="lede">Watch one version straight through. Can you tell what was measured and how long it was?</p>
+<div class="group" role="group" aria-label="Choose a version">
+<button type="button" aria-pressed="true" aria-label="Version A">A</button>
+<button type="button" aria-pressed="false" aria-label="Version B">B</button>
+<button type="button" aria-pressed="false" aria-label="Version C">C</button>
+</div>
+<p id="talk">Switch A, B or C without interrupting the picture or sound. Only the timing of the line changes.</p>
+<div class="reading"><span id="clock"></span><output id="frame" aria-live="off"></output></div>
+<input id="track" type="range" min="0" value="0" step="1" aria-label="Film frame">
+<div class="transport">
+<button id="play" type="button">Play</button>
+<button id="prev" type="button" aria-label="Back one frame">−1f</button>
+<button id="next" type="button" aria-label="Forward one frame">+1f</button>
+<button id="start" type="button" title="Jump to just before the line" aria-label="Cue the line">Line</button>
+<button id="mute" type="button">Mute</button>
+</div>
+<p id="status" role="status"></p>
+<div class="legend">
+<button id="key" aria-expanded="false" aria-controls="notes" type="button">Reveal the timings</button>
+<div id="notes" hidden>
+<div id="numbers"></div>
+<p id="explain"></p>
+</div>
+</div>
+</div>
+</section>
+<aside>
+<details><summary>How to compare</summary>
+<p>Before comparing the motion, try retelling the scene. Did the proposed object and the one that was built feel distinct? Ask a fresh viewer the same questions after just one version.</p>
+<p>Select <b>Line</b> to pause just before the drawing begins. Play, or use the arrow keys to step. The A, B and C keys change views on the same frame. The space bar controls playback away from the buttons.</p>
+<p>Each load shuffles the three labels. Reveal the key before leaving if you want to record a version. Nothing is submitted or saved. The video is embedded in this page.</p>
+<p>The frame number is the position requested in the film. Browser seeking can land a frame away. Timing percentages come from the drawing instructions. Compare the decoded frames for a final decision.</p>
+</details>
+<details><summary>Type and credits</summary>
+<p>Original Pika Studio 3D study and synthetic narration. Typeset with Source Sans 3.</p>
+<div class="license">@@OFL@@</div></details>
+</aside>
+</main>
+<noscript>This offline player needs JavaScript to select a version.</noscript>
+<script id="timing" type="application/json">@@INFO@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const info=JSON.parse($("timing").textContent);
+const video=$("film"), slider=$("track"), play=$("play"), keys=[...document.querySelectorAll(".group button")];
+const [first,stop]=info.frames, fps=info.fps, total=stop-first;
+let active=0,frame=first,show=false,finished=false;
+const order=[0,1,2];
+for(let i=2;i>0;--i){
+  const j=Math.floor(Math.random()*(i+1));
+  [order[i],order[j]]=[order[j],order[i]];
+}
+const off=info.delay;
+const labels=["Ease in and out","Constant speed","Ease, "+off+" frames later"];
+const readings=order.map((index,slot)=>{
+  const row=document.createElement("div");
+  row.className="stats";
+  row.innerHTML="<strong></strong><div><b></b><div class='rail' aria-hidden='true'><i></i></div></div><output aria-live='off'></output>";
+  row.querySelector("strong").textContent=keys[slot].textContent;
+  row.querySelector("b").textContent=labels[index];
+  $("numbers").appendChild(row);
+  return row;
+});
+const guard=f=>Math.max(first,Math.min(stop-1,f));
+const state=()=>video.ended?"Replay":video.paused?"Play":"Pause";
+function readFrame(f){
+  frame=guard(f);
+  const t=(frame-first)/fps;
+  slider.value=String(frame);
+  slider.setAttribute("aria-valuetext","Film frame "+frame);
+  $("clock").textContent=t.toFixed(2)+" / "+(total/fps).toFixed(2)+" s";
+  $("frame").textContent="Film frame "+frame;
+  $("prev").disabled=frame===first;
+  $("next").disabled=frame===stop-1;
+  if(!show)return;
+  const mark=info.measurement[frame-info.span.start];
+  readings.forEach((row,slot)=>{
+    const m=mark?.curve[order[slot]];
+    const percent=m?(100*m[0]).toFixed(1).replace(/\.0$/,""):"0";
+    row.querySelector("i").style.width=percent+"%";
+    row.querySelector("output").textContent=m?percent+"%":"Off";
+    row.classList.toggle("active",slot===active);
+  });
+}
+function select(slot){
+  active=slot;
+  video.style.left=(-100*order[slot])+"%";
+  keys.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===slot)));
+  readFrame(frame);
+}
+function seek(f){
+  video.pause();
+  readFrame(f);
+  video.currentTime=(frame-first+0.25)/fps;
+  play.textContent="Play";
+}
+function toggle(){
+  if(!video.paused){video.pause();return;}
+  if(video.ended||frame===stop-1)seek(first);
+  video.play().catch(err=>{
+    if(err.name!=="AbortError")$("status").textContent="The browser could not play this clip. Open the file in a browser with H.264 support.";
+  });
+}
+function update(t){
+  if(!video.paused&&!video.seeking)readFrame(first+Math.floor(t*fps+1e-5));
+}
+if(video.requestVideoFrameCallback){
+  const follow=(_now,data)=>{update(data.mediaTime);video.requestVideoFrameCallback(follow);};
+  video.requestVideoFrameCallback(follow);
+}else{
+  video.ontimeupdate=()=>update(video.currentTime);
+}
+video.onplay=video.onpause=()=>{play.textContent=state();};
+video.onended=()=>{
+  readFrame(stop-1);
+  play.textContent="Replay";
+  if(!finished){
+    finished=true;
+    $("talk").textContent=(info.episode.split("@")[0]==="habakkuk"?"What actually floated? ":"What did the line measure? ")+"Try a different version. Did your eye get to the far end in time?";
+  }
+};
+video.onerror=()=>{$("status").textContent="This player needs an H.264 browser. Check that the complete file was saved.";};
+slider.min=first;slider.max=stop-1;
+slider.oninput=()=>seek(Number(slider.value));
+keys.forEach((button,i)=>button.onclick=()=>select(i));
+play.onclick=toggle;
+document.querySelector(".screen").onclick=toggle;
+$("mute").onclick=()=>{
+  video.muted=!video.muted;
+  $("mute").textContent=video.muted?"Unmute":"Mute";
+};
+$("prev").onclick=()=>seek(frame-1);
+$("next").onclick=()=>seek(frame+1);
+$("start").onclick=()=>seek(info.span.start-Math.round(fps*.45));
+$("key").onclick=()=>{
+  show=!show;
+  $("key").setAttribute("aria-expanded",String(show));
+  $("key").textContent=show?"Hide the timings":"Reveal the timings";
+  $("notes").hidden=!show;
+  readFrame(frame);
+};
+document.addEventListener("keydown",event=>{
+  if(event.metaKey||event.ctrlKey||event.altKey||event.defaultPrevented)return;
+  const k=event.key.toLowerCase();
+  if(["a","b","c"].includes(k))select("abc".indexOf(k));
+  else if(k==="arrowright"||k==="arrowleft")seek(frame+(k==="arrowright"?1:-1));
+  else if(k===" "&&!event.target.closest("button,input,summary"))toggle();
+  else return;
+  event.preventDefault();
+});
+$("duration").textContent=fps+" fps  ·  "+(total/fps).toFixed(2)+" s";
+$("explain").textContent="The film uses "+keys[order.indexOf(0)].textContent+". The bars show how far the line has travelled. All three reach the far end at frame "+info.span.full+" and disappear at "+info.span.end+".";
+select(0);
+video.src="data:video/mp4;base64,@@VIDEO@@";
+</script>
+</body>
+</html>

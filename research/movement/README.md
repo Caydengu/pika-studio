@@ -32,6 +32,33 @@ Start the shot with the plane above the ship. Let the line travel either at a co
 
 Hold the cut to the roof at 668 while testing the line. If a reader needs more time for the question, test the caption exit **on a separate pass**. Use the [review notes](../../review/TEMPO.md#what-actually-floated) to keep a change to timing separate from a change to narration.
 
+
+## What the timing test changed
+
+We kept the original line. [Try the three versions](../../docs/MEASUREMENT.md#try-three-timings-with-one-soundtrack) before reading the results. The length caption starts on film frame 572. At that point the delayed line has more work to do while someone reads the number.
+
+| Version | First sample | Fraction drawn at frame 563 | At frame 572 | Reaches the end |
+|---|---:|---:|---:|---:|
+| R6 · original, easing in and out | 556 | 16.5% | 57.2% | 586 |
+| K7 · constant speed | 556 | 25.8% | 54.8% | 586 |
+| V3 · ease in and out, six frames later | 562 | 1.8% | 41.0% | 586 |
+
+![A comparison of line travel on the same picture](../../review/plates/line.png)
+
+The [timing file](https://github.com/Caydengu/pika-studio/releases/download/habakkuk-v1/Habakkuk-Line.json) records all 57 frames with a mark. These three treatments share the 238 pictures from frame 514 through 751 and a single cut from the master WAV. Their first 42 pictures and the pictures from film frame 586 onward match before video compression. The largest full-picture mean difference outside the timing change in the decoded phone comparisons was 1.09 levels out of 255 per colour channel. The source renders, grade, type, projected points, exit and cut to the roof stayed fixed.
+
+Three independent GPT-6.3 Astra reviewers received separate, neutrally named clips. Each recorded a first impression before seeing the other two. All three described a proposed runway nearly 2,000 feet long and a 60-foot test model on Patricia Lake. They used sampled frames, two with the audio. The [review record](../../review/benchmarks/runway-timing.json) identifies the viewing copies and decoded audio.
+
+| Order | Viewing method | Decision |
+|---|---|---|
+| V3, K7, R6 | Silent, 2 fps at 204 pixels across. 10 fps over the draw. | R6 narrowly over K7. The late version moved too much while the number was on screen. The bracket alone might mean the whole ship. Keep “A runway.” |
+| R6, V3, K7 | With sound. Up to eight pictures per second over the draw. | R6. The small first mark let the aircraft go before the eye followed the line. The spoken number and the end of the draw sounded connected. |
+| K7, R6, V3 | With sound at phone size, then individual frames. | V3. Let the plane clear completely before drawing. R6 had the gentlest movement. Watch the shadow under the reconstruction label against bright sky. |
+
+The silent reviewer felt the time from the disappearing line to the lake could be shorter. With sound the question runs through that interval. Only 0.44 seconds separate the last spoken word from the roof, with eight frames clear of the question caption. We kept the space. For a future test, try an earlier **picture** change under the spoken question separately, and check whether a viewer guesses the answer before seeing the model. Shortening the VO, changing the grade and retiming the line together would obscure what helped.
+
+This resolves a small editing decision. Three model readings do not predict audience response or establish which version gets more views. For an audience test, collect a separate first impression for each participant and keep the two facts in the scoring sheet.
+
 ## What to revisit on the next story
 
 1. Put the cold-air, smoke and reflection tests side by side only after deciding which phenomenon the viewer needs to see. For cold airflow, halve the visible haze first. Adding particles before that test risks making an ambiguous effect more conspicuous.

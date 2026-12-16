@@ -1,0 +1,68 @@
+{
+  "schema": "pika-timing-review-v1",
+  "episode": "habakkuk@feature",
+  "source": "a5a05eeaa9bda496f811839ea32faaf2552ba1f7c3aa5c317dfc8c328713d122",
+  "shared_movie": "9fd70149cd9f14fb31e7a0ad5a7f1dada49b225ee1a604b2e4e509aeb883f421",
+  "player": "30c4d1861ea41b8d9be19a19bc9317bbf97bacde513fed3274b7cd250203bf4e",
+  "report": "b333379efb20ce44cf21226383a2217ae10bd6885f604fba1ce3677455285138",
+  "decoded": {
+    "stereo_f32le": {
+      "samples_per_channel": 476160,
+      "sha256": "2a209d655059f5f8f18d68de30b39e3c3145b14e8fec277c0ef773130da0901d"
+    },
+    "samples": 476000,
+    "decoded_frames": 238,
+    "max_mean_outside": 1.090262
+  },
+  "frames": [
+    514,
+    752
+  ],
+  "rate": 24,
+  "copies": [
+    {
+      "id": "R6",
+      "mode": "Original",
+      "sha256": "94c3fb71e74fb02be8e0b4d928899f2f874d0c17bd1528156e5635e973525cbb"
+    },
+    {
+      "id": "K7",
+      "mode": "Constant speed",
+      "sha256": "6aea679051c02378304389bf59742d2c6a30ecdc9d46993fdb01c8ae07e8c4c1"
+    },
+    {
+      "id": "V3",
+      "mode": "Later start",
+      "sha256": "b1a93e90a4dbcc2e4e24a7d10d2e4e90dc83447b0b6d70bd518a8281eee805a8"
+    }
+  ],
+  "decisions": [
+    {
+      "order": [
+        "V3",
+        "K7",
+        "R6"
+      ],
+      "sound": false,
+      "choice": "R6"
+    },
+    {
+      "order": [
+        "R6",
+        "V3",
+        "K7"
+      ],
+      "sound": true,
+      "choice": "R6"
+    },
+    {
+      "order": [
+        "K7",
+        "R6",
+        "V3"
+      ],
+      "sound": true,
+      "choice": "V3"
+    }
+  ]
+}
