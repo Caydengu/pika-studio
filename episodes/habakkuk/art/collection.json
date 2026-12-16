@@ -1,0 +1,547 @@
+{
+  "title": "Project Habakkuk",
+  "kicker": "North Atlantic · 1942–43",
+  "intro": "Britain needed an airfield in the middle of the Atlantic. How close did it come to building an aircraft carrier out of ice?",
+  "hero": "Habakkuk-Atlantic.png",
+  "repository": "Caydengu/pika-studio",
+  "tag": "habakkuk-v1",
+  "films": [
+    [
+      "58 seconds",
+      "Habakkuk.mp4",
+      "A 1942 convoy photograph, a roof on a Canadian lake and what divers found beneath it.",
+      0,
+      50
+    ],
+    [
+      "The 45-second cut",
+      "Habakkuk-45.mp4",
+      "A different opening and a new read. This cut brings in the Canadian cost comparison.",
+      3.5,
+      21
+    ],
+    [
+      "On the flight deck",
+      "Habakkuk-runway.mp4",
+      "An imagined morning on the proposed carrier. Listen for the first drops of rain beneath the wing.",
+      3.3,
+      50
+    ],
+    [
+      "The Woman Who Sold Time",
+      "Greenwich.mp4",
+      "Ruth Belville brought the time to her London customers in a pocket watch. A 16-second companion film.",
+      1.5,
+      47
+    ]
+  ],
+  "stills": [
+    [
+      "The proposed carrier at sea · 3D reconstruction",
+      "Habakkuk-Atlantic.png"
+    ],
+    [
+      "At the waterline",
+      "Habakkuk-Alongside.png"
+    ],
+    [
+      "The deck crew",
+      "Habakkuk-Handover.png"
+    ],
+    [
+      "An exposed corner",
+      "Habakkuk-Edge.png"
+    ],
+    [
+      "The northern approach",
+      "Habakkuk-North.png"
+    ],
+    [
+      "The aircraft",
+      "Habakkuk-Wing.png"
+    ],
+    [
+      "Final approach",
+      "Habakkuk-Approach.png"
+    ],
+    [
+      "Inside the transport · revised cabin",
+      "Habakkuk-Pilot.png"
+    ]
+  ],
+  "links": [
+    [
+      "Film with sources",
+      "Habakkuk-film.html"
+    ],
+    [
+      "14 MB preview",
+      "Habakkuk-preview.mp4"
+    ],
+    [
+      "4K film",
+      "Habakkuk-4K.mp4"
+    ],
+    [
+      "Field guide",
+      "Field-Notes.pdf"
+    ],
+    [
+      "Blender scene",
+      "Habakkuk-carrier.blend"
+    ],
+    [
+      "Shader comparisons",
+      "Habakkuk-Materials.html"
+    ],
+    [
+      "Sound desk",
+      "Habakkuk-listen.html"
+    ],
+    [
+      "Cover editor",
+      "Habakkuk-Cover.html"
+    ],
+    [
+      "Upload copy",
+      "Habakkuk-upload.txt"
+    ]
+  ],
+  "resources": [
+    [
+      "What actually floated?",
+      "episodes/habakkuk/source/NOTES.md",
+      "Trace the design, the lake experiment and the evidence for the last shot."
+    ],
+    [
+      "Editing for suspense",
+      "review/TEMPO.md",
+      "Follow the change from the first opening to the version with the 1942 photograph."
+    ],
+    [
+      "Timing the runway line",
+      "research/movement/README.md",
+      "Read five motion studies covering 20 repositories. Compare three ways to draw one distance on the moving deck."
+    ],
+    [
+      "What the picture explains",
+      "docs/CONTEXT.md",
+      "Compare four ways to show the air in the pipes. Then watch the shot in context and read what changed."
+    ],
+    [
+      "The reference library",
+      "research/README.md",
+      "Find the channel studies, scene breakdowns and production methods behind the film."
+    ],
+    [
+      "Inside the reconstruction",
+      "docs/ANGLES.md",
+      "Move a camera above the deck without running the ocean simulation again."
+    ],
+    [
+      "How water catches light",
+      "docs/MATERIALS.md",
+      "Explore the material settings and the differences between Cycles, preview lighting and a potential move to Unreal."
+    ],
+    [
+      "Unpack the source files",
+      "docs/DELIVERY.md#large-ocean-shots-on-github",
+      "Join the larger ZIP files, verify the download and keep the motion files with their scenes."
+    ],
+    [
+      "Start a documentary",
+      "docs/START.md",
+      "Take a story about moving the Cape Hatteras lighthouse from a sourced brief to a timed edit."
+    ]
+  ],
+  "files": [
+    [
+      "Habakkuk.mp4",
+      "Films"
+    ],
+    [
+      "Habakkuk-preview.mp4",
+      "Films"
+    ],
+    [
+      "Habakkuk-45.mp4",
+      "Films"
+    ],
+    [
+      "Habakkuk-4K.mp4",
+      "Films"
+    ],
+    [
+      "Habakkuk-45-4K.mp4",
+      "Films"
+    ],
+    [
+      "Habakkuk-runway.mp4",
+      "Films"
+    ],
+    [
+      "Greenwich.mp4",
+      "Films"
+    ],
+    [
+      "Field-Notes.pdf",
+      "Start here"
+    ],
+    [
+      "Habakkuk-film.html",
+      "Start here"
+    ],
+    [
+      "Habakkuk-carrier.blend",
+      "Start here"
+    ],
+    [
+      "Habakkuk-listen.html",
+      "Start here"
+    ],
+    [
+      "Habakkuk-Cover.html",
+      "Start here"
+    ],
+    [
+      "Habakkuk-Cover.jpg",
+      "Start here"
+    ],
+    [
+      "Habakkuk-upload.txt",
+      "Start here"
+    ],
+    [
+      "Habakkuk-Frames.html",
+      "Edit"
+    ],
+    [
+      "Habakkuk-edit.zip",
+      "Edit"
+    ],
+    [
+      "Habakkuk-45-edit.zip",
+      "Edit"
+    ],
+    [
+      "Habakkuk.srt",
+      "Edit"
+    ],
+    [
+      "Habakkuk-45.srt",
+      "Edit"
+    ],
+    [
+      "Habakkuk-graphics.mp4",
+      "Edit"
+    ],
+    [
+      "Habakkuk-45-graphics.mp4",
+      "Edit"
+    ],
+    [
+      "Habakkuk-clean.mp4",
+      "Edit"
+    ],
+    [
+      "Habakkuk-45-clean.mp4",
+      "Edit"
+    ],
+    [
+      "Habakkuk-4K-graphics.mp4",
+      "Edit"
+    ],
+    [
+      "Habakkuk-45-4K-graphics.mp4",
+      "Edit"
+    ],
+    [
+      "Habakkuk-feature-sound.zip",
+      "Sound"
+    ],
+    [
+      "Habakkuk-45-sound.zip",
+      "Sound"
+    ],
+    [
+      "Habakkuk-runway-sound.zip",
+      "Sound"
+    ],
+    [
+      "Habakkuk-native.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-threshold.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-island.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-convoy.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-long.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-afterspan.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-flight.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-views.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-shore.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-Waterline.zip",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-Atlantic.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Alongside.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Handover.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Edge.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-North.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Wing.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Pilot.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Pilot.blend",
+      "3D scenes"
+    ],
+    [
+      "Habakkuk-Approach.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Ripple.png",
+      "Stills"
+    ],
+    [
+      "Habakkuk-Line.html",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Line.json",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Air.html",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Air.json",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Two-Openings.html",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Two-Openings-key.json",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-First-Look.html",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-First-Look-key.json",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Replay.mp4",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Rest.mp4",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Compare.html",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-retention.html",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-45-retention.html",
+      "Story tests"
+    ],
+    [
+      "Habakkuk-Materials.html",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-Materials.json",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-Glints.html",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-Glints.json",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-Clearance.json",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-Resolution-final.html",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-Sizes.html",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-45-Sizes.html",
+      "Picture tests"
+    ],
+    [
+      "Habakkuk-notes.html",
+      "Delivery"
+    ],
+    [
+      "Habakkuk-review.zip",
+      "Delivery"
+    ],
+    [
+      "Habakkuk-45-review.zip",
+      "Delivery"
+    ],
+    [
+      "Habakkuk-4K-review.zip",
+      "Delivery"
+    ],
+    [
+      "Habakkuk-45-4K-review.zip",
+      "Delivery"
+    ],
+    [
+      "Habakkuk-runway-review.zip",
+      "Delivery"
+    ],
+    [
+      "Habakkuk-57.mp4",
+      "Source edit"
+    ],
+    [
+      "Habakkuk-57.srt",
+      "Source edit"
+    ],
+    [
+      "Habakkuk-57-graphics.mp4",
+      "Source edit"
+    ],
+    [
+      "Habakkuk-57-edit.zip",
+      "Edit"
+    ],
+    [
+      "Habakkuk-Source-cameras.html",
+      "Source edit"
+    ],
+    [
+      "Habakkuk-57-review.zip",
+      "Source edit"
+    ],
+    [
+      "Habakkuk-sound.zip",
+      "Source edit"
+    ],
+    [
+      "Greenwich-film.html",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-listen.html",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-edit.zip",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-graphics.mp4",
+      "Greenwich"
+    ],
+    [
+      "Greenwich.srt",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-sound.zip",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-native.zip",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-notes.html",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-retention.html",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-Glints.html",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-Glints.json",
+      "Greenwich"
+    ],
+    [
+      "Greenwich-review.zip",
+      "Greenwich"
+    ],
+    [
+      "Hatteras-start.zip",
+      "Next film"
+    ],
+    [
+      "Hatteras-evening.mp4",
+      "Next film"
+    ],
+    [
+      "Hatteras-evening.blend",
+      "Next film"
+    ]
+  ]
+}

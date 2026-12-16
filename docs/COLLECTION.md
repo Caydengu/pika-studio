@@ -4,6 +4,18 @@ Open **Pika-Studio.html** beside the files you want to watch. In **This folder**
 
 The page carries the typography, written guide and small JPEGs. It needs no server, account or network to play local films. The actual films and large scene files remain separate. Keep them in the same folder as the HTML under their original file names. On a phone that restricts local HTML, open the MP4 directly.
 
+## Rebuild the full guide
+
+The [release plan](../episodes/habakkuk/art/collection.json) lists 97 files and the reading links. The guide itself is separate. Follow the [large file instructions](DELIVERY.md#large-ocean-shots-on-github) for the two split ZIPs first. Put the whole files together in `build/delivery`. The exporter computes the part hashes from the large files, so you do not need to keep a second copy in pieces.
+
+```sh
+python -m studio.collection episodes/habakkuk/art/collection.json build/delivery \
+  --out build/delivery/Pika-Studio.html
+python -m pytest -q tests/test_reading_paths.py
+```
+
+Use a new output path if you already have the HTML. This test checks local Markdown references, section names and download names against the plan. It works in a source archive with no Git history. A working link to a name is only a first check. Compare the actual bytes using the checksums below.
+
 ## Make an edition
 
 The [small plan](../examples/collection.json) uses five files. Download the two captioned HD films, the Atlantic and Alongside PNGs, and the upload text into a new `build/selection` folder. After [setup](../README.md), run

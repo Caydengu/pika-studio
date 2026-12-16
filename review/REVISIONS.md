@@ -651,3 +651,7 @@ A new checkout exposed three traps. A reader could build the earlier 57-second v
 ## 152 · Keep the wave detail when the download gets smaller
 
 Nine encodes of the same film show why the largest frame can lose fine water detail under a tight bit budget. [The comparison](../docs/PREVIEW.md) includes four display widths for the last three candidates. Keep H, the 720 × 1280 copy, for sharing. The new exporter reads the two reports from the review ZIP, lets the editor weight difficult sections and rechecks the picture clock and decoded soundtrack. Running it with the delivery files reproduced the exact 14,275,497-byte result.
+
+## 153 · Keep reading links stable as the film changes
+
+Three timing notes pointed to line numbers within Markdown files. Replaced them with the section names in the rendered guides. The [reading path check](../tests/test_reading_paths.py) now checks the documentation, the [collection plan](../episodes/habakkuk/art/collection.json) and release file names together. The plan also records the offline film order, framing of the previews, gallery, reading list and download groups. The full file check happens separately, against the uploaded bytes.

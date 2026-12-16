@@ -2,7 +2,7 @@
 
 **Keep the film on its edit clock and the reviewer on the media clock.** The most promising experiment is a continuous move between the two samples. Keep all four runtimes out of the offline reviewer for now. Its [seek and playback code](https://github.com/Caydengu/pika-studio/blob/0f30de1eebc6fef96854a48390243d3824a797da/review/index.html#L668-L715) already reads the movie time, and [pins appear only after a paused seek settles](https://github.com/Caydengu/pika-studio/blob/0f30de1eebc6fef96854a48390243d3824a797da/review/index.html#L586-L601). Browser seeking remains approximate. Judge frame timing on the encoded film.
 
-The [post](https://x.com/cryptowluha/status/2132940145829855694) suggests that physical or reactive motion can fix a generic look. The [screening notes](../../review/TEMPO.md#L299-L307) point to a more specific problem. At 15–17 seconds the two samples change abruptly. Later the question benefits from 10.48 frames of spoken space and eight frames clear of question text. Protect both intervals, the proposal disclosure through the last ship frame and the reconstruction label from the first lake frame.
+The [post](https://x.com/cryptowluha/status/2132940145829855694) suggests that physical or reactive motion can fix a generic look. The [screening notes](../../review/TEMPO.md#what-actually-floated) point to a more specific problem. At 15–17 seconds the two samples change abruptly. Later the question benefits from 10.48 frames of spoken space and eight frames clear of question text. Protect both intervals, the proposal disclosure through the last ship frame and the reconstruction label from the first lake frame.
 
 ## Motion · try timed keyframes in a separate rehearsal
 
