@@ -64,6 +64,8 @@ For `lake`, start with the gable and waterline. Preserve the bright side of the 
 
 ## 6 · Make the demonstration earn the cut
 
+Use the [three-part screening](CONTEXT.md) when you need to know whether an effect communicates the right cause. Ask what changed and what caused it. Save that answer before playing the explanation. Ask a different viewer to watch just the finished cut.
+
 > Inspect [two shots] as a pair. Identify the feature that must stay in place and the one property that must become unmistakably different. Compare the final outgoing and first incoming pictures at the same size. Mark the shared corner and inspect its displacement, focus, horizon and screen direction. Watch half a second on either side at normal speed. State the inference the cut invites and whether it exceeds the evidence. If it fails, alter one variable and return the same comparison.
 
 Start with these stills. A sheet needs only the selected bookends. A movie requires all frames of the selected shots and a sound mix in the same build folder.

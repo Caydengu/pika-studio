@@ -639,3 +639,7 @@ The [interactive sheet](../docs/MATERIALS.md) keeps geometry, camera, seed and l
 ## 149 · Test physical distance as well as framing
 
 One frame late displaced a fixed point by almost seven pixels. Removing the shift cost more than 243 pixels. A reviewer then proposed a test that would leave every projected point in place. Scaling camera positions and the world together by 100 did exactly that. The [moving camera handoff](../docs/LENS.md) now includes a known distance, the camera displacement and two focus distances. Verify a new import in a clean file before moving on to the material work. Blender reimport and the independent projection cover 54 frame centres. A receiving engine still needs its own test.
+
+## 150 · Ask what is cooling what
+
+Reading the direction of a moving light does not prove a viewer knows what it means. Eight independent model reviewers looked at [four different treatments](../docs/CONTEXT.md) before hearing the words. Two separate readings in context confirmed the story. Kept the full volume and added an offline test that separates silent picture, captioned line and finished extract. The four spoken extracts share the same decoded soundtrack. Checked a forced version, the anonymous notes download, comparison without a response and playback at five window sizes.

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; font-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>What did you see? · Pika Studio</title>
+<style>
+@font-face{font-family:Source;src:url("data:font/ttf;base64,@@FONT@@") format("truetype");font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#fff5dd;--sky:#c1d2d4;--gold:#f4c680;--bg:#0d191f;--wire:#384d56}
+body{background:var(--bg);color:var(--paper);margin:0;font:18px/1.38 Source,sans-serif;min-height:100svh}
+main{padding:25px 25px 38px;max-width:990px;margin:auto}
+header,.controls,.bar,footer{display:flex;align-items:center;gap:15px}
+header,footer{justify-content:space-between;color:var(--sky);font-size:16px}
+header{border-bottom:1px solid var(--wire);padding-bottom:16px;margin-bottom:32px}
+header b{color:var(--gold);letter-spacing:.07em;font-weight:800}
+header span{color:var(--paper);padding-left:15px;margin-left:15px;border-left:1px solid var(--wire)}
+#step,output{font-variant-numeric:tabular-nums}
+section{display:grid;grid-template-columns:min(41%,40svh) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+#screen{background:#081114;aspect-ratio:9/16;position:relative;overflow:hidden;box-shadow:0 20px 44px #0003}
+video{width:100%;height:100%;display:block;cursor:pointer}
+#slate{display:grid;align-content:center;justify-items:center;gap:20px;position:absolute;inset:0;background:#0b1419e0;width:100%;height:100%;border:0;border-radius:0}
+#slate:hover{background:#0a151bc7}
+#slate span{display:grid;place-items:center;width:68px;aspect-ratio:1;border:1px solid var(--gold);border-radius:50%}
+#slate span:after{content:"";border:10px solid transparent;border-left:16px solid var(--gold);border-right-width:0;margin-left:4px}
+#slate small{font-weight:570;font-size:17px}
+h1,h2,p{margin:0}
+h1{font:400 clamp(38px,4vw,56px)/1.06 Georgia,serif;letter-spacing:-.034em;margin-bottom:12px}
+p{color:var(--sky);max-width:45ch}
+#stage{color:var(--gold);font-weight:650;margin-bottom:15px}
+button,textarea{color:inherit;font:inherit;border:1px solid var(--wire);background:transparent;border-radius:4px}
+button{min-height:46px;font-size:17px;font-weight:650;cursor:pointer;padding:8px 16px}
+button:enabled:hover{border-color:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #8ed1ef;outline-offset:3px}
+button[aria-pressed="true"]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.primary{color:var(--bg);background:var(--paper);border-color:var(--paper)}
+.primary:enabled:hover{background:var(--gold)}
+.controls{margin-top:25px}
+#play{min-width:84px}
+#rail{flex:1;height:4px;background:var(--wire)}
+#progress{height:100%;width:0;background:var(--gold)}
+#timer{min-width:4em;text-align:right}
+#copy{padding-bottom:24px}
+#form,#comparison{padding-top:22px;border-top:1px solid var(--wire)}
+label{display:block;font-weight:570}
+textarea{display:block;resize:vertical;width:100%;padding:11px 13px;min-height:100px;font-size:17px;margin:13px 0;background:#0a141a}
+textarea::placeholder{color:#98b5be}
+.bar{flex-wrap:wrap;gap:8px;margin:10px 0}
+#answers{white-space:pre-wrap;overflow-wrap:anywhere}
+#choices button{flex:1;min-width:54px}
+#export{margin-top:6px}
+#direct{margin-top:20px;color:var(--sky);font-weight:500;background:none;border:none;border-radius:0;border-bottom:1px solid #789097;padding:6px 0;font-size:16px;min-height:42px}
+#direct:hover{color:var(--gold)}
+#message{color:var(--gold);font-size:17px}
+#message:empty{display:none}
+footer{border-top:1px solid var(--wire);margin-top:33px;padding-top:15px;align-items:flex-start;flex-wrap:wrap}
+footer p{max-width:54ch}
+summary{cursor:pointer;color:var(--paper)}
+details{max-width:100%}
+details p{font-size:16px;margin:9px 0 15px}
+.license{overflow-wrap:anywhere;white-space:pre-wrap;font-size:16px;max-width:70ch}
+@media(max-width:729px){
+ main{padding:12px 14px 30px;max-width:475px}
+ header{padding-bottom:9px;margin-bottom:13px;font-size:15px}
+ header span{margin-left:9px;padding-left:9px}
+ section{display:block}
+ #screen{width:min(100%,max(182px,calc(56.25svh - 154px)));margin:0 auto 12px}
+ #stage,h1{display:none}
+ #prompt{font-size:17px}
+ .controls{margin-top:13px}
+ .controls button{padding:8px 12px}
+ #copy{padding-bottom:15px}
+ #direct{margin-top:7px}
+ #form,#comparison{padding-top:14px}
+ button{font-size:16px}
+ textarea{min-height:86px}
+ footer{margin-top:20px}
+}
+@media(max-width:360px){header span{display:none}}
+@media(min-width:605px) and (max-height:560px){
+ main{max-width:920px;padding:10px 16px}
+ header{margin-bottom:12px;padding-bottom:9px}
+ section{display:grid;grid-template-columns:min(38%,calc(56.25svh - 42px)) minmax(0,1fr);align-items:start;gap:27px}
+ #screen{position:sticky;top:8px;width:100%;margin:0}
+ h1,#stage{display:none}
+ #copy{padding-bottom:13px}
+ .controls{margin-top:12px}
+ #form,#comparison{padding-top:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><b>PIKA</b><span>Reading a shot</span></div><div id="step">Picture · 1 of 3</div></header>
+<section>
+<div id="screen">
+<video id="film" playsinline preload="auto" aria-label="Illustrative film extract"></video>
+<button id="slate"><span></span><small id="slateText">Watch in silence</small></button>
+</div>
+<div>
+<div id="copy">
+<p id="stage">First viewing</p>
+<h1 id="title">What did you see?</h1>
+<p id="prompt" aria-live="polite">Watch a few seconds without any words. Notice what draws your eye.</p>
+<div class="controls"><button id="play" class="primary">Play</button>
+<div id="rail"><div id="progress"></div></div><output id="timer">0.00 s</output></div>
+</div>
+<button id="direct">Skip the questions and compare</button>
+<div id="form" hidden>
+<label id="question" for="answer">What moved? What did it mean to you?</label>
+<textarea rows="3" maxlength="1500" id="answer" placeholder="A few words, if you like"></textarea>
+<button id="next" class="primary">Add the line</button>
+</div>
+<div id="comparison" hidden>
+<p>Compare the reconstructions. The last extract always shows the finished edit.</p>
+<div class="bar" id="choices" role="group" aria-label="Versions"></div>
+<div class="bar" id="passes" role="group" aria-label="Extracts">
+<button>Picture</button><button>With words</button><button>In the film</button></div>
+<details id="feedback"><summary>Your notes</summary><p id="answers"></p></details>
+<button id="export">Save notes</button>
+</div>
+<p role="alert" id="message"></p>
+</div>
+</section>
+<footer><p id="privacy">These are 3D illustrations. Notes stay on this page until you save a copy. Reloading discards them.</p>
+<details><summary>Type licence</summary><div class="license">@@OFL@@</div></details></footer>
+</main>
+<script id="data" type="application/json">@@INFO@@</script>
+<script id="clips" type="application/json">@@MEDIA@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id)
+const plan=JSON.parse(el('data').textContent), media=JSON.parse(el('clips').textContent)
+el('clips').remove()
+const video=el('film'), play=el('play'), intro=el('slate')
+const options=plan.choices
+const hash=location.hash.slice(1)
+const seed=/^[1-9][0-9]{0,5}$/.test(hash)?Number(hash)-1:crypto.getRandomValues(new Uint32Array(1))[0]
+const first=seed%options.length
+let pick=first, pass=0, comparing=false, url=null, revision=0, opening=true
+const notes=[]
+const terms=['Picture','With words','In the film']
+const heading=['What did you see?', 'What changed?', 'Where does it fit?']
+const prompts=['Watch a few seconds without any words. Notice what draws your eye.', 'Now listen to the line and watch the same version with its captions.', 'Watch the finished edit. It may use a different version of this shot.']
+const questions=['What moved, where and why?', 'What did the words clarify? What still feels uncertain?', 'What happened, and why? Did the ending change your reading?']
+const slates=['Watch in silence','Watch with sound','Watch in context']
+const actions=['Add the line','See the scene','Compare versions']
+let view
+function present(){
+  if(url)URL.revokeObjectURL(url)
+  revision++
+  el('message').textContent=''
+  opening=true
+  video.pause()
+  intro.hidden=false
+  play.textContent='Play'
+  play.disabled=true
+  intro.disabled=true
+  el('form').hidden=true
+  el('answer').value=''
+  el('step').textContent=comparing?'Comparison · '+(pass===2?'Film':options[pick].code):terms[pass]+' · '+(pass+1)+' of 3'
+  el('stage').textContent=comparing?'Picture desk':['First viewing','Second viewing','Third viewing'][pass]
+  el('title').textContent=comparing?'Compare versions':heading[pass]
+  el('prompt').textContent=comparing?(pass===2?'The closing sequence, with the chosen treatment.':'Version '+options[pick].code+' · '+terms[pass]):prompts[pass]
+  el('question').textContent=questions[pass]
+  el('next').textContent=actions[pass]
+  el('slateText').textContent=slates[pass]
+  el('choices').hidden=pass===2
+  Array.from(el('choices').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pick)))
+  Array.from(el('passes').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pass)))
+  view={pass:terms[pass],starts:0,pauses:0,hidden_during_play:false,plays_to_end:0}
+  const encoded=pass===2?media[1]:media[0][pick][pass]
+  const s=atob(encoded), bytes=new Uint8Array(s.length)
+  for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i)
+  const entry=pass===2?plan.context:options[pick][['silent','line'][pass]]
+  view.clip=entry.sha256
+  view.frames=entry.frames
+  url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}))
+  el('timer').value=(entry.frames/plan.fps).toFixed(2)+' s'
+  el('progress').style.width='0%'
+  video.src=url
+  video.load()
+}
+function refresh(){play.textContent=video.ended?'Replay':video.paused?'Play':'Pause'}
+video.onloadeddata=()=>{
+  if(video.currentSrc!==url)return
+  if(Math.abs(video.duration-view.frames/plan.fps)>.002){el('message').textContent='Unexpected duration. Check the original file.';return}
+  intro.disabled=play.disabled=false
+}
+video.onerror=()=>{el('message').textContent='This browser could not decode the clip. Open the original file in a browser with H.264 playback.'}
+video.onplay=()=>{opening=false;intro.hidden=true;refresh()}
+video.onpause=()=>{refresh()}
+video.onended=()=>{
+ if(video.currentSrc!==url||!video.ended)return
+ view.plays_to_end++
+ if(!comparing){el('form').hidden=false;el('direct').hidden=true}
+ refresh()
+}
+video.ontimeupdate=()=>{
+ if(opening||!Number.isFinite(video.duration))return
+ el('timer').value=Math.max(0,video.duration-video.currentTime).toFixed(2)+' s'
+ el('progress').style.width=Math.min(100,100*video.currentTime/video.duration)+'%'
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&!video.paused)view.hidden_during_play=true
+})
+async function toggle(){
+ if(play.disabled)return
+ if(!video.paused){view.pauses++;video.pause();return}
+ const ticket=revision
+ if(video.ended||video.currentTime===0)view.starts++
+ try{
+   await video.play()
+ }catch(e){
+   if(ticket===revision)el('message').textContent='Playback stopped. Tap Play to try again.'
+ }
+}
+intro.onclick=play.onclick=video.onclick=toggle
+el('next').onclick=()=>{
+ if(comparing||view.plays_to_end===0)return
+ video.pause()
+ notes.push({...view,question:questions[pass],response:el('answer').value.trim()})
+ if(pass===2){
+    comparing=true
+    el('comparison').hidden=false
+    el('answers').textContent=notes.map(n=>n.pass+'\n'+(n.response||'No comment')).join('\n\n')
+    pass=0
+ }else pass++
+ present()
+ el('screen').scrollIntoView({block:'nearest'})
+}
+el('direct').onclick=()=>{
+ if(pass!==0||notes.length||view.plays_to_end)return
+ video.pause()
+ comparing=true
+ el('direct').hidden=el('export').hidden=el('feedback').hidden=true
+ el('comparison').hidden=false
+ el('privacy').textContent='These are 3D illustrations. Compare freely. No responses are recorded.'
+ present()
+}
+options.forEach((v,i)=>{
+ let b=document.createElement('button')
+ b.textContent=v.code
+ b.onclick=()=>{if(comparing&&i!==pick){pick=i;present();el('screen').scrollIntoView({block:'nearest'})}}
+ el('choices').append(b)
+})
+Array.from(el('passes').children).forEach((b,i)=>{
+ b.onclick=()=>{if(comparing&&i!==pass){pass=i;present();el('screen').scrollIntoView({block:'nearest'})}}
+})
+el('export').onclick=()=>{
+ if(!comparing||notes.length!==3)return
+ const record={schema:'pika-context-reaction-v1',study:plan.study,version:options[first].code,notes}
+ const a=document.createElement('a')
+ const link=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'}))
+ a.href=link
+ a.download='viewing-'+record.version+'.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(link),30000)
+}
+present()
+</script>
+</body>
+</html>
